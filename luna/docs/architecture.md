@@ -25,6 +25,7 @@ own inference.
 | Your phone | The LUNA app | The on-device model, the phone's voice and speech recogniser, Health Connect (read-only, Android), a public weather service (only if you switch weather on), the LUNA backend over TLS |
 | Your phone | The on-device model | Nothing outside the phone |
 | Runink | The LUNA backend | Runink inference (text, vision, speech-to-text, speech output) and your encrypted data |
+| Runink | App metadata | The app's labels, strings, menus and value sentences, stored as tables in BARN and read by the app, per area and language. See **App text and labels**. |
 
 ## The app
 
@@ -79,6 +80,22 @@ These apply to what Luna says and proposes. Detection details are not published.
 | Confirm first | A model never writes your data. A change proposed in chat is applied only when you confirm it. |
 | Honest saving | A reply that could not be saved is marked "not saved". |
 | Caps | Hourly caps on shared model use, and at most 3 images per request. |
+
+## App text and labels
+
+LUNA keeps the text a person reads (labels, strings, menus and value sentences, in English, Spanish, French and Portuguese) as **app metadata in BARN**, the platform's storage engine, instead of only in the app's code. Each area of the app has its own tables, named `meta_<area>_<name>`, and each row is keyed by the localisation key, with one value per language. App metadata is product text only: no user data is ever in it.
+
+How it is built:
+
+1. **Seeds**: the text is written into one seed file per area, generated from the app's translation files and from the text in the backend.
+2. **Loading**: each seed is applied by an ordered migration step (a Migrator Step) that runs once. One table group is committed per area, with a marker table, `appfs-migrations`, that records which steps have run, so a change is applied whole or not at all.
+3. **Reading**: the app reads one area at a time through a read-only service method. The reply carries a version tag, so the app can cache and revalidate, and the app keeps the last text it received on the device. A tiny baked bootstrap set of about ten strings stays in the app so it can always show an error or offline state.
+4. **Safety floors stay in code**: fixed safety text, such as the supportive crisis reply, stays baked in the code on purpose. It never depends on a table or a connection.
+5. **Hardcode ratchet**: a check counts the user-facing text still baked into the app and fails if the count rises, so it can only go down.
+
+Status, as of 2026-12-06: the seeds, the inventory of text, the ratchet check and the Dart client are merged. The Rust loader, the read service and the screen swap are not started, because they need the storage dependency to be moved to a newer version first. The Go production server does not serve app metadata, so the app still shows its bundled text.
+
+The app's own data (chat turns, habit events, avatars, plans, body and the training log) is also being moved onto BARN tables. Status: written and in review as draft changes, not yet enabled.
 
 ## Inference
 
