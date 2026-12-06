@@ -82,6 +82,12 @@ Every operator gives each pod the same isolation labels and scheduling: `core.ru
 - **App databases.** The seal is per column, which is narrower than "the database is encrypted". FACE seals every value in its metadata database; PULSE seals the stored integration access and refresh tokens. Names, row counts and unsealed columns stay readable.
 - **No third-party AI.** A guardrail in CI fails any change that adds an external AI SDK (`.github/workflows/sovereignty.yml`).
 
+## Where TIDDE's own data lives
+
+TIDDE's application data lives on BARN, the platform's application metastore, not in a database of its own and not in the code. The console's state (agent health, schedules, runs, lineage, sessions, subscriptions, audit), the Build studio's chats and audit trail, and the console's own text, catalogs and settings are all BARN tables, sealed at rest under TIDDE's own key. Console text and settings are **application metadata**: each area has its own `meta_<area>_<name>` tables, loaded from `appmeta/seed/<area>.toml`, published in one table group so a change is applied whole or not at all, and read by the Flutter app through the console. A check counts the literals still in the Dart and Rust sources and fails if the count rises.
+
+Status: the tables, seeds, publish route, Dart read and ratchet are merged, and some screens already read their wording from BARN; the ordered migration steps for TIDDE's own tables are not written yet. Every table, key, column, writer, reader and what is sealed is on the [TIDDE data model](../data-model/) page; the publish and read API is on [Application metadata in BARN](../application-metadata-appmeta/).
+
 ## Where the console keeps its data
 
 The console keeps its metadata as BARN tables in its own application root, sealed under a key derived from the console's own secret (`grpc/operators/tidde/CLAUDE.md`). It uses the object store when `OBJECTSTORE_ENDPOINT` and credentials are set, and fails closed if that store is configured but cannot be opened; otherwise it uses an encrypted local store on its volume. Each store (agent health, schedules, runs, lineage, governance findings, judgements, session commands and runs, GitHub config, cloud providers, connections, subscriptions) is a table. Sessions are server-side records, so `/auth/logout` and `POST /api/sessions/revoke-all` end them. The **audit chain** is a tamper-evident hash chain, continued across restarts, and `GET /api/audit/verify` walks it and names the first break.
