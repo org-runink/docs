@@ -23,7 +23,8 @@ import {
   describeAskFailure,
   INTERRUPTED_MESSAGE,
   parseSseFrames,
-  resolveAskConfig,
+  loadAskConfig,
+  type AskConfig,
   UNAVAILABLE_MESSAGE,
   UNREACHABLE_MESSAGE,
 } from "@/lib/docs/ask-client";
@@ -59,16 +60,9 @@ export function AskGuidePanel({
   const [streaming, setStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  // Read property by property: Vite substitutes these exact expressions at build time.
-  const config = resolveAskConfig(
-    {
-      VITE_ASK_ENDPOINT: import.meta.env.VITE_ASK_ENDPOINT,
-      VITE_ASK_SITE_KEY: import.meta.env.VITE_ASK_SITE_KEY,
-      VITE_DOCSAGENT_URL: import.meta.env.VITE_DOCSAGENT_URL,
-      VITE_DOCS_SITE_KEY: import.meta.env.VITE_DOCS_SITE_KEY,
-    },
-    typeof window === "undefined" ? "" : window.location.hostname,
-  );
+  // undefined while assistant.json is being read, null when there is nowhere to send questions.
+  const [config, setConfig] = useState<AskConfig | null | undefined>(undefined);
+  const configRequested = useRef(false);
 
   useEffect(() => {
     abortRef.current?.abort();
@@ -79,6 +73,23 @@ export function AskGuidePanel({
     setError(null);
     setStreaming(false);
   }, [doc.id]);
+
+  // Read the assistant's address the first time the panel opens, not at build time.
+  useEffect(() => {
+    if (!open || configRequested.current) return;
+    configRequested.current = true;
+    // Read property by property: Vite substitutes these exact expressions at build time.
+    void loadAskConfig(
+      {
+        VITE_ASK_ENDPOINT: import.meta.env.VITE_ASK_ENDPOINT,
+        VITE_ASK_SITE_KEY: import.meta.env.VITE_ASK_SITE_KEY,
+        VITE_DOCSAGENT_URL: import.meta.env.VITE_DOCSAGENT_URL,
+        VITE_DOCS_SITE_KEY: import.meta.env.VITE_DOCS_SITE_KEY,
+      },
+      import.meta.env.BASE_URL,
+      typeof window === "undefined" ? "" : window.location.hostname,
+    ).then(setConfig);
+  }, [open]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -212,7 +223,7 @@ export function AskGuidePanel({
         </button>
       </div>
 
-      {!config ? (
+      {config === null ? (
         <p role="status" className="mt-3 text-sm text-muted-foreground">
           {UNAVAILABLE_MESSAGE}
         </p>

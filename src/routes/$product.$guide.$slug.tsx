@@ -343,7 +343,7 @@ function DocArticlePage() {
 
         {/* Article Body */}
         <div itemProp="articleBody" className="py-7">
-          <MarkdownRenderer content={doc.body} />
+          <MarkdownRenderer content={doc.body} docId={doc.id} />
         </div>
       </article>
 

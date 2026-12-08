@@ -61,7 +61,7 @@ export const PRODUCTS: ProductMeta[] = [
     badge: "Personal Companion",
     category: "product",
     logoUrl: brand(lunaLogo.url),
-    defaultPath: { product: "luna", guide: "user-guide", slug: "overview" },
+    defaultPath: { product: "luna", guide: "user-guide", slug: "index" },
   },
   {
     id: "river",
@@ -97,7 +97,7 @@ export const PRODUCTS: ProductMeta[] = [
     badge: "Metastore · OSS",
     category: "open-source",
     logoUrl: brand("/brand/runink-barn-logo.png"),
-    defaultPath: { product: "barn", guide: "user-guide", slug: "overview" },
+    defaultPath: { product: "barn", guide: "user-guide", slug: "index" },
   },
 ];
 
@@ -122,7 +122,7 @@ export const GUIDES: GuideMeta[] = [
   },
 ];
 
-// Eagerly load all 445 OKF v0.3 documentation pages across TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
+// Eagerly load every OKF v0.3 documentation page, staged from the product folders by scripts/stage-content.sh.
 const rawModules = import.meta.glob<string>("/src/content/docs/**/*.md", {
   query: "?raw",
   import: "default",
@@ -141,7 +141,7 @@ function loadDocs(): DocPage[] {
     if (!match) continue;
     const [, productStr, guideStr, slug] = match;
     if (!productStr || !guideStr || !slug) continue;
-    if (slug === "index" || slug === "log") continue;
+    if (slug === "log") continue;
     if (!VALID_PRODUCTS.has(productStr) || !VALID_GUIDES.has(guideStr)) continue;
 
     const product = productStr as ProductId;

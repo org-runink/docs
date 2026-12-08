@@ -15,7 +15,7 @@ export interface AskConfig {
   siteKey: string;
 }
 
-interface Env {
+export interface Env {
   VITE_ASK_ENDPOINT?: string | undefined;
   VITE_ASK_SITE_KEY?: string | undefined;
   VITE_DOCSAGENT_URL?: string | undefined;
@@ -142,3 +142,74 @@ export const INTERRUPTED_MESSAGE = "The connection was interrupted while the ans
 
 /** Shown instead of a question box when no endpoint is configured. */
 export const UNAVAILABLE_MESSAGE = "The documentation assistant is not available yet.";
+
+/**
+ * The assistant's address is read at RUNTIME, from a small file served next to index.html
+ * (`assistant.json`), so the owner changes it by editing that file: no rebuild. Shape:
+ *
+ *   { "endpoint": "https://<one of our application hosts>/api/ask-doc", "siteKey": "<public key>" }
+ *
+ * Both fields are optional. The key is public by design (docsagent pins origins and rate limits
+ * it). The build-time VITE_ASK_* values remain as the fallback for any field the file leaves out.
+ */
+export interface AssistantFile {
+  endpoint?: string;
+  siteKey?: string;
+}
+
+/** https, or http only to a loopback host (a developer's own machine). */
+export function isAllowedEndpoint(value: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (url.protocol === "https:") return true;
+  return url.protocol === "http:" && isLoopbackHost(url.hostname);
+}
+
+/**
+ * Validate the parsed file. Returns null when the shape is wrong (not an object, a field that is
+ * not a string, an endpoint that is not https/loopback) so a bad edit falls back instead of
+ * pointing readers' questions somewhere unintended.
+ */
+export function parseAssistantFile(value: unknown): AssistantFile | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  const out: AssistantFile = {};
+  for (const key of ["endpoint", "siteKey"] as const) {
+    const field = raw[key];
+    if (field === undefined || field === null || field === "") continue;
+    if (typeof field !== "string") return null;
+    out[key] = field.trim();
+  }
+  if (out.endpoint !== undefined && !isAllowedEndpoint(out.endpoint)) return null;
+  return out;
+}
+
+/**
+ * File first, build-time values for whatever the file does not give. Null (unavailable) unless an
+ * endpoint and a key both end up set and pass the same checks as resolveAskConfig.
+ */
+export async function loadAskConfig(
+  env: Env,
+  baseUrl: string,
+  pageHostname = "",
+  fetchFn: typeof fetch = fetch,
+): Promise<AskConfig | null> {
+  let file: AssistantFile = {};
+  try {
+    const response = await fetchFn(`${baseUrl}assistant.json`, { cache: "no-cache", credentials: "omit" });
+    if (response.ok) file = parseAssistantFile(await response.json()) ?? {};
+  } catch {
+    // Missing, offline or malformed: the build-time values (if any) are all there is.
+  }
+  const merged: Env = {
+    ...env,
+    VITE_ASK_ENDPOINT: file.endpoint || env.VITE_ASK_ENDPOINT,
+    VITE_ASK_SITE_KEY: file.siteKey || env.VITE_ASK_SITE_KEY,
+  };
+  const config = resolveAskConfig(merged, pageHostname);
+  return config && isAllowedEndpoint(config.endpoint) ? config : null;
+}

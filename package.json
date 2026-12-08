@@ -4,13 +4,15 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "dev": "npm run stage && vite dev",
+    "stage": "sh scripts/stage-content.sh",
+    "check-links": "vitest run src/test/internal-links.test.ts",
+    "build": "npm run stage && npm run check-links && vite build",
+    "build:dev": "npm run stage && vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run",
+    "test": "npm run stage && vitest run",
     "test:watch": "vitest"
   },
   "overrides": {

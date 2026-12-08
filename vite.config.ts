@@ -37,11 +37,8 @@ export default defineConfig({
       // Static output: every documentation page is rendered at build time and served as a file,
       // because GitHub Pages runs no server. The assistant does not need one -- the browser
       // calls docsagent directly.
-      // failOnError stays false deliberately: the documentation carries a number of links to
-      // pages that do not exist (27 at the time of writing, inherited from the markdown
-      // sources). A missing link is a content defect for whoever owns that page to fix, and a
-      // reader simply gets a 404 for it, exactly as they do today. It is not a reason for the
-      // whole site to fail to build.
+      // Broken internal links are caught before this step by `npm run check-links` (part of
+      // `npm run build`), so a missing page is not left to the prerender crawl to discover.
       prerender: { enabled: true, crawlLinks: true, failOnError: false },
       spa: { enabled: true },
     }),

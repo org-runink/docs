@@ -16,8 +16,26 @@ function sse(...frames: string[]): Response {
   return new Response(body, { status: 200, headers: { "Content-Type": "text/event-stream" } });
 }
 
-function renderPanel() {
-  return render(<AskGuidePanel doc={doc} productName="TIDDE" open variant="window" onClose={() => {}} />);
+// assistant.json is the runtime source of the endpoint; a test fetch answers it 404 unless it is
+// given content, and every other URL goes to the handler under test.
+let assistantFile: Response | null = null;
+function stubFetch(handler: ReturnType<typeof vi.fn>) {
+  vi.stubGlobal("fetch", (url: string, init?: RequestInit) =>
+    String(url).endsWith("assistant.json")
+      ? Promise.resolve(assistantFile ?? new Response("", { status: 404 }))
+      : handler(url, init),
+  );
+  return handler;
+}
+
+async function renderPanel() {
+  const view = render(<AskGuidePanel doc={doc} productName="TIDDE" open variant="window" onClose={() => {}} />);
+  await waitFor(() =>
+    expect(
+      screen.queryByLabelText("Question about this guide") ?? screen.queryByText(/not available yet/),
+    ).not.toBeNull(),
+  );
+  return view;
 }
 
 function ask(question: string) {
@@ -35,19 +53,39 @@ describe("the documentation assistant panel", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllEnvs();
+    assistantFile = null;
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
   describe("without an endpoint", () => {
-    it("says it is not available yet and offers no question box", () => {
-      const fetchSpy = vi.fn();
-      vi.stubGlobal("fetch", fetchSpy);
-      renderPanel();
+    it("says it is not available yet and offers no question box", async () => {
+      const fetchSpy = stubFetch(vi.fn());
+      await renderPanel();
       expect(screen.getByText("The documentation assistant is not available yet.")).toBeInTheDocument();
       expect(screen.queryByLabelText("Question about this guide")).toBeNull();
       expect(screen.queryByRole("button", { name: /^Ask$/ })).toBeNull();
       expect(fetchSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("with the runtime assistant.json", () => {
+    it("reads endpoint and key from the file when the build set none, with no rebuild", async () => {
+      assistantFile = new Response(JSON.stringify({ endpoint: "https://apps.example.test/api/ask-doc", siteKey: "rnk-file" }));
+      const ask_ = stubFetch(vi.fn().mockResolvedValue(sse('event: delta\ndata: {"text":"ok"}\n\n')));
+      await renderPanel();
+      ask("q");
+      await waitFor(() => expect(screen.getByText("ok")).toBeInTheDocument());
+      const [url, init] = ask_.mock.calls[0] as [string, { headers: Record<string, string> }];
+      expect(url).toBe("https://apps.example.test/api/ask-doc");
+      expect(init.headers["X-Runink-Site-Key"]).toBe("rnk-file");
+    });
+
+    it("stays unavailable when the file names a non-https endpoint", async () => {
+      assistantFile = new Response(JSON.stringify({ endpoint: "http://apps.example.test/api/ask-doc", siteKey: "k" }));
+      stubFetch(vi.fn());
+      await renderPanel();
+      expect(screen.getByText("The documentation assistant is not available yet.")).toBeInTheDocument();
     });
   });
 
@@ -63,8 +101,8 @@ describe("the documentation assistant panel", () => {
         .mockResolvedValue(
           sse('event: delta\ndata: {"text":"TIDDE runs "}\n\n', 'event: delta\ndata: {"text":"on your hardware."}\n\n', "event: done\ndata: {}\n\n"),
         );
-      vi.stubGlobal("fetch", fetchSpy);
-      renderPanel();
+      stubFetch(fetchSpy);
+      await renderPanel();
       expect(screen.queryByText(/not available yet/)).toBeNull();
 
       ask("Where does it run?");
@@ -88,8 +126,8 @@ describe("the documentation assistant panel", () => {
 
     it("stores nothing in the browser", async () => {
       const local = vi.spyOn(Storage.prototype, "setItem");
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(sse('event: delta\ndata: {"text":"ok"}\n\n')));
-      renderPanel();
+      stubFetch(vi.fn().mockResolvedValue(sse('event: delta\ndata: {"text":"ok"}\n\n')));
+      await renderPanel();
       ask("anything");
       await waitFor(() => expect(screen.getByText("ok")).toBeInTheDocument());
       expect(local).not.toHaveBeenCalled();
@@ -97,20 +135,19 @@ describe("the documentation assistant panel", () => {
     });
 
     it("shows a rate limit in plain words", async () => {
-      vi.stubGlobal(
-        "fetch",
+      stubFetch(
         vi.fn().mockResolvedValue(
           new Response(JSON.stringify({ error: "Too many questions. Try again in a minute." }), { status: 429 }),
         ),
       );
-      renderPanel();
+      await renderPanel();
       ask("q");
       expect(await screen.findByRole("alert")).toHaveTextContent("Too many questions. Try again in a minute.");
     });
 
     it("names the status when the server fails and does not repeat its body", async () => {
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("internal trace", { status: 502 })));
-      renderPanel();
+      stubFetch(vi.fn().mockResolvedValue(new Response("internal trace", { status: 502 })));
+      await renderPanel();
       ask("q");
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent("status 502");
@@ -118,26 +155,24 @@ describe("the documentation assistant panel", () => {
     });
 
     it("says it could not be reached when the request fails outright", async () => {
-      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
-      renderPanel();
+      stubFetch(vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+      await renderPanel();
       ask("q");
       expect(await screen.findByRole("alert")).toHaveTextContent("could not be reached");
     });
 
     it("shows an error frame from the stream", async () => {
-      vi.stubGlobal(
-        "fetch",
+      stubFetch(
         vi.fn().mockResolvedValue(sse('event: error\ndata: {"message":"The model is busy."}\n\n')),
       );
-      renderPanel();
+      await renderPanel();
       ask("q");
       expect(await screen.findByRole("alert")).toHaveTextContent("The model is busy.");
     });
 
     it("offers Stop while streaming and aborts the request", async () => {
       let signal: AbortSignal | undefined;
-      vi.stubGlobal(
-        "fetch",
+      stubFetch(
         vi.fn().mockImplementation((_url: string, init: RequestInit) => {
           signal = init.signal as AbortSignal;
           // A stream that never ends, until it is aborted.
@@ -149,7 +184,7 @@ describe("the documentation assistant panel", () => {
           return Promise.resolve(new Response(body, { status: 200 }));
         }),
       );
-      renderPanel();
+      await renderPanel();
       ask("long one");
       fireEvent.click(await screen.findByRole("button", { name: /Stop/ }));
       await waitFor(() => expect(signal?.aborted).toBe(true));
@@ -157,10 +192,10 @@ describe("the documentation assistant panel", () => {
       expect(screen.queryByRole("alert")).toBeNull();
     });
 
-    it("refuses an empty question without calling the server", () => {
+    it("refuses an empty question without calling the server", async () => {
       const fetchSpy = vi.fn();
-      vi.stubGlobal("fetch", fetchSpy);
-      renderPanel();
+      stubFetch(fetchSpy);
+      await renderPanel();
       fireEvent.click(screen.getByRole("button", { name: /^Ask$/ }));
       expect(screen.getByRole("alert")).toBeInTheDocument();
       expect(fetchSpy).not.toHaveBeenCalled();

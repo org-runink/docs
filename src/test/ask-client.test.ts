@@ -129,3 +129,52 @@ describe("describeAskFailure", () => {
     expect(msg).not.toMatch(/stack trace/);
   });
 });
+
+import { isAllowedEndpoint, loadAskConfig, parseAssistantFile } from "@/lib/docs/ask-client";
+
+describe("assistant.json (runtime configuration)", () => {
+  it("accepts an empty file, one field, or both, and ignores empty strings", () => {
+    expect(parseAssistantFile({})).toEqual({});
+    expect(parseAssistantFile({ siteKey: "k" })).toEqual({ siteKey: "k" });
+    expect(parseAssistantFile({ endpoint: "https://apps.example.test/api/ask-doc", siteKey: "k" })).toEqual({
+      endpoint: "https://apps.example.test/api/ask-doc",
+      siteKey: "k",
+    });
+    expect(parseAssistantFile({ endpoint: "", siteKey: "" })).toEqual({});
+  });
+
+  it("rejects the wrong shape", () => {
+    expect(parseAssistantFile(null)).toBeNull();
+    expect(parseAssistantFile([])).toBeNull();
+    expect(parseAssistantFile("https://x.test")).toBeNull();
+    expect(parseAssistantFile({ endpoint: 5 })).toBeNull();
+    expect(parseAssistantFile({ siteKey: { k: 1 } })).toBeNull();
+  });
+
+  it("refuses non-https endpoints except loopback", () => {
+    expect(isAllowedEndpoint("https://apps.example.test/api/ask-doc")).toBe(true);
+    expect(isAllowedEndpoint("http://localhost:4180/api/ask-doc")).toBe(true);
+    expect(isAllowedEndpoint("http://127.0.0.1:4180/api/ask-doc")).toBe(true);
+    expect(isAllowedEndpoint("http://apps.example.test/api/ask-doc")).toBe(false);
+    expect(isAllowedEndpoint("javascript:alert(1)")).toBe(false);
+    expect(isAllowedEndpoint("/api/ask-doc")).toBe(false);
+    expect(parseAssistantFile({ endpoint: "http://apps.example.test/x" })).toBeNull();
+  });
+
+  it("takes the file first, falls back to build values, and is null when neither gives both", async () => {
+    const file = (body: unknown, status = 200) => async () => new Response(JSON.stringify(body), { status });
+    const env = { VITE_ASK_ENDPOINT: "https://env.example.test/a", VITE_ASK_SITE_KEY: "env-key" };
+    expect(await loadAskConfig({}, "/docs/", "", file({ endpoint: "https://f.example.test/a", siteKey: "fk" }))).toEqual({
+      endpoint: "https://f.example.test/a",
+      siteKey: "fk",
+    });
+    expect(await loadAskConfig(env, "/docs/", "", file({ siteKey: "fk" }))).toEqual({
+      endpoint: "https://env.example.test/a",
+      siteKey: "fk",
+    });
+    expect(await loadAskConfig(env, "/docs/", "", file({}, 404))).toEqual({ endpoint: "https://env.example.test/a", siteKey: "env-key" });
+    expect(await loadAskConfig(env, "/docs/", "", (async () => { throw new TypeError("offline"); }) as typeof fetch)).not.toBeNull();
+    expect(await loadAskConfig({}, "/docs/", "", file({}))).toBeNull();
+    expect(await loadAskConfig({}, "/docs/", "", file({ endpoint: "https://f.example.test/a" }))).toBeNull();
+  });
+});

@@ -34,3 +34,4 @@ dist-ssr
 # Build-time configuration: holds the public site key, kept out of the repo.
 .env
 .env.local
+src/content/docs/

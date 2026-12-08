@@ -39,10 +39,10 @@ describe("OKF v0.3 documentation corpus", () => {
     }
   });
 
-  it("provides User, Developer, and Admin guides for every product (and User + Developer for Runi Go library)", () => {
+  it("provides User, Developer, and Admin guides for every product (User + Developer for Runi and BARN)", () => {
     for (const product of PRODUCTS) {
       for (const guide of GUIDES) {
-        if (product.id === "runi" && guide.id === "admin-guide") continue;
+        if ((product.id === "runi" || product.id === "barn") && guide.id === "admin-guide") continue;
         const pages = getDocsByGuide(product.id, guide.id);
         expect(pages.length, `${product.id}/${guide.id} should have pages`).toBeGreaterThan(0);
       }
@@ -69,8 +69,12 @@ describe("OKF v0.3 documentation corpus", () => {
       expect(forbidden.test(product.summary), `product ${product.id} summary`).toBe(false);
       expect(forbidden.test(product.badge), `product ${product.id} badge`).toBe(false);
     }
+    // The console's studio section is labelled FORGE in the rail and TIDE-ENROL-nnn are error codes in
+    // the enrolment crate; both are in the sources on main and are not the retired product names.
+    const retiredInPages = /\b(TIDE|Runink Core|Ask Core|Core \+)\b/;
     for (const doc of getAllDocs()) {
-      expect(forbidden.test(doc.rawMarkdown), `legacy name in ${doc.id}`).toBe(false);
+      const text = doc.rawMarkdown.replace(/TIDE-ENROL-\d+/g, "");
+      expect(retiredInPages.test(text), `legacy name in ${doc.id}`).toBe(false);
     }
   });
 

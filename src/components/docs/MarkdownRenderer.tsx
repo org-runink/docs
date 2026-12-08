@@ -3,6 +3,7 @@ import { AlertTriangle, Check, Copy, Info, Lightbulb, OctagonAlert } from "lucid
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { slugifyHeading } from "@/lib/docs/okf";
+import { resolveDocLink } from "@/lib/docs/links";
 
 function CodeBlock({ code, lang }: { code: string; lang: string }) {
   const [copied, setCopied] = useState(false);
@@ -75,6 +76,10 @@ function Callout({ kind, title, children }: { kind: string; title: string; child
   );
 }
 
+// The page being rendered, so a link can be resolved against where it was written. Set at the
+// start of every MarkdownRenderer render; rendering is synchronous, so it cannot go stale.
+let currentDocId: string | undefined;
+
 function renderInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   // Match code, bold, italic, or markdown links
@@ -99,19 +104,19 @@ function renderInline(text: string): ReactNode[] {
       if (linkMatch) {
         const label = linkMatch[1] ?? "";
         const href = linkMatch[2] ?? "#";
-        const docMatch = /^\/(tidde|pulse|face|river)\/(user-guide|developer-guide|admin-guide)\/([^/#]+)(#.*)?$/.exec(
-          href,
-        );
-        if (docMatch) {
+        const target = resolveDocLink(href, currentDocId ?? "");
+        const docParts = target?.kind === "doc" ? target.id.split("/") : undefined;
+        if (target?.kind === "doc" && docParts) {
           nodes.push(
             <Link
               key={key++}
               to="/$product/$guide/$slug"
               params={{
-                product: docMatch[1]!,
-                guide: docMatch[2]!,
-                slug: docMatch[3]!,
+                product: docParts[0]!,
+                guide: docParts[1]!,
+                slug: docParts[2]!,
               }}
+              hash={target.hash.replace(/^#/, "") || undefined}
             >
               {label}
             </Link>,
@@ -151,7 +156,8 @@ function parseTableRow(line: string): string[] {
     .map((cell) => cell.trim());
 }
 
-export function MarkdownRenderer({ content }: { content: string }) {
+export function MarkdownRenderer({ content, docId }: { content: string; docId?: string }) {
+  currentDocId = docId;
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
   const seenHeadings = new Map<string, number>();
