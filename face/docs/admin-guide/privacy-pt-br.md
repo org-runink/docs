@@ -142,7 +142,7 @@ nele.
 
 Para a sua organização, a implantação também pode enviar consultas a buscadores
 públicos da web durante uma análise, e enviar um resultado que você escolher
-compartilhar por WhatsApp, SMS ou chamada de voz pelo provedor de mensagens da
+compartilhar por SMS ou chamada de voz pelo provedor de mensagens da
 sua organização, depois que você vê uma prévia e confirma. Não vendemos os seus
 dados nem os compartilhamos para publicidade.
 

@@ -144,7 +144,7 @@ choisissez d'y ouvrir une destination.
 
 Pour votre organisation, le déploiement peut aussi envoyer des requêtes à des
 moteurs de recherche Web publics pendant une analyse, et envoyer un résultat que
-vous choisissez de partager par WhatsApp, SMS ou appel vocal par l'intermédiaire
+vous choisissez de partager par SMS ou appel vocal par l'intermédiaire
 du fournisseur de messagerie de votre organisation, après aperçu et
 confirmation. Nous ne vendons pas vos données et ne les partageons pas à des fins
 publicitaires.

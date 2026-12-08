@@ -141,7 +141,7 @@ ella.
 
 Para tu organización, el despliegue también puede enviar consultas a buscadores
 web públicos durante un análisis, y enviar un resultado que decidas compartir por
-WhatsApp, SMS o llamada de voz a través del proveedor de mensajería de tu
+SMS o llamada de voz a través del proveedor de mensajería de tu
 organización, después de que veas una vista previa y confirmes. No vendemos tus
 datos ni los compartimos con fines publicitarios.
 

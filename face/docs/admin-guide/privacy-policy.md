@@ -98,7 +98,7 @@ The app itself also contacts:
 
 For your organisation, the deployment may also send search queries to public
 web search engines during an analysis, and send a result you choose to share by
-WhatsApp, SMS or voice call through your organisation's messaging carrier, after
+SMS or voice call through your organisation's messaging carrier, after
 you see a preview and confirm. We do not sell your data or share it for
 advertising.
 
