@@ -15,8 +15,8 @@ import { Link } from "@tanstack/react-router";
  * the panel says the assistant is not available and offers no question box that would only
  * pretend to send.
  */
-import { Loader2, Send, Sparkles, Square, X } from "lucide-react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { ChevronDown, ChevronRight, Loader2, Send, Sparkles, Square, X } from "lucide-react";
+import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { MarkdownRenderer } from "@/components/docs/MarkdownRenderer";
 import { type CitedSource, validateGuideQuestion } from "@/lib/docs/ask-context";
 import {
@@ -58,6 +58,12 @@ export function AskGuidePanel({
   const [sources, setSources] = useState<CitedSource[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [streaming, setStreaming] = useState(false);
+  // What the assistant thought before it answered. Empty when the server sends no reasoning.
+  const [reasoning, setReasoning] = useState("");
+  // null = follow the default (open while thinking, folded once the answer starts); true/false =
+  // the reader chose, and that choice is kept for the rest of this answer.
+  const [reasoningChoice, setReasoningChoice] = useState<boolean | null>(null);
+  const reasoningId = useId();
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   // undefined while assistant.json is being read, null when there is nowhere to send questions.
@@ -69,6 +75,8 @@ export function AskGuidePanel({
     abortRef.current = null;
     setQuestion("");
     setAnswer("");
+    setReasoning("");
+    setReasoningChoice(null);
     setSources([]);
     setError(null);
     setStreaming(false);
@@ -99,6 +107,11 @@ export function AskGuidePanel({
 
   if (!open) return null;
 
+  // Thinking = reasoning has arrived and the answer has not started. Open while thinking so the
+  // reader watches it live; folded once the answer begins, unless the reader chose otherwise.
+  const thinking = streaming && !answer;
+  const reasoningOpen = reasoningChoice ?? !answer;
+
   const handleStop = () => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -126,6 +139,8 @@ export function AskGuidePanel({
     abortRef.current = controller;
     setError(null);
     setAnswer("");
+    setReasoning("");
+    setReasoningChoice(null);
     setSources([]);
     setStreaming(true);
 
@@ -139,6 +154,9 @@ export function AskGuidePanel({
     }
 
     let started = false;
+    // docsagent drops reasoning that comes after the first answer text; a late piece is ignored
+    // here too, so the thinking never grows underneath an answer the reader is already reading.
+    let answering = false;
     try {
       const response = await fetch(config.endpoint, {
         method: "POST",
@@ -179,7 +197,10 @@ export function AskGuidePanel({
         for (const frame of parsed.frames) {
           if (frame.event === "sources") {
             setSources(frame.sources as CitedSource[]);
+          } else if (frame.event === "reasoning") {
+            if (!answering) setReasoning((prev) => prev + frame.text);
           } else if (frame.event === "delta") {
+            answering = true;
             setAnswer((prev) => prev + frame.text);
           } else if (frame.event === "error") {
             setError(frame.message);
@@ -268,18 +289,47 @@ export function AskGuidePanel({
         </p>
       )}
 
-      {(streaming || answer) && (
+      {(streaming || answer || reasoning) && (
         <div className="mt-4 border-t border-border pt-3">
-          {streaming && !answer ? (
+          {reasoning ? (
+            <div className="mb-3 rounded-md border border-border/70 bg-muted/40">
+              <button
+                type="button"
+                onClick={() => setReasoningChoice(!reasoningOpen)}
+                aria-expanded={reasoningOpen}
+                aria-controls={reasoningId}
+                className="flex w-full items-center gap-1.5 px-2.5 py-1.5 text-left text-xs font-medium text-muted-foreground hover:text-foreground"
+              >
+                {reasoningOpen ? (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronRight className="h-3.5 w-3.5" />
+                )}
+                <span>Reasoning</span>
+                {thinking ? <Loader2 className="ml-1 h-3 w-3 animate-spin" /> : null}
+              </button>
+              <div
+                id={reasoningId}
+                hidden={!reasoningOpen}
+                aria-live="polite"
+                aria-busy={thinking}
+                className="max-h-40 overflow-y-auto whitespace-pre-wrap border-t border-border/70 px-2.5 py-2 text-xs italic text-muted-foreground"
+              >
+                {reasoning}
+              </div>
+            </div>
+          ) : null}
+
+          {streaming && !answer && !reasoning ? (
             <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               Reading documentation and citing sources…
             </p>
-          ) : (
+          ) : answer ? (
             <div className="text-sm">
               <MarkdownRenderer content={answer} />
             </div>
-          )}
+          ) : null}
 
           {sources.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-border/70 pt-3">

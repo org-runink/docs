@@ -73,6 +73,21 @@ describe("parseSseFrames", () => {
     expect(frames[2]).toEqual({ event: "error", message: "nope" });
   });
 
+  it("reads a reasoning frame, which a server without reasoning simply never sends", () => {
+    const { frames } = parseSseFrames(
+      'event: reasoning\ndata: {"text":"The page says "}\n\n' +
+        'event: reasoning\ndata: {"text":"it runs locally."}\n\n' +
+        'event: delta\ndata: {"text":"Locally."}\n\n' +
+        'event: reasoning\ndata: {"text":5}\n\n',
+    );
+    // The malformed one (text is not a string) is dropped, the rest keep their order.
+    expect(frames).toEqual([
+      { event: "reasoning", text: "The page says " },
+      { event: "reasoning", text: "it runs locally." },
+      { event: "delta", text: "Locally." },
+    ]);
+  });
+
   it("keeps an unfinished frame for the next chunk", () => {
     const first = parseSseFrames('event: delta\ndata: {"text":"He"}\n\nevent: delta\ndata: {"te');
     expect(first.frames).toEqual([{ event: "delta", text: "He" }]);

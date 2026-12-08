@@ -3,7 +3,7 @@
  *
  * The request and the stream are the ones crates/docsagent/contrib/site/docs-chat.js speaks in
  * river-rs: POST {product, guide, slug, question} with the public site key in
- * X-Runink-Site-Key, and an SSE reply made of `sources`, `delta`, `error` and `done` frames.
+ * X-Runink-Site-Key, and an SSE reply made of `sources`, `reasoning`, `delta`, `error` and `done` frames.
  *
  * Everything here is pure so it can be tested without a network or a DOM.
  */
@@ -65,14 +65,16 @@ export function isLoopbackHost(host: string): boolean {
 
 export type AskFrame =
   | { event: "sources"; sources: unknown[] }
+  | { event: "reasoning"; text: string }
   | { event: "delta"; text: string }
   | { event: "error"; message: string }
   | { event: "done"; aborted?: boolean };
 
 /**
  * Split what has arrived so far into complete frames, and return the unfinished tail to carry
- * into the next chunk. A frame whose JSON is malformed, or whose event is not one of the four
- * above, is dropped rather than thrown on: one bad frame must not end the answer.
+ * into the next chunk. `reasoning` frames carry the model's thinking, ahead of the first `delta`; a
+ * server that never sends them simply produces none. A frame whose JSON is malformed, or whose event
+ * is not one of the five above, is dropped rather than thrown on: one bad frame must not end the answer.
  */
 export function parseSseFrames(buffer: string): { frames: AskFrame[]; rest: string } {
   const parts = buffer.replace(/\r\n/g, "\n").split("\n\n");
@@ -96,6 +98,8 @@ export function parseSseFrames(buffer: string): { frames: AskFrame[]; rest: stri
     }
     if (event === "sources" && Array.isArray(payload.sources)) {
       frames.push({ event, sources: payload.sources });
+    } else if (event === "reasoning" && typeof payload.text === "string") {
+      frames.push({ event, text: payload.text });
     } else if (event === "delta" && typeof payload.text === "string") {
       frames.push({ event, text: payload.text });
     } else if (event === "error") {

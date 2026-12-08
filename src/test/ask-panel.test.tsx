@@ -200,5 +200,147 @@ describe("the documentation assistant panel", () => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
       expect(fetchSpy).not.toHaveBeenCalled();
     });
+    describe("reasoning", () => {
+      // A stream the test pushes into, so it can look at the panel between two frames.
+      function liveStream() {
+        const encoder = new TextEncoder();
+        let controller!: ReadableStreamDefaultController<Uint8Array>;
+        const body = new ReadableStream<Uint8Array>({
+          start(c) {
+            controller = c;
+          },
+        });
+        return {
+          response: new Response(body, { status: 200 }),
+          push: (frame: string) => controller.enqueue(encoder.encode(frame)),
+          end: () => controller.close(),
+        };
+      }
+
+      it("streams the reasoning open, then folds it when the answer starts, and lets the reader reopen it", async () => {
+        const live = liveStream();
+        stubFetch(vi.fn().mockResolvedValue(live.response));
+        await renderPanel();
+        ask("Where does it run?");
+
+        live.push('event: reasoning\ndata: {"text":"Checking the overview. "}\n\n');
+        const toggle = await screen.findByRole("button", { name: /Reasoning/ });
+        await waitFor(() => expect(screen.getByText(/Checking the overview\./)).toBeVisible());
+        expect(toggle).toHaveAttribute("aria-expanded", "true");
+        const region = screen.getByText(/Checking the overview\./);
+        expect(region).toHaveAttribute("aria-live", "polite");
+        expect(toggle).toHaveAttribute("aria-controls", region.id);
+
+        live.push('event: reasoning\ndata: {"text":"It runs on your hardware."}\n\n');
+        await waitFor(() =>
+          expect(region).toHaveTextContent("Checking the overview. It runs on your hardware."),
+        );
+
+        live.push('event: delta\ndata: {"text":"On your hardware."}\n\n');
+        await waitFor(() => expect(screen.getByText("On your hardware.")).toBeInTheDocument());
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
+        expect(region).not.toBeVisible();
+
+        fireEvent.click(toggle);
+        expect(toggle).toHaveAttribute("aria-expanded", "true");
+        expect(region).toBeVisible();
+        live.end();
+      });
+
+      it("keeps the reader's choice: a block they folded stays folded while more reasoning arrives", async () => {
+        const live = liveStream();
+        stubFetch(vi.fn().mockResolvedValue(live.response));
+        await renderPanel();
+        ask("q");
+        live.push('event: reasoning\ndata: {"text":"one "}\n\n');
+        const toggle = await screen.findByRole("button", { name: /Reasoning/ });
+        fireEvent.click(toggle);
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
+        live.push('event: reasoning\ndata: {"text":"two"}\n\n');
+        await waitFor(() =>
+          expect(screen.getByRole("button", { name: /Reasoning/ })).toBeInTheDocument(),
+        );
+        expect(toggle).toHaveAttribute("aria-expanded", "false");
+        live.end();
+      });
+
+      it("shows no reasoning block when the server sends none", async () => {
+        stubFetch(
+          vi
+            .fn()
+            .mockResolvedValue(
+              sse('event: delta\ndata: {"text":"Plain answer."}\n\n', "event: done\ndata: {}\n\n"),
+            ),
+        );
+        await renderPanel();
+        ask("q");
+        await waitFor(() => expect(screen.getByText("Plain answer.")).toBeInTheDocument());
+        expect(screen.queryByRole("button", { name: /Reasoning/ })).toBeNull();
+      });
+
+      it("clears the reasoning when a new question is asked", async () => {
+        const fetchSpy = vi
+          .fn()
+          .mockResolvedValueOnce(
+            sse(
+              'event: reasoning\ndata: {"text":"first thought"}\n\n',
+              'event: delta\ndata: {"text":"A1"}\n\n',
+              "event: done\ndata: {}\n\n",
+            ),
+          )
+          .mockResolvedValueOnce(
+            sse('event: delta\ndata: {"text":"A2"}\n\n', "event: done\ndata: {}\n\n"),
+          );
+        stubFetch(fetchSpy);
+        await renderPanel();
+        ask("one");
+        await waitFor(() => expect(screen.getByText("A1")).toBeInTheDocument());
+        expect(screen.getByRole("button", { name: /Reasoning/ })).toBeInTheDocument();
+        ask("two");
+        await waitFor(() => expect(screen.getByText("A2")).toBeInTheDocument());
+        expect(screen.queryByRole("button", { name: /Reasoning/ })).toBeNull();
+        expect(screen.queryByText("first thought")).toBeNull();
+      });
+
+      it("ignores reasoning that arrives after the answer has started", async () => {
+        const live = liveStream();
+        stubFetch(vi.fn().mockResolvedValue(live.response));
+        await renderPanel();
+        ask("q");
+        live.push('event: reasoning\ndata: {"text":"early"}\n\n');
+        live.push('event: delta\ndata: {"text":"Answer."}\n\n');
+        await waitFor(() => expect(screen.getByText("Answer.")).toBeInTheDocument());
+        live.push('event: reasoning\ndata: {"text":" LATE"}\n\n');
+        live.push('event: delta\ndata: {"text":" More."}\n\n');
+        await waitFor(() => expect(screen.getByText(/Answer\. More\./)).toBeInTheDocument());
+        expect(screen.getByText("early")).toBeInTheDocument();
+        expect(screen.queryByText(/LATE/)).toBeNull();
+        live.end();
+      });
+
+      it("works in the inline variant too", async () => {
+        stubFetch(
+          vi
+            .fn()
+            .mockResolvedValue(
+              sse(
+                'event: reasoning\ndata: {"text":"inline thought"}\n\n',
+                'event: delta\ndata: {"text":"Done."}\n\n',
+                "event: done\ndata: {}\n\n",
+              ),
+            ),
+        );
+        render(
+          <AskGuidePanel doc={doc} productName="TIDDE" open variant="inline" onClose={() => {}} />,
+        );
+        await screen.findByLabelText("Question about this guide");
+        ask("q");
+        await waitFor(() => expect(screen.getByText("Done.")).toBeInTheDocument());
+        expect(screen.getByRole("button", { name: /Reasoning/ })).toHaveAttribute(
+          "aria-expanded",
+          "false",
+        );
+      });
+    });
   });
 });
