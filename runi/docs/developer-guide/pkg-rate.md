@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-rate/"
 import "github.com/org-runink/runi/rate"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/rate); the Rust counterpart is the [`runi-rate` crate](https://crates.io/crates/runi-rate) on crates.io.
+
 Package rate turns cumulative counters into per-interval rates, and keeps
 bounded-memory summaries of those rates.
 

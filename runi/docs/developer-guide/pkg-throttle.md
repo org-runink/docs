@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-throttle/"
 import "github.com/org-runink/runi/throttle"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/throttle); the Rust counterpart is the [`runi-throttle` crate](https://crates.io/crates/runi-throttle) on crates.io.
+
 Package throttle caps how often something may act: per interval, per
 target, and after failures.
 

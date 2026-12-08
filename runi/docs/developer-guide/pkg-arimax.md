@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-arimax/"
 import "github.com/org-runink/runi/arimax"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/arimax); the Rust counterpart is the [`runi-forecast` crate](https://crates.io/crates/runi-forecast) on crates.io.
+
 Package arimax fits and forecasts ARIMAX models — ARIMA with exogenous
 regressors — using only the Go standard library.
 

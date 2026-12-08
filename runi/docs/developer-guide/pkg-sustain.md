@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-sustain/"
 import "github.com/org-runink/runi/sustain"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/sustain); the Rust counterpart is the [`runi-sustain` crate](https://crates.io/crates/runi-sustain) on crates.io.
+
 Package sustain keeps a decision made on a noisy series from flapping
 around its threshold.
 

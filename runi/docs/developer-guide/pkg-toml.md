@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-toml/"
 import "github.com/org-runink/runi/toml"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/toml).
+
 Package toml reads TOML v1.0.0, the configuration format of model
 sampling files, tool manifests and frontmatter, into Go values.
 

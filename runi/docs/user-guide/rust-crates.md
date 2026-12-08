@@ -28,23 +28,23 @@ cargo add runi-bm25
 
 | Crate | What it does | Latest version when this page was written |
 | --- | --- | --- |
-| `runi-avro` | Apache Avro binary encoding and Object Container Files (null and deflate codecs), standard library only. | 0.1.0 |
-| `runi-barn` | Append-only versioned key/value tables on an object store: Avro data files, a JSON commit log, time travel, every object sealed at rest. | 0.2.0 |
-| `runi-bm25` | BM25 document ranking: Unicode tokeniser, flat postings, explained scores. | 0.1.0 |
-| `runi-budget` | One deadline split between the phases of a piece of work, with an honest ledger of how each spent its share. | 0.1.0 |
-| `runi-chain` | Tamper-evident hash chains: seal records, verify where and how a chain broke. | 0.1.0 |
-| `runi-context` | Cancellation and deadlines for blocking waits, the standard-library analogue of Go's `context.Context`. | 0.1.0 |
-| `runi-delta` | Embedded Delta Lake tables (Parquet data plus a JSON `_delta_log`), every file sealed at rest. | 0.1.0 |
-| `runi-drift` | Streaming regime-change detection: Welford, EWMA, EWMA chart, CUSUM, Page-Hinkley and decayed counter rates. | 0.1.0 |
-| `runi-forecast` | ARIMAX fitting and forecasting, and seasonal decomposition (period detection, Fourier seasonality, trend changepoints). | 0.1.0 |
-| `runi-lazy` | Deferred values computed at most once, that can be started early and composed. | 0.1.0 |
-| `runi-rate` | Per-interval rates from cumulative counters (wraps and resets), windowed min/max, peak and polling-interval summaries. | 0.1.0 |
-| `runi-salvage` | JSON out of a language model's reply: scan prose for balanced values and decode the first that fits a typed destination. | 0.1.0 |
-| `runi-seal` | AES-256-GCM envelope encryption for data at rest: a random data key per object, wrapped by a rotating key-encryption key. | 0.1.0 |
-| `runi-stats` | Describe, split, scale and test a column: the first ten minutes of a data problem. | 0.1.0 |
-| `runi-sustain` | Anti-flap decisions on noisy series: hysteresis, debounce, N-of-M, banded levels with deadbands, slew limiting. | 0.1.0 |
-| `runi-throttle` | Caps on how often something acts: GCRA bucket, fixed-window quota, per-key cooldown, jittered backoff, circuit breaker. | 0.1.0 |
-| `runi-toon` | TOON, the token-frugal table format models write: reader, writer, typed encode and decode. | 0.1.0 |
+| [`runi-avro`](https://crates.io/crates/runi-avro) | Apache Avro binary encoding and Object Container Files (null and deflate codecs), standard library only. | 0.1.0 |
+| [`runi-barn`](https://crates.io/crates/runi-barn) | Append-only versioned key/value tables on an object store: Avro data files, a JSON commit log, time travel, every object sealed at rest. | 0.2.0 |
+| [`runi-bm25`](https://crates.io/crates/runi-bm25) | BM25 document ranking: Unicode tokeniser, flat postings, explained scores. | 0.1.0 |
+| [`runi-budget`](https://crates.io/crates/runi-budget) | One deadline split between the phases of a piece of work, with an honest ledger of how each spent its share. | 0.1.0 |
+| [`runi-chain`](https://crates.io/crates/runi-chain) | Tamper-evident hash chains: seal records, verify where and how a chain broke. | 0.1.0 |
+| [`runi-context`](https://crates.io/crates/runi-context) | Cancellation and deadlines for blocking waits, the standard-library analogue of Go's `context.Context`. | 0.1.0 |
+| [`runi-delta`](https://crates.io/crates/runi-delta) | Embedded Delta Lake tables (Parquet data plus a JSON `_delta_log`), every file sealed at rest. | 0.1.0 |
+| [`runi-drift`](https://crates.io/crates/runi-drift) | Streaming regime-change detection: Welford, EWMA, EWMA chart, CUSUM, Page-Hinkley and decayed counter rates. | 0.1.0 |
+| [`runi-forecast`](https://crates.io/crates/runi-forecast) | ARIMAX fitting and forecasting, and seasonal decomposition (period detection, Fourier seasonality, trend changepoints). | 0.1.0 |
+| [`runi-lazy`](https://crates.io/crates/runi-lazy) | Deferred values computed at most once, that can be started early and composed. | 0.1.0 |
+| [`runi-rate`](https://crates.io/crates/runi-rate) | Per-interval rates from cumulative counters (wraps and resets), windowed min/max, peak and polling-interval summaries. | 0.1.0 |
+| [`runi-salvage`](https://crates.io/crates/runi-salvage) | JSON out of a language model's reply: scan prose for balanced values and decode the first that fits a typed destination. | 0.1.0 |
+| [`runi-seal`](https://crates.io/crates/runi-seal) | AES-256-GCM envelope encryption for data at rest: a random data key per object, wrapped by a rotating key-encryption key. | 0.1.0 |
+| [`runi-stats`](https://crates.io/crates/runi-stats) | Describe, split, scale and test a column: the first ten minutes of a data problem. | 0.1.0 |
+| [`runi-sustain`](https://crates.io/crates/runi-sustain) | Anti-flap decisions on noisy series: hysteresis, debounce, N-of-M, banded levels with deadbands, slew limiting. | 0.1.0 |
+| [`runi-throttle`](https://crates.io/crates/runi-throttle) | Caps on how often something acts: GCRA bucket, fixed-window quota, per-key cooldown, jittered backoff, circuit breaker. | 0.1.0 |
+| [`runi-toon`](https://crates.io/crates/runi-toon) | TOON, the token-frugal table format models write: reader, writer, typed encode and decode. | 0.1.0 |
 
 The descriptions are the ones shown on each crate's crates.io page. Versions move; crates.io is the source of truth for the current one.
 

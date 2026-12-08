@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-memo/"
 import "github.com/org-runink/runi/memo"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/memo).
+
 Package memo is an in-process memoization cache with single-flight
 coalescing, TTL expiry and LRU eviction, using only the standard library.
 
