@@ -4,20 +4,30 @@ title: "Nutrition and pantry"
 description: "Meal targets, example meals, the meal checklist, meal photos and the pantry."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 17
 resource: "https://docs.runink.org/luna/docs/guide/meals/"
 ---
 
 # Nutrition and pantry
 
-Meal targets, example meals, the meal checklist, meal photos and the pantry.
+Luna works out calorie and macro targets from your body mass and training week, and tracks the meals you eat against them.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Not verified**: the label on a proposal that Luna's check could not confirm.
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 > **Note:** Drafting a meal plan and reading meal photos run on the LUNA backend, so on the
-> free tier they are part of the paid plan, which is coming. The pantry, the
+> free tier they are part of the paid plan, Luna Plus, which is not on sale yet. The pantry, the
 > meal checklist and the barcode scanner work on the free tier, within its
 > 14-day rule.
 
@@ -45,13 +55,13 @@ A saved meal plan records the body mass it was computed from, so the app can say
 - **From the Meals card:** with no targets yet, tapping **Meals** on the home screen opens the meal-plan screen. **⋯ → Training plan → Meals → Build my targets** opens the same screen.
 - **From chat:** type a request for a meal plan ("make me a meal plan, 82 kg"). In English, Spanish, French and Portuguese the app opens the same meal-plan screen and adds your words to its preferences field, where you can read and edit them before anything is drafted.
 
-The meal-plan screen asks for body mass (pre-filled from your profile), a direction (Lose, Maintain or Gain) and anything to avoid ("no shellfish, vegetarian, lactose intolerant"). Tap **Work out my targets**. Drafting shows its progress as it goes, takes a few minutes, and a meal that times out keeps its targets. Luna proposes foods for an example day (the heaviest training day by default, the hardest one to hit), and the portions are sized to fit each meal. The food choices are **judged**. On a dissent the foods are withheld and the targets stand. Targets that conflict with a limit you have told Luna (for example an allergy) are not offered. See **How Luna checks a proposal**.
+The meal-plan screen asks for body mass (pre-filled from your profile), a direction (Lose, Maintain or Gain) and anything to avoid ("no shellfish, vegetarian, lactose intolerant"). Tap **Work out my targets**. Drafting shows its progress as it goes, takes a few minutes, and a meal that times out keeps its targets. Luna proposes foods for an example day (the heaviest training day by default, the hardest one to hit), and the portions are sized to fit each meal. The food choices are **judged**. On a dissent the foods are withheld and the targets stand. Targets that conflict with a limit you have told Luna (for example an allergy) are not offered. See [How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal).
 
-**Nothing is live until you save it**: tap **Bind these targets** (`SaveMealPlan`). **Change something** lets you adjust and work it out again. As with training, you can keep several meal plans and switch between them under **My targets** (`SetActiveMealPlan`).
+**Nothing is live until you save it**: tap **Bind these targets**. **Change something** lets you adjust and work it out again. As with training, you can keep several meal plans and switch between them under **My targets**.
 
-Through the API, `DraftMealPlan` also takes meals per day and which day to build example meals for.
+The meal-plan screen also lets you choose meals per day and which day to build example meals for.
 
-Where the chat service itself computes meal targets from a message (for example a client that talks to the API directly), it shows them but **saves nothing until you confirm**: tap **Confirm**, or answer "yes" (typed or spoken) as your very next message. "No", **Not now**, any other message, or 10 minutes without an answer drops it with nothing saved.
+Where chat computes meal targets from a message, it shows them but **saves nothing until you confirm**: tap **Confirm**, or answer "yes" (typed or spoken) as your very next message. "No", **Not now**, any other message, or 10 minutes without an answer drops it with nothing saved.
 
 ### Unlocked nutritionist skills
 
@@ -70,7 +80,7 @@ source of truth for streaks and score.
 ## Meal photos
 
 Attach → **Divine a meal's macros**. This sends a JPEG or PNG
-(optionally with a note like "lunch") to `AnalyzeMeal`. The reply is a
+(optionally with a note like "lunch") to Luna. The reply is a
 **photo-based estimate**: prose plus a per-ingredient breakdown and a total.
 The estimate is journaled, so it shows up in later
 "how did I eat?" conversations. If it couldn't be journaled, the result says

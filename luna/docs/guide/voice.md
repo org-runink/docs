@@ -4,17 +4,24 @@ title: "Voice"
 description: "Dictation, hands-free conversation, the AI statement, and the phone's own voice."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 12
 resource: "https://docs.runink.org/luna/docs/guide/voice/"
 ---
 
 # Voice
 
-Dictation, hands-free conversation, the AI statement, and the phone's own voice.
+You can dictate a message or talk with Luna hands-free; replies are read aloud by your phone.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
 
 ## Every spoken conversation opens with the AI statement
 
@@ -56,11 +63,11 @@ slight change of pitch and pace.
 
 While a reply is spoken, the companion's mouth moves with it, sentence by
 sentence and, where the phone reports them, word by word. See
-**Luna moves and talks** in **The companion**.
+**Luna moves and talks** in [The companion](/luna/user-guide/the-companion).
 
 Spoken replies are checked by the crisis reviewer too. Each sentence is checked
 before it is spoken. If it stops a reply, Luna stops speaking and the text chat
-shows a fixed supportive message instead. See **Safety**.
+shows a fixed supportive message instead. See [Safety model card](/luna/user-guide/safety-model-card).
 
 > **Warning:** **The phone's engines are third parties.** The phone's text-to-speech engine
 > receives the text of Luna's replies, and the phone's recogniser (when used)

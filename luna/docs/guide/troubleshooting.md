@@ -2,20 +2,27 @@
 type: Troubleshooting
 title: "Troubleshooting"
 description: "Messages a person may see in the app, and what they mean."
-tags: [luna, admin, operations]
+tags: [luna, user, troubleshooting]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
-x-runink-guide: admin-guide
-x-runink-group: "Operations"
-x-runink-order: 20
+x-runink-guide: user-guide
+x-runink-group: "Companion Guide"
+x-runink-order: 26
 resource: "https://docs.runink.org/luna/docs/guide/troubleshooting/"
 ---
 
 # Troubleshooting
 
-Messages a person may see in the app, and what they mean. Log lines and
-operator fixes are for Runink staff and are not published.
+A lookup for the messages Luna and the app can show, grouped by what you were doing.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Not verified**: the label on a proposal that Luna's check could not confirm.
 
 LUNA says what went wrong in plain words rather than showing a raw error. The
 app shows a refusal's sentence as the server wrote it, in the person's language
@@ -45,11 +52,11 @@ where a translation exists.
 | `Luna's own inference server could not be reached. …` | The model service is down or not reachable. It is not a queue. Try again later. |
 | `We've talked a lot this hour and the thinking plane is shared — give me about N minutes and ask again. …` | The shared service is protecting itself from overload. This is not a usage allowance: logging habits and your plans still work instantly. |
 | `The free plan chats with the model on this phone, and it cannot answer right now.` | The on-device model is not installed or cannot run on this device. A reason follows when known. |
-| `Free accounts chat with the model on this device only, …` | A server feature was asked for on the free tier. See **Free tier and paid plan**. |
+| `Free accounts chat with the model on this device only, …` | A server feature was asked for on the free tier. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus). |
 | `On the free plan I answer from this phone, and I don't answer health questions from it. Please ask a professional.` | Health questions are not answered by the on-device model. |
 | `I'm offline, and I don't answer health questions without a connection. …` | Ask again when you are back online. |
 | `For the rest of today I answer from this phone, and I don't answer health questions from it. …` | A paid account's daily server allowance is used. Luna keeps answering on the phone, and the allowance renews the next local day. |
-| `the free period ended on <day> (14 days after the account was created), so I am read-only now: …` | The free account is read-only. Everything you logged is still readable. |
+| `the free period ended on <day> (14 days after the account was created), so I am read-only now: …` | The free account is read-only: 14 days have passed since LUNA first saw the account (the message says "created"). Everything you logged is still readable. |
 | A reply marked **"not saved"** | The reply was delivered but couldn't be written to your journal, so it won't be remembered. |
 | A fixed supportive message with a pointer to emergency and crisis lines | Luna read your message as possibly meaning you are in danger. It is a fixed reply, not a model's. If you are in danger, call your local emergency number. |
 
@@ -88,4 +95,4 @@ where a translation exists.
 | `I could not reach the server. Nothing was changed.` | A network problem during erase or when editing what Luna remembers. Try again. |
 | `Still stored: N items.` / `I could not check what is left.` | The erase finished but some records remain by design, or the check could not run. Ask Runink if you need more. |
 
-For step-sync messages, see **Habits and streaks**.
+For step-sync messages, see [Habits and streaks](/luna/user-guide/habits-and-streaks).

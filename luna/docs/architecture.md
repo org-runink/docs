@@ -1,20 +1,29 @@
 ---
 type: Architecture
-title: "Architecture"
+title: "LUNA architecture"
 description: "Public-safe architecture: the app, the on-device model, the backend and the safety layers, and how they fit."
 tags: [luna, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
-x-runink-order: 1
+x-runink-order: 8
 resource: "https://docs.runink.org/luna/docs/architecture/"
 ---
 
-# Architecture
+# LUNA architecture
 
-Components and how they fit, without infrastructure detail.
+How LUNA is put together, from the phone to Runink's servers, and where each safety check sits.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Not verified**: the label on a proposal that Luna's check could not confirm.
 
 LUNA has three parts: the **app** on your phone, the **on-device model** inside
 it, and the **LUNA backend** that runs on Runink's own servers next to Runink's
@@ -24,8 +33,8 @@ own inference.
 | --- | --- | --- |
 | Your phone | The LUNA app | The on-device model, the phone's voice and speech recogniser, Health Connect (read-only, Android), a public weather service (only if you switch weather on), the LUNA backend over TLS |
 | Your phone | The on-device model | Nothing outside the phone |
-| Runink | The LUNA backend | Runink inference (text, vision, speech-to-text, speech output) and your encrypted data |
-| Runink | App metadata | The app's labels, strings, menus and value sentences, stored as tables in BARN and read by the app, per area and language. See **App text and labels**. |
+| Runink | The LUNA backend | Runink inference (text, vision, speech-to-text) and your encrypted data |
+| Runink | App metadata | The app's labels, strings, menus and value sentences, stored as tables in BARN and read by the app, per area and language. See App text and labels below. |
 
 ## The app
 
@@ -37,7 +46,7 @@ companion picker) open from there. The app:
 - keeps the session in the phone's secure keystore (the web test build keeps it in memory only);
 - draws the companion on the device, with no model involved;
 - reads steps, body and sleep from Health Connect (Android, read-only), and never lets you type steps;
-- speaks replies with the server voice, falling back to the phone's own voice;
+- speaks replies with the phone's own text-to-speech only (no server voice is used for replies);
 - scans EAN and UPC barcodes with the camera to open the nutrition-label card with empty figures; no product lookup is done, so no nutrition number is filled in for you;
 - fetches local weather itself, straight from a public weather service, only when you switch it on. The backend never sees it;
 - shows its own text in English, Spanish, French and Portuguese, following the phone's language.
@@ -49,13 +58,12 @@ also uses it when the connection is lost, and for a paid account whose daily
 server allowance is used up. Health questions asked of the on-device model are
 declined with a pointer to a professional, and a message that suggests you may
 be in danger gets a fixed supportive reply and a pointer to emergency and
-crisis lines. See the **on-device model card**.
+crisis lines. See the [On-device model card](/luna/user-guide/on-device-model-card).
 
 ## The backend
 
 The backend is a gRPC service (package `luna.v1`; gRPC-Web for the test web
-build). It holds no model itself. A Rust implementation is replacing the first,
-Go implementation; the API contract is the same. For every request it:
+build). It holds no model itself. The Rust server is the one that serves new work, including app text (see below). The first, Go implementation is frozen as a reference and does not serve app text; the API contract is the same. For every request it:
 
 1. checks that the session belongs to an approved account (the gate runs before any handler);
 2. checks what the account's plan allows;
@@ -93,9 +101,9 @@ How it is built:
 4. **Safety floors stay in code**: fixed safety text, such as the supportive crisis reply, stays baked in the code on purpose. It never depends on a table or a connection.
 5. **Hardcode ratchet**: a check counts the user-facing text still baked into the app and fails if the count rises, so it can only go down.
 
-Status, as of 2026-12-06: the seeds, the inventory of text, the ratchet check and the Dart client are merged. The Rust loader, the read service and the screen swap are not started, because they need the storage dependency to be moved to a newer version first. The Go production server does not serve app metadata, so the app still shows its bundled text.
+Status, as of 2026-12-08: the seeds, the inventory of text, the ratchet check and the Dart client are merged, and so are the Rust loader, the read service and the screen swap. The loader and the metadata read live in the Rust server (`luna_data::appmeta`), and the read service, `MetaService`, has two calls: list the rows of the areas you ask for in one language, and read only their version. Screens read their text through it. The Go server does not serve it (it answers "unimplemented"), so the Go server leaves the app on its bundled text.
 
-The app's own data (chat turns, habit events, avatars, plans, body and the training log) is also being moved onto BARN tables. Status: written and in review as draft changes, not yet enabled.
+The app's own data is stored on BARN as well. The Rust server keeps ten record families (chat turns, habit events, avatars, plans, body, training log, pets, judgements, server turns and conscience traces) in a BARN data group named `luna`, and the app text above in a separate metadata group named `luna-appmeta`. Storage, reset, erase and a one-shot migration tool are merged. See the [LUNA data model](/luna/developer-guide/luna-data-model) for what each family holds.
 
 ## Inference
 
@@ -105,10 +113,10 @@ the **model cards**).
 
 ## Storage
 
-Your data is encrypted, private to your account, and kept on Runink's own
+Your data is encrypted, private to your account, and kept on Runink's own BARN
 storage. Nothing is shared between accounts. Memory of earlier conversations
 is kept with it and recalled by keyword match, not by embeddings. See the
-**Data model**.
+[LUNA data model](/luna/developer-guide/luna-data-model).
 
 ## What never happens
 

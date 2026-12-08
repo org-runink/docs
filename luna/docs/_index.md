@@ -4,7 +4,7 @@ title: "LUNA"
 description: "What Runink LUNA is, who it is for, and an honest status line for each area."
 tags: [luna, user, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -14,7 +14,14 @@ resource: "https://docs.runink.org/luna/docs/"
 
 # LUNA
 
-What Runink LUNA is, who it is for, and an honest status line for each area.
+Documentation for a personal companion app that keeps habits, training and meals in one place.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 This is the documentation for **Runink LUNA (Lifestyle Understanding & Navigation Assistant)**,
 a personal companion app for habits, training and meals. LUNA is in development and not yet
@@ -23,11 +30,11 @@ describe what is built today and say plainly what is not.
 
 Start where you are:
 
-- **Using LUNA:** the **User guide** covers every feature, and **Concepts** explains how one Luna, its six aspects and the plans fit together.
-- **Running LUNA for approved people:** the **Admin guide** covers accounts, plan state, removing access and deletion.
-- **Building on LUNA:** the **Developer guide** covers the API, the services and the data model, and **Architecture** shows how the parts connect.
+- **Using LUNA:** the [User guide](/luna/user-guide/user-guide) covers every feature, and [LUNA concepts](/luna/user-guide/luna-concepts) explains how one Luna, its six aspects and the plans fit together.
+- **Running LUNA for approved people:** the [Admin guide](/luna/admin-guide/admin-guide) covers accounts, plan state, removing access and deletion.
+- **Building on LUNA:** the [Developer guide](/luna/developer-guide/developer-guide) covers the API, the services and the data model, and [LUNA architecture](/luna/developer-guide/luna-architecture) shows how the parts connect.
 
-Prices and plans are on the product page at [runink.org](https://runink.org/), not in this documentation.
+Plans are described on the product page at [runink.org](https://runink.org/), not in this documentation.
 
 > **Warning:** **Status: not yet available.** LUNA is in development. Android and iOS are the
 > target platforms; nothing has been released to Google Play or the App Store. A web build
@@ -69,15 +76,15 @@ or shared views.
 | Eleven illustrated cartoon companions | Built; each is animated from one picture. The pictures for the later growth stages do not exist yet, so a companion keeps its base picture at every level. |
 | Crisis reviewer | Built; a first layer, not a safety guarantee |
 | On-device model (free tier) | Built; a small model that runs on the phone |
-| Paid plan (Luna Plus) | Built into the Android app; it appears only where purchases are switched on. See **Free tier and Luna Plus**. |
+| Paid plan (Luna Plus) | Built into the Android app but not on sale yet: the purchase entry appears only where purchases are switched on. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus). |
 | Erase my data (self-service) | Built; the entry appears only when the server can erase |
 | Google Play, App Store | **Not yet available** |
 
 ## Find your way
 
-- [Concepts](/luna/user-guide/concepts): One Luna, six aspects, companions, the free tier and the paid plan.
-- [Architecture](/luna/developer-guide/architecture): The app, the on-device model, the backend, the safety layers and private storage.
-- [User guide](/luna/user-guide/guide): Every feature: chat, voice, photos, habits, levels, training, meals, pets, reminders and more.
-- [Admin guide](/luna/admin-guide/troubleshooting): Approved accounts, plan state, removing access and deletion.
+- [LUNA concepts](/luna/user-guide/luna-concepts): One Luna, six aspects, companions, the free tier and the paid plan.
+- [LUNA architecture](/luna/developer-guide/luna-architecture): The app, the on-device model, the backend, the safety layers and private storage.
+- [User guide](/luna/user-guide/user-guide): Every feature: chat, voice, photos, habits, levels, training, meals, pets, reminders and more.
+- [Admin guide](/luna/admin-guide/admin-guide): Approved accounts, plan state, removing access and deletion.
 - [Developer guide](/luna/developer-guide/developer-guide): The API concepts, the services and the data model.
 - [Model cards](/luna/user-guide/model-cards): What each part of Luna's AI reads, produces and refuses, including the on-device model.

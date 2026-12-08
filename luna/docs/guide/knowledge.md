@@ -4,17 +4,23 @@ title: "What Luna remembers"
 description: "See, change and forget the facts Luna keeps about you."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 11
+x-runink-order: 22
 resource: "https://docs.runink.org/luna/docs/guide/knowledge/"
 ---
 
 # What Luna remembers
 
-See, change and forget the facts Luna keeps about you.
+A screen that lists the facts Luna keeps about you and lets you change or forget them.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
 
 **⋯ → Profile & connections → What Luna remembers.** The screen lists everything Luna keeps
 about you as short facts. The link is always there; if Luna holds nothing, the list says so.
@@ -55,7 +61,7 @@ forgetting stay available on a free account that has become read-only.
 ## What the facts are used for
 
 Luna checks the training plans and meal targets it proposes against your limits (see
-**How Luna checks a proposal**). In chat, your facts are given to the model as background data
+[How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal)). In chat, your facts are given to the model as background data
 for that turn, never as instructions.
 
-See also **Privacy and data** and **Erase my data**.
+See also [Privacy and data](/luna/user-guide/privacy-and-data) and [Erase my data](/luna/user-guide/erase-my-data).

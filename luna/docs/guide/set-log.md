@@ -4,17 +4,19 @@ title: "Set log, records and export"
 description: "The session runner, what is worked out from your logged sets, exercise cues and exporting your sets."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 16
 resource: "https://docs.runink.org/luna/docs/guide/set-log/"
 ---
 
 # Set log, records and export
 
-The session runner, what is worked out from your logged sets, exercise cues and exporting your sets.
+The set log is where you record each set as you lift it, and where LUNA works out records and cues from it.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
 
 The set log is the record of what you **actually lifted**, set by set. It is the
 only way a load enters LUNA: nothing is guessed from your body mass,
@@ -31,10 +33,10 @@ Training → Start session**). You work through it one set at a time:
 - **Set type.** Tap the label at the left of a set to cycle **working**, **warm-up**, **drop** or **timed** (a hold, where the result is seconds). The type is stored with the set.
 - **Rest timer.** Rest starts when you tick a set, using the rest time the plan prescribes for that movement (90 seconds when it gives none). A warm-up does not start the timer.
 - **Last time.** Each movement shows what you logged last time, with the day.
-- **Finish session.** The button reads "Log a set to finish" until you have logged at least one set. Finishing records the day as a workout, so it counts toward the training streak (see **Habits and streaks**).
+- **Finish session.** The button reads "Log a set to finish" until you have logged at least one set. Finishing records the day as a workout, so it counts toward the training streak (see [Habits and streaks](/luna/user-guide/habits-and-streaks)).
 
 A logged set holds the movement, its position in the session, the reps, the
-load in kg (0 is a valid bodyweight set), and the type. The API also accepts an
+load in kg (0 is a valid bodyweight set), and the type. A set can also carry an
 effort rating from 1 to 10 and a note. The server stamps the time itself, so a
 set is recorded when it is logged and cannot be backdated.
 
@@ -65,5 +67,4 @@ spreadsheet. The app tells you how many sets were copied and the file name it
 would have had, or that there was nothing to copy. It is your own data, and
 nothing leaves your phone except the one request to fetch it.
 
-In the API this is `ExportSets` (format `csv` or `json`), alongside
-`ListSets`, `GetTrainingInsights` and `GetExerciseCues`.
+The export is available as CSV or JSON.

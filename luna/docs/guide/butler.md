@@ -4,17 +4,23 @@ title: "The butler: food and table bookings"
 description: "Finding places to eat or order from, and the optional call to book a table."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 20
 resource: "https://docs.runink.org/luna/docs/guide/butler/"
 ---
 
 # The butler: food and table bookings
 
-Finding places to eat or order from, and the optional call to book a table.
+The butler is the part of Luna that finds places to eat or order from and can phone to book a table.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
 
 The butler helps with two things only: **ordering food** and **booking a
 table**. Luna never pays for anything and never holds a card. It finds places
@@ -22,7 +28,7 @@ and hands you over to the provider's own page, or, for a booking, can phone the
 venue for you.
 
 > **Note:** The butler runs on the LUNA backend and uses the server model's chat, so it is part
-> of the paid plan, which is coming. Calls are limited further, as described
+> of the paid plan, Luna Plus, which is not on sale yet. Calls are limited further, as described
 > below.
 
 ## Asking

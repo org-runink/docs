@@ -4,17 +4,19 @@ title: "Reminders, tone and languages"
 description: "Gentle reminders, how Luna sounds, and the app's languages."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 21
 resource: "https://docs.runink.org/luna/docs/guide/preferences/"
 ---
 
 # Reminders, tone and languages
 
-Gentle reminders, how Luna sounds, and the app's languages.
+Three settings that shape how Luna reaches you and speaks to you.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
 
 ## Gentle reminders
 
@@ -72,4 +74,4 @@ app.
 
 On Android you can add a small Luna widget showing your longest current streak and your level.
 It is off until you add it, and it shows no text, meals or health readings. See
-**Habits and streaks**.
+[Habits and streaks](/luna/user-guide/habits-and-streaks).
