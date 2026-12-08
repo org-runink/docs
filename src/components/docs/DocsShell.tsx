@@ -415,7 +415,7 @@ export function DocsShell({ product, activeDoc, headings = [], children }: DocsS
       </div>
 
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} product={product} />
-      {chatDoc && <PageChatLauncher doc={chatDoc} />}
+      {chatDoc && <PageChatLauncher doc={chatDoc} productName={currentProductMeta.name} />}
     </div>
   );
 }

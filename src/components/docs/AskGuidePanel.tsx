@@ -30,9 +30,24 @@ interface AskGuidePanelProps {
   productName: string;
   open: boolean;
   onClose: () => void;
+  /**
+   * Where the panel is being rendered.
+   *
+   * "inline" is the card under the page heading: it sits in the flow and pushes the article down.
+   * "window" is the same conversation docked in the corner over the page, so reading and asking
+   * happen in one place instead of the question taking you off the page you asked it about.
+   * Only the frame differs -- the conversation, the request and the citations are identical.
+   */
+  variant?: "inline" | "window";
 }
 
-export function AskGuidePanel({ doc, productName, open, onClose }: AskGuidePanelProps) {
+export function AskGuidePanel({
+  doc,
+  productName,
+  open,
+  onClose,
+  variant = "inline",
+}: AskGuidePanelProps) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [sources, setSources] = useState<CitedSource[]>([]);
@@ -167,7 +182,14 @@ export function AskGuidePanel({ doc, productName, open, onClose }: AskGuidePanel
   return (
     <section
       aria-label={`Ask about ${doc.frontmatter.title}`}
-      className="mt-5 rounded-lg border border-border bg-card p-4"
+      className={
+        variant === "window"
+          ? // The docked window: its own scroll, so a long answer scrolls inside the corner
+            // instead of growing the window past the viewport. max-h keeps it clear of both
+            // edges on a short screen, and on a phone it spans the width with a margin.
+            "flex max-h-[min(32rem,calc(100vh-7rem))] flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl"
+          : "mt-5 rounded-lg border border-border bg-card p-4"
+      }
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
