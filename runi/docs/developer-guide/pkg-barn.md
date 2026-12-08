@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-barn/"
 import "github.com/org-runink/runi/barn"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/barn); the Rust counterpart is the [`runi-barn` crate](https://crates.io/crates/runi-barn) on crates.io.
+
 Package barn is an append-only, versioned key/value table kept entirely on
 the object store — the Delta/Iceberg table pattern,
 scaled down to application metadata. There is no database process: a table is

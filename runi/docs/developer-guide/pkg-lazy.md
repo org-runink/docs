@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-lazy/"
 import "github.com/org-runink/runi/lazy"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/lazy); the Rust counterpart is the [`runi-lazy` crate](https://crates.io/crates/runi-lazy) on crates.io.
+
 Package lazy provides deferred values that can be started early.
 
 A lazy value computes at most once, on demand. That trades latency for not

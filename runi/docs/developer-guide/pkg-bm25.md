@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-bm25/"
 import "github.com/org-runink/runi/bm25"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/bm25); the Rust counterpart is the [`runi-bm25` crate](https://crates.io/crates/runi-bm25) on crates.io.
+
 Package bm25 ranks documents against a query by the words they share.
 
 BM25 is the ranking function most search engines were built on before

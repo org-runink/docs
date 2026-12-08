@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-drift/"
 import "github.com/org-runink/runi/drift"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/drift); the Rust counterpart is the [`runi-drift` crate](https://crates.io/crates/runi-drift) on crates.io.
+
 Package drift tells you when a stream of measurements has changed regime.
 
 It is for series read from a running system over and over — a pressure

@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-budget/"
 import "github.com/org-runink/runi/budget"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/budget); the Rust counterpart is the [`runi-budget` crate](https://crates.io/crates/runi-budget) on crates.io.
+
 Package budget splits one deadline between the phases of a piece of work,
 and keeps an honest record of how each phase spent its share.
 

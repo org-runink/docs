@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-stats/"
 import "github.com/org-runink/runi/stats"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/stats); the Rust counterpart is the [`runi-stats` crate](https://crates.io/crates/runi-stats) on crates.io.
+
 Package stats is the first ten minutes of a data problem: look at the
 numbers, split them, scale them, and check whether two columns move together.
 

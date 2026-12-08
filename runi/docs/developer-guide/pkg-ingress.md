@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-ingress/"
 import "github.com/org-runink/runi/ingress"
 ```
 
+The `ingress` package is on the main branch and is not in a tagged release yet, so pkg.go.dev does not list it; use the repository until the next tag.
+
 Package ingress records defensible evidence about who connected, for a service that sits behind a
 TLS-terminating proxy such as HAProxy.
 

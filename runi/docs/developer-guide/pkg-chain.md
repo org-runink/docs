@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-chain/"
 import "github.com/org-runink/runi/chain"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/chain); the Rust counterpart is the [`runi-chain` crate](https://crates.io/crates/runi-chain) on crates.io.
+
 Package chain makes a sequence of records tamper-evident: each record is
 sealed with a hash that covers the record before it, so changing, moving or
 swapping one breaks the chain at that point, and Verify says where and how.

@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-salvage/"
 import "github.com/org-runink/runi/salvage"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/salvage); the Rust counterpart is the [`runi-salvage` crate](https://crates.io/crates/runi-salvage) on crates.io.
+
 Package salvage gets JSON out of text that was supposed to be JSON and is
 not quite: a language model's reply.
 

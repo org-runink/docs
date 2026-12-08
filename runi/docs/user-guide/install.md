@@ -57,6 +57,8 @@ referring to another — `drift` discussing `season` residuals, `sustain` discus
 `rate` — does so in its documentation only, not in an import block. So taking `stats`
 or `bm25` or `toon` on its own takes nothing with it; taking `barn` takes `avro` too.
 
+The reference for the whole module is on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi), and each package page in the developer guide links to its own entry there.
+
 ## Using Runi from Rust
 
 The same libraries are published for Rust on crates.io as `runi-<topic>` crates (for example `cargo add runi-bm25`), under Apache-2.0. See [Runi for Rust on crates.io](rust-crates.md) for the list, and for the three similarly named crates that are not ours.

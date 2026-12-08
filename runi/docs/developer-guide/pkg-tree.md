@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-tree/"
 import "github.com/org-runink/runi/tree"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/tree).
+
 Package tree attributes a quantity measured per node of a hierarchy to the
 subtrees that cause it, and keeps that attribution current as single nodes
 change.

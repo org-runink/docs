@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-avro/"
 import "github.com/org-runink/runi/avro"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/avro); the Rust counterpart is the [`runi-avro` crate](https://crates.io/crates/runi-avro) on crates.io.
+
 Package avro is a dependency-free (standard-library-only) implementation of
 the Apache Avro binary encoding and the Avro Object Container File (OCF)
 format — enough of the spec to persist typed records to object storage in a

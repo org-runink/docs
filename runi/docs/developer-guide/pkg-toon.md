@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-toon/"
 import "github.com/org-runink/runi/toon"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/toon); the Rust counterpart is the [`runi-toon` crate](https://crates.io/crates/runi-toon) on crates.io.
+
 Package toon reads and writes TOON, a token-oriented object notation that
 models emit instead of JSON when the point is to spend fewer tokens.
 

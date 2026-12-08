@@ -20,6 +20,8 @@ resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-season/"
 import "github.com/org-runink/runi/season"
 ```
 
+Find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/season); the Rust counterpart is the [`runi-forecast` crate](https://crates.io/crates/runi-forecast) on crates.io.
+
 Package season finds the repeating pattern in a series and the points where
 its trend breaks, and splits the series into trend, season and residual.
 
