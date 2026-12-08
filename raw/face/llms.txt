@@ -89,6 +89,7 @@ Full site index: https://docs.runink.org/llms.txt
 - [Ask attachments](https://docs.runink.org/raw/face/developer-guide/api-ask-attachments.md): AskAttachmentService uploads a file attached on the Ask input (spreadsheet, image, video or document) in chunks, and can save a workbook as an Excel data source.
 - [Supplier portal](https://docs.runink.org/raw/face/developer-guide/api-supplier-portal.md): SupplierPortalService lets a customer link a contact to a supplier party, and lets that supplier see its own purchase orders and propose changes that the customer approves.
 - [Store interest](https://docs.runink.org/raw/face/developer-guide/api-store-interest.md): StoreInterestService counts what customers wear per store zone and hour, aggregate only, and turns it into store-layout suggestions and market-signal cards a person approves.
+- [Factory model and application metadata](https://docs.runink.org/raw/face/developer-guide/api-factory-model-and-metadata.md): BimService generates a proposed factory information model (IFC4) from a tenant's own twin data; FaceMetadataService serves the app's text, menus and labels to a device before sign-in.
 - [Local Development Setup](https://docs.runink.org/raw/face/developer-guide/local-development-setup.md): Set up a workstation to build and run FACE: the variables the backend refuses to start without, the tidde dev stack, Go and protobuf codegen, and the Flutter cockpit.
 
 ## Admin Guide
