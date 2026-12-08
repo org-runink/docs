@@ -38,5 +38,6 @@ Take one package, take all of them, or copy a single file out: the licence permi
 
 - [Quickstart](quickstart.md): install runi and run two short examples.
 - [Choosing a package](choosing.md): find the package for the job you are doing.
+- [Runi for Rust on crates.io](rust-crates.md): the seventeen published Rust crates and how to add one.
 - [API reference](../developer-guide/api-reference.md): every package and what it does.
 - [Developer guide](../developer-guide/developer-guide.md): build, test and the rules a change keeps.
