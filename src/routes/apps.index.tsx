@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 import faceLogo from "@/assets/runink-face-logo.png.asset.json";
@@ -37,7 +38,7 @@ const APPS = [
       "Set a goal in plain language, watch specialist agents pick it up, and approve the calls they cannot make on their own. Covers agent fleet, clusters, data trust rules, Studio builds, and estate lineage.",
     to: "/apps/tidde" as const,
     docsProduct: "tidde" as const,
-    logoUrl: tiddeLogo.url,
+    logoUrl: brand(tiddeLogo.url),
   },
   {
     id: "pulse",
@@ -47,7 +48,7 @@ const APPS = [
       "Follow your growth plan, review what the agents drafted, and approve every message before it reaches a real person. Covers brand relevance, content studio, outreach, digital twins, and content gaps.",
     to: "/apps/pulse" as const,
     docsProduct: "pulse" as const,
-    logoUrl: pulseLogo.url,
+    logoUrl: brand(pulseLogo.url),
   },
   {
     id: "face",
@@ -57,7 +58,7 @@ const APPS = [
       "Track shipments and cold-chain alerts, read customs documents for you, and file a claim with the evidence already assembled. Covers claims, sensors, documents, twins, voice dispatch, and posture.",
     to: "/apps/face" as const,
     docsProduct: "face" as const,
-    logoUrl: faceLogo.url,
+    logoUrl: brand(faceLogo.url),
   },
 ];
 

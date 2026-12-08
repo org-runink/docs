@@ -7,6 +7,13 @@ import tiddeLogo from "@/assets/runink-tidde-logo.png.asset.json";
 import { buildOkfFrontmatter, extractHeadings, parseOkfMarkdown } from "./okf";
 import type { DocPage, GuideId, GuideMeta, ProductId, ProductMeta, SearchResult } from "./types";
 
+// GitHub Pages serves this site from a subpath (/docs/). A logo URL is a plain string inside a
+// JSON file, and Vite's `base` only rewrites assets it processes itself -- never a string it
+// never saw, which is why the logos pointed at /brand/... and 404'd while the stylesheet beside
+// them loaded fine. Every logoUrl in the app passes through this file, so prefixing here is the
+// one change that reaches all of them. BASE_URL already carries its trailing slash.
+import { brand } from "@/lib/brand";
+
 export const PRODUCTS: ProductMeta[] = [
   {
     id: "tidde",
@@ -17,7 +24,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Unified sovereign engineering and data control plane: autonomous engineering agents, clusters, DataEx governance, Knowledge Graph, and TIDDE Studio.",
     badge: "Control Plane",
     category: "product",
-    logoUrl: tiddeLogo.url,
+    logoUrl: brand(tiddeLogo.url),
     defaultPath: { product: "tidde", guide: "user-guide", slug: "overview" },
   },
   {
@@ -29,7 +36,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Sovereign autonomous marketing and growth engine: brand diagnostics, growth plans, opportunities, creative studio, outreach approvals, and autopilot loops.",
     badge: "Growth & Marketing",
     category: "product",
-    logoUrl: pulseLogo.url,
+    logoUrl: brand(pulseLogo.url),
     defaultPath: { product: "pulse", guide: "user-guide", slug: "overview" },
   },
   {
@@ -41,7 +48,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Zero-trust supply chain and operational intelligence: Direct Corpus Interaction, TOON inference, digital twins, live MQTT sensors, OCR forms, and voice agents.",
     badge: "Supply Chain & Twins",
     category: "product",
-    logoUrl: faceLogo.url,
+    logoUrl: brand(faceLogo.url),
     defaultPath: { product: "face", guide: "user-guide", slug: "overview" },
   },
   {
@@ -53,7 +60,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Personal companion for habits, streaks, nutrition, training plans, voice coaching, and on-device models governed by Conscience.",
     badge: "Personal Companion",
     category: "product",
-    logoUrl: lunaLogo.url,
+    logoUrl: brand(lunaLogo.url),
     defaultPath: { product: "luna", guide: "user-guide", slug: "overview" },
   },
   {
@@ -65,7 +72,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Boot-from-USB Linux desktop built on s6 init (never systemd), linux-runink zen kernel, encrypted ZFS boot environments, default-deny nftables, and river-sandbox.",
     badge: "Workstation OS",
     category: "open-source",
-    logoUrl: riverLogo.url,
+    logoUrl: brand(riverLogo.url),
     defaultPath: { product: "river", guide: "user-guide", slug: "overview" },
   },
   {
@@ -77,7 +84,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Open-source Go library collection covering TOON encoding, BM25 search, drift detection, ARIMAX forecasting, Avro, rate/throttle control, and statistics with zero external dependencies.",
     badge: "Go Library · OSS",
     category: "open-source",
-    logoUrl: runiLogo.url,
+    logoUrl: brand(runiLogo.url),
     defaultPath: { product: "runi", guide: "user-guide", slug: "overview" },
   },
   {
@@ -89,7 +96,7 @@ export const PRODUCTS: ProductMeta[] = [
       "Where an application keeps its own data: settings, catalogs, business content, logs and state, held as tables on an object server and read through the SQL gateway.",
     badge: "Metastore · OSS",
     category: "open-source",
-    logoUrl: "/brand/runink-barn-logo.png",
+    logoUrl: brand("/brand/runink-barn-logo.png"),
     defaultPath: { product: "barn", guide: "user-guide", slug: "overview" },
   },
 ];

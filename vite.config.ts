@@ -17,7 +17,17 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
+// GitHub Pages serves this project at https://org-runink.github.io/docs/, a SUBPATH, and the
+// repository has no CNAME. A site built for "/" puts its assets at /assets/... which is not where
+// they live under a subpath, so every one of them 404s and the page renders unstyled or blank.
+//
+// DOCS_BASE carries it so the decision is not welded into the build: set DOCS_BASE=/ and rebuild
+// the day a custom domain (docs.runink.org) serves this at the root. src/router.tsx reads the
+// same value back through import.meta.env.BASE_URL, so the router and the assets cannot disagree.
+const BASE = process.env.DOCS_BASE ?? "/docs/";
+
 export default defineConfig({
+  base: BASE,
   plugins: [
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tailwindcss(),

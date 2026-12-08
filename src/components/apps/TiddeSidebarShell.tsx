@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
@@ -104,7 +105,7 @@ function TiddeAppSidebar() {
     <Sidebar collapsible="icon" className="border-r border-border">
       <SidebarHeader className="border-b border-border px-3 py-3">
         <Link to="/apps/tidde" className="flex items-center gap-2.5 overflow-hidden">
-          <img src={tiddeLogo.url} alt="TIDDE" className="h-7 w-7 shrink-0 rounded-md object-contain" />
+          <img src={brand(tiddeLogo.url)} alt="TIDDE" className="h-7 w-7 shrink-0 rounded-md object-contain" />
           {!collapsed ? (
             <div className="min-w-0">
               <div className="truncate text-sm font-semibold text-foreground">TIDDE</div>

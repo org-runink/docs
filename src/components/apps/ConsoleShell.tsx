@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { Link } from "@tanstack/react-router";
 import {
   Bell,
@@ -46,9 +47,9 @@ interface ConsoleShellProps {
 }
 
 const APP_LINKS = [
-  { id: "tidde", label: "TIDDE", to: "/apps/tidde" as const, logoUrl: tiddeLogo.url },
-  { id: "pulse", label: "PULSE", to: "/apps/pulse" as const, logoUrl: pulseLogo.url },
-  { id: "face", label: "FACE", to: "/apps/face" as const, logoUrl: faceLogo.url },
+  { id: "tidde", label: "TIDDE", to: "/apps/tidde" as const, logoUrl: brand(tiddeLogo.url) },
+  { id: "pulse", label: "PULSE", to: "/apps/pulse" as const, logoUrl: brand(pulseLogo.url) },
+  { id: "face", label: "FACE", to: "/apps/face" as const, logoUrl: brand(faceLogo.url) },
 ];
 
 function useDismiss(onDismiss: () => void, active: boolean) {
@@ -91,7 +92,7 @@ export function ConsoleShell({
   const [filter, setFilter] = useState("");
 
   const currentItem = navItems.find((n) => n.id === activeTab) ?? navItems[0];
-  const activeAppLogo = APP_LINKS.find((a) => a.id === appId)?.logoUrl ?? tiddeLogo.url;
+  const activeAppLogo = APP_LINKS.find((a) => a.id === appId)?.logoUrl ?? brand(tiddeLogo.url);
   const groups = Array.from(new Set(navItems.map((n) => n.group)));
 
   const query = filter.trim().toLowerCase();

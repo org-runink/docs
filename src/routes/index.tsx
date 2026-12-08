@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/brand";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/")({
       {
         rel: "alternate",
         type: "text/markdown",
-        href: "/llms.txt",
+        href: withBase("/llms.txt"),
         title: "Runink Documentation AI Index (llms.txt)",
       },
     ],
@@ -203,7 +204,7 @@ function Index() {
 
             <div className="flex flex-col gap-2 sm:min-w-[19rem]">
               <a
-                href="/llms.txt"
+                href={withBase("/llms.txt")}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-between gap-4 rounded-lg border border-border bg-background px-4 py-2.5 text-sm transition-colors hover:border-primary/50"
@@ -212,7 +213,7 @@ function Index() {
                 <span className="font-mono text-xs text-muted-foreground">/llms.txt</span>
               </a>
               <a
-                href="/llms-full.txt"
+                href={withBase("/llms-full.txt")}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-between gap-4 rounded-lg border border-border bg-background px-4 py-2.5 text-sm transition-colors hover:border-primary/50"
@@ -221,7 +222,7 @@ function Index() {
                 <span className="font-mono text-xs text-muted-foreground">/llms-full.txt</span>
               </a>
               <a
-                href="/raw/tidde/user-guide/overview.md"
+                href={withBase("/raw/tidde/user-guide/overview.md")}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-between gap-4 rounded-lg border border-border bg-background px-4 py-2.5 text-sm transition-colors hover:border-primary/50"

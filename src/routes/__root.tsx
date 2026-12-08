@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/brand";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -175,8 +176,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon-runink.png" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon-runink.svg" },
+      { rel: "icon", type: "image/png", sizes: "64x64", href: withBase("/favicon-runink.png") },
+      { rel: "icon", type: "image/svg+xml", href: withBase("/favicon-runink.svg") },
     ],
   }),
   shellComponent: RootShell,

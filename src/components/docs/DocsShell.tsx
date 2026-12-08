@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/brand";
 import { Link } from "@tanstack/react-router";
 import {
   BookOpen,
@@ -274,7 +275,7 @@ export function DocsShell({ product, activeDoc, headings = [], children }: DocsS
               </kbd>
             </button>
             <a
-              href="/llms.txt"
+              href={withBase("/llms.txt")}
               target="_blank"
               rel="noreferrer"
               className="hidden items-center gap-1 rounded-md border border-border px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
@@ -393,7 +394,7 @@ export function DocsShell({ product, activeDoc, headings = [], children }: DocsS
                 </a>
               )}
               <a
-                href="/llms.txt"
+                href={withBase("/llms.txt")}
                 target="_blank"
                 rel="noreferrer"
                 className="text-primary hover:underline"
@@ -401,7 +402,7 @@ export function DocsShell({ product, activeDoc, headings = [], children }: DocsS
                 Docs index (llms.txt) →
               </a>
               <a
-                href="/llms-full.txt"
+                href={withBase("/llms-full.txt")}
                 target="_blank"
                 rel="noreferrer"
                 className="text-primary hover:underline"

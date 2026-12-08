@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/brand";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Code2, FileCode2, Search, Shield } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/$product/")({
         {
           rel: "alternate",
           type: "text/markdown",
-          href: `/raw/${p.id}/llms.txt`,
+          href: withBase(`/raw/${p.id}/llms.txt`),
           title: `${p.name} Documentation AI Index`,
         },
       ],
@@ -106,7 +107,7 @@ function ProductIndexPage() {
             </kbd>
           </button>
           <a
-            href={`/raw/${product.id}/llms.txt`}
+            href={withBase(`/raw/${product.id}/llms.txt`)}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"

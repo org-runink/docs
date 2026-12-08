@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   AlertTriangle,
@@ -198,7 +199,7 @@ function FaceConsolePage() {
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <img
-                src={facePersona.url}
+                src={brand(facePersona.url)}
                 alt="Runink FACE persona"
                 className="h-20 w-20 shrink-0 rounded-xl border border-border object-cover"
               />
