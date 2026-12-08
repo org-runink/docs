@@ -4,8 +4,8 @@
 /**
  * Analytics, on our terms.
  *
- * This replaces the generator's `window.__lovableEvents.track`, which reported what readers did
- * to a third party's telemetry, with the analytics the cookie banner actually declares.
+ * Readers' actions are reported only through the analytics the cookie banner actually declares,
+ * never to a third party's telemetry.
  *
  * HARD GATE, NOT CONSENT MODE. Google's own pattern is to load gtag immediately with
  * `analytics_storage: denied` and flip it later. That still sends cookieless pings -- and the

@@ -241,11 +241,6 @@ export function buildArticleJsonLd(doc: DocPage, product: ProductMeta, guide: Gu
 export function buildAiPromptUrls(doc: DocPage, product: ProductMeta) {
   const rawUrl = `${SITE_URL}${doc.rawPath}`;
   const prompt = `Read the Runink ${product.name} documentation at ${rawUrl} ("${doc.frontmatter.title}") and help me understand and apply it.`;
-  const encoded = encodeURIComponent(prompt);
-  return {
-    prompt,
-    chatgpt: `https://chatgpt.com/?q=${encoded}`,
-    claude: `https://claude.ai/new?q=${encoded}`,
-    perplexity: `https://www.perplexity.ai/search/new?q=${encoded}`,
-  };
+  // Only our own prompt: this site never sends a reader to another vendor's assistant.
+  return { prompt };
 }

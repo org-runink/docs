@@ -152,38 +152,6 @@ function DocArticlePage() {
     }
   };
 
-  const handleOpenAiLink = (
-    event: ReactMouseEvent<HTMLAnchorElement>,
-    url: string,
-    label: string,
-    option: "chatgpt" | "claude" | "perplexity",
-  ) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      track("project.ask_ai_used", {
-        option,
-        product: doc.product,
-        guide: doc.guide,
-        fallback_used: false,
-      });
-      setTimeout(() => setAiMenuOpen(false), 0);
-      return;
-    }
-    event.preventDefault();
-    setAiMenuOpen(false);
-    const opened = window.open(url, "_blank");
-    track("project.ask_ai_used", {
-      option,
-      product: doc.product,
-      guide: doc.guide,
-      fallback_used: !opened,
-    });
-    if (opened) {
-      opened.opener = null;
-      return;
-    }
-    void handleCopyAiPrompt(label);
-  };
-
   const handleOpenRawLink = (event: ReactMouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
       track("project.ask_ai_used", {
@@ -315,42 +283,6 @@ function DocArticlePage() {
                     <span>Ask this guide</span>
                     <Sparkles className="h-3 w-3" />
                   </button>
-                  <div className="my-1 border-t border-border" />
-                  <a
-                    role="menuitem"
-                    href={aiUrls.chatgpt}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => handleOpenAiLink(event, aiUrls.chatgpt, "ChatGPT", "chatgpt")}
-                    className="flex items-center justify-between rounded-md px-2.5 py-2 text-xs text-foreground transition-colors hover:bg-muted"
-                  >
-                    <span>Open in ChatGPT</span>
-                    <ExternalLink className="h-3 w-3 text-muted-foreground" />
-                  </a>
-                  <a
-                    role="menuitem"
-                    href={aiUrls.claude}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => handleOpenAiLink(event, aiUrls.claude, "Claude", "claude")}
-                    className="flex items-center justify-between rounded-md px-2.5 py-2 text-xs text-foreground transition-colors hover:bg-muted"
-                  >
-                    <span>Open in Claude</span>
-                    <ExternalLink className="h-3 w-3 text-muted-foreground" />
-                  </a>
-                  <a
-                    role="menuitem"
-                    href={aiUrls.perplexity}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) =>
-                      handleOpenAiLink(event, aiUrls.perplexity, "Perplexity", "perplexity")
-                    }
-                    className="flex items-center justify-between rounded-md px-2.5 py-2 text-xs text-foreground transition-colors hover:bg-muted"
-                  >
-                    <span>Ask Perplexity</span>
-                    <ExternalLink className="h-3 w-3 text-muted-foreground" />
-                  </a>
                   <div className="my-1 border-t border-border" />
                   <button
                     type="button"

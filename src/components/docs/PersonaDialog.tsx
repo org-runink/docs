@@ -95,7 +95,7 @@ export function PersonaDialog({
               />
             </div>
             <p className="text-xs text-muted-foreground">
-              Live replies are unavailable until Lovable Cloud is connected.
+              Saved on this device. Live replies are not enabled in this build.
             </p>
             <DialogFooter className="gap-2">
               <Button
@@ -126,8 +126,8 @@ export function PersonaDialog({
               <div>
                 <h3 className="font-medium">A2A · Not connected</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Agent-to-agent messaging requires Lovable Cloud and authorized agent access. No
-                  A2A endpoint or Agent Card is active yet.
+                  Agent-to-agent messaging needs an A2A endpoint and authorized agent access.
+                  Neither an endpoint nor an Agent Card is active yet.
                 </p>
               </div>
             </div>

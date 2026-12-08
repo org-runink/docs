@@ -300,7 +300,7 @@ function PageChat() {
                   className="mb-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
                 >
                   <Cable className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Live replies and A2A messaging
-                  are unavailable until Lovable Cloud is connected.
+                  are not enabled in this build. Drafts stay on this device.
                 </p>
                 <PromptInput
                   key={threadId}

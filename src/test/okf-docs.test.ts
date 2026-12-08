@@ -98,8 +98,7 @@ describe("OKF v0.3 documentation corpus", () => {
 
     const aiUrls = buildAiPromptUrls(doc!, getProductMeta("tidde"));
     expect(aiUrls.prompt).toContain("https://docs.runink.org/raw/tidde/user-guide/overview.md");
-    expect(aiUrls.chatgpt).toContain("https://chatgpt.com/?q=");
-    expect(aiUrls.claude).toContain("https://claude.ai/new?q=");
-    expect(aiUrls.perplexity).toContain("https://www.perplexity.ai/search/new?q=");
+    // The docs never link a reader out to another vendor's assistant.
+    expect(Object.keys(aiUrls)).toEqual(["prompt"]);
   });
 });

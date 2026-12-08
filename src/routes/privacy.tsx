@@ -47,7 +47,7 @@ function PrivacyPage() {
         <p className="mt-3 text-sm text-muted-foreground">Effective December 3, 2026</p>
         <p className="mt-6 leading-relaxed text-muted-foreground">
           This policy explains what docs.runink.org records when you read our documentation, ask a
-          guide a question, or choose an AI assistant. It applies to this documentation site, not
+          guide a question, or use the Ask AI menu. It applies to this documentation site, not
           to the separate Runink product applications.
         </p>
 
@@ -145,12 +145,12 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold">External AI assistants</h2>
+            <h2 className="text-xl font-semibold">The Ask AI menu</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              The Ask AI menu can open ChatGPT, Claude, or Perplexity with a prompt and a link to the
-              current guide. Information is sent to that provider only when you choose its link, and
-              the provider handles it under its own privacy terms. Copying a prompt or opening direct
-              Markdown does not send your question to those providers.
+              The Ask AI menu does not send your question or the page you are reading to any
+              outside assistant. Copying a prompt or opening direct Markdown happens in your
+              browser. Asking this guide a question sends it to our own documentation assistant,
+              described above.
             </p>
           </section>
 
