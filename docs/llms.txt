@@ -481,7 +481,7 @@
 - [API Reference](/raw/runi/developer-guide/api-reference.md): Every exported symbol in every package, generated from the source so it cannot drift from it. For the canonical reference, including example output and unexported detail, see pkg.g.
 - [runi/arimax](/raw/runi/developer-guide/pkg-arimax.md): Package arimax fits and forecasts ARIMAX models — ARIMA with exogenous regressors — using only the Go standard library.
 - [runi/avro](/raw/runi/developer-guide/pkg-avro.md): Package avro is a dependency-free (standard-library-only) implementation of the Apache Avro binary encoding and the Avro Object Container File (OCF) format — enough of the spec to.
-- [runi/barn](/raw/runi/developer-guide/pkg-barn.md): Package barn is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg ('Snowflake/Databricks-style') pattern, scaled down to application m.
+- [runi/barn](/raw/runi/developer-guide/pkg-barn.md): Package barn is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg table-format pattern, scaled down to application m.
 - [runi/bm25](/raw/runi/developer-guide/pkg-bm25.md): Package bm25 ranks documents against a query by the words they share.
 - [runi/budget](/raw/runi/developer-guide/pkg-budget.md): Package budget splits one deadline between the phases of a piece of work, and keeps an honest record of how each phase spent its share.
 - [runi/chain](/raw/runi/developer-guide/pkg-chain.md): Package chain makes a sequence of records tamper-evident: each record is sealed with a hash that covers the record before it, so changing, moving or swapping one breaks the chain a.

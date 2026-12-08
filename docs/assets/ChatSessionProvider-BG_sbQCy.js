@@ -21829,7 +21829,7 @@ message ListAvatarsResponse {
 
 ## CourseService
 
-SERVICE 14: CourseService (HeyGen-style Personalized Courses)
+SERVICE 14: CourseService (Personalized Courses)
 
 \`pulse.v1.CourseService\`, declared in \`pulse.proto\`.
 
@@ -21870,7 +21870,7 @@ message ListCoursesResponse {
 
 ## PublishingService
 
-SERVICE 16: PublishingService (Cacarejar-style Automation)
+SERVICE 16: PublishingService (Publishing Automation)
 
 \`pulse.v1.PublishingService\`, declared in \`pulse.proto\`.
 
@@ -24981,7 +24981,7 @@ message FreelanceBoard {
 
 ## InfluencerService
 
-SERVICE 15: InfluencerService (Favikon-style CRM)
+SERVICE 15: InfluencerService (Influencer CRM)
 
 \`pulse.v1.InfluencerService\`, declared in \`pulse.proto\`.
 
@@ -37406,7 +37406,7 @@ Defined in \`avro/ocf.go\`.
 `,oo=`---
 type: API Reference
 title: "runi/barn"
-description: "Package barn is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg ('Snowflake/Databricks-style') pattern, scaled down to application m."
+description: "Package barn is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg table-format pattern, scaled down to application m."
 tags: [runi, developer, go-packages-api]
 okf_version: "0.3"
 updated: "2026-12-02"
@@ -37424,7 +37424,7 @@ import "github.com/org-runink/runi/barn"
 \`\`\`
 
 Package barn is an append-only, versioned key/value table kept entirely on
-the object store — the Delta/Iceberg ("Snowflake/Databricks-style") pattern,
+the object store — the Delta/Iceberg table-format pattern,
 scaled down to application metadata. There is no database process: a table is
 a set of immutable Avro data files plus a transaction log of JSON entries, and
 the only coordination primitive is the object store's atomic create

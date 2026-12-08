@@ -1,0 +1,1 @@
+import{t as e}from"./TiddeRouteError-DpcYZML4.js";var t=e;export{t as errorComponent};
