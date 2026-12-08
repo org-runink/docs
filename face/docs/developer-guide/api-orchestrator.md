@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/orchestrator/"
 
 # Agent orchestrator
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 `RalphOrchestratorService` runs one of FACE's agents as a agent loop on the sovereign model plane and streams every step to the caller. The final
 answer carries the platform's judgement on each action the agent proposed. The FACE app does
 not call this service; it is there for integrations that want to drive an agent directly.
@@ -81,7 +83,7 @@ Service-account sessions count as Readers for tool access. A refused tool call d
 RPC. The refusal comes back to the agent as the tool's observation (an `error` object in
 `observation_result`), and the loop continues. The gate authorises the tool, not its arguments.
 
-- `run_sql` runs against the connection named by `parameters["connection_id"]`. It is marked unavailable to the agent when no connection is given. Results returned to the agent are capped at 4 KB. See **SQL** for the read-only rules.
+- `run_sql` runs against the connection named by `parameters["connection_id"]`. It is marked unavailable to the agent when no connection is given. Results returned to the agent are capped at 4 KB. See [SQL](/face/developer-guide/api-sql) for the read-only rules.
 - `read_file` is limited to the agent's permitted location. Results are truncated at 2 KB.
 - `delegate_to_claims` hands a sub-task to the claims agent.
 

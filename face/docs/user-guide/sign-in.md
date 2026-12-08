@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/sign-in/"
 
 # Sign in
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Sign in with your email and password, or with Google when your deployment offers it,
 then FACE opens on the **Overview**. Only accounts Runink has
 approved can sign in: there is no public sign-up. See

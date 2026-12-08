@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/self-healing/"
 
 # Self-healing
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the self-healing agent, which watches FACE's own health and the endpoints FACE
 depends on.
 

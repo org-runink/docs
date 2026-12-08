@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/returns/"
 
 # Returns
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the reverse logistics agent (`reverse_logistics` in `ExecuteLoop`), with
 dock triage (`TriageReturnItem`) and the `RETURN_DISPOSITION` evidence document.
 
@@ -38,7 +40,7 @@ with.
 
 ## What it produces
 
-- Dock triage results: the grade and the disposition it maps to. Recovery yield, refurbishment cost and a routing destination are not derived, because FACE holds no pricing, cost or facility data for returns, and every response says so. See **Simulation & twins**.
+- Dock triage results: the grade and the disposition it maps to. Recovery yield, refurbishment cost and a routing destination are not derived, because FACE holds no pricing, cost or facility data for returns, and every response says so. See [Simulation & twins](/face/user-guide/concepts-simulation-and-twins).
 - The `RETURN_DISPOSITION` evidence document, with cited figures.
 - Action cards with a proposed response to the customer or a routing step, on **Actionable Twins** under the fulfilment play.
 

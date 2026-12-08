@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/architecture/security/"
 
 # Security & trust
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 This section describes the security controls FACE implements. It is written for
 the security reviewers, assessors and architects who have to decide whether FACE
 can hold their data.
@@ -25,7 +27,7 @@ FACE has it. Ask us instead.
 
 > **Note:** FACE is **SOC 2-oriented** in its design. These pages do **not** claim any
 > certification, attestation or authorisation: SOC 2, ISO 27001, ISO 42001,
-> FedRAMP, CMMC or ITAR. See **Compliance posture** for what that
+> FedRAMP, CMMC or ITAR. See [Compliance posture](/face/admin-guide/sec-compliance) for what that
 > wording means and what it does not.
 
 ## Design principles

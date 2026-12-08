@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/"
 
 # Agent model cards
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 A **model card** describes one of FACE's agents in plain language: what it is for, what
 it reads, what it hands a person, who has to approve it, which model it runs on, and
 where it stops. There is one card for each kind of work you meet in FACE. What an agent
@@ -97,7 +99,7 @@ Many of the figures on these cards cite the records they came from. See
 **Where inference runs.** Every agent calls the model plane of its own FACE
 deployment: Runink's shared machines on a Trial, the customer's own cloud on
 Cloud and their own servers on On-premises. FACE calls no outside AI service on any plan. Records an agent reads are passed to the model as fenced,
-untrusted data, never as instructions (see **AI safety**).
+untrusted data, never as instructions (see [AI safety](/face/admin-guide/sec-ai-safety)).
 The connections you configure still reach their own systems, and an approved action,
 such as an email sent through a connected account, goes where that action says.
 

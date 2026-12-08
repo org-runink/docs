@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/vision/"
 
 # Vision & CCTV
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE grades what a camera sees with the sovereign vision tier: whether a pallet, crate
 or container door is damaged, how badly, and what it's made of. The camera surface is
 `SurveillanceService`, with two paths that answer different questions.

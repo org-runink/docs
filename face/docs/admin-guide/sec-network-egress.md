@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/architecture/security/network-egres
 
 # Network egress controls
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Connectors dial addresses that a person typed into a form, from inside your
 cluster. A fetcher with no address policy can be turned into a request-forgery
 tool: pointed at the cloud metadata service, the cluster's internal services or
@@ -40,7 +42,7 @@ Kafka needs `sasl_ssl` with SCRAM and a login. MQTT needs a TLS broker URL, `use
 and a login. Postgres, Redshift and MySQL need `ssl_mode` stated as `require`,
 `verify-ca` or `verify-full`, plus a username and password. RFID over LLRP and
 Modbus/TCP need TLS, and a raw NMEA tracker feed is refused because it cannot be
-secured. See **Streams**.
+secured. See [Streams](/face/admin-guide/ds-streams).
 
 ## The connector address policy
 

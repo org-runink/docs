@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Logistics API
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `logisticsapi` (`logistics` resolves to it). The shared shape for a logistics system of record. New OMS, WHS, TMS, YMS and inventory connections can use it, and it is the type to use when you need a resource, authentication or paging that the single-purpose types do not expose.
 
 The system comes from the connection's `system` setting, not from a default: an empty `system` is a configuration error, because guessing a resource would return a clean, confident, wrong extract.

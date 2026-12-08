@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/account-deletion/"
 
 # Delete your account
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 You can delete your own FACE account from inside the app. This page says where, what is
 deleted, what your organisation keeps, and how to ask for deletion if you can no longer use
 the app.

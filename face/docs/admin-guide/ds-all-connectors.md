@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # See all connectors at once
 
-> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see **Connector security**), so use a scratch machine or a scratch cluster.
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
+> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see [Connector security](/face/developer-guide/api-connections#connector-security)), so use a scratch machine or a scratch cluster.
 
 The test estate is one invented company, **Quillmere Freight Lines** (`quillmere.invalid`), written out in the native shape of each connection type. A shipment in PostgreSQL is the same shipment in the Kafka events, the GPS track, the SAP delivery, the Salesforce case, the claim PDF, the dock-camera frame and the RFID read. Six anomalies are planted across the sources, and each one can only be seen by reading more than one of them.
 

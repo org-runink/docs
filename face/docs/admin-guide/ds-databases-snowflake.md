@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Snowflake
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `snowflake`. FACE connects to one Snowflake account and one database, as one user and one role, over the account's own HTTPS endpoint. There is no host to enter: the driver derives `<account>.snowflakecomputing.com` from the account.
 
 ## Settings and credentials
@@ -60,4 +62,4 @@ All traffic goes over HTTPS to Snowflake. FACE applies its shared address policy
 
 ## Running a FACE runner inside Snowflake
 
-The optional `compute_pool`, `image_repository`, `runner_image`, `network_rule` and `external_access_integration` settings are used only when you deploy a runner into Snowflake container services. For a deploy, the password must be a programmatic access token (or the bundle may also hold a `private_key`). See **Runners** under data sources.
+The optional `compute_pool`, `image_repository`, `runner_image`, `network_rule` and `external_access_integration` settings are used only when you deploy a runner into Snowflake container services. For a deploy, the password must be a programmatic access token (or the bundle may also hold a `private_key`). See [Runners](/face/admin-guide/data-sources-runners) under data sources.

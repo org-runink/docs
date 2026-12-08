@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: "FACE Documentation"
+title: "FACE at a glance"
 description: "FACE by Runink (Fulfilment Autonomous Claims Engine) is Runink's sovereign operational-intelligence product: it connects to your warehouses, ERPs, telematics, sensors and cameras."
 tags: [face, user, overview]
 okf_version: "0.3"
@@ -12,24 +12,20 @@ x-runink-order: 1
 resource: "https://docs.runink.org/face/"
 ---
 
-# FACE Documentation
+# FACE at a glance
 
-*FACE by Runink (Fulfilment Autonomous Claims Engine) is Runink's sovereign operational-intelligence product: it connects to your warehouses, ERPs, telematics, sensors and cameras, reasons over them with models Runink runs for you or that you host (never a third-party AI service), and produces auditable recommendations and evidence documents.*
 
-**Sovereign AI · zero third-party LLM**
 
-**Operational intelligence on your own data, with no third-party AI**
 
-FACE connects to the systems your operation already runs, reasons over them with sovereign models you host, and hands people auditable recommendations and evidence.
+**FACE** (Fulfilment Autonomous Claims Engine) is Runink's operational-intelligence product for logistics. It connects to the systems your operation already runs, reasons over them with models Runink runs for you or that you host, with no third-party AI service, and hands people auditable recommendations and evidence.
 
-**Read the overview**
 
-- **Ask → Briefs → Options → Why → Actionable Twins**: Ask a question and get the answer first, have briefs ask it for you, compare the options, see why, and approve the drafted decisions.
-- **Connect your estate**: Cloud warehouses and databases, enterprise SaaS, files and object storage, telemetry over MQTT, RFID, GPS and Modbus, and RTSP/ONVIF cameras, through runners that can sit inside your network.
-- **Security & trust**: Authenticated, role-checked requests end to end; mutual TLS between platform services; sealed storage; write-only credentials; and no third-party AI service: models run by Runink for you, or hosted by you.
-- **Evidence, not guesses**: Evidence documents grounded in your records, and a clear 'could not look' whenever FACE could not see.
-- **User guide**: Every capability in the app: Overview, Ask, Briefs, Options, Why, Actionable Twins, live sensing, voice and Settings.
-- **Admin and developer guides**: Access, data sources and runners for admins; the gRPC API and connector model for developers.
+- **[Ask](/face/user-guide/ask) → [Briefs](/face/user-guide/briefs) → [Options](/face/user-guide/options) → [Why](/face/user-guide/why) → [Actionable Twins](/face/user-guide/actionable-twins)**: Ask a question and get the answer first, have briefs ask it for you, compare the options, see why, and approve the drafted decisions.
+- **[Connect your estate](/face/admin-guide/data-sources)**: Cloud warehouses and databases, enterprise SaaS, files and object storage, telemetry over MQTT, RFID, GPS and Modbus, and RTSP/ONVIF cameras, through runners that can sit inside your network.
+- **[Security & trust](/face/admin-guide/security)**: Authenticated, role-checked requests end to end; mutual TLS between platform services; sealed storage; write-only credentials; and no third-party AI service: models run by Runink for you, or hosted by you.
+- **[Evidence, not guesses](/face/user-guide/concepts-evidence-documents)**: Evidence documents grounded in your records, and a clear 'could not look' whenever FACE could not see.
+- **[User guide](/face/user-guide/user-guide)**: Every capability in the app: Overview, Ask, Briefs, Options, Why, Actionable Twins, live sensing, voice and Settings.
+- **[Admin guide](/face/admin-guide/implementation) and [developer guide](/face/developer-guide/developer-guide)**: Access, data sources and runners for admins; the gRPC API and connector model for developers.
 
 ---
 
@@ -39,10 +35,10 @@ FACE connects to the systems your operation already runs, reasons over them with
 lose money and hours to shortages, damaged loads, missed claim windows and carrier
 invoices that don't match the contract. FACE connects to the systems you already run,
 finds the cases, and drafts the claim, the evidence and the next step for a person to
-approve. FACE is not generally available yet; see the [Overview](/face/user-guide/overview-what-is-face) for what is
+approve. FACE is not generally available yet; see [What FACE is](/face/user-guide/overview-what-is-face) for what is
 built and what is not.
 
-- [Overview](/face/user-guide/overview-what-is-face): What FACE is, who uses it, and its availability.
+- [What FACE is](/face/user-guide/overview-what-is-face): What FACE is, who uses it, and its availability.
 - [Concepts](/face/user-guide/concepts): The vocabulary, and how results are produced.
 - [Architecture](/face/developer-guide/architecture): Components, the pipeline, where data goes, and security.
 - [User guide](/face/user-guide/user-guide): Every capability in the app, page by page.

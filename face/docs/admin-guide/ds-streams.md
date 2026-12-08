@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Streams
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 A stream has no end of result set, so FACE reads it as a **window**. A fetch listens for a bounded time, or reads a bounded number of records, and returns what it collected. The window and the caps are settings on the connection, with defaults and ceilings. Whatever a bound cuts off is stated on the result, not dropped in silence.
 
 You add all of these in **Settings › Integrations › Data sources**. They appear in the telemetry group of the connection form.
@@ -43,7 +45,7 @@ No connector may be used without its security settings, and there is no plaintex
 
 Passwords, tokens and API keys are never part of the connection record. They are lifted into a sealed credential bundle on the way in and never returned.
 
-Where a source is internal by nature, such as a dock-door reader or a cold-room gateway, the connector's network policy allows internal addresses by default. Every connection can set `allow_internal_network` to `false`. See **Network egress controls**.
+Where a source is internal by nature, such as a dock-door reader or a cold-room gateway, the connector's network policy allows internal addresses by default. Every connection can set `allow_internal_network` to `false`. See [Network egress controls](/face/admin-guide/sec-network-egress).
 
 ## The readings FACE does not invent
 

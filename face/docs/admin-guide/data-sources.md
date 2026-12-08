@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/"
 
 # Data sources
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE reads the systems you already run: warehouses and databases, ERPs and SaaS
 platforms, files and buckets, event buses, telemetry from readers, gateways and
 trucks, and camera feeds. You add each one as a connection in
@@ -26,7 +28,7 @@ refuses to save one that is not, and refuses to read a stored one that is not.
 This section describes each connector: the settings a connection takes, how
 credentials are held, what **Test** checks, and what **Explore** and **Sample** return.
 Live connection types (sensors, cameras, field readers) open their live view from the
-connection's card on Ask. See **Connections and credentials**.
+connection's card on Ask. See [Connections and credentials](/face/admin-guide/data-sources-connections).
 
 ## What your instance offers
 
@@ -40,9 +42,9 @@ not offered cannot be created. On a trial, only a few types can be connected: se
 Every connector page answers the same four questions:
 
 1. **Which type spellings resolve.** FACE lowercases the connection type and strips spaces, underscores and hyphens before looking it up, so `Service Now`, `service-now` and `servicenow` are the same type.
-2. **Which settings and credentials it reads.** Settings are ordinary fields on the connection record. Secrets are kept in a sealed credential bundle and are never returned. See **Connections and credentials**.
+2. **Which settings and credentials it reads.** Settings are ordinary fields on the connection record. Secrets are kept in a sealed credential bundle and are never returned. See [Connections and credentials](/face/admin-guide/data-sources-connections).
 3. **What Test does.** Some connectors dial the source. Others can only save the configuration. The response tells you which through `live_check_performed`, and each page says what a successful probe does *not* establish.
-4. **What Explore and Sample return.** Explore reads catalogue metadata only. Sample reads a bounded set of real rows, one dataset at a time. See **Explore, sample and profile**.
+4. **What Explore and Sample return.** Explore reads catalogue metadata only. Sample reads a bounded set of real rows, one dataset at a time. See [Explore, sample and profile](/face/admin-guide/data-sources-discovery).
 
 ## Connector families
 
@@ -65,7 +67,7 @@ Every connector page answers the same four questions:
 
 ## Implementation principles
 
-- **Every connection is encrypted.** TLS with the certificate checked, and a login where the protocol has one. A connection that does not meet this cannot be saved, and a stored one is refused until it is upgraded. See **Security requirements** on **Connections and credentials**.
+- **Every connection is encrypted.** TLS with the certificate checked, and a login where the protocol has one. A connection that does not meet this cannot be saved, and a stored one is refused until it is upgraded. See [Security requirements](/face/admin-guide/data-sources-connections#security-requirements) on **Connections and credentials**.
 - **Wire protocols are implemented natively.** FACE's Go module carries no third-party Kafka, MQTT, Modbus or RTSP client library; those protocols are written against the wire format.
 - **Absence stays absent.** When a source does not state a threshold, a unit or a row count, FACE leaves the value unset rather than filling in a plausible default.
 - **Every read is bounded.** Connectors cap their rows, pages, collection windows and body sizes. When a read hits a cap, the result is marked as truncated.

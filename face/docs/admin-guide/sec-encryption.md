@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/architecture/security/encryption/"
 
 # Encryption at rest
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE encrypts what it persists before it is written. It does this with one
 envelope scheme, from Runink's shared envelope-encryption library, under one
 key-encryption key (KEK) that the platform supplies. FACE does not start without
@@ -112,7 +114,7 @@ Connector credentials get stricter handling than any other data FACE holds:
 
 > **Warning:** **Scope of these controls**
 > 
-> - **Sealing at rest and encryption in transit are separate layers.** Sealing happens before a write. Where a sealed payload crosses a network, it is ciphertext because it was sealed for storage, not because of any transport decision. Transport confidentiality comes from TLS (see **Defence in depth**).
+> - **Sealing at rest and encryption in transit are separate layers.** Sealing happens before a write. Where a sealed payload crosses a network, it is ciphertext because it was sealed for storage, not because of any transport decision. Transport confidentiality comes from TLS (see [Defence in depth](/face/admin-guide/sec-zero-trust)).
 > - **Key custody belongs to the platform.** Whoever holds the KEK can open everything sealed under it. Generating, storing, distributing and rotating that key happens outside FACE.
 > - **Re-sealing does not reach old copies.** The `reseal` tool rewrites live objects. It does not rewrite copies that already exist in older backups, or a legacy `face.db` an upgraded instance still keeps. Removing those is an operator step.
 > - **File modes are not encryption.** `0600`/`0700` protects local files from other users on the host. It does not protect them from the host's administrator or from someone who has the disk.

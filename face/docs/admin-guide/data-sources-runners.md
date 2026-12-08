@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/runners/"
 
 # Runners
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 A **runner** is the process that reads your sources: it dials your warehouses, APIs,
 readers and cameras. The FACE control plane stores connections and serves the app, and it
 does not read sources itself on a self-hosted runner's behalf. You manage runners in

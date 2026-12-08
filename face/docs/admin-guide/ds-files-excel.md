@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Excel
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `excel` (`xlsx` and `spreadsheet` resolve to it). FACE reads one workbook, `.xlsx` or `.xlsm`, from a location. It used to read a path on the server's own disk; that mode is gone, because nothing could put a workbook there and a form field that names a server path lets someone read the server's files.
 
 ## Settings and credentials

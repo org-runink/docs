@@ -14,10 +14,12 @@ resource: "https://docs.runink.org/face/docs/admin-guide/admin-page/"
 
 # The Admin page
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Admin** (`/admin`) holds the settings that govern FACE itself for your organisation:
 what may be searched outside, the thresholds the market agents apply, the decision log,
 the standing rules and FACE's own guard rules. It does not manage people: who may sign
-in, and with which role, is set on the deployment (see **Access and the trial**).
+in, and with which role, is set on the deployment (see [Access and the trial](/face/admin-guide/access-and-trial)).
 
 Open your **Profile** page. An **Admin** card with an **Admin** button is drawn there
 only when your session role is organisation admin. The button is a convenience: the

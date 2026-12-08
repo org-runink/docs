@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/twin-ontology/"
 
 # Twin ontology & graph
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE models an operation as a **twin graph**: entities (a site, a dock, a reefer trailer, a
 sensor) and the relations between them, each fact stamped with where it came from, how it is
 known and when it was true. The vocabulary is **GS1 EPCIS 2.0 + CBV 2.0**: every class and relation maps to an EPCIS

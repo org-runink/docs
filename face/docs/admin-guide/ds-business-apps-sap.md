@@ -12,7 +12,11 @@ x-runink-order: 40
 resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/sap/"
 ---
 
-> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see **Connector security**), so use a scratch machine or a scratch cluster.
+# SAP
+
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
+> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see [Connector security](/face/developer-guide/api-connections#connector-security)), so use a scratch machine or a scratch cluster.
 
 **Grade B** · dataset: API (the vendor's response payloads) · type `sap`
 
@@ -80,7 +84,7 @@ Credentials: `password`. In the test estate, every credential is `change-me`. Cr
 5. **Runner:** keep **Runink managed**, or pick a registered runner that can reach the system, then **Next**.
 6. **Review:** check the values and select **Test & save** (keep **Test after saving** ticked to test straight away).
 
-The new connection appears in the list with a **Credential stored** chip and the test's result, and it becomes a source on Ask. To read it, see **Ask**.
+The new connection appears in the list with a **Credential stored** chip and the test's result, and it becomes a source on Ask. To read it, see [Ask](/face/user-guide/ask).
 
 ## What FACE reads
 
@@ -121,7 +125,7 @@ This source carries 5 of the universe's shared keys. The same ID means the same 
 
 This source holds no evidence for the planted anomalies. It is context: it makes the shared keys resolve.
 
-See **See all connectors at once** for the walkthrough across every source.
+See the [all-connectors walkthrough](/face/admin-guide/ds-all-connectors) for the walkthrough across every source.
 
 ## Download
 

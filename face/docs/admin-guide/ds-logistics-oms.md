@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Order management (OMS)
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `oms` (`ordermanagement` resolves to it). FACE reads orders from your order management system's REST API. The OMS, WHS, TMS, YMS and inventory types share one logistics connector: they differ only in default resource, change parameter and paging.
 
 ## Settings and credentials

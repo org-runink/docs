@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/sql-wareho
 
 # SQL warehouses and databases
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE reads Snowflake, Databricks, BigQuery, PostgreSQL and MySQL. Add each one in
 **Settings > Integrations > Data sources** with **New connection**. The cards are
 **Snowflake**, **Databricks**, **BigQuery**, **PostgreSQL** and **MySQL**. See
@@ -37,16 +39,16 @@ Redshift is listed in the type catalogue, but this FACE has no connector for it.
 answers `Unknown connection type "redshift"`.
 
 On a trial, only Databricks, Snowflake, Google Cloud Storage, PostgreSQL and MySQL can be
-connected, at most 3 in all. See **Access and trial**.
+connected, at most 3 in all. See [Access and trial](/face/admin-guide/access-and-trial).
 
 ## Common behaviour
 
 - **Queries are read-only.** Every statement must start with `SELECT`, `WITH`, `SHOW`, `DESCRIBE`, `DESC` or `EXPLAIN`. A statement that contains `UPDATE`, `INSERT`, `DELETE`, `DROP`, `ALTER`, `GRANT`, `REVOKE`, `REPLACE`, `TRUNCATE`, `MERGE`, `EXEC`, `EXECUTE` or `CREATE` is refused with `query contains restricted keywords`. Unclosed comments and unclosed string literals are refused.
 - **Parameters are bound.** Values in `params` go to the driver as bound parameters and are never put into the SQL text. A positional parameter list may accompany only a single statement.
 - **Batches run one statement at a time.** FACE splits the text on semicolons and sends each statement alone, so the driver never receives stacked queries. If the engine refuses some statements, the read still returns the rows from the others, and the message states how many statements failed and lists up to 8 reasons. The count is never cut down.
-- **Credentials come from the credential bundle**, never from the record. See **Connections and credentials**.
-- **How a fetch reads each engine.** For Snowflake and Databricks, a fetch runs FACE's built-in catalogue template for that engine on the connection's runner. For PostgreSQL and MySQL, a fetch explores the business tables the credential can `SELECT`: it lists them, samples each and reads what the question needs. See **Explore, sample and profile**. BigQuery has no built-in fetch query: a fetch calls its connector with no SQL, and BigQuery refuses that with `query is required`. Use Explore, sample, or `SqlService.Execute` with a `SELECT`.
-- **Explicit queries.** Outside a fetch, `SqlService.Execute` and `SqlService.ExecuteSelect` take a `connection_id`, a `sql` text and `params`. See **/docs/developer-guide/api/**.
+- **Credentials come from the credential bundle**, never from the record. See [Connections and credentials](/face/admin-guide/data-sources-connections).
+- **How a fetch reads each engine.** For Snowflake and Databricks, a fetch runs FACE's built-in catalogue template for that engine on the connection's runner. For PostgreSQL and MySQL, a fetch explores the business tables the credential can `SELECT`: it lists them, samples each and reads what the question needs. See [Explore, sample and profile](/face/admin-guide/data-sources-discovery). BigQuery has no built-in fetch query: a fetch calls its connector with no SQL, and BigQuery refuses that with `query is required`. Use Explore, sample, or `SqlService.Execute` with a `SELECT`.
+- **Explicit queries.** Outside a fetch, `SqlService.Execute` and `SqlService.ExecuteSelect` take a `connection_id`, a `sql` text and `params`. See the [SQL API reference](/face/developer-guide/api-sql).
 - **A failure is reported as a failure.** When an engine cannot be read, the fetch reports `<type> Execution Failed for <name>: …` with personal data masked. No other data is substituted.
 - **Internal addresses.** Snowflake, Databricks and BigQuery refuse internal and private addresses unless the connection has the property `allow_internal_network` set to `true`. PostgreSQL and MySQL allow them by default, because databases usually sit on private networks; set the property to `false` to refuse them.
 
@@ -131,7 +133,7 @@ The driver's multi-statement mode is off.
 PostgreSQL reads the typed `ssl_mode` setting. MySQL reads the `ssl_mode` property. The
 wizard offers `require`, `verify-ca` and `verify-full`, and starts on `require`. Every
 PostgreSQL and MySQL connection must state it, and must have a username and a `password`
-credential. See **Connections and credentials**.
+credential. See [Connections and credentials](/face/admin-guide/data-sources-connections).
 
 | Value | Behaviour |
 | --- | --- |

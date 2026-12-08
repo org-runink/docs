@@ -12,7 +12,11 @@ x-runink-order: 40
 resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/sharepoint/"
 ---
 
-> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see **Connector security**), so use a scratch machine or a scratch cluster.
+# SharePoint lists
+
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
+> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see [Connector security](/face/developer-guide/api-connections#connector-security)), so use a scratch machine or a scratch cluster.
 
 **Grade D** · dataset: API (the vendor's response payloads) · type `sharepoint`
 
@@ -100,7 +104,7 @@ This source carries 4 of the universe's shared keys. The same ID means the same 
 
 - **ANOM-2, claim near filing deadline**: `sharepoint/graph_sites_ops_lists_claims-tracker_items.json` in `sharepoint.zip`, look for `"Title": "CLM-2026-0101"`.
 
-See **See all connectors at once** for the walkthrough across every source.
+See the [all-connectors walkthrough](/face/admin-guide/ds-all-connectors) for the walkthrough across every source.
 
 ## Download
 

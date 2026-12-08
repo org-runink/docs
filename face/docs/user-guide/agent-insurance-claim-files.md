@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/insurance-claim-f
 
 # Insurance claim files
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **What it is:** FACE's cargo insurance evidence documents, and the general model when
 you ask questions about a file.
 
@@ -40,7 +42,7 @@ Evidence documents `FNOL`, `CARGO_LOSS_SURVEY`, `WARRANTY_COMPLIANCE_AUDIT` and
 cards wait on **Actionable Twins**; the FNOL, survey and subrogation cards sit under
 the claims play.
 Every fact cites the record it came from, and a missing figure is recorded as absent
-with a reason. See **Evidence documents**.
+with a reason. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
 
 ## Human oversight
 
@@ -71,5 +73,5 @@ The documents are built by fixed rules and arithmetic over your cited records, w
 
 - A document is a file, not a decision. It doesn't establish that a loss is or isn't covered.
 - It works from the records you hold.
-- FACE's approval tiers govern who may approve an action inside FACE; a claim handler's delegated authority stays with your own process (see **Auditability & lineage**).
+- FACE's approval tiers govern who may approve an action inside FACE; a claim handler's delegated authority stays with your own process (see [Auditability & lineage](/face/admin-guide/sec-audit-lineage)).
 - A free-text answer from the general model is the model's reading of the file, not a document. Check it against the cited records.

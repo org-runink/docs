@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/simulation-and-twins/"
 
 # Simulation & twins
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 After a run answers your question on **Ask**, two pages carry it forward:
 
 - **Options** answers "what could we do, and what is each option worth?". It leads with the options for the decision behind the run's checks, scored and sendable for approval. Below them is what FACE tested: the run's scenarios as a list, with a **Graph** view, and a **New Simulation** action. The status counts, what went to the twins and the run step by step sit in the folded **How FACE knows this**.
@@ -61,7 +63,7 @@ and any anomalies. Results are listed side by side.
 
 | RPC | What it does | Where you see it |
 | --- | --- | --- |
-| `GetActionQueue` / `ExecuteAction` | The action queue and the human decision. See **Action cards & money**. | Actionable Twins lanes, and each card's place on the Map view |
+| `GetActionQueue` / `ExecuteAction` | The action queue and the human decision. See [Action cards & money](/face/user-guide/concepts-action-cards-and-money). | Actionable Twins lanes, and each card's place on the Map view |
 | `GetValueLedger` | Money identified, approved, filed, recovered and expired for a period, each figure with its basis. | Actionable Twins (above the lanes) and the money line on Why |
 | `ListDecisionLog` | The decision log. Admins only. | Settings › Account, Admin |
 | `ProposeStandingRule`, `ApproveStandingRule`, `RevokeStandingRule`, `ListStandingRules` | Turn an approved decision into a decision-authority rule. Proposing needs a writer; approving needs an org admin who is not the proposer. | A decided card on Actionable Twins |
@@ -78,7 +80,7 @@ and any anomalies. Results are listed side by side.
 From Actionable Twins you also open:
 
 - **Follow-ups**, which run on the cards selected on the list or the map.
-- The **Compliance**, **Finance** and **Operations** remediation views, from the page's Remediation links. See **Compliance, finance, operations**.
+- The **Compliance**, **Finance** and **Operations** remediation views, from the page's Remediation links. See [Compliance, finance, operations](/face/user-guide/concepts-compliance-finance-operations).
 - The site plans and the twin entities, as panels over the Map view.
 
 **Refusals are errors, not empty cards.**

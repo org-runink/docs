@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/sovereign-models/"
 
 # Sovereign models
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 All of FACE's inference, including text reasoning, vision and voice, runs on
 models served by the inference plane of your deployment: Runink's machines on a trial or when Runink runs FACE for you, your own cloud or servers when you host it. **FACE calls no outside
 AI service on any plan.**
@@ -22,7 +24,7 @@ plane.
 
 ## The model plane contract
 
-FACE talks to the plane through the OpenAI-compatible HTTP API:
+FACE talks to the plane through the standard chat-completions HTTP API:
 
 | Purpose | Endpoint FACE calls | Base URL |
 | --- | --- | --- |

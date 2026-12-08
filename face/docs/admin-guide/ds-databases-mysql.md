@@ -12,7 +12,11 @@ x-runink-order: 40
 resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/mysql/"
 ---
 
-> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see **Connector security**), so use a scratch machine or a scratch cluster.
+# MySQL
+
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
+> **Warning:** **Stand the test estate up only beside a test instance, never beside a production deployment.** Its systems are throwaway test services and every test credential is the published value `change-me`. FACE still refuses to save a connection that sends data or a credential unencrypted (see [Connector security](/face/developer-guide/api-connections#connector-security)), so use a scratch machine or a scratch cluster.
 
 **Grade A** · dataset: SQL (DDL and rows in the engine's dialect) · type `mysql`
 
@@ -84,7 +88,7 @@ Credentials: `password`. In the test estate, every credential is `change-me`. Cr
 5. **Runner:** keep **Runink managed**, or pick a registered runner that can reach the system, then **Next**.
 6. **Review:** check the values and select **Test & save** (keep **Test after saving** ticked to test straight away).
 
-The new connection appears in the list with a **Credential stored** chip and the test's result, and it becomes a source on Ask. To read it, see **Ask**.
+The new connection appears in the list with a **Credential stored** chip and the test's result, and it becomes a source on Ask. To read it, see [Ask](/face/user-guide/ask).
 
 ## What FACE reads
 
@@ -127,7 +131,7 @@ This source carries 4 of the universe's shared keys. The same ID means the same 
 - **ANOM-1, overcharged freight invoice**: `mysql/02_data.sql` in `mysql.zip`, look for `'RC-CAR-01-2026'` (contracted rate_per_mile 3.25).
 - **ANOM-2, claim near filing deadline**: `mysql/02_data.sql` in `mysql.zip`, look for `'RC-CAR-01-2026'` (claim_window_days 60).
 
-See **See all connectors at once** for the walkthrough across every source.
+See the [all-connectors walkthrough](/face/admin-guide/ds-all-connectors) for the walkthrough across every source.
 
 ## Download
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/evidence-documents/"
 
 # Evidence documents
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 An **evidence document** (`EvidenceDocument`) is a document a third party acts on,
 such as an adjuster, a carrier's claims desk or a court. FACE attaches one to an
 `ActionCard` in `evidence_document`. You read it on the card on **Actionable Twins**, and
@@ -88,7 +90,7 @@ that the document has not changed since approval. A rejected card is left unseal
 | **Revenue recovery** |  |
 | `DEDUCTION_DISPUTE` | States `claimed_amount`: the part of a customer's deduction that the run's own purchase order, proof of delivery and invoice do not support. FACE sends it nowhere. |
 
-The kind names above drop the `EVIDENCE_DOCUMENT_KIND_` prefix. See **Action cards & money** for how money is shown.
+The kind names above drop the `EVIDENCE_DOCUMENT_KIND_` prefix. See [Action cards & money](/face/user-guide/concepts-action-cards-and-money) for how money is shown.
 
 ### Names chosen to avoid over-claiming
 

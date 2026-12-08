@@ -12,6 +12,8 @@ x-runink-order: 4
 
 # MCP Integration, Tools & Evaluation
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 ## MCP Integration
 
 FACE runs the platform's diagnostics and **Model Context Protocol (MCP)** server from the shared
@@ -59,7 +61,7 @@ speaks `stdio` needs a bridge from SSE to `stdio`.
 
 ### TOON inference
 
-- **Engine**: the platform's **mistral.rs** inference plane (the `inference` namespace), with `toon-format/toon-go` on the app side.
+- **Engine**: the platform's inference plane, with a compact structured-text encoder on the app side.
 - **Use**: every exchange between the model and the backend is Token-Oriented Object Notation; schema-constrained JSON is not used.
 
 ## Data source connectors
@@ -99,7 +101,7 @@ user-facing pages are the **Data sources** section of the Admin Guide.
 - Web pages and public search through FACE's own crawler (`crawler/metasearch`), subject to the tenant's external-search policy.
 
 Connectors must be secure: the app and the server refuse insecure transport, and no plaintext
-connector is offered. See **Connector security** in the Configuration, connections and runners
+connector is offered. See [Connector security](/face/developer-guide/api-connections#connector-security) in the Configuration, connections and runners
 reference.
 
 ## Evaluation and benchmarks
@@ -113,7 +115,7 @@ FACE has **no evaluation harness** that measures answer quality. The `Evaluation
 Nothing measures them today. When no evaluation ran, `unmeasured_reason` names why, and every
 score is 0 because nothing measured it, not because the answer measured badly. A fetch always
 sets it. Show such scores as **not measured**, never as percentages. Where an agent reports these
-figures about its own answer (see **Twins, simulation and claims**, *EvaluationMetrics*), they are
+figures about its own answer (see [Twins, simulation & claims](/face/developer-guide/api-twins), *EvaluationMetrics*), they are
 the agent's self-report, not a measurement.
 
 ## Development setup

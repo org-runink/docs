@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/supplier-portal
 
 # Supplier portal
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 `SupplierPortalService` is how a supplier the customer has linked sees **only** the purchase
 orders addressed to its own party. Every change a supplier makes (a confirmation, a new date or
 quantity, a document, a sub-supplier) lands as a **proposal card** that the customer approves

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/accessibility/"
 
 # Accessibility and languages
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE works with a keyboard and a screen reader, never relies on colour alone, comes in
 light and dark themes, and speaks English, French, Spanish and Portuguese.
 

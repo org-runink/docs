@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/stock-and-demand/
 
 # Stock & demand
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the fulfilment agent (`fulfilment` in `ExecuteLoop`), working with FACE's
 statistics engine.
 
@@ -26,7 +28,7 @@ or expedite, and drafts the order for a buyer to approve. Its jobs:
 - **Forecasts.** Reads the statistics engine's forecast, names the method that was used and how much history it had, and adjusts safety stock from it.
 - **Purchase orders.** Drafts the order, with an expedite quantity and its premium freight cost kept separate from normal replenishment.
 - **Sourcing and service.** Compares suppliers and carriers on the records you hold, measures on-time-in-full, and finds lanes worth consolidating.
-- **Dispatch documents.** When an order is ready for dispatch, drafts the shipping documents (see **Customs & trade documents**).
+- **Dispatch documents.** When an order is ready for dispatch, drafts the shipping documents (see [Customs & trade documents](/face/user-guide/agent-customs-trade-documents)).
 
 ## What it reads
 

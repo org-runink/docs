@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/"
 
 # Concepts
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE is multi-agent analysis over your own logistics data: it **fetches** from the
 systems you connect, **extracts** and profiles what it read, **reasons** over it with
 agents bounded by guardrails, with every proposed action independently reviewed, and **recommends** decisions that a named
@@ -35,7 +37,7 @@ meet them on the journey.
 | Term | Meaning |
 | --- | --- |
 | **Instance** | One FACE deployment for one organisation. Each customer gets its own instance, and only accounts Runink has approved for it can sign in. |
-| **Connection** | A configured link to one data source: its type (for example Snowflake, SAP, MQTT or a camera) and its settings. Credentials are stored separately and are write-only. See **Data sources**. |
+| **Connection** | A configured link to one data source: its type (for example Snowflake, SAP, MQTT or a camera) and its settings. Credentials are stored separately and are write-only. See [Data sources](/face/admin-guide/data-sources). |
 | **Runner** | The process that reads a data source. The managed runner is part of the server. Self-hosted runners run in your network and enrol with the instance. |
 | **Test** | A connection check. It opens the source with its stored credential, read-only and time-limited, and reads nothing. A connector with no reachability check says so. |
 | **Source backing** | Whether anything FACE ships stands behind a connection. `LIVE` means nothing of FACE's stands in, so the connection reads whatever it addresses and a failure surfaces as a failure. Unspecified means the server did not compute it. |
@@ -43,9 +45,9 @@ meet them on the journey.
 | **Selected run** | The one run that Ask, Options, Why and Actionable Twins show. Pages never borrow figures from another run. |
 | **Persona** | Who a run or a brief is for: a name, the question its brief asks, the money figure it reads first, and its plays. The product ships five; an instance can reword them or add its own. With none picked, a run uses the **Generalist view**. |
 | **Play** | What FACE recovers or protects money on: claims recovery, disruptions, routes, fulfilment, cold chain, maintenance, inventory and fleet. |
-| **Brief** | A question FACE asks on its own, at a set time, when data changes or when a relevant public event happens, for one persona, telling the people you choose what needs a decision. See **Briefs**. |
-| **Option** | One way to act on a decision, scored on one shared measure with a range. FACE recommends an option only when it is a clear winner. See **Options**. |
-| **Check** | A test FACE runs on the rows a run read, such as "Deliveries arrive by their promise". It holds, fails, or is not measured. See **Why**. |
+| **Brief** | A question FACE asks on its own, at a set time, when data changes or when a relevant public event happens, for one persona, telling the people you choose what needs a decision. See [Briefs](/face/user-guide/briefs). |
+| **Option** | One way to act on a decision, scored on one shared measure with a range. FACE recommends an option only when it is a clear winner. See [Options](/face/user-guide/options). |
+| **Check** | A test FACE runs on the rows a run read, such as "Deliveries arrive by their promise". It holds, fails, or is not measured. See [Why](/face/user-guide/why). |
 | **Rule** | A business rule FACE found in your systems or you added, checked against what your systems do and against your policy documents. |
 | **Decision** | A drafted action (a claim, a dispute, an order, a route re-plan) waiting on **Actionable Twins** until a named person approves or rejects it. Lanes sort decisions into **Waiting for you**, **In flight** and **Back**. |
 | **Evidence document** | A structured document FACE derives from your data, such as an OS&D report, a temperature-excursion record or a custody audit. The set of document kinds is fixed, and each is built only from the records it cites. |

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/compliance-review
 
 # Compliance review
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agents:** the compliance agent (`compliance`) and Rules Recon (`rules_recon`).
 
 ## What it does
@@ -41,7 +43,7 @@ connection a run was started with.
 ## What it produces
 
 - A list of rules, each with its plain-English logic, the source it came from, its severity, its maturity (Low, Medium or High) and its reconciliation status. You see them on **Why**, where each rule's policy drawer sets its enforcement posture.
-- A compliance status, violations with a remediation each, and an audit trail of which systems were checked and with what result, on the **Compliance** view opened from **Actionable Twins**. See **Compliance, finance, operations**.
+- A compliance status, violations with a remediation each, and an audit trail of which systems were checked and with what result, on the **Compliance** view opened from **Actionable Twins**. See [Compliance, finance, operations](/face/user-guide/concepts-compliance-finance-operations).
 - Remediation orders for a person to assign, route and decide, listed in the **Waiting for you** lane on Actionable Twins and on the Compliance view.
 
 ## Human oversight

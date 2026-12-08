@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/architecture/security/identity-acce
 
 # Identity & access
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Every gRPC call to FACE passes through one of two interceptors, `AuthInterceptor`
 (unary calls) or `StreamAuthInterceptor` (streaming calls). Both live in
 the backend's authentication interceptor and apply the same rules. Only the short list of
@@ -106,7 +108,7 @@ the two gated entries below loses its gate.
 | --- | --- | --- |
 | `/semantics.v1.IdentityService/Login` | A caller cannot present a session before it has one. | The credential, MFA and SSO checks described above. |
 | `/semantics.v1.ActivationService/ValidateLicense` | The licence key is itself the credential. | It returns a single boolean: whether the key is an Ed25519-signed licence within its validity window. |
-| `/semantics.v1.RaftService/` | Consensus peers carry no user token. | Served **only** on the mesh mTLS listener. See **Defence in depth**. |
+| `/semantics.v1.RaftService/` | Consensus peers carry no user token. | Served **only** on the mesh mTLS listener. See [Defence in depth](/face/admin-guide/sec-zero-trust). |
 | `/semantics.v1.ModelService/` | The backend dials its own model service. | **This process only:** a loopback caller that also presented a verified mesh certificate. Any other caller gets `ModelService is served to this process only (loopback + verified mesh mTLS)`. The one exception is `GetModelStatus`, which the app polls to show whether inference is ready; it is not exempt and needs a session like any read. |
 | `/grpc.reflection.` | Debugging tools carry no user token. | **Verified mTLS peers only.** Loopback alone is not enough, because the edge delivers browser traffic over loopback. Any other caller gets `server reflection requires a verified mTLS peer`. |
 

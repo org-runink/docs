@@ -14,9 +14,11 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # IoT
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `iot`. This is the older shape for a sensor bus: a bare `endpoint` and a `protocol`. It cannot express a subscription, so its topics are a property. FACE reads it with the **MQTT** connector, which is also what `iottelemetry`, `iothub`, `sensorbus` and `messagebus` resolve to.
 
-For a new sensor bus use the **MQTT Bus** card (type `mqtt`), which has real settings for topics, QoS, the collection window and TLS. See **MQTT**.
+For a new sensor bus use the **MQTT Bus** card (type `mqtt`), which has real settings for topics, QoS, the collection window and TLS. See [MQTT](/face/admin-guide/ds-streams-mqtt).
 
 ## Settings and credentials
 

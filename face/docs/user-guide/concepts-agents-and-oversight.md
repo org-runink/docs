@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/agents-and-oversight/"
 
 # Agents & oversight
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE's agents draft; a person decides. Nothing an agent proposes is sent, filed or
 paid until a named person approves it on **Actionable Twins**, and FACE recommends an
 option only when it is clearly better on the data.
@@ -88,7 +90,7 @@ verified session:
 | Standing routing rule | The remediation views | `SetRemediationRoute` | `set_by` and `set_at_unix` |
 | Decide a remediation order | Actionable Twins and its remediation views | `DecideRemediation` | `decided_by` and `decided_at_unix` |
 | Set a rule's enforcement posture | Why, the rule's policy drawer | `RulesService.UpdateRulePolicy` | The operator-owned half only. It can't change findings. |
-| Read actual customer rows | API only; the FACE app does not call it | `ConfigService.SampleConnectionDataset` | A separate, bounded call. Exploring a source never samples it. See **Data sources**. |
+| Read actual customer rows | API only; the FACE app does not call it | `ConfigService.SampleConnectionDataset` | A separate, bounded call. Exploring a source never samples it. See [Data sources](/face/admin-guide/data-sources). |
 
 Nothing FACE derives is sent, filed or settled without one of these decisions. Where an
 action does execute, for example an email draft through a connected account, its

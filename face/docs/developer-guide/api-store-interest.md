@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/store-interest/
 
 # Store interest
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 `StoreInterestService` reports customer interest from a store camera, **aggregate only**: which
 accessories customers wear (glasses, sunglasses, earrings, hat, necklace, ring, watch, bracelet,
 bag), counted per store zone and hour, to suggest how to organise the store. Nobody is
@@ -40,7 +42,7 @@ enabled the camera, and each live session starts with it off.
 | `GetMarketSignals` | Writer, admin or service account | Trend and customer-behaviour cards for the store from public sources and the store's own aggregates. |
 
 `GetStoreInterest` and `GetMarketSignals` are the two methods an admin can limit a service-account
-key to; see **Scoped keys** under `GenerateServiceAccountKey`.
+key to; see [Scoped keys](/face/developer-guide/api-identity#scoped-keys) under `GenerateServiceAccountKey`.
 
 ## Cameras and the DPIA checklist
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/field-readings/"
 
 # Field readings (edge)
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **What it is:** the handheld field reader (a Flipper Zero carried around a yard, a dock
 or a cold store), the **Field Reader** live view that shows what it is hearing, and a
 narrative pass that is written to phrase a walk's readings.
@@ -22,7 +24,7 @@ narrative pass that is written to phrase a walk's readings.
 
 - **The reader connection.** A `flipper` connection reads the handheld through a device agent that sits next to the reader and owns its serial link. FACE keeps the agent's address and credential in the stored connection, so the app never holds them.
 - **The Field Reader live view** (`/field_reader`), opened from the connection's card on **Ask**, which passes the connection to it. It streams the reader's readings while you stand in front of the load.
-- **Readings as evidence.** What the connector fetches is landed like any other source. The cold-chain documents (see **Cold chain & telemetry**) are derived from those rows, not from the live view.
+- **Readings as evidence.** What the connector fetches is landed like any other source. The cold-chain documents (see [Cold chain & telemetry](/face/user-guide/agent-cold-chain-telemetry)) are derived from those rows, not from the live view.
 
 ## What is not running
 

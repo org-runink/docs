@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/fraud-detection/"
 
 # Fraud indicators
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the fraud indicator agent (`fraud_detection` in `ExecuteLoop`), with the
 `FRAUD_INDICATOR_REVIEW` evidence document and the `ReviewFraudIndicators` call.
 
@@ -70,7 +72,7 @@ and amounts from the card, and every drafted step is checked before you see it.
 ## Where it runs and data handling
 
 On the model plane the deployment is configured with (`INFERENCE_REMOTE_URL`). FACE ships no model of its own, and no agent calls an outside AI service. Your records reach the model as fenced,
-untrusted data. See **Facts shared by every card**.
+untrusted data. See [Facts shared by every card](/face/user-guide/agents-catalog#facts-shared-by-every-card).
 
 ## Guardrails
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/event-list
 
 # Event listeners
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 A **data listener** follows one connection's stream of business changes: rows
 changed in a PostgreSQL database, or records produced to a Kafka topic. It counts
 them, meters them, and hands them to **briefs that run when data changes**. Each

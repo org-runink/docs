@@ -14,9 +14,11 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/discovery/
 
 # Explore, sample and profile
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE learns about a source in three steps. Each reads more than the one before it, and
 each is bounded separately. All of them need a connection that meets the security rules
-(see **Connections and credentials**): a stored connection that fails them is refused
+(see [Connections and credentials](/face/admin-guide/data-sources-connections)): a stored connection that fails them is refused
 before anything is dialled.
 
 | Step | Call | Reads | Moves customer rows? |
@@ -36,7 +38,7 @@ Possible results:
 - **None visible to this credential.**: the source answered and listed nothing this login may see. That is not proof the source is empty, because a catalogue shows only what the login is granted.
 - **The source was asked and did not describe what it holds.** or **Nothing asked the source what it holds.**: the connector has no catalogue, or discovery did not run. The reason is shown as written.
 
-The estate map page (shared with TIDE) has admin-only actions **Test**, **Explore**,
+The estate map page (shared with Runink TIDDE, Trusted Intelligence for Developer & Data Experience) has admin-only actions **Test**, **Explore**,
 **Access patterns** and a map run. It dials a source only when an admin presses a button,
 never on page load or on a timer. Whether your cockpit build shows that page is not
 covered here. Sample has no screen in the cockpit; it is an API call.

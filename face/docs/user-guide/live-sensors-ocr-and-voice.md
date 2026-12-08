@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/live-sensors-ocr-and-voi
 
 # Live Sensors, OCR Forms, Customs/eBL & Voice TTS
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 ## Live Sensors & Telemetry
 
 An MQTT connection in FACE normally listens only while a fetch runs: the fetch
@@ -245,14 +247,14 @@ and exported. RPCs: `OCRService.ExtractStructured`, `SaveStructuredCorrections` 
 single unary gRPC-web call, or the name of a file already in the instance's
 upload directory (resolved exactly as `ExtractText` resolves it).
 
-**Boxes.** Every box is in Qwen-VL's `bbox_2d` space: integers 0–1000 of the
+**Boxes.** Every box is in the vision model's `bbox_2d` space: integers 0–1000 of the
 page width and height, origin top-left. That space does not depend on the
 image's pixel size, so the app draws a box over any rendering of the photo.
 A box outside 0–1000 is dropped and reported (`box_out_of_range`), never clamped.
 
 ### How it works
 
-1. The **sovereign vision tier** (the cluster's mistral.rs plane, the same
+1. The **sovereign vision tier** (the platform's inference plane, the same
    `VISION_REMOTE_URL`/`INFERENCE_REMOTE_URL` generator the camera uses) is
    asked for a fixed, pipe-delimited **TOON** structure. TOON is the platform's
    only model↔backend format. Pipes rather than commas, because form values are
@@ -360,7 +362,7 @@ connect to an eBL platform, read an eBL payload or hold or transfer title. See
 
 The calling agent speaks through a text-to-speech engine it reaches over HTTP, by default
 Orpheus served on the same private network as the agent, so the agent's speech does not
-leave your deployment. The agent posts the text to an OpenAI-compatible
+leave your deployment. The agent posts the text to an chat-completions
 `/v1/audio/speech` endpoint and plays back the audio. It is configured only by
 environment variables:
 
@@ -374,4 +376,4 @@ environment variables:
 
 **Status:** the engine client is built and unit-tested. The speech service itself is
 deployed outside this repository, and the cockpit has no call screen of its own; calls
-come from follow-ups. See **Voice and calls**.
+come from follow-ups. See [Voice and calls](/face/user-guide/voice-and-calls).

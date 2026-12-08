@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # CCTV cameras
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `cctv` (`videostream` and `camera` resolve to it). The Console card is **Video Stream**. A camera feed is not a table: FACE samples frames from it and assesses them with a vision model. A connection tells FACE where the feed is.
 
 ## Settings and credentials

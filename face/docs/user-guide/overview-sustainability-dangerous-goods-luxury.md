@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/overview/sustainability-dangerous-g
 
 # Sustainability: dangerous goods and luxury assets
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Hazardous goods and high-value assets (a leaking drum, a heat-damaged pallet, a returned
 handbag) are not a separate product area in FACE. You watch them with the same tools as
 the rest of your operation, over your own connected data. This page says which tools
@@ -39,8 +41,8 @@ words of a question name it:
 | Trade and geopolitical disruption | tariff, sanction, embargo, customs, geopolitics | Which tariffs, sanctions, embargoes or port and border closures affect our shipments today, and what can we reach to respond? |
 
 The suggestions are written in English, Portuguese, Spanish and French. A brief runs
-every day at 07:00 and is sent on WhatsApp to the numbers set in **Settings ›
-Integrations › Channels**. See **Briefs**.
+every day at 07:00 and is sent to the contacts set in **Settings ›
+Integrations › Channels**. See [Briefs](/face/user-guide/briefs).
 
 ## Briefs fired by public events
 
@@ -62,7 +64,7 @@ located sites, and the events that name no place on the map.
 For returns, FACE reads the return window, quantities and restocking terms from your
 contracts and proposes one of four dispositions: restock, refurbish, recycle or
 landfill. It assumes no restocking percentage, refund fraction or return window the
-documents do not state. See **Returns**.
+documents do not state. See [Returns](/face/user-guide/agent-returns).
 
 ## What is not built
 
@@ -70,4 +72,4 @@ documents do not state. See **Returns**.
 - FACE has no rule set for dangerous-goods acceptance by transport mode (ADR, RID, IMDG or 49 CFR). Rules you add under **Why** are your own.
 - FACE does not look up or validate facility licences, waste codes or disposal certificates. They exist for FACE only as rows in your own systems.
 - There is no case-file page. Ask for a case in words.
-- Sensor readings reach FACE through your sensor connections; see **Live sensing and vision**.
+- Sensor readings reach FACE through your sensor connections; see [Live sensing and vision](/face/user-guide/live-sensing).

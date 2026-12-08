@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: "Overview"
+title: "Overview page (/overview)"
 description: "The Overview (/overview) is where FACE opens after sign-in, and the first entry in the rail. It answers What needs you now, from the fetch run shown. Each card opens the page that."
 tags: [face, user, user-guide]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 15
 resource: "https://docs.runink.org/face/docs/user-guide/overview/"
 ---
 
-# Overview
+# Overview page (/overview)
+
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
 
 The **Overview** (`/overview`) is where FACE opens after sign-in, and the first entry
 in the rail. It answers **What needs you now, from the fetch run shown.** Each card opens

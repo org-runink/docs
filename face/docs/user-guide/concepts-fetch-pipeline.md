@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/fetch-pipeline/"
 
 # Fetch pipeline
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 You ask a question on **Ask**, and FACE answers it from your own connected sources. That
 answer is one **fetch**: one run of FACE's analysis. A fetch reads the data, profiles and
 clusters it, runs the analysis agents, and returns a `FetchAnalysisResult` with
@@ -76,8 +78,8 @@ still running. The terminal event always has `phase="final"`, `done=true`, and a
 The pipeline has three stages:
 
 1. **Data alignment.** FACE reads and profiles the fetched data, and records the relationships it measures between data domains.
-2. **Scenarios.** FACE tests the scenarios your estate suggests. The scenarios appear on **Options**. See **Simulation & twins**.
-3. **Twins decision.** FACE turns the findings and simulations into decisions and action cards for a person to decide. The accepted cards appear on **Actionable Twins**. See **Agents & oversight**.
+2. **Scenarios.** FACE tests the scenarios your estate suggests. The scenarios appear on **Options**. See [Simulation & twins](/face/user-guide/concepts-simulation-and-twins).
+3. **Twins decision.** FACE turns the findings and simulations into decisions and action cards for a person to decide. The accepted cards appear on **Actionable Twins**. See [Agents & oversight](/face/user-guide/concepts-agents-and-oversight).
 
 **A data-only fetch.** When `session_eda` is set, the fetch returns data domains, maturity, rules and the knowledge graph only, without scenarios or twin decisions. The FACE app does not set it; a question on Ask, a brief and an API call
 without it run the full pipeline.
@@ -89,7 +91,7 @@ the recommendations are ready.
 
 `FetchAnalysisResult` includes the following fields, among others:
 
-- `decisions` and `action_cards`: the structured twin output. See **Action cards & money**.
+- `decisions` and `action_cards`: the structured twin output. See [Action cards & money](/face/user-guide/concepts-action-cards-and-money).
 - `graph_nodes` and `graph_edges`: the knowledge graph for the fetched domains.
 - `hypothesis_scenarios`, `hypothesis_impacts`, `hypothesis_traces`, `hypothesis_forecasts` and `hypothesis_anomalies`: the results of the scenarios tested for the run, listed side by side.
 - `hypothesis_scenarios_inferred`, `hypothesis_agents_dispatched` and `hypothesis_agents_succeeded`: how many scenarios were inferred and tested, and how many produced a result. These counts are only meaningful when `hypothesis_swarm_ran` is true.
@@ -157,7 +159,7 @@ How briefs behave:
 - **Execution is opt-in.** A due brief runs a real fetch only when `SCHEDULE_EXECUTE_FETCH=true` on the server. Otherwise it is recorded as skipped, not as a success, and `run_count` does not increase.
 - **Briefs run as a service account.** A scheduled fetch runs under a service account (`ROLE_SERVICE_ACCOUNT`).
 - **A picked source that is gone is named.** At fire time a picked connection that no longer exists is dropped, and the run's last-run line names it. When none is left, the run is refused with that reason.
-- **A brief can tell someone.** Its `notify` setting (WhatsApp, call or email, and a condition) sends a notice once the run's background phases end, to the numbers and mailbox on **Settings › Integrations** (Channels). The outcome is recorded in `last_notify`: sent, not needed, not sent (with the reason), or waiting.
+- **A brief can tell someone.** Its `notify` setting (call or email, and a condition) sends a notice once the run's background phases end, to the numbers and mailbox on **Settings › Integrations** (Channels). The outcome is recorded in `last_notify`: sent, not needed, not sent (with the reason), or waiting.
 - **Outcomes are recorded as they happened.** `last_run_success` reflects what the fetch actually returned. A fetch the pipeline declined is recorded as a failure. A brief whose previous run hasn't finished skips that interval instead of stacking.
 
 ## Reading the results

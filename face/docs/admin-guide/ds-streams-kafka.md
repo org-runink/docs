@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Apache Kafka
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Connection type `kafka`. The aliases `redpanda` and `apachekafka` resolve to the same connector. FACE reads from the broker. It never produces to it and never joins a consumer group.
 
 > **Warning:** FACE saves and reads only a secured Kafka connection: SASL over TLS (`sasl_ssl`) with SCRAM. A broker, or a Schema Registry, without encryption and a login is refused. See **What FACE refuses** below.
@@ -101,4 +103,4 @@ Every bound that is hit and every value that is not read is stated on the respon
 
 A **data listener** can follow a Kafka connection and count the records produced to its topics, on the runner the connection is bound to. It reads with the connection's own login and installs nothing in the source. Event-triggered schedules use it. If an instance has no PostgreSQL or Kafka connection, the schedule screen says an event trigger needs one.
 
-See also **Streams** for the other stream connectors, and **Network egress controls** for the address policy every connector dials under.
+See also [Streams](/face/admin-guide/ds-streams) for the other stream connectors, and **Network egress controls** for the address policy every connector dials under.

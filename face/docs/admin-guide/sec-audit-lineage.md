@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/architecture/security/audit-lineage
 
 # Auditability & lineage
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE keeps two different records. The **audit log** records security-relevant
 events: who did what, and which control refused what. The **lineage log** records
 data movement: which source was read, what shape came back and where it went.

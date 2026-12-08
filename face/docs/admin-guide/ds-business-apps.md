@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Business apps
 
-These pages use the Quillmere test estate: invented payloads in each vendor system's own response shape. None of these systems can be stood up locally from the download, so each page says what you need from the vendor. See **See all connectors at once** for the estate as a whole.
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
+These pages use the Quillmere test estate: invented payloads in each vendor system's own response shape. None of these systems can be stood up locally from the download, so each page says what you need from the vendor. See the [all-connectors walkthrough](/face/admin-guide/ds-all-connectors) for the estate as a whole.
 
 | Grade | Meaning |
 | --- | --- |
@@ -31,4 +33,4 @@ These pages use the Quillmere test estate: invented payloads in each vendor syst
 | **d365**: Microsoft Dynamics 365 | **D** | api | Dataverse catalogue, rows from one table |
 | **sharepoint**: SharePoint | **D** | api | Documents of one site's default library; no catalogue |
 
-FACE does not connect to HubSpot or GitHub.
+The table above is the full list of business applications FACE connects to; no other CRM or code-hosting service is offered.

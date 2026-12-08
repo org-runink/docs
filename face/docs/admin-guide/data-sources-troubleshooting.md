@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting data-source connections"
 description: "The messages FACE connectors return, grouped by where you see them (security refusals, credentials, fetch, network, SQL, SaaS and ERP, files, streaming, cameras), with the cause and the fix for each."
 tags: [face, admin, data-sources]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 20
 resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting data-source connections
+
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
 
 These are the messages FACE connectors return, grouped by where you see them. An ellipsis (…) stands for a value the message fills in.
 
@@ -20,13 +22,13 @@ These are the messages FACE connectors return, grouped by where you see them. An
 
 `Configuration saved — a live connectivity check isn't implemented yet for this source type`
 
-This is not a failure. The configuration is stored, and `live_check_performed` is false, because nothing was dialled. It happens for a type with no live probe (BIM / CAD plans), and for a connection that cannot be probed: a device-capture camera (the client's own camera pushes frames when a fetch runs), or a SAP connection that enumerates a Gateway's service catalogue with `sap_gateway_url`. For SAP, use **Explore**, which reaches the service. See **Connections and credentials**.
+This is not a failure. The configuration is stored, and `live_check_performed` is false, because nothing was dialled. It happens for a type with no live probe (BIM / CAD plans), and for a connection that cannot be probed: a device-capture camera (the client's own camera pushes frames when a fetch runs), or a SAP connection that enumerates a Gateway's service catalogue with `sap_gateway_url`. For SAP, use **Explore**, which reaches the service. See [Connections and credentials](/face/admin-guide/data-sources-connections).
 
 ## Security refusals
 
 | Message | Cause | What to do |
 | --- | --- | --- |
-| `this connection cannot be saved without its security settings: …` | The connection would send data or a credential unencrypted, skip the certificate check, or lacks a required login. Each problem after the colon names the setting or credential. | Set what each problem names. See **Connector security**. |
+| `this connection cannot be saved without its security settings: …` | The connection would send data or a credential unencrypted, skip the certificate check, or lacks a required login. Each problem after the colon names the setting or credential. | Set what each problem names. See [Connector security](/face/developer-guide/api-connections#connector-security). |
 | `this connection is not secured: …; open it in Settings › Integrations and upgrade its security` | A stored connection fails the policy, so every read of it is refused | Open it in **Settings › Integrations › Data sources** and use **Upgrade security** |
 | `nothing was dialled: …` | Test on a draft that would be refused | Fix the settings it names, then Test again |
 | `FACE has no security rule for connector type "…", so it cannot be used` | The type has no security rule | Use a supported connector type |
@@ -42,7 +44,7 @@ This is not a failure. The configuration is stored, and `live_check_performed` i
 | `databricks connection "…" names no HTTP path: …` | `http_path` is empty | Copy the `/sql/1.0/warehouses/…` path from the warehouse's connection details |
 | `ssl_mode … can send data unencrypted` or `ssl_mode is not set` | `disable`, `prefer` and `allow` can send data without TLS, and an unset mode cannot be audited | Set `require`, `verify-ca` or `verify-full` |
 | **No credential here** on the list (`CREDENTIAL_STATE_ABSENT`) | This server holds no credential bundle for the connection | Re-enter the credential. The state cannot tell "never entered" from "not on this server". |
-| **Credential unreadable** on the list (`CREDENTIAL_STATE_UNREADABLE`) | A bundle exists but cannot be opened | This is a key or storage problem on the instance, and re-entering the credential will not fix it. See **Deployment**. |
+| **Credential unreadable** on the list (`CREDENTIAL_STATE_UNREADABLE`) | A bundle exists but cannot be opened | This is a key or storage problem on the instance, and re-entering the credential will not fix it. See [Deployment](/face/admin-guide/deployment). |
 
 ## Fetch
 

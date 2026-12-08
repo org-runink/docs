@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/connection
 
 # Connections and credentials
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 You add a connection once, in **Settings > Integrations > Data sources**. Fetch then
 reads it wherever you ask a question: on **Ask**, and per brief on **Briefs**.
 FACE refuses any connection that would send data or a credential unencrypted.
@@ -37,7 +39,7 @@ organisation admin only.
 1. Open **Settings > Integrations > Data sources** and choose **New connection**.
 2. **Source.** Pick the type. You can search by product or by system (TMS, ERP, CRM). A card that is unavailable says why.
 3. **Details.** Give the connection a name and fill in its settings and credentials. An environment label (for example `dev`, `staging`, `prod`) is free text. For Snowflake and Databricks you can instead paste a connection string.
-4. **Runner.** Choose where the source is read from. If the managed runner is the only runner, this step is skipped. See **Runners**.
+4. **Runner.** Choose where the source is read from. If the managed runner is the only runner, this step is skipped. See [Runners](/face/admin-guide/data-sources-runners).
 5. **Review.** Choose **Test & save**. FACE saves the connection, then opens the source and tells you what it found.
 
 Which types the wizard offers is what this FACE has a connector for. The cards are:
@@ -51,7 +53,7 @@ A connection that an answer on **Ask** proposed opens here too, ready for you to
 
 On a trial a connection can be added only if it is one of Databricks, Snowflake, Google
 Cloud Storage (Object Store or Files with provider `gcs`), PostgreSQL or MySQL, and at most 3 are
-connected. See **Access and the trial**.
+connected. See [Access and the trial](/face/admin-guide/access-and-trial).
 
 ### Other actions on a connection
 
@@ -114,7 +116,7 @@ never returned by the API. Connectors read secrets only from the bundle.
 The bundle is stored in FACE's encrypted application store, in the same table as the
 record snapshot. Each row is sealed under a key derived for FACE and bound to its full
 path, so a bundle copied into another tenant's table does not open. When a fetch runs on a
-self-hosted runner, the bundle is sealed to that runner for that one dispatch. See **Runners**.
+self-hosted runner, the bundle is sealed to that runner for that one dispatch. See [Runners](/face/admin-guide/data-sources-runners).
 
 ### Connection strings
 
@@ -208,7 +210,7 @@ source answered. It does not mean data has been read.` Read `success` and
 | --- | --- | --- | --- |
 | true | true | The connector dialled the source and it accepted the credential. | `Connectivity verified` |
 | true | false | The configuration is stored. Nothing was verified: the type has no live probe. | `Configuration saved — a live connectivity check isn't implemented yet for this source type` |
-| false | true | The probe ran and failed. The message is the connector's own error. | varies; see **Troubleshooting** |
+| false | true | The probe ran and failed. The message is the connector's own error. | varies; see [Troubleshooting data sources](/face/admin-guide/data-sources-troubleshooting) |
 | false | false | The connection could not be resolved. | `Connection not found`, `Unknown connection type "…"`, `could not read the connection: …` |
 
 A pass establishes reachability and credential acceptance and nothing more. It does not
@@ -218,7 +220,7 @@ scope for other resources, or that any records exist.
 A connection bound to a self-hosted runner is not tested yet: FACE answers that it does not
 dispatch connection tests to user runners and that nothing was dialled. After a passing
 Test on a stored connection the page asks the source what it holds and shows **What this
-connection can see**. See **Explore, sample and profile**.
+connection can see**. See [Explore, sample and profile](/face/admin-guide/data-sources-discovery).
 
 ## Source backing
 

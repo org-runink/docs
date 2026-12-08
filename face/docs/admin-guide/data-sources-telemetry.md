@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/telemetry/
 
 # Telemetry: MQTT, RFID, GPS and sensor gateways
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Four connectors read physical telemetry: a message bus, a tag reader, a fleet
 tracker and a fixed probe gateway. Each speaks its protocol natively: MQTT 3.1.1
 packets, LLRP inventory rounds and Modbus-TCP register reads are written in FACE,
@@ -33,7 +35,7 @@ Every link must be encrypted. See each section below and **Security requirements
 Plant equipment normally sits on private networks, so these four connectors accept
 internal addresses by default. Set `allow_internal_network` to `false` on a
 connection to forbid them. The cloud instance-metadata address is always refused.
-See **Networking and address policy**.
+See [Networking and address policy](/face/admin-guide/data-sources-networking).
 
 ## Rules every connector follows
 

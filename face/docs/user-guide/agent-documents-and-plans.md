@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/documents-and-pla
 
 # Documents & plans (vision)
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **What it is:** FACE's image work: grading camera frames
 (**Vision & CCTV**), the vision agent (`vision`), reading
 photographed or scanned forms, and proposing elements from a picture of a site plan.
@@ -36,13 +38,13 @@ plan images. Frames are downscaled before the model sees them.
 
 ## What it produces
 
-- A graded frame with per-object results, each box labelled with the stage that drew it, and notes that explain any absence. See **Vision & CCTV**.
-- Values read from a document image, each recorded with the outcome of the read (`READ`, `NOT_PRESENT_ON_DOCUMENT`, `ILLEGIBLE` or `EXTRACTION_FAILED`). You attach a document with the clip or camera on **Ask**, and **Why** shows what was attached to the run. See **Evidence documents**.
-- Proposed plan elements, which stay proposals until an operator confirms them, in the **Site plans** panel on **Actionable Twins › Map**. See **Twin ontology & graph**.
+- A graded frame with per-object results, each box labelled with the stage that drew it, and notes that explain any absence. See [Vision & CCTV](/face/user-guide/concepts-vision).
+- Values read from a document image, each recorded with the outcome of the read (`READ`, `NOT_PRESENT_ON_DOCUMENT`, `ILLEGIBLE` or `EXTRACTION_FAILED`). You attach a document with the clip or camera on **Ask**, and **Why** shows what was attached to the run. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
+- Proposed plan elements, which stay proposals until an operator confirms them, in the **Site plans** panel on **Actionable Twins › Map**. See [Twin ontology & graph](/face/user-guide/concepts-twin-ontology).
 
 ## Human oversight
 
-- Nothing a vision model proposes from a plan is written to the twin graph until an operator confirms it. See **Twin ontology & graph**.
+- Nothing a vision model proposes from a plan is written to the twin graph until an operator confirms it. See [Twin ontology & graph](/face/user-guide/concepts-twin-ontology).
 - A grade is input for a person. It never approves, rejects or releases anything.
 - Any action taken on what a frame or a form shows goes through the same action-card approval as everything else.
 

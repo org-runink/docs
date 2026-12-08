@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/connections/"
 
 # Configuration, connections & runners
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 This page covers how a FACE instance is told about the systems it reads from and the compute it
 runs on. `ConfigService` stores **connections**: a source system, its non-secret settings and a
 separately held credential bundle. The same service tests connections, explores a source's
@@ -518,7 +520,7 @@ No fields.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `whatsapp_phone_number` | `string` | WhatsApp number used for outbound notifications. Empty when unset. |
+| `whatsapp_phone_number` | `string` | Legacy. WhatsApp is no longer a FACE channel, and the app no longer shows this number. Kept for wire compatibility; leave empty. |
 | `carrier_phone_number` | `string` | Number used for carrier calls. Empty when unset. |
 | `sms_phone_number` | `string` | Number used for SMS. Empty when unset. |
 | `google_analytics_id` | `string` | Google Analytics id. |
@@ -554,7 +556,7 @@ erasing, the secrets it never received. On success `message` is
 | Field | Type | Description |
 | --- | --- | --- |
 | `stripe_api_key` | `string` | Stripe secret key. Write-only. Empty keeps the stored key. |
-| `whatsapp_phone_number` | `string` | Full replacement. |
+| `whatsapp_phone_number` | `string` | Legacy; leave empty. |
 | `carrier_phone_number` | `string` | Full replacement. |
 | `sms_phone_number` | `string` | Full replacement. |
 | `google_credentials` | `string` | Google service-account credentials. Write-only. Empty keeps the stored value. |
@@ -606,7 +608,7 @@ Behaviour worth knowing:
 
 - **Registration key.** The server sanitises `runner_id`: it keeps only letters, digits, `-`, `_` and `.`, and caps the id at 64 characters. If nothing survives, the server generates an id. The runner is keyed by (verified tenant, id), so it cannot collide with or impersonate another tenant's runner. If a new stream enrols with an id that is already held in the same tenant, the new stream takes over the registration (last writer wins). This lets a restarted runner reclaim its slot.
 - **Claims are not verified.** `name`, `version` and `capabilities` are the runner's own statements. Nothing probes the runner, checks its build or refuses an old version, and there is no approval step.
-- **How work arrives.** When `FetchService/RunFetch` runs for a tenant that has enrolled runners, the fetch goes down one of their streams. A `runner_id` that names an enrolled runner selects that runner and is never redirected. With no `runner_id`, the least-loaded enrolled runner is chosen. With no matching enrolled runner, the platform uses its normal path. If the result carries `error`, the fetch fails with `INTERNAL`. If it carries neither `error` nor `fetch`, that is a protocol fault and is reported as `INTERNAL`. If the runner does not answer within 10 minutes, the fetch returns `DEADLINE_EXCEEDED`, and the run may still be in progress on the runner. A runner that disconnects before the work is sent causes `UNAVAILABLE`. See **Fetch** for `RunFetchRequest` and `RunFetchResponse`.
+- **How work arrives.** When `FetchService/RunFetch` runs for a tenant that has enrolled runners, the fetch goes down one of their streams. A `runner_id` that names an enrolled runner selects that runner and is never redirected. With no `runner_id`, the least-loaded enrolled runner is chosen. With no matching enrolled runner, the platform uses its normal path. If the result carries `error`, the fetch fails with `INTERNAL`. If it carries neither `error` nor `fetch`, that is a protocol fault and is reported as `INTERNAL`. If the runner does not answer within 10 minutes, the fetch returns `DEADLINE_EXCEEDED`, and the run may still be in progress on the runner. A runner that disconnects before the work is sent causes `UNAVAILABLE`. See [Fetch & traces](/face/developer-guide/api-fetch) for `RunFetchRequest` and `RunFetchResponse`.
 - **Visibility.** An enrolled runner appears in **ListRunners** for its tenant only, and only while the stream is open.
 - **Heartbeats are advisory.** The server advises an interval of 15 seconds but evicts nobody for missing heartbeats. Only the stream closing de-registers a runner.
 
@@ -1355,7 +1357,7 @@ Keeps NULL distinguishable from the empty string and from the literal text "NULL
 | --- | --- | --- |
 | `dispatch_id` | `string` | Echoes `RunnerWorkAssignment.dispatch_id`. A result with an unknown id is dropped. |
 | `error` | `string` | Runner-side failure, when no response could be produced. It is mutually exclusive with `fetch`, and a result carrying neither is a protocol fault. |
-| `fetch` | `RunFetchResponse` | oneof `payload`. The fetch result. See **Fetch**. |
+| `fetch` | `RunFetchResponse` | oneof `payload`. The fetch result. See [Fetch & traces](/face/developer-guide/api-fetch). |
 
 ### EnrollmentAccepted
 
@@ -1370,7 +1372,7 @@ Keeps NULL distinguishable from the empty string and from the literal text "NULL
 | Field | Type | Description |
 | --- | --- | --- |
 | `dispatch_id` | `string` | Correlates the assignment with its `RunnerWorkResult`. Unique per in-flight dispatch on the stream. |
-| `fetch` | `RunFetchRequest` | oneof `work`. The fetch to execute. See **Fetch**. |
+| `fetch` | `RunFetchRequest` | oneof `work`. The fetch to execute. See [Fetch & traces](/face/developer-guide/api-fetch). |
 
 ## Enums
 

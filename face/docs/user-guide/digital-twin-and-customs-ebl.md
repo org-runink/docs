@@ -17,6 +17,8 @@ related:
 
 # Supply Chain Digital Twin & Customs / eBL Workflows
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 This page says what FACE does today for the supply-chain twin and for customs and bill
 of lading documents, and what it does not do.
 
@@ -26,10 +28,10 @@ The twin is a graph of the things in your operation (sites, docks, yard slots, v
 trailers, containers, sensors, shipments, orders, lots and the parties that supply you)
 and the relations between them. You use it in four places:
 
-- **Actionable Twins › Map** shows each asset where your data says it is, with its pending decisions, site plans and twin entities. See **Routes, fleet and the twin map**.
-- **Entities** and **Site plans** are panels over the map. An operator confirms plan elements into the twin; nothing a file or a model proposed is written until a person confirms it. See **Twin ontology & graph**.
+- **Actionable Twins › Map** shows each asset where your data says it is, with its pending decisions, site plans and twin entities. See [Routes, fleet and the twin map](/face/user-guide/fleet-and-control).
+- **Entities** and **Site plans** are panels over the map. An operator confirms plan elements into the twin; nothing a file or a model proposed is written until a person confirms it. See [Twin ontology & graph](/face/user-guide/concepts-twin-ontology).
 - **Supplier tiers** shows who supplies whom, from relations your sources state.
-- **Options** compares what you could do about a decision on one measure, and **Actionable Twins** holds the decisions for a named person to approve. See **Options** and **Simulation & twins**.
+- **Options** compares what you could do about a decision on one measure, and **Actionable Twins** holds the decisions for a named person to approve. See [Options](/face/user-guide/options) and **Simulation & twins**.
 
 A twin shows what your records state. An empty twin is shown as empty, and a figure FACE
 could not measure is shown as **Not measured**, never as zero.
@@ -54,7 +56,7 @@ Demurrage accruing on a held entry is shown as exposure only when the records st
 daily rate; otherwise the figure is declared absent with the reason. The document adds
 **no money** to the Actionable Twins headline, so one delay is never counted twice. The
 card waits for a person on **Actionable Twins**; FACE files nothing and amends no
-manifest. See **Customs & trade documents**.
+manifest. See [Customs & trade documents](/face/user-guide/agent-customs-trade-documents).
 
 The rules for three further customs cards (a clearance hold with its demurrage, an
 importer of record that is missing or only a consignee, and detention at a border
@@ -66,7 +68,7 @@ appear.
 
 FACE compares counts. The **Over, Short & Damaged Report** puts what the purchase order
 ordered, what the invoice billed, what the bill of lading was signed for and what
-arrived damaged side by side, each figure citing its record. See **Evidence documents**.
+arrived damaged side by side, each figure citing its record. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
 
 ## Electronic bills of lading (eBL): not available
 
