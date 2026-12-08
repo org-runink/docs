@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Market research"
-description: "Status: Built. It reads the public web through the shared crawler, which obeys robots.txt."
+description: "AI tool card for Market research: the agent that finds trending topics, hashtags, profiles, competitors' channels and guest opportunities from the public web, read through the shared crawler that obeys robots.txt."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/market-research/"
 ---
 
 # Market research
+
+**Market research** is the PULSE agent that researches your market and niche from the public web.
 
 **Status:** Built. It reads the public web through the shared crawler, which obeys robots.txt.
 

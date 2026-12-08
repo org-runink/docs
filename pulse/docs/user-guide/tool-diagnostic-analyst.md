@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Diagnostic analyst"
-description: "Status: Built. It runs every check-up on the platform's own models."
+description: "AI tool card for the Diagnostic analyst: the agent that writes the diagnosis behind every check-up (positioning, SWOT, channels, content strategy, search intent) on the platform's own models."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/diagnostic-analys
 ---
 
 # Diagnostic analyst
+
+The **Diagnostic analyst** is the PULSE agent that reads your website and social accounts and writes the diagnosis behind every check-up.
 
 **Status:** Built. It runs every check-up on the platform's own models.
 

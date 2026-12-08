@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "LinkedIn"
-description: "For the administrator: what to set up so people can press Connect with LinkedIn, and optionally post as a company page. Without it, the LinkedIn card accepts a pasted token instead."
+description: "Administrator page for the LinkedIn connection: what to set up so people can press Connect with LinkedIn, optionally post as a company page, or paste a token instead."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

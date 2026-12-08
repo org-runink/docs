@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Shared components"
-description: "These services are defined in Runink's shared component library, not in PULSE, and PULSE serves them with its own behaviour. This page covers what PULSE does with each service."
+description: "Developer reference for the runink.ui services PULSE serves from Runink's shared component library (billing, connections, communications and more), and what PULSE does differently for each."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -74,7 +74,7 @@ The **Admin** page. Admins only; the role is read fresh on every call. See
 
 ## runink.ui.comms.v1.CommsService
 
-**Send** and **Call**: WhatsApp, SMS and voice calls to a contact an admin has
+**Send** and **Call**: SMS and voice calls to a contact an admin has
 configured. Reads are open to any signed-in account, sending needs editor, and
 the contact list and carrier settings are admin-only. Carrier settings are
 sealed before they are stored.
@@ -85,7 +85,7 @@ sealed before they are stored.
 | `ListContacts` | The configured contacts | viewer |
 | `GetDelivery`, `ListDeliveries` | What was sent and what became of it | viewer |
 | `PrepareSend` | Draft and confirm a message before it leaves | editor |
-| `SendNotification` | Send a WhatsApp message or SMS to a configured contact | editor |
+| `SendNotification` | Send an SMS to a configured contact | editor |
 | `PlaceCall` | Place a call to a configured contact | editor |
 | `UpsertContact`, `DeleteContact` | Manage the contact list | admin |
 | `SetCarrierConfig` | Set the messaging carrier credentials | admin |

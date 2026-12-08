@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Plans and the trial"
-description: "This page holds only what an administrator needs to know. For plans and prices, see the PULSE product page."
+description: "Administrator page on the PULSE subscription model: seats, the 14-day trial, how roles follow the subscription, and what happens when a trial or subscription ends."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,8 +14,7 @@ resource: "https://docs.runink.org/pulse/docs/admin-guide/plans/"
 
 # Plans and the trial
 
-This page holds only what an administrator needs to know. For plans and
-prices, see the [PULSE product page](https://runink.org/products/pulse/).
+This page is for the administrator of a PULSE instance. It states how the PULSE subscription works: seats, the trial, roles and what happens when a trial ends.
 
 - **PULSE is sold on its own, per seat.** A PULSE subscription does not include FACE or any other Runink product. There is no compute meter, no overage and no per-action or outcome fee.
 - **Accounts are approved by Runink.** There is no open sign-up and no self-invite. To start, contact Runink through the product page.

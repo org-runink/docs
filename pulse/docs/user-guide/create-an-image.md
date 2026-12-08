@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Create an image"
-description: "Create image turns a short description into up to four pictures, made on the platform's own servers. Every picture is a draft marked 'AI-generated'. Nothing is used in a post, publ."
+description: "How Create image works: a short description becomes up to four AI-generated draft pictures made on the platform's own servers; nothing is used in a post until you choose and approve it."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

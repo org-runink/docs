@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: "Architecture"
-description: "For administrators and developers: the parts of PULSE and how they fit."
+description: "Developer and administrator overview of how PULSE is built: the app, the backend, the sealed store, app metadata, models, connections, the two API packages and the chain every call goes through."
 tags: [pulse, developer, architecture]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/pulse/docs/architecture/"
 
 # Architecture
 
-For administrators and developers: the parts of PULSE and how they fit.
+This page describes how PULSE is built, for administrators and developers: the app, the backend that serves it, the store that holds its data, the models and shared services it relies on, and how a call travels through them.
 
 ## The parts
 
@@ -32,8 +32,8 @@ For administrators and developers: the parts of PULSE and how they fit.
 
 ## The API: two packages
 
-- **`pulse.v1`** is what the app uses today: 61 services, served by the deployed backend.
-- **`pulse.crm.v1`** is the CRM and marketing automation: pipeline, inbound triage, channels and email deliverability, journeys, autonomy levels and the kill switch, spend control, attribution, experiments and presence. Its 11 services are built in the Rust server and have screens in the app, but the deployed backend does not serve them yet, and the app says "Not available on this server yet" where they would show data. See the **API reference**.
+- **`pulse.v1`** is what the app uses today: the services the app uses, served by the Go backend and the Rust server as it replaces it.
+- **`pulse.crm.v1`** is the CRM and marketing automation: pipeline, inbound triage, channels and email deliverability, journeys, autonomy levels and the kill switch, spend control, attribution, experiments and presence. Its services are built in the Rust server and have screens in the app, but the Go backend does not serve them, and the app says "Not available on this server yet" where they would show data. See the **API reference**.
 
 ## Every call goes through the same chain
 
@@ -61,7 +61,7 @@ PULSE keeps the text a person reads (labels, sentences, menus, value statements 
 
 How it is built:
 
-1. **Seeds**: the text is generated from the app's translation files into `appmeta/seed/<area>.toml`, 45 areas and 6,426 keys in each language, checked byte for byte against the source.
+1. **Seeds**: the text is generated from the app's translation files into `appmeta/seed/<area>.toml`, every area and key in each language, checked byte for byte against the source.
 2. **Loader**: the `pulse-appmeta` crate loads each seed as one migration step into BARN. A step that fails writes nothing, a second run changes nothing, and data from a newer version is refused.
 3. **Read service and client**: a read-only service serves one area in the language asked for, with a version tag so the app can cache and revalidate; the app keeps the last text it received on the device. Only a short bootstrap set (about ten words: connecting, retry, cannot reach the server) stays in the app, so it can say something when it has nothing else.
 4. **Ratchet**: a check counts the text still baked into the app and fails if the count rises; it can only go down.

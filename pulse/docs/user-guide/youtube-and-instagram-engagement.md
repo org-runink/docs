@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Comments on YouTube and Instagram"
-description: "Runink PULSE reads the comments on the posts it sent for you on YouTube and Instagram, drafts an answer to each, and keeps every answer in Campaigns › Approvals until a person sends it."
+description: "How comment handling works on YouTube and Instagram: PULSE reads comments on the posts it sent, drafts an answer to each and keeps every answer in Campaigns › Approvals until a person sends it."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

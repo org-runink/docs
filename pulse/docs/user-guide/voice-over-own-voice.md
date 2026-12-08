@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Voice-overs in your own voice"
-description: "By default a voice-over is spoken by one of the platform's built-in voices. Voice-overs in your own voice is a separate option, switched off until you, your administrator and the voice service have each allowed it."
+description: "How voice-overs in your own voice work: a separate option, off until you, your administrator and the voice service have each allowed it, using your own consented recording."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

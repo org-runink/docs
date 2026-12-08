@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Brand analysis and audits"
-description: "The services behind Brand Analysis: the one-line audit and its stages, the diagnosis, material attached to a new-site audit, content research, market research, Google Search Consol."
+description: "Developer reference for the pulse.v1 services behind Brand Analysis: the one-line audit and its stages, the diagnosis, content and market research, Search Console data and the check-up records, with each method's least role."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -85,7 +85,7 @@ message DocumentPrescription {
 
 // BrandVisibilityInsight is a Generative-Engine-Optimization finding: how to
 // shape the brand's lexical/semantic presence so generative-AI metasearch
-// engines (AI Overviews, Perplexity, ChatGPT, etc.) recognise, surface, and
+// engines recognise, surface, and
 // cite the company in context — a distinct insight stream from the
 // audience-targeting prescriptions above.
 message BrandVisibilityInsight {
@@ -492,7 +492,7 @@ message AuditAiVisibility {
   bool measured = 3;       // false: the stage stored nothing (absent, not empty)
   repeated AiAccessCheck access = 4;
   repeated AiAnswerCheck answers = 5;
-  string engines_covered = 6;  // e.g. "DuckDuckGo"
+  string engines_covered = 6;  // the names of the search engines that were read
   string not_covered = 7;      // what this measurement does not read
 }
 

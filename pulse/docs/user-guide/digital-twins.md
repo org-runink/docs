@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Digital twins and presenter videos"
-description: "Digital twins are presenters for your presentations and course materials. Open Digital twins in the Content group of the rail. A twin has a name, an optional role ('Course instruct."
+description: "How Digital twins work: a twin is a presenter (a name, a role, a language and a voice) for presentations and course materials, and how to create one and make a presenter video."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

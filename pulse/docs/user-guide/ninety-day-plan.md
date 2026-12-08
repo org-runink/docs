@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "The 90-day plan"
-description: "The 90-day plan is first in the rail, under Plan. It is one thread from your check-up to qualified leads: fix, then publish, then convert. Every action comes from something your ch."
+description: "User page on the 90-day plan: one thread from your check-up to qualified leads (fix, publish, convert), with each weekly action coming from something your check-up found."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

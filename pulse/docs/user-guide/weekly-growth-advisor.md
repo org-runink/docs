@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Weekly growth advisor"
-description: "Once a week PULSE can weigh a few ways to move your 90-day plan forward and suggest one. It is off until you switch on Growth advisor in Settings › Account › Weekly reviews."
+description: "How the Weekly growth advisor works: once a week PULSE weighs a few ways to move your 90-day plan forward and suggests one. Off until you switch it on under Settings › Account › Weekly reviews."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

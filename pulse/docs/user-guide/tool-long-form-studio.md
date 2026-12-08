@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Long-form studio"
-description: "Status: Built. It drafts only; publishing to a blog, podcast or audiobook feed is off until an administrator arms it."
+description: "AI tool card for the Long-form studio: the agent that writes whitepapers, blog pieces and audiobook chapters. It drafts only; publishing to a blog, podcast or audiobook feed is off until an administrator arms it."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/long-form-studio/
 ---
 
 # Long-form studio
+
+The **Long-form studio** is the PULSE agent that writes long pieces: whitepapers, blog articles and audiobook chapters.
 
 **Status:** Built. It drafts only; publishing to a blog, podcast or audiobook feed is off until an administrator arms it.
 

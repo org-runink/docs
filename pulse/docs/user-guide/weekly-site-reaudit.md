@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Weekly site re-audit"
-description: "Once a week PULSE can re-audit your own site and draft a report of what improved and what regressed since the last audit. It is off until you switch it on in Settings › Account › Weekly reviews."
+description: "How the Weekly site re-audit works: once a week PULSE re-audits your own site and drafts a report of what improved and what regressed. Off until you switch it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

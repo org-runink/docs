@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Content strategy and roadmaps"
-description: "It turns your diagnosis and real market signals into content pillars and a roadmap. It no longer writes Customer 360 profiles or journey maps; those left PULSE on 2026-10-26."
+description: "AI tool card for Content strategy and roadmaps: the agent that turns your diagnosis and real market signals into content pillars, a posting cadence and a phased roadmap."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/content-strategy-
 ---
 
 # Content strategy and roadmaps
+
+**Content strategy and roadmaps** is the PULSE agent that plans what to post: content pillars, a cadence and a roadmap.
 
 **Status:** Built.
 

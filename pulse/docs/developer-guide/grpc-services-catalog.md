@@ -1,24 +1,25 @@
 ---
 type: API Reference
 title: "PULSE gRPC Services Catalog (Full RPC Reference)"
-description: "Complete reference of all 72 gRPC services and 467 RPC methods in Runink PULSE: 61 services and 366 RPCs in pulse.v1, and 11 services and 101 RPCs in pulse.crm.v1."
+description: "Developer catalog of every PULSE gRPC service and method in packages pulse.v1 and pulse.crm.v1, grouped by area, with request and response message names."
 tags: [pulse, grpc, rpc, protobuf, api-reference, catalog]
 okf_version: "0.3"
 updated: "2026-12-06"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-order: 4
+resource: "https://docs.runink.org/pulse/docs/developer-guide/grpc-services-catalog/"
 related:
-  - /pulse/developer-guide/api-reference
-  - /pulse/developer-guide/architecture
+  - /pulse/docs/api-reference/
+  - /pulse/docs/architecture/
 ---
 
 # PULSE gRPC Services Catalog (Full RPC Reference)
 
-Complete method-by-method reference for all **72 gRPC services** and **467 RPCs**, counted from the `.proto` files on the main branch:
+Method-by-method reference of the gRPC services in the two PULSE packages, listed from the `.proto` files:
 
-- **`pulse.v1`**: 61 services, 366 RPCs. Served by the deployed backend.
-- **`pulse.crm.v1`**: 11 services, 101 RPCs. Built, but not served by the deployed backend yet; see **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**.
+- **`pulse.v1`**: the services the app uses today. See the **API reference** pages by area.
+- **`pulse.crm.v1`**: the CRM and marketing services, served only by the Rust server (the Go backend answers `Unimplemented`). See **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**.
 
 The shared `runink.ui.*` services are listed on **Shared components**. For each method's least role, request and notes, see the **API reference**.
 
@@ -28,7 +29,7 @@ The shared `runink.ui.*` services are listed on **Shared components**. For each 
 
 Source contract: `pulse/v1/activity.proto`
 
-#### `pulse.v1.ActivityService` (2 RPCs)
+#### `pulse.v1.ActivityService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -39,7 +40,7 @@ Source contract: `pulse/v1/activity.proto`
 
 Source contract: `pulse/v1/aicall.proto`
 
-#### `pulse.v1.AICallService` (18 RPCs)
+#### `pulse.v1.AICallService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -66,7 +67,7 @@ Source contract: `pulse/v1/aicall.proto`
 
 Source contract: `pulse/v1/attachments.proto`
 
-#### `pulse.v1.AuditAttachmentService` (7 RPCs)
+#### `pulse.v1.AuditAttachmentService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -82,7 +83,7 @@ Source contract: `pulse/v1/attachments.proto`
 
 Source contract: `pulse/v1/attribution.proto`
 
-#### `pulse.v1.AttributionService` (3 RPCs)
+#### `pulse.v1.AttributionService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -94,7 +95,7 @@ Source contract: `pulse/v1/attribution.proto`
 
 Source contract: `pulse/v1/automation.proto`
 
-#### `pulse.v1.AutomationService` (19 RPCs)
+#### `pulse.v1.AutomationService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -122,7 +123,7 @@ Source contract: `pulse/v1/automation.proto`
 
 Source contract: `pulse/v1/autopilot.proto`
 
-#### `pulse.v1.AutopilotService` (6 RPCs)
+#### `pulse.v1.AutopilotService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -133,7 +134,7 @@ Source contract: `pulse/v1/autopilot.proto`
 | `GetWeeklySummary` | `GetWeeklySummaryRequest` | `WeeklySummary` |
 | `EmailWeeklySummary` | `EmailWeeklySummaryRequest` | `EmailWeeklySummaryResponse` |
 
-#### `pulse.v1.AgencyService` (5 RPCs)
+#### `pulse.v1.AgencyService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -147,7 +148,7 @@ Source contract: `pulse/v1/autopilot.proto`
 
 Source contract: `pulse/v1/brand_palette.proto`
 
-#### `pulse.v1.BrandPaletteService` (2 RPCs)
+#### `pulse.v1.BrandPaletteService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -158,7 +159,7 @@ Source contract: `pulse/v1/brand_palette.proto`
 
 Source contract: `pulse/v1/brand_signals.proto`
 
-#### `pulse.v1.BrandSignalsService` (3 RPCs)
+#### `pulse.v1.BrandSignalsService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -170,7 +171,7 @@ Source contract: `pulse/v1/brand_signals.proto`
 
 Source contract: `pulse/v1/conscience.proto`
 
-#### `pulse.v1.ConscienceService` (12 RPCs)
+#### `pulse.v1.ConscienceService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -191,7 +192,7 @@ Source contract: `pulse/v1/conscience.proto`
 
 Source contract: `pulse/v1/conscience_trace.proto`
 
-#### `pulse.v1.ConscienceTraceService` (6 RPCs)
+#### `pulse.v1.ConscienceTraceService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -206,7 +207,7 @@ Source contract: `pulse/v1/conscience_trace.proto`
 
 Source contract: `pulse/v1/content_plan.proto`
 
-#### `pulse.v1.ContentPlanService` (2 RPCs)
+#### `pulse.v1.ContentPlanService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -217,7 +218,7 @@ Source contract: `pulse/v1/content_plan.proto`
 
 Source contract: `pulse/v1/content_report.proto`
 
-#### `pulse.v1.ContentReportService` (3 RPCs)
+#### `pulse.v1.ContentReportService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -229,7 +230,7 @@ Source contract: `pulse/v1/content_report.proto`
 
 Source contract: `pulse/v1/content_scenarios.proto`
 
-#### `pulse.v1.ContentResearchService` (4 RPCs)
+#### `pulse.v1.ContentResearchService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -242,7 +243,7 @@ Source contract: `pulse/v1/content_scenarios.proto`
 
 Source contract: `pulse/v1/erasure.proto`
 
-#### `pulse.v1.ErasureService` (2 RPCs)
+#### `pulse.v1.ErasureService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -253,7 +254,7 @@ Source contract: `pulse/v1/erasure.proto`
 
 Source contract: `pulse/v1/export.proto`
 
-#### `pulse.v1.DataExportService` (4 RPCs)
+#### `pulse.v1.DataExportService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -266,7 +267,7 @@ Source contract: `pulse/v1/export.proto`
 
 Source contract: `pulse/v1/first_response.proto`
 
-#### `pulse.v1.FirstResponseService` (3 RPCs)
+#### `pulse.v1.FirstResponseService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -278,7 +279,7 @@ Source contract: `pulse/v1/first_response.proto`
 
 Source contract: `pulse/v1/gbp.proto`
 
-#### `pulse.v1.GoogleBusinessService` (9 RPCs)
+#### `pulse.v1.GoogleBusinessService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -296,7 +297,7 @@ Source contract: `pulse/v1/gbp.proto`
 
 Source contract: `pulse/v1/growth_plan.proto`
 
-#### `pulse.v1.GrowthPlanService` (6 RPCs)
+#### `pulse.v1.GrowthPlanService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -307,7 +308,7 @@ Source contract: `pulse/v1/growth_plan.proto`
 | `SetGrowthOverride` | `SetGrowthOverrideRequest` | `GrowthPlan` |
 | `SaveGrowthReview` | `SaveGrowthReviewRequest` | `GrowthPlan` |
 
-#### `pulse.v1.InboundService` (2 RPCs)
+#### `pulse.v1.InboundService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -318,7 +319,7 @@ Source contract: `pulse/v1/growth_plan.proto`
 
 Source contract: `pulse/v1/image.proto`
 
-#### `pulse.v1.ImageService` (7 RPCs)
+#### `pulse.v1.ImageService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -334,7 +335,7 @@ Source contract: `pulse/v1/image.proto`
 
 Source contract: `pulse/v1/lipsync.proto`
 
-#### `pulse.v1.LipSyncVideoService` (4 RPCs)
+#### `pulse.v1.LipSyncVideoService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -347,7 +348,7 @@ Source contract: `pulse/v1/lipsync.proto`
 
 Source contract: `pulse/v1/market_memory.proto`
 
-#### `pulse.v1.MarketMemoryService` (10 RPCs)
+#### `pulse.v1.MarketMemoryService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -366,7 +367,7 @@ Source contract: `pulse/v1/market_memory.proto`
 
 Source contract: `pulse/v1/opportunities.proto`
 
-#### `pulse.v1.OpportunityService` (9 RPCs)
+#### `pulse.v1.OpportunityService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -384,7 +385,7 @@ Source contract: `pulse/v1/opportunities.proto`
 
 Source contract: `pulse/v1/outreach.proto`
 
-#### `pulse.v1.OutreachService` (9 RPCs)
+#### `pulse.v1.OutreachService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -402,7 +403,7 @@ Source contract: `pulse/v1/outreach.proto`
 
 Source contract: `pulse/v1/owner_reach.proto`
 
-#### `pulse.v1.OwnerReachService` (5 RPCs)
+#### `pulse.v1.OwnerReachService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -416,7 +417,7 @@ Source contract: `pulse/v1/owner_reach.proto`
 
 Source contract: `pulse/v1/ownvoice.proto`
 
-#### `pulse.v1.OwnVoiceService` (3 RPCs)
+#### `pulse.v1.OwnVoiceService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -428,7 +429,7 @@ Source contract: `pulse/v1/ownvoice.proto`
 
 Source contract: `pulse/v1/piece_audio.proto`
 
-#### `pulse.v1.PieceAudioService` (1 RPCs)
+#### `pulse.v1.PieceAudioService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -438,7 +439,7 @@ Source contract: `pulse/v1/piece_audio.proto`
 
 Source contract: `pulse/v1/presenter.proto`
 
-#### `pulse.v1.PresenterVideoService` (4 RPCs)
+#### `pulse.v1.PresenterVideoService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -451,7 +452,7 @@ Source contract: `pulse/v1/presenter.proto`
 
 Source contract: `pulse/v1/pulse.proto`
 
-#### `pulse.v1.DiagnosticService` (6 RPCs)
+#### `pulse.v1.DiagnosticService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -462,7 +463,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `ExportDiagnosticPDF` | `ExportDiagnosticPDFRequest` | `ExportDiagnosticPDFResponse` |
 | `ApplyAuditActions` | `ApplyAuditActionsRequest` | `ApplyAuditActionsResponse` |
 
-#### `pulse.v1.RadarService` (12 RPCs)
+#### `pulse.v1.RadarService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -479,14 +480,14 @@ Source contract: `pulse/v1/pulse.proto`
 | `ListDiscoveredChannels` | `ListDiscoveredChannelsRequest` | `ListDiscoveredChannelsResponse` |
 | `ListTrendingPosts` | `ListTrendingPostsRequest` | `ListTrendingPostsResponse` |
 
-#### `pulse.v1.AvatarService` (2 RPCs)
+#### `pulse.v1.AvatarService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
 | `CreateAvatar` | `CreateAvatarRequest` | `Avatar` |
 | `ListAvatars` | `ListAvatarsRequest` | `ListAvatarsResponse` |
 
-#### `pulse.v1.ContentService` (14 RPCs)
+#### `pulse.v1.ContentService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -505,7 +506,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `GetPublishOutcome` | `GetPublishOutcomeRequest` | `PublishOutcome` |
 | `UpdateInstagramMentions` | `UpdateInstagramMentionsRequest` | `UpdateInstagramMentionsResponse` |
 
-#### `pulse.v1.StudioService` (6 RPCs)
+#### `pulse.v1.StudioService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -516,7 +517,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `GenerateInfographic` | `GenerateInfographicRequest` | stream `StreamChunk` |
 | `GenerateReport` | `GenerateReportRequest` | stream `StreamChunk` |
 
-#### `pulse.v1.CampaignService` (12 RPCs)
+#### `pulse.v1.CampaignService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -533,7 +534,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `DraftCampaignProposal` | `DraftCampaignProposalRequest` | `CampaignPlan` |
 | `SetCampaignStatus` | `SetCampaignStatusRequest` | `Campaign` |
 
-#### `pulse.v1.MetricsService` (5 RPCs)
+#### `pulse.v1.MetricsService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -543,7 +544,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `GetAgentReading` | `GetAgentReadingRequest` | `AgentReadingResponse` |
 | `GetWorkLedger` | `GetWorkLedgerRequest` | `WorkLedger` |
 
-#### `pulse.v1.IntegrationService` (10 RPCs)
+#### `pulse.v1.IntegrationService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -558,7 +559,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `ListSocialConnections` | `ListSocialConnectionsRequest` | `ListSocialConnectionsResponse` |
 | `DisconnectSocial` | `DisconnectSocialRequest` | `DisconnectSocialResponse` |
 
-#### `pulse.v1.LeadService` (19 RPCs)
+#### `pulse.v1.LeadService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -582,7 +583,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `GetLeadSearchDefaults` | `GetLeadSearchDefaultsRequest` | `LeadSearchDefaults` |
 | `ListOutreachSends` | `ListOutreachSendsRequest` | `ListOutreachSendsResponse` |
 
-#### `pulse.v1.AnalyticsService` (3 RPCs)
+#### `pulse.v1.AnalyticsService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -590,7 +591,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `GetTrends` | `GetTrendsRequest` | `GetTrendsResponse` |
 | `GetForecast` | `GetForecastRequest` | `GetForecastResponse` |
 
-#### `pulse.v1.ModelService` (4 RPCs)
+#### `pulse.v1.ModelService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -599,7 +600,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `SynthesizeSpeech` | `SynthesizeSpeechRequest` | `SynthesizeSpeechResponse` |
 | `ConfirmAssistantAction` | `ConfirmAssistantActionRequest` | stream `AssistantActionEvent` |
 
-#### `pulse.v1.IdentityService` (4 RPCs)
+#### `pulse.v1.IdentityService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -608,21 +609,21 @@ Source contract: `pulse/v1/pulse.proto`
 | `GetCurrentUser` | `google.protobuf.Empty` | `User` |
 | `DeleteAccount` | `DeleteAccountRequest` | `DeleteAccountResponse` |
 
-#### `pulse.v1.ConfigService` (2 RPCs)
+#### `pulse.v1.ConfigService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
 | `GetConfig` | `GetConfigRequest` | `AppConfig` |
 | `UpdateConfig` | `UpdateConfigRequest` | `AppConfig` |
 
-#### `pulse.v1.CourseService` (2 RPCs)
+#### `pulse.v1.CourseService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
 | `GenerateCourse` | `GenerateCourseRequest` | `Course` |
 | `ListCourses` | `google.protobuf.Empty` | `ListCoursesResponse` |
 
-#### `pulse.v1.InfluencerService` (4 RPCs)
+#### `pulse.v1.InfluencerService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -631,7 +632,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `UpdateInfluencer` | `UpdateInfluencerRequest` | `Influencer` |
 | `RemoveInfluencer` | `RemoveInfluencerRequest` | `google.protobuf.Empty` |
 
-#### `pulse.v1.PublishingService` (5 RPCs)
+#### `pulse.v1.PublishingService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -641,7 +642,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `RemoveScheduledPost` | `RemoveScheduledPostRequest` | `google.protobuf.Empty` |
 | `ReschedulePost` | `ReschedulePostRequest` | `ScheduledPost` |
 
-#### `pulse.v1.InsightsService` (5 RPCs)
+#### `pulse.v1.InsightsService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -651,13 +652,13 @@ Source contract: `pulse/v1/pulse.proto`
 | `GetAuditContentGaps` | `GetAuditContentGapsRequest` | `AuditContentGaps` |
 | `ListOwnInsights` | `ListOwnInsightsRequest` | `ListOwnInsightsResponse` |
 
-#### `pulse.v1.SelfHealService` (1 RPCs)
+#### `pulse.v1.SelfHealService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
 | `GetStatus` | `google.protobuf.Empty` | `SelfHealStatus` |
 
-#### `pulse.v1.AuditPipelineService` (7 RPCs)
+#### `pulse.v1.AuditPipelineService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -669,7 +670,7 @@ Source contract: `pulse/v1/pulse.proto`
 | `DeleteAuditRuns` | `DeleteAuditRunsRequest` | `DeleteAuditRunsResponse` |
 | `GetAuditAudience` | `GetAuditAudienceRequest` | `AuditAudience` |
 
-#### `pulse.v1.EpicService` (6 RPCs)
+#### `pulse.v1.EpicService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -684,7 +685,7 @@ Source contract: `pulse/v1/pulse.proto`
 
 Source contract: `pulse/v1/search_console.proto`
 
-#### `pulse.v1.SearchConsoleService` (5 RPCs)
+#### `pulse.v1.SearchConsoleService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -698,7 +699,7 @@ Source contract: `pulse/v1/search_console.proto`
 
 Source contract: `pulse/v1/short_video.proto`
 
-#### `pulse.v1.ShortVideoService` (5 RPCs)
+#### `pulse.v1.ShortVideoService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -712,7 +713,7 @@ Source contract: `pulse/v1/short_video.proto`
 
 Source contract: `pulse/v1/site_chat.proto`
 
-#### `pulse.v1.SiteChatService` (6 RPCs)
+#### `pulse.v1.SiteChatService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -727,7 +728,7 @@ Source contract: `pulse/v1/site_chat.proto`
 
 Source contract: `pulse/v1/site_preview.proto`
 
-#### `pulse.v1.SitePreviewService` (1 RPCs)
+#### `pulse.v1.SitePreviewService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -737,7 +738,7 @@ Source contract: `pulse/v1/site_preview.proto`
 
 Source contract: `pulse/v1/site_repo.proto`
 
-#### `pulse.v1.SiteRepoService` (7 RPCs)
+#### `pulse.v1.SiteRepoService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -753,7 +754,7 @@ Source contract: `pulse/v1/site_repo.proto`
 
 Source contract: `pulse/v1/skills.proto`
 
-#### `pulse.v1.SkillService` (2 RPCs)
+#### `pulse.v1.SkillService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -764,7 +765,7 @@ Source contract: `pulse/v1/skills.proto`
 
 Source contract: `pulse/v1/studio_formats.proto`
 
-#### `pulse.v1.StudioFormatService` (1 RPCs)
+#### `pulse.v1.StudioFormatService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -774,7 +775,7 @@ Source contract: `pulse/v1/studio_formats.proto`
 
 Source contract: `pulse/v1/twin.proto`
 
-#### `pulse.v1.DigitalTwinService` (13 RPCs)
+#### `pulse.v1.DigitalTwinService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -796,7 +797,7 @@ Source contract: `pulse/v1/twin.proto`
 
 Source contract: `pulse/v1/unified_inbox.proto`
 
-#### `pulse.v1.UnifiedInboxService` (1 RPCs)
+#### `pulse.v1.UnifiedInboxService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -806,7 +807,7 @@ Source contract: `pulse/v1/unified_inbox.proto`
 
 Source contract: `pulse/v1/vendor_pitch.proto`
 
-#### `pulse.v1.VendorPitchService` (7 RPCs)
+#### `pulse.v1.VendorPitchService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -822,7 +823,7 @@ Source contract: `pulse/v1/vendor_pitch.proto`
 
 Source contract: `pulse/v1/voiceover.proto`
 
-#### `pulse.v1.VoiceoverService` (7 RPCs)
+#### `pulse.v1.VoiceoverService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -838,7 +839,7 @@ Source contract: `pulse/v1/voiceover.proto`
 
 Source contract: `pulse/v1/weekly_loops.proto`
 
-#### `pulse.v1.WeeklyLoopsService` (12 RPCs)
+#### `pulse.v1.WeeklyLoopsService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -857,11 +858,21 @@ Source contract: `pulse/v1/weekly_loops.proto`
 
 ## Package `pulse.crm.v1`
 
+### Calendar
+
+Source contract: `pulse/crm/v1/calendar.proto`
+
+#### `pulse.crm.v1.CalendarService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `ListMonth` | `ListMonthRequest` | `MonthCalendar` |
+
 ### Channels
 
 Source contract: `pulse/crm/v1/channels.proto`
 
-#### `pulse.crm.v1.ChannelsService` (10 RPCs)
+#### `pulse.crm.v1.ChannelsService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -880,7 +891,7 @@ Source contract: `pulse/crm/v1/channels.proto`
 
 Source contract: `pulse/crm/v1/experiments.proto`
 
-#### `pulse.crm.v1.ExperimentService` (15 RPCs)
+#### `pulse.crm.v1.ExperimentService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -900,7 +911,7 @@ Source contract: `pulse/crm/v1/experiments.proto`
 | `DecideExperimentProposal` | `DecideExperimentProposalRequest` | `ExperimentProposal` |
 | `GetExperimentLedger` | `ExperimentRef` | `ExperimentLedger` |
 
-#### `pulse.crm.v1.CreativeLearningService` (2 RPCs)
+#### `pulse.crm.v1.CreativeLearningService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -911,7 +922,7 @@ Source contract: `pulse/crm/v1/experiments.proto`
 
 Source contract: `pulse/crm/v1/journeys.proto`
 
-#### `pulse.crm.v1.MktJourneyService` (6 RPCs)
+#### `pulse.crm.v1.MktJourneyService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -926,7 +937,7 @@ Source contract: `pulse/crm/v1/journeys.proto`
 
 Source contract: `pulse/crm/v1/mkt_autonomy.proto`
 
-#### `pulse.crm.v1.AutonomyService` (10 RPCs)
+#### `pulse.crm.v1.AutonomyService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -940,12 +951,13 @@ Source contract: `pulse/crm/v1/mkt_autonomy.proto`
 | `GetWeeklyOwnerReport` | `GetWeeklyOwnerReportRequest` | `WeeklyOwnerReport` |
 | `ListWeeklyOwnerReports` | `ListWeeklyOwnerReportsRequest` | `ListWeeklyOwnerReportsResponse` |
 | `DecideWeeklyOwnerReport` | `DecideWeeklyOwnerReportRequest` | `WeeklyOwnerReport` |
+| `GetWeeklyRecap` | `GetWeeklyRecapRequest` | `WeeklyRecap` |
 
 ### Pipeline
 
 Source contract: `pulse/crm/v1/pipeline.proto`
 
-#### `pulse.crm.v1.PipelineService` (18 RPCs)
+#### `pulse.crm.v1.PipelineService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -972,7 +984,7 @@ Source contract: `pulse/crm/v1/pipeline.proto`
 
 Source contract: `pulse/crm/v1/presence.proto`
 
-#### `pulse.crm.v1.PresenceService` (18 RPCs)
+#### `pulse.crm.v1.PresenceService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -999,7 +1011,7 @@ Source contract: `pulse/crm/v1/presence.proto`
 
 Source contract: `pulse/crm/v1/spend.proto`
 
-#### `pulse.crm.v1.SpendService` (10 RPCs)
+#### `pulse.crm.v1.SpendService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -1013,14 +1025,18 @@ Source contract: `pulse/crm/v1/spend.proto`
 | `ListProposals` | `ListProposalsRequest` | `ListProposalsResponse` |
 | `DecideProposal` | `DecideProposalRequest` | `Proposal` |
 | `ExecuteProposal` | `ExecuteProposalRequest` | `ExecuteProposalResponse` |
+| `ImportSpend` | `ImportSpendRequest` | `ImportSpendResponse` |
+| `GetSpendReport` | `GetSpendReportRequest` | `SpendReport` |
+| `ProposeCampaignMoves` | `ProposeCampaignMovesRequest` | `ProposeCampaignMovesResponse` |
+| `AdsConnectionStatus` | `AdsConnectionStatusRequest` | `AdsConnectionStatusResponse` |
 
-#### `pulse.crm.v1.AttributionCompareService` (1 RPCs)
+#### `pulse.crm.v1.AttributionCompareService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
 | `CompareModels` | `CompareModelsRequest` | `CompareModelsResponse` |
 
-#### `pulse.crm.v1.LeadScoreService` (3 RPCs)
+#### `pulse.crm.v1.LeadScoreService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|
@@ -1032,7 +1048,7 @@ Source contract: `pulse/crm/v1/spend.proto`
 
 Source contract: `pulse/crm/v1/triage.proto`
 
-#### `pulse.crm.v1.CrmTriageService` (8 RPCs)
+#### `pulse.crm.v1.CrmTriageService`
 
 | RPC Method | Request Message | Response Message |
 |---|---|---|

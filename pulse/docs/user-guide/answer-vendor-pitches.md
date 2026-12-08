@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "Answer vendor pitches"
-description: "Companies and freelancers write to you to sell what you sell, or something close to it: an agency, an outsourcing team, a lead-generation or marketing tool. Answer vendor pitches i."
+title: "Answer vendor pitches (user guide)"
+description: "User page on Answer vendor pitches: when a company or freelancer writes to sell you what you sell, PULSE can reply with your own counter-offer. What it answers, what it never answers and how to turn it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,7 +12,7 @@ x-runink-order: 15
 resource: "https://docs.runink.org/pulse/docs/user-guide/answer-vendor-pitches/"
 ---
 
-# Answer vendor pitches
+# Answer vendor pitches (user guide)
 
 Companies and freelancers write to you to sell what you sell, or something close
 to it: an agency, an outsourcing team, a lead-generation or marketing tool.
@@ -71,7 +71,7 @@ from what is really set up:
 - **Instagram direct messages**: through the same reader as Autopilot, inside Instagram's 24-hour answer window.
 - **E-mail**: PULSE follows replies to the emails it sent. To also see a pitch that arrives only in your mailbox, switch on **Read my inbox for vendor pitches** (below). It is off until you do, Gmail only for now, and the card says why when it cannot read (reconnect to allow, Gmail only, slowed down by the provider).
 - **LinkedIn**: not available. LinkedIn gives PULSE no way to read direct messages.
-- **WhatsApp and SMS**: not available. Only contacts you have allowed reach PULSE, and each message needs a person's confirm tap.
+- **SMS**: not available. Only contacts you have allowed reach PULSE, and each message needs a person's confirm tap.
 - **Website chat**: not available. A visitor stays anonymous, so there is no address to answer.
 
 ## Read my inbox for vendor pitches

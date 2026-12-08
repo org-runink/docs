@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Campaigns"
-description: "Campaigns (/campaigns) is where posts are planned, approved, scheduled and followed until they go out. It is one page, built like Leads: what needs you, a few counts, your campaign."
+description: "User page on Campaigns: the single board where posts are planned, approved, scheduled and followed until they go out, what each card means, and the automation steps a campaign can contain."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -203,11 +203,11 @@ apply, and nothing goes to a lead), and **Enrol in outreach sequence** starts th
 outreach sequence for each lead, with the same rules as the Leads screen and with
 **every email waiting for your approval**.
 
-A step **Send a WhatsApp or SMS (with your tap)** makes a text message for each
+A step **Send an SMS (with your tap)** makes a text message for each
 contact, and **sends nothing by itself**. Four rules hold, in this order:
 
 - The contact must have a **consent you recorded**: open the **Messages** section of Automations, pick the basis (signed form, website checkbox, they wrote to us, in person, other documented) and record it for that channel. Without it the step is refused and says so. You can withdraw a consent at any time.
-- The number always comes from your contact list (a lead's recorded number, or a contact an administrator added), never from text a lead wrote. A lead is offered SMS only; WhatsApp needs a contact from your list.
+- The number always comes from your contact list (a lead's recorded number, or a contact an administrator added), never from text a lead wrote. A lead is offered SMS from its recorded number; a contact from your list works the same way.
 - The words are **yours**, typed in the step (`{lead}` becomes a plain first name). PULSE writes nothing here.
 - Each message then waits for **your tap**: in Messages, **Send** checks everything again (consent, a STOP reply, your contact hours, the daily limit, the switches) and sends through the same path as the Send dialog; **Don't send** discards it. A number that replied STOP is never messaged again. The default limit is 10 messages a day.
 

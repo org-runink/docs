@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Sales and voice agent"
-description: "Status: Built. Scripts and call plans are drafted for leads; AI calls are off by default and need an administrator to arm them, the account's switch and the lead's recorded consent."
+description: "AI tool card for the Sales and voice agent: the agent that writes cold-call scripts, speaks short replies on a phone call and flags leads at risk of going cold. AI calls are off by default."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/sales-and-voice-a
 ---
 
 # Sales and voice agent
+
+The **Sales and voice agent** is the PULSE agent that supports calling and follow-up for leads.
 
 **Status:** Built. Scripts and call plans are drafted for leads; AI calls are off by default and need an administrator to arm them, the account's switch, the lead's recorded consent and a person's approval.
 

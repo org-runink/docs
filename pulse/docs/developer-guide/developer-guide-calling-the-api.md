@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Calling the API"
-description: "PULSE's API is gRPC: package pulse.v1, the newer pulse.crm.v1, and the shared runink.ui.*.v1 services. There is no REST or JSON API for business data."
+description: "Developer guide to calling the PULSE API: transports, authentication, schema discovery, streaming calls, errors and the Agent2Agent endpoint."
 tags: [pulse, developer, developer-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/pulse/docs/developer-guide/calling-the-api/"
 
 # Calling the API
 
-PULSE's API is gRPC: package `pulse.v1`, the newer `pulse.crm.v1` (not served by the deployed backend yet), plus the shared `runink.ui.*.v1`
+PULSE's API is gRPC: package `pulse.v1`, the newer `pulse.crm.v1` (served only by the Rust server), plus the shared `runink.ui.*.v1`
 services. There is no REST or JSON API for business data.
 
 ## Transports
@@ -147,7 +147,7 @@ message. Common ones:
 | `InvalidArgument` | A required field is missing or has a bad value |
 | `ResourceExhausted` | Rate limit, or the inference plane is at capacity |
 | `Unavailable` | A dependency failed: HubSpot, GA4, speech synthesis, media storage |
-| `Unimplemented` | The method is not served by this deployment. Every `pulse.crm.v1` method answers this (or `Unavailable`) on the deployed backend today. |
+| `Unimplemented` | The method is not served by this deployment. On the Go backend every `pulse.crm.v1` method answers this (or `Unavailable`). |
 | `NotFound` | No such record, or it belongs to another account |
 | `Aborted` | A long run ended in failure; the stream closes with this and the run's own error |
 

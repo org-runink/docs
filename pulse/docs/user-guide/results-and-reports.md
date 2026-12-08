@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Results and reports"
-description: "PULSE shows a result only when something measured it: your own records (what PULSE did), a platform that reported it (Instagram, LinkedIn, YouTube), or an account you connected (Go."
+description: "User page on Results and reports: where to find your results, what fills them (your own records, a platform report or a connected account), and how to make a report. A result shows only when something measured it."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

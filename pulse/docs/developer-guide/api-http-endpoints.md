@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "HTTP endpoints"
-description: "Besides gRPC and gRPC-Web, the backend answers a short, fixed list of plain HTTP routes on the same port. None of them is a data API. Campaigns, content, leads, and everything else."
+description: "Developer reference for the plain HTTP routes the PULSE backend answers on the same port as gRPC: health, sign-in, the agent card, inbound SMS, the website form and the website chat."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -18,7 +18,7 @@ Besides gRPC and gRPC-Web, the backend answers a short, fixed list of plain
 HTTP routes on the same port. **None of them is a data API.** Campaigns,
 content, leads, and everything else are gRPC only.
 
-This page describes the backend that is deployed today. The Rust server that
+This page describes the Go backend. The Rust server that
 is replacing it serves `GET /health`, `GET /auth/config` and `POST /auth/refresh`;
 the other routes are not ported yet, and `POST /auth/google` answers 501 there.
 
@@ -34,7 +34,7 @@ the other routes are not ported yet, and `POST /auth/google` answers 501 there.
 | `POST /voice/transcribe` | Session | Audio in, `{"text":"…"}` out |
 | `GET /.well-known/agent-card.json` | None | The A2A agent card |
 | `/a2a` | Session (bearer header only) | A2A JSON-RPC. See **Calling the API**. |
-| `POST /twilio/message` | Twilio signature | Inbound WhatsApp and SMS |
+| `POST /twilio/message` | Twilio signature | Inbound SMS |
 | `POST /inbound/leads/<secret>` (and `OPTIONS`) | The secret in the path; no session, no cookie | A website enquiry becomes a lead. Form-encoded, multipart or JSON, at most 16 KiB. CORS only for the sites listed on the link. See **Website form**. |
 | `/site-chat/widget.js`, `/site-chat/v1/<site key>/<action>` | The site key, pinned to the origins the account listed | The website chat widget and its visitor API: a static script and JSON, rate limited, at most 16 KiB a request. Answers 503 until the deployment has its chat limits configured. See **Website chat**. |
 | `GET` and `POST /meta/webhook` | `GET`: the verify token. `POST`: the `X-Hub-Signature-256` signature | Meta's notifications (Instagram story mentions, story replies, comments, direct messages). The route exists only while an administrator has armed `PULSE_META_WEBHOOK`; otherwise it answers 404 as if it did not exist. |

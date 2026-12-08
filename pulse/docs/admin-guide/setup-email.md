@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Email"
-description: "The Email card connects your own mailbox, so that Send on a lead's email draft sends from your address. PULSE has no shared sender and uses no email service provider. Connect one o."
+description: "Administrator page for the Email card: how a person connects their own mailbox (Gmail, Microsoft 365 or SMTP) so that Send on a lead's email draft goes out from their own address."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

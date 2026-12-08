@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Self-healing operations agent"
-description: "Status: Built. It acts only on PULSE's own services, never on your accounts, and an operator can turn it off."
+description: "AI tool card for the Self-healing operations agent: the agent that keeps PULSE's own services running, acts only on those services and never on your accounts or marketing data, and can be turned off by an operator."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/self-healing/"
 ---
 
 # Self-healing operations agent
+
+The **Self-healing operations agent** is the PULSE agent that watches PULSE's own services and chooses a remedy when one is under pressure or unreachable.
 
 **Status:** Built. It acts only on PULSE's own services, never on your accounts, and an operator can turn it off.
 

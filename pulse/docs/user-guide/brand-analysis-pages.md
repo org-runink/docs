@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "The Brand Analysis pages"
-description: "Each card on Brand Analysis opens its own page (/brand-analysis?section=…). Every page names the check-up it reads and its date, with a way to pick another check-up, and lists ever."
+description: "The pages that open from each Brand Analysis card (plan, leads, market, how people see you, post ideas, results, experiments and ad spend, Google reviews): what each reads, which check-up it names and how a figure that could not be read is shown."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

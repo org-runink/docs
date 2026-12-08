@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "PULSE Documentation"
-description: "Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and."
+title: "What PULSE is and where to start"
+description: "Overview of PULSE, an app that does a small business's weekly marketing work with its own models and your approval on everything that goes out: what it does, who each guide is for, and what is available today."
 tags: [pulse, user, overview]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,9 +12,9 @@ x-runink-order: 1
 resource: "https://docs.runink.org/pulse/"
 ---
 
-# PULSE Documentation
+# What PULSE is and where to start
 
-*Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and publishes them only after you approve, on models that run on Runink's own platform.*
+PULSE is an app that does the weekly marketing work of a small business: it checks how the business looks online, plans campaigns, writes and makes the posts, and publishes them only after you approve. This page says what PULSE is, who each guide is for, and what is available today.
 
 **Our own models · no third-party AI**
 
@@ -27,6 +27,7 @@ PULSE checks how your business looks online, plans campaigns, writes and makes t
 - **Brand Analysis**: One check-up of your site and your market: your score, the fixes to make, who could buy from you, who you compete with and what people search for.
 - **Campaigns**: Every campaign on one board of action cards, from planned to sent, with each post's steps traced on its campaign's page.
 - **Studio**: Posts, carousels, Instagram Reels and Stories, YouTube Shorts and documents in your brand colours, checked before you see them, ready to download or publish.
+- **Calendar, Spend and Weekly recap**: What goes out when, the ad spend you import with the moves PULSE proposes, and one summary of the week, each with its source and a clear Not measured where nothing was read.
 - **Leads and public tenders**: People who could buy from you and public tenders that ask for websites, apps and content, on one board.
 - **Measured, never made up**: Every figure comes from a source PULSE read. What it could not read says “not measured”, never 0.
 - **Connect your accounts**: Instagram, YouTube, LinkedIn, Search Console, Google Analytics and Ads, and your website's repository, from Settings.
@@ -57,9 +58,9 @@ the platform's own models; PULSE calls no outside AI service.
 
 | Who | What they do | Guide |
 | --- | --- | --- |
-| Owners and marketers | Run check-ups, approve posts and emails, work leads | [User guide](/pulse/user-guide/user-guide) |
-| Your PULSE administrator | Manages access and roles, connections and the switches that let PULSE publish, send or call | [Admin guide](/pulse/admin-guide/configuration) |
-| Developers | Call the API, connect a website form or chat, build on PULSE | [Developer guide](/pulse/developer-guide/developer-guide) |
+| Owners and marketers | Run check-ups, approve posts and emails, work leads | [User guide](/pulse/docs/user-guide/) |
+| Your PULSE administrator | Manages access and roles, connections and the switches that let PULSE publish, send or call | [Admin guide](/pulse/docs/admin-guide/) |
+| Developers | Call the API, connect a website form or chat, build on PULSE | [Developer guide](/pulse/docs/developer-guide/) |
 
 ## Availability
 
@@ -90,33 +91,32 @@ the platform's own models; PULSE calls no outside AI service.
 >
 >
 >
-> For prices and plans, see the [PULSE product page](https://runink.org/products/pulse/).
 
 PULSE's logo is its persona: the puppy running over a heartbeat line, shown in
 the corner of these pages and on the app's sign-in screen. Runink is the
 company that makes PULSE, so the app and these pages say **PULSE by Runink**.
 
-- [Concepts](/pulse/user-guide/concepts): Measured and not measured, the plan gate, approval and publishing, personas.
-- [Architecture](/pulse/developer-guide/architecture): The parts of PULSE and how they fit.
-- [User guide](/pulse/user-guide/user-guide): Every feature, one page each, with its status.
-- [Admin guide](/pulse/admin-guide/configuration): Access and roles, settings, connections, switches.
-- [Developer guide](/pulse/developer-guide/developer-guide): The API, extension points, and building PULSE.
-- [API reference](/pulse/developer-guide/api-reference): Every gRPC service and method, generated from the protos.
-- [Troubleshooting](/pulse/admin-guide/troubleshooting): Real messages and what to do about each one.
+- [Concepts](/pulse/docs/concepts/): Measured and not measured, the plan gate, approval and publishing, personas.
+- [Architecture](/pulse/docs/architecture/): The parts of PULSE and how they fit.
+- [User guide](/pulse/docs/user-guide/): Every feature, one page each, with its status.
+- [Admin guide](/pulse/docs/admin-guide/): Access and roles, settings, connections, switches.
+- [Developer guide](/pulse/docs/developer-guide/): The API, extension points, and building PULSE.
+- [API reference](/pulse/docs/api-reference/): Every gRPC service and method, generated from the protos.
+- [Troubleshooting](/pulse/docs/troubleshooting/): Real messages and what to do about each one.
 
 ## Quick reference
 
 | I want to... | Go to... |
 | --- | --- |
-| Sign in and run my first check-up | [Getting started](/pulse/user-guide/quickstart) |
-| Read my check-up results | [Brand Analysis](/pulse/user-guide/brand-analysis) |
-| Follow my plan week by week | [The 90-day plan](/pulse/user-guide/ninety-day-plan) |
-| Find, contact and follow up leads | [Leads](/pulse/user-guide/leads), [Outreach sequences](/pulse/user-guide/outreach-sequences) |
-| Approve and schedule posts | [Campaigns](/pulse/user-guide/campaigns) |
-| Make content, download it, publish it | [Studio](/pulse/user-guide/studio) |
-| Make a presenter video | [Digital twins](/pulse/user-guide/digital-twins) |
-| See results and make a PDF report | [Results and reports](/pulse/user-guide/results-and-reports) |
-| Connect Instagram, YouTube, LinkedIn, Google or my website | [Connect your accounts](/pulse/user-guide/integrations) |
-| Decide what PULSE may publish, send or call | [Switches and arming order](/pulse/admin-guide/switches-and-arming-order) |
-| Call the API | [Calling the API](/pulse/developer-guide/developer-guide-calling-the-api) |
-| Understand an error message | [Troubleshooting](/pulse/admin-guide/troubleshooting) |
+| Sign in and run my first check-up | [Getting started](/pulse/docs/user-guide/getting-started/) |
+| Read my check-up results | [Brand Analysis](/pulse/docs/user-guide/brand-analysis/) |
+| Follow my plan week by week | [The 90-day plan](/pulse/docs/user-guide/ninety-day-plan/) |
+| Find, contact and follow up leads | [Leads](/pulse/docs/user-guide/leads/), [Outreach sequences](/pulse/docs/user-guide/outreach-sequences/) |
+| Approve and schedule posts | [Campaigns](/pulse/docs/user-guide/campaigns/) |
+| Make content, download it, publish it | [Studio](/pulse/docs/user-guide/studio/) |
+| Make a presenter video | [Digital twins](/pulse/docs/user-guide/digital-twins/) |
+| See results and make a PDF report | [Results and reports](/pulse/docs/user-guide/results-and-reports/) |
+| Connect Instagram, YouTube, LinkedIn, Google or my website | [Connect your accounts](/pulse/docs/user-guide/integrations/) |
+| Decide what PULSE may publish, send or call | [Switches and arming order](/pulse/docs/admin-guide/switches-and-arming-order/) |
+| Call the API | [Calling the API](/pulse/docs/developer-guide/calling-the-api/) |
+| Understand an error message | [Troubleshooting](/pulse/docs/troubleshooting/) |

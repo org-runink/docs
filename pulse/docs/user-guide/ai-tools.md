@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "The AI tools and their model cards"
-description: "Runink PULSE: Prescriptive Unified Lead & Social Engine does its AI work through a small set of agents. Each one has its own instructions, its own limits, and its own guardrails, b."
+description: "A card for each AI agent in PULSE: what it does, what it reads, its own limits and guardrails, and how far it can act without a person."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -77,11 +77,10 @@ PULSE's own infrastructure: it applies a fixed list of safe actions
 automatically, and an operator can turn that off.) Drafts go to **Drafts to
 approve** on Campaigns. A post is published only when a person approved
 that piece **and** an administrator armed the channel; rejecting a piece
-withholds its scheduled posts. Two things can reply without a person: answers to inbound WhatsApp or SMS
-messages from a known contact, off unless an administrator sets
-`PULSE_WHATSAPP_AUTOREPLY`, and Autopilot's answers to three kinds of simple
+withholds its scheduled posts. Two things can reply without a person: answers to inbound SMS
+messages from a known contact, off unless an administrator turns it on, and Autopilot's answers to three kinds of simple
 comments, off unless the account turns them on. Both pass the same
 guardrails, and both still need the channel armed. See **Publishing controls**. **Settings › Autonomy** adds a kill switch and levels that cap what any agent may do on its own: see **Autonomy, kill switch and weekly owner report**.
 Some proposals also pass through the **plan gate**,
-and the **agent activity card** shows every run
+and the **activity card** shows a check-up or the assistant's work
 as it happens.

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Signing in"
-description: "You sign in to PULSE with Sign in with Google. Only approved accounts get in: your Google address must be on your organisation's list of allowed addresses, which Runink keeps. Ther."
+description: "How signing in to PULSE works: Sign in with Google for approved accounts only, what your role (viewer, editor or admin) lets you do, how long you stay signed in and where the session lives."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

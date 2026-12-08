@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Spend control"
-description: "Caps, pacing, the spend stop switch and pause or scale proposals for advertising budgets. Nothing is spent without a cap and an autonomy level that allows it. Built in the app; not yet served by the deployed server."
+description: "Administrator page on spend control: caps per channel, pacing, spend imported from a CSV, the stop switch and pause or scale proposals. Nothing is spent without a cap and an autonomy level that allows it."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -20,12 +20,12 @@ scale proposals PULSE makes. Its rule is stated on the card: **nothing is spent
 without a cap for the account and the channel and an autonomy level that allows
 it. A proposal spends nothing until a person approves it.**
 
-> **Status: built in the app, not yet served by the deployed server.** The card
-> and the service behind it (`pulse.crm.v1.SpendService`) are on `main`. The
-> server that runs today does not serve package `pulse.crm.v1`, so the card
-> shows **This is not available on this server yet.** Also, applying an
-> approved proposal to an ads platform needs an ads connection that the new
-> server does not have yet: that call answers "unavailable" until it is wired.
+> **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The card
+> and the service behind it (`pulse.crm.v1.SpendService`) are in the source. The
+> Go server does not serve that package, so on it the card shows **This is not
+> available on this server yet.** Also, applying an approved proposal to an ads
+> platform needs an ads connection, and none is connected: until one is, that
+> call answers "unavailable" and the app says **Ad platform: not connected**.
 > The existing **Google Ads** card under **Connections** (a read connection)
 > is not changed by this.
 
@@ -84,3 +84,13 @@ per unit of spend, with an interval, not a single number) and may propose to
 decision**, then **approved**, **rejected**, **applied** or **failed**. It is held
 while the stop switch is on or while spend autonomy is Suggest. A channel whose
 return could not be measured is never moved.
+
+## Importing spend and the Spend page
+
+Spend reaches PULSE in two ways: an ads platform's report recorded per channel and day, or a **CSV file** an editor imports on the **Spend** page (see **Spend: import ad spend and review proposed moves**).
+
+- **No ad platform is connected.** Until one is, the Spend page says **Ad platform: not connected**: spend comes only from imported files, and an approved move is recorded but never pushed.
+- **The file is checked strictly.** Columns are `date`, `channel`, `campaign`, `spend`, `currency`, optionally `clicks`, `impressions`, `leads`, `revenue`; at most 2 MiB and 20,000 rows. A row that fails a check is rejected with its row number and reason, never dropped silently and never repaired. One currency per account. Rows of the same channel, campaign and day replace earlier ones.
+- **Imported spend counts toward caps and pacing**, together with spend recorded from another source on the same day.
+- **Campaign moves are proposals only.** They honour the caps and the stop switch (with the switch engaged no increase is proposed), and applying one to an ads platform is refused even when a connection exists.
+- **Roles.** An editor imports and proposes. An administrator approves or rejects a proposal and releases the stop switch.

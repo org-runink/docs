@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "The site-score report"
-description: "The site score on Brand Analysis comes from fixed, rule-based checks on your live site, not from the model. Its full report, Site Relevance Audit, is at /site-audit/report: every a."
+description: "What the site score is and how its full report, Site Relevance Audit, is built: fixed rule-based checks on your live site, not the model, each with the evidence behind it."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

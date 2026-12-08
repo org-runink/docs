@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Business profile"
-description: "Settings › Account (/settings?tab=account) holds your profile, the appearance, and your business profile and content defaults. The page reads them with ConfigService.GetConfig and."
+description: "Administrator page for Settings › Account: the profile, appearance, business profile and content defaults PULSE reads before it writes in your brand's name."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

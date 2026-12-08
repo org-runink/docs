@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Personas"
-description: "A persona is a kind of customer you talk to, such as 'wedding planners' or 'owners of small gyms'. PULSE uses personas to decide who each post and each content idea is for, and in."
+description: "Concept page: a persona is a kind of customer you talk to, such as wedding planners; where personas come from, where PULSE uses them to decide who a post or idea is for, and what happens when there are none."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"

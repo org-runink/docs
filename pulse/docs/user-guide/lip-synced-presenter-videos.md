@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Lip-synced presenter videos"
-description: "A lip-synced presenter video is a presenter video in which your own twin speaks the script and the mouth follows what is said. It is made from your own photo, or a short video of y."
+description: "How lip-synced presenter videos work: your own twin speaks a script and the mouth follows the words; what you need first, what happens when you press the button, the AI-generated label and your photo's privacy."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

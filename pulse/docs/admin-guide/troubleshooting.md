@@ -1,7 +1,7 @@
 ---
 type: Troubleshooting
 title: "Troubleshooting"
-description: "Find the message you see, then read the cause and the fix. Messages are quoted from the source; ... marks a part that varies."
+description: "Administrator troubleshooting: PULSE error and status messages, quoted from the source, with the cause of each and the fix."
 tags: [pulse, admin, troubleshooting]
 okf_version: "0.3"
 updated: "2026-12-06"

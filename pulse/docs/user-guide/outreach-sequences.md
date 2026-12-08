@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Outreach sequences"
-description: "An outreach sequence takes one lead from the first touch to a booked meeting: a cold email, timed follow-ups, call tasks and a LinkedIn touch as a task. Start one from the lead's c."
+description: "How an outreach sequence works: it takes one lead from a first touch to a booked meeting with a cold email, timed follow-ups, call tasks and a LinkedIn task, each send approved by you."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

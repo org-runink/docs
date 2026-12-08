@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Users and access"
-description: "PULSE keeps its own accounts. Each account has one role: admin, editor, or viewer. There are three ways an account comes to exist."
+description: "Administrator page on accounts and roles: the break-glass admin, Google sign-in, roles taken from the subscription, what each of admin, editor and viewer may call, the Admin page and sessions."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"

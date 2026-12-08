@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Website repository"
-description: "The customer's own website repository on GitHub. When a site audit finds something PULSE can fix in the site's files, Propose as pull request opens one branch and one pull request."
+description: "Administrator page for the Website repository card: how a customer connects their own GitHub site repository so a site audit fix can open one branch and one pull request."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

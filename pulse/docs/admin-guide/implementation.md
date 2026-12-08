@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Admin guide"
-description: "This guide is for the administrator of a PULSE deployment: who may sign in and with which role, the settings, the connections to outside accounts, and the switches that decide what."
+description: "Start page of the administrator guide: who may sign in and with which role, the settings and connections, and the switches that decide what a PULSE instance may publish, send or call, with links to each topic."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -26,11 +26,11 @@ configure on it.
 - **Connections and setup**: Business profile, and what to configure for Meta, Google, LinkedIn, GitHub, email and voice.
 - **Publishing controls**: The kill switch and per-channel arming for everything outward-facing.
 - **Site pipeline**: Blog posts to your site, the daily site audit, and audit-fix pull requests.
-- **Telephony and messaging**: AI calls to leads and the WhatsApp/SMS edge.
-- **Autonomy levels and the kill switch**: Settings › Autonomy: levels, caps, the kill switch, guardrails, the audit trail and the weekly owner report. Built in the app; not yet served by the deployed server.
-- **Channels, deliverability, consent and quiet hours**: Email deliverability, SMS and WhatsApp templates, journeys, and consent. Built in the app; not yet served.
-- **Spend control**: Caps, pacing, the spend stop switch and pause or scale proposals. Built in the app; not yet served.
-- **Agents that reach the user**: Agents ask the owner one short question, in the app and, only if allowed, by SMS or WhatsApp.
+- **Telephony and messaging**: AI calls to leads and the inbound SMS edge.
+- **Autonomy levels and the kill switch**: Settings › Autonomy: levels, caps, the kill switch, guardrails, the audit trail and the weekly owner report. Built in the app; needs a server that serves `pulse.crm.v1`.
+- **Channels, deliverability, consent and quiet hours**: Email deliverability, SMS templates, journeys, and consent. Built in the app; needs a server that serves `pulse.crm.v1`.
+- **Spend control**: Caps, pacing, the spend stop switch and pause or scale proposals. Built in the app; needs a server that serves `pulse.crm.v1`.
+- **Agents that reach the user**: Agents ask the owner one short question, in the app and, only if allowed, by SMS.
 - **Answer vendor pitches**: How PULSE answers a vendor's pitch with the account's own counter-offer, and every gate on it.
 - **First response to enquiries**: How PULSE acknowledges a new website enquiry: switches, arming order and every gate.
 - **Knowledge probe**: An on-demand report of what the model knows in PULSE's own domains: how to run it and what it writes.
@@ -48,7 +48,7 @@ configure on it.
 ## What is on, and what is off
 
 Everything outward is **off by default**: publishing to every channel, email,
-SMS and WhatsApp, AI calls, the website chat, lip-synced videos and Autopilot.
+SMS, AI calls, the website chat, lip-synced videos and Autopilot.
 Each needs its switch, and most also need a person's approval of each action.
 Work through **Switches and arming order**
 before you turn anything on.

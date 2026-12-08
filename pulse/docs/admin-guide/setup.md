@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Setup"
-description: "Runink PULSE: Prescriptive Unified Lead & Social Engine writes and publishes in your brand's name, so it starts by learning who you are and which accounts it may read from or publi."
+description: "Administrator page that introduces PULSE setup: the business profile, the connections people make under Settings, the one-time developer-console work for the administrator, and which feature needs which connection."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -43,7 +43,7 @@ what to set.
 | Fixes to your own website as pull requests | **Website repository** |
 | Sending outreach email from your own address | **Email** |
 | Voiceover on the Reels and Stories PULSE makes, read-back, podcasts | **Voice** |
-| Lead sync and the WhatsApp sender allowlist | HubSpot, see **Connections** |
+| Lead sync and the inbound SMS sender allowlist | HubSpot, see **Connections** |
 | Website traffic and forecasts | Google Analytics, see **Connections** |
 | Ads performance | Google Ads, see **Connections** |
 

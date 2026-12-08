@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Billing"
-description: "Settings → Subscription (/settings?tab=subscription) is the shared Runink billing page from org-runink/ui. It is its own tab, beside Account and never inside it: plan, seats, usage."
+description: "Administrator page: what the Settings › Subscription tab shows (plan, seats, usage), where the subscription values come from, and how several purchasers can share one instance."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -15,14 +15,13 @@ resource: "https://docs.runink.org/pulse/docs/admin-guide/billing/"
 # Billing
 
 **Settings → Subscription** (`/settings?tab=subscription`) is the shared Runink
-billing page from `org-runink/ui`. It is its own tab, beside **Account** and
+billing page. It is its own tab, beside **Account** and
 never inside it: plan, seats, usage and purchases live here and nowhere else,
 and the Account tab shows none of them. PULSE serves its API,
-`runink.ui.billing.v1.BillingService`, over the `org-runink/billing` library,
+`runink.ui.billing.v1.BillingService`,
 with PULSE-specific hooks. The page shows **PULSE's own plan**, never another product's. For what an
 administrator must know about plans and the trial, see
-**Plans**; for prices, the
-[PULSE product page](https://runink.org/products/pulse/).
+**Plans**.
 
 ## Where the subscription comes from
 
