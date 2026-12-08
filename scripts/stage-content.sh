@@ -29,20 +29,38 @@
 #        defaultPath at it (see src/lib/docs/registry.ts).
 #
 # Also writes <out-dir>/_manifest.tsv (product, guide, slug, source path), which the link rule reads.
-# Usage: stage-content.sh [<docs-checkout> [<out-dir>]]      STAGE_VERBOSE=1 also prints the TSV
+# Images: <product>/_brand/** is copied to <assets-dir>/<product>/** (default public/_brand, generated,
+#        gitignored), so Vite serves it under the site base like the rest of public/. The mapping
+#        (repository path, public path) goes to <out-dir>/_assets.tsv; src/lib/docs/links.ts resolves an
+#        image against it, so a page whose image file is not staged fails the link check.
+# Usage: stage-content.sh [<docs-checkout> [<out-dir> [<assets-dir>]]]      STAGE_VERBOSE=1 also prints the TSV
 set -eu
 src=${1:-.}
 out=${2:-src/content/docs}
+assets=${3:-public/_brand}
 verbose=${STAGE_VERBOSE:-}
 [ -d "$src" ] || { echo "stage-content: $src is not a directory" >&2; exit 2; }
 mkdir -p "$out"
 find "$out" -mindepth 1 -delete
+mkdir -p "$assets"
+find "$assets" -mindepth 1 -delete
+atsv=$(mktemp)
 tsv=$(mktemp)
-trap 'rm -f "$tsv"' EXIT
+trap 'rm -f "$tsv" "$atsv"' EXIT
 bad=0
 for pdir in "$src"/*/; do
   [ -d "${pdir}docs" ] || continue
   product=$(basename "$pdir")
+  if [ -d "${pdir}_brand" ]; then
+    while IFS= read -r a; do
+      arel=${a#"${pdir}_brand/"}
+      mkdir -p "$assets/$product/$(dirname "$arel")"
+      cp "$a" "$assets/$product/$arel"
+      printf '%s\t%s\n' "${a#"$src"/}" "_brand/$product/$arel" >> "$atsv"
+    done <<ASSETS
+$(find "${pdir}_brand" -type f | LC_ALL=C sort)
+ASSETS
+  fi
   while IFS= read -r f; do
     rel=${f#"${pdir}docs/"}
     fg=$(awk 'NR==1 && $0 != "---" { exit } NR>1 && $0 == "---" { exit } /^x-runink-guide:/ { sub(/^x-runink-guide:[ \t]*/, ""); gsub(/["\047 \t\r]/, ""); print; exit }' "$f")
@@ -65,8 +83,9 @@ $(find "${pdir}docs" -type f -name '*.md' | LC_ALL=C sort)
 LIST
 done
 if [ "$bad" -ne 0 ]; then exit 1; fi
+cp "$atsv" "$out/_assets.tsv"   # repository path, public path: read by src/lib/docs/links.ts (images)
 cp "$tsv" "$out/_manifest.tsv"   # product, guide, slug, source: read by src/lib/docs/links.ts
 if [ -n "$verbose" ]; then cat "$tsv"; fi
-echo "stage-content: staged $(wc -l < "$tsv" | tr -d ' ') pages into $out"
+echo "stage-content: staged $(wc -l < "$tsv" | tr -d ' ') pages into $out, $(wc -l < "$atsv" | tr -d ' ') images into $assets"
 awk -F'\t' '{ n[$1]++ } END { for (p in n) printf "  %s %d\n", p, n[p] }' "$tsv" | LC_ALL=C sort
 exit 0

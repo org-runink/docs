@@ -3,7 +3,8 @@ import { AlertTriangle, Check, Copy, Info, Lightbulb, OctagonAlert } from "lucid
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { slugifyHeading } from "@/lib/docs/okf";
-import { resolveDocLink } from "@/lib/docs/links";
+import { resolveDocLink, resolveImage } from "@/lib/docs/links";
+import { withBase } from "@/lib/brand";
 
 function CodeBlock({ code, lang }: { code: string; lang: string }) {
   const [copied, setCopied] = useState(false);
@@ -83,7 +84,7 @@ let currentDocId: string | undefined;
 function renderInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   // Match code, bold, italic, or markdown links
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\))/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let key = 0;
@@ -99,6 +100,22 @@ function renderInline(text: string): ReactNode[] {
       nodes.push(<strong key={key++}>{renderInline(token.slice(2, -2))}</strong>);
     } else if (token.startsWith("*") && token.endsWith("*")) {
       nodes.push(<em key={key++}>{renderInline(token.slice(1, -1))}</em>);
+    } else if (token.startsWith("![")) {
+      const imageMatch = /^!\[([^\]]*)\]\(([^)\s]+)[^)]*\)$/.exec(token);
+      const publicPath = imageMatch ? resolveImage(imageMatch[2] ?? "", currentDocId ?? "") : undefined;
+      if (imageMatch && publicPath) {
+        nodes.push(
+          <img
+            key={key++}
+            src={withBase(publicPath)}
+            alt={imageMatch[1] ?? ""}
+            loading="lazy"
+            className="my-4 h-auto max-h-72 w-auto max-w-full rounded-md"
+          />,
+        );
+      } else {
+        nodes.push(token);
+      }
     } else if (token.startsWith("[")) {
       const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
       if (linkMatch) {
