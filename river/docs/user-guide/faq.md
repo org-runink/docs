@@ -1,0 +1,99 @@
+---
+type: Guide
+title: "Runink River frequently asked questions"
+description: "Short answers about what Runink River is, whether you can download it yet, which hardware it needs, how its disk encryption and s6 init behave, and what to do after an install."
+tags: [river, user, faq]
+okf_version: "0.3"
+updated: "2026-12-08"
+x-runink-product: river
+x-runink-guide: user-guide
+x-runink-group: "Help"
+x-runink-order: 10
+resource: "https://docs.runink.org/river/docs/user-guide/faq/"
+---
+
+# Runink River frequently asked questions
+
+Runink River is a Linux workstation operating system: you start it from a USB stick, try the desktop, and install it onto your disk. It uses its own kernel and its own signed package repositories, starts services with s6 (a small init and service supervisor) instead of systemd, and keeps the disk encrypted with ZFS (a file system with built-in encryption). The answers below are short; each links to the page with the detail.
+
+## About Runink River
+
+### Is there a release I can download?
+
+Not a signed one yet. The release-signing key exists and its fingerprint is published, but the first signed release has not been cut. Until then, unsigned development builds are sometimes posted for people who want to try the system and report what they find. [Download and verify](download-and-verify.md) says how to check what you downloaded, and [Releases and versions](releases-and-versions.md) explains how releases will be named and signed.
+
+### Which desktop do I get?
+
+The desktop is DEsk, a Wayland desktop (Wayland is the modern Linux display protocol) in Runink River's colours. There is no X11 server and no X session. The login screen is greetd, a minimal login manager, running a greeter in a kiosk compositor. [The desktop](desktop.md) lists what is included.
+
+### Is there an assistant?
+
+The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input, where present, uses a very small speech-recognition model and its accuracy is limited.
+
+### Why always the full name, "Runink River"?
+
+A bare "River" is already the name of an unrelated Wayland compositor. Package and command names such as `runink-*` and `river-*` are identifiers and keep their spelling.
+
+### Why s6, and why not systemd?
+
+s6 is small enough to read and review: a service is a directory with a short `run` or `up` script and its dependencies. Runink River keeps one init design on purpose, so there are no systemd unit files and no `systemctl`. Software that ships only systemd units needs an s6 service definition instead; [Services (s6)](../admin-guide/services-s6.md) shows how.
+
+### Is Runink River an official Arch Linux distribution?
+
+No. Arch Linux does not make, review or endorse Runink River. At build time the project takes Arch Linux packages from one pinned archive snapshot, checks them, and republishes them in its own signed repositories alongside its own packages. Packages use the pacman format. [The runink package repositories](../admin-guide/package-repository.md) describes them.
+
+### Is there telemetry?
+
+Runink River does not include telemetry components, and the Firefox policy shipped on the image turns Firefox telemetry off.
+
+### What is the licence?
+
+[Licensing](../developer-guide/licensing.md) lists which licence covers which part.
+
+## Installing
+
+### Will it run on my computer?
+
+The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list.
+
+### The installer says my computer is not supported.
+
+The message names the minimum that was missed. On a virtual machine or test rig, the graphical installer's **Try anyway (lab)** option waives the minimums for test machines only; things may not work.
+
+### Can I dual boot?
+
+Not on the same disk. Runink River uses whole disks and erases every disk you confirm. A disk you do not confirm is left alone, so another system on its own disk stays put. You choose which to start from your firmware's boot menu.
+
+### My USB stick does not boot.
+
+Pick the stick's UEFI entry in the boot menu, write the image to the whole device (`/dev/sdX`, not a partition such as `/dev/sdX1`), and check the image against its checksum first. If it still does not start, try turning Secure Boot off in the firmware. [Troubleshooting](troubleshooting.md) covers the stick in detail.
+
+## After the install
+
+### I forgot my disk passphrase.
+
+There is no back door. The data is encrypted and nobody can reset the passphrase for you. The graphical installer asks you to choose a passphrase of at least 12 characters; the text installer can instead generate a recovery key and show it once. Either secret is the only way to unlock the disk.
+
+### Why does it ask for a passphrase at every boot?
+
+The key is never stored on the machine, so the system asks for it each time it starts. To change the passphrase later, run `sudo zfs change-key zriver`; it replaces the old one. [ZFS and encryption](../admin-guide/zfs-encryption.md) explains the setup.
+
+### An update broke something.
+
+Roll back to the boot environment (a bootable snapshot of the system) you saved before the update. [Boot environments and rollback](../admin-guide/boot-environments.md) shows how. If the old kernel still boots after an update, see [Troubleshooting](troubleshooting.md#after-an-update).
+
+### Where is `curl`?
+
+The installer removes the `curl` and `wget` programs from the installed system but leaves their libraries, which NetworkManager needs. `git`, `pacman` and Firefox work as usual.
+
+### Where are the logs? There is no `journalctl`.
+
+There is no systemd journal. s6 sends service output to its catch-all logger, the kernel log is read with `sudo dmesg` (the firewall logs dropped packets there), and Runink River's own tools name their log files, for example `/var/log/river-perms.log`. [Services (s6)](../admin-guide/services-s6.md) covers logs.
+
+### How do I let SSH in?
+
+`sshd` runs, but the firewall keeps port 22 closed until you add the line `tcp 22` to `/etc/runink/fw-open` and run `sudo runink-fw apply`. See [Firewall](../admin-guide/firewall.md).
+
+### Where do I report a bug?
+
+See [Reporting bugs and requesting features](../developer-guide/reporting-issues.md). Security problems go through the private process in [Reporting a vulnerability](../admin-guide/reporting-vulnerabilities.md), never a public issue.
