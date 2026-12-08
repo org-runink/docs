@@ -17,9 +17,9 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/identity/"
 *This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
 
 Sign-in, sessions, two-factor enrolment, service-account keys, licence validation and the
-landing dashboard. `IdentityService` is where every client starts: `Login` is one of only two
-RPCs on the whole API that take no bearer token (the other is
-`ActivationService/ValidateLicense`). See the **API overview**
+landing dashboard. `IdentityService` is where every client starts: `Login` is one of only three
+RPCs on the whole API that take no bearer token (the others are
+`ActivationService/ValidateLicense` and `FaceMetadataService/GetMetadata`). See the **API overview**
 for how the token is carried.
 
 ## Summary

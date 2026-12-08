@@ -31,7 +31,7 @@ disagree, the page describes what the server does.
 | Protobuf package | `semantics.v1` |
 | API version | `1.0.0` (see **Versioning**) |
 | Transports | Native gRPC over HTTP/2 with TLS; gRPC-web for browsers |
-| Authentication | `authorization: Bearer <session token>` metadata on every call except two |
+| Authentication | `authorization: Bearer <session token>` metadata on every call except three |
 | Services | These pages document most of the services the protos define in full. The rest are listed by name in **Not yet documented here**, and the internal ones in **Internal services**. |
 
 ## Domains
@@ -52,6 +52,7 @@ disagree, the page describes what the server does.
 - **Ask attachments**: Chunked upload of a file attached on the Ask input.
 - **Store interest**: Aggregate-only customer-interest counts per store zone, layout suggestions, market signals.
 - **Supplier portal**: A linked supplier's view of its own orders and its proposals.
+- **Factory model and application metadata**: A proposed factory information model (IFC4) built from the tenant's twin data, and the app's own text served before sign-in.
 
 ## Connecting
 
@@ -73,12 +74,13 @@ Other clients may send their own id or omit the header.
 
 ## Authentication
 
-Every RPC requires a session token in the `authorization` metadata, **except** these two:
+Every RPC requires a session token in the `authorization` metadata, **except** these three:
 
 | RPC | Why it is open |
 | --- | --- |
 | `semantics.v1.IdentityService/Login` | It is how a session is obtained. |
 | `semantics.v1.ActivationService/ValidateLicense` | It checks a licence before anyone can sign in. |
+| `semantics.v1.FaceMetadataService/GetMetadata` | It serves the app's public text to the login screen, before anyone can sign in. It carries no tenant data. See [Factory model and application metadata](/face/developer-guide/api-factory-model-and-metadata). |
 
 Nothing else is exempt, including the landing dashboard. Server reflection is not bearer-token
 authenticated, but it answers only verified mutual-TLS mesh peers. Any other caller gets
@@ -154,6 +156,7 @@ signed-in role.
 | Service | RPCs |
 | --- | --- |
 | `AskAttachmentService` | `BeginAskAttachment`, `PutAskAttachmentChunk`, `CommitAskAttachment`, `DeleteAskAttachment`, `SaveAskAttachmentAsSource` |
+| `BimService` | `GenerateBimProposal` |
 | `CallingService` | `EndCall`, `Signal` |
 | `ClaimsAgentService` | `TriageReturnItem` |
 | `ComplianceService` | `AssignRemediation`, `DecideRemediation` |
@@ -399,19 +402,20 @@ The same endpoint also serves the platform's shared components that FACE mounts:
 data sources, billing, profile and member administration. Those services are defined outside the
 `semantics.v1` package and are not covered by this reference.
 
-## Defined but not served
+## Defined but not served by the current build
 
-These services are defined in the protos, and most have a role entry, but the server registers no
-handler for them in the current build. A call answers `UNIMPLEMENTED`. Do not build on them.
+These services are defined in the protos, and most have a role entry, but the current build does not serve them as a usable feature. A call may answer `UNIMPLEMENTED` or `UNAVAILABLE`, and none of them promises data. Do not build on them.
 
-| Service | Notes |
+| Service | State |
 | --- | --- |
-| `ActivityService` | `SubscribeAgentActivity`, `ListFeaturedMessages`. See [Lineage & activity](/face/developer-guide/api-lineage-activity). |
-| `MaterialAnalyticsService` | `AnalyzeMaterialQuality`. See [CCTV, surveillance & documents](/face/developer-guide/api-vision). |
-| `SensorTelemetryService` | `StreamSensorReadings`, `GetReaderStatus`. |
-| `LoopService` | `ListLoopRuns`, a read-only report of FACE's agent loops, for admins. |
-| `LearnedService` | `ListPersonas`, `ListNotes`, `CorrectNote`, `DeleteNote`, `SetConsent`, `GetConsentStatus`, `ExportOutcomes`: the learning memory behind a "What I have learned" page. |
+| `ActivityService` | `SubscribeAgentActivity`, `ListFeaturedMessages`. An in-process stand-in with no real feed. See [Lineage & activity](/face/developer-guide/api-lineage-activity). |
+| `MaterialAnalyticsService` | `AnalyzeMaterialQuality`. Answers, but has no data source. See [CCTV, surveillance & documents](/face/developer-guide/api-vision). |
+| `SensorTelemetryService` | `StreamSensorReadings`, `GetReaderStatus`. Answers, but has no data source. |
+| `LoopService` | `ListLoopRuns`: a read-only report over the recorded loop runs of FACE's agent loops, for org admins. |
+| `LearnedService` | `ListPersonas`, `ListNotes`, `CorrectNote`, `DeleteNote`, `SetConsent`, `GetConsentStatus`, `ExportOutcomes`: the learning memory behind a "What I have learned" page. It reads the tenant's knowledge tables. Its consent policy denies everything, so `GetConsentStatus` answers `UNAVAILABLE`. |
 | `ActivationService` | `ActivateLicense` answers `UNIMPLEMENTED`, and `GenerateLicense` refuses on purpose: FACE verifies licences and never issues one. |
+
+Services that read the app's message catalogue (`CallingService`, `TwinOntologyService`, `ActivationService`, `TwinGraphService`, `LearnedService`, `MeteringService`, `IdentityService`, `MarketDiligenceService` and `BimService`) answer `UNIMPLEMENTED` on a deployment that was started without its metadata seed directory (`FACE_METADATA_SEED_DIR`).
 
 ## Not yet documented here
 
