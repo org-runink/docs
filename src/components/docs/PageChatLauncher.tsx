@@ -1,8 +1,9 @@
 import { MessageCircle, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addPageThread } from "@/lib/docs/chat-session";
 import type { DocPage } from "@/lib/docs/types";
 import { AskGuidePanel } from "./AskGuidePanel";
+import { AssistantWindow } from "./AssistantWindow";
 import { useChatSession } from "./ChatSessionProvider";
 
 /**
@@ -19,6 +20,7 @@ import { useChatSession } from "./ChatSessionProvider";
 export function PageChatLauncher({ doc, productName }: { doc: DocPage; productName: string }) {
   const { session, setSession } = useChatSession();
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // A thread is recorded the first time this page's conversation is opened, so the history the
   // chat page lists is the same whether the question was asked there or here.
@@ -28,11 +30,14 @@ export function PageChatLauncher({ doc, productName }: { doc: DocPage; productNa
     if (!existing) setSession((current) => addPageThread(current, doc, crypto.randomUUID()));
   }, [open, doc, session.threads, setSession]);
 
-  // Escape closes it, as it does every other overlay on the site.
+  // Escape closes it, as it does every other overlay on the site, and hands focus back to the
+  // button so a keyboard reader is not dropped at the top of the page.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -41,7 +46,7 @@ export function PageChatLauncher({ doc, productName }: { doc: DocPage; productNa
   return (
     <>
       {open ? (
-        <div className="fixed bottom-24 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-[26rem] sm:w-[26rem]">
+        <AssistantWindow>
           <AskGuidePanel
             doc={doc}
             productName={productName}
@@ -49,7 +54,7 @@ export function PageChatLauncher({ doc, productName }: { doc: DocPage; productNa
             variant="window"
             onClose={() => setOpen(false)}
           />
-        </div>
+        </AssistantWindow>
       ) : null}
 
       <div className="group fixed bottom-5 right-5 z-50 flex items-center gap-2.5">
@@ -59,6 +64,7 @@ export function PageChatLauncher({ doc, productName }: { doc: DocPage; productNa
           </span>
         ) : null}
         <button
+          ref={buttonRef}
           type="button"
           aria-label={open ? "Close the conversation" : "Discuss this page"}
           title={open ? "Close the conversation" : "Discuss this page"}

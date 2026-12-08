@@ -10,19 +10,23 @@ import { Link } from "@tanstack/react-router";
  * not pretend to be a secret; docsagent pins the origin and rate limits the key, and that, not
  * the key, is what bounds abuse. See crates/docsagent/src/visitor.rs in river-rs.
  *
- * Both values are injected at build time. An unset endpoint is a deployment mistake, and the
- * panel says so rather than looking merely unlucky.
+ * Both values are injected at build time (VITE_ASK_ENDPOINT, VITE_ASK_SITE_KEY; see
+ * src/lib/docs/ask-client.ts). When they are not set there is nothing to send a question to, so
+ * the panel says the assistant is not available and offers no question box that would only
+ * pretend to send.
  */
-const ASK_URL = import.meta.env.VITE_DOCSAGENT_URL ?? "";
-const SITE_KEY = import.meta.env.VITE_DOCS_SITE_KEY ?? "";
-
-function askEndpoint(): string {
-  return `${ASK_URL.replace(/\/$/, "")}/api/ask-doc`;
-}
 import { Loader2, Send, Sparkles, Square, X } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { MarkdownRenderer } from "@/components/docs/MarkdownRenderer";
 import { type CitedSource, validateGuideQuestion } from "@/lib/docs/ask-context";
+import {
+  describeAskFailure,
+  INTERRUPTED_MESSAGE,
+  parseSseFrames,
+  resolveAskConfig,
+  UNAVAILABLE_MESSAGE,
+  UNREACHABLE_MESSAGE,
+} from "@/lib/docs/ask-client";
 import type { DocPage } from "@/lib/docs/types";
 
 interface AskGuidePanelProps {
@@ -55,6 +59,16 @@ export function AskGuidePanel({
   const [streaming, setStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Read property by property: Vite substitutes these exact expressions at build time.
+  const config = resolveAskConfig(
+    {
+      VITE_ASK_ENDPOINT: import.meta.env.VITE_ASK_ENDPOINT,
+      VITE_ASK_SITE_KEY: import.meta.env.VITE_ASK_SITE_KEY,
+      VITE_DOCSAGENT_URL: import.meta.env.VITE_DOCSAGENT_URL,
+      VITE_DOCS_SITE_KEY: import.meta.env.VITE_DOCS_SITE_KEY,
+    },
+    typeof window === "undefined" ? "" : window.location.hostname,
+  );
 
   useEffect(() => {
     abortRef.current?.abort();
@@ -104,20 +118,22 @@ export function AskGuidePanel({
     setSources([]);
     setStreaming(true);
 
-    if (!ASK_URL || !SITE_KEY) {
-      // Configuration, not the reader's luck: telling them to try again would be a lie.
-      setError("The documentation assistant is not configured.");
+    if (!config) {
+      // Not reachable from the UI (there is no form without a config), kept so a stale render
+      // can never send a request to nowhere.
+      setError(UNAVAILABLE_MESSAGE);
       setStreaming(false);
       abortRef.current = null;
       return;
     }
 
+    let started = false;
     try {
-      const response = await fetch(askEndpoint(), {
+      const response = await fetch(config.endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Runink-Site-Key": SITE_KEY,
+          "X-Runink-Site-Key": config.siteKey,
         },
         body: JSON.stringify({
           product: doc.product,
@@ -132,46 +148,36 @@ export function AskGuidePanel({
 
       if (!response.ok || !response.body) {
         const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-        setError(payload?.error ?? "Could not generate an answer right now.");
+        setError(describeAskFailure(response.status, payload?.error));
         return;
       }
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
+      started = true;
 
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
+        // stream: true keeps a character split across two chunks intact.
         buffer += decoder.decode(value, { stream: true });
-        const frames = buffer.split("\n\n");
-        buffer = frames.pop() ?? "";
+        const parsed = parseSseFrames(buffer);
+        buffer = parsed.rest;
 
-        for (const frame of frames) {
-          let eventName = "message";
-          let dataLine = "";
-          for (const line of frame.split("\n")) {
-            if (line.startsWith("event:")) eventName = line.slice(6).trim();
-            else if (line.startsWith("data:")) dataLine += line.slice(5).trim();
-          }
-          if (!dataLine) continue;
-          const parsed = JSON.parse(dataLine) as {
-            sources?: CitedSource[];
-            text?: string;
-            message?: string;
-          };
-          if (eventName === "sources" && Array.isArray(parsed.sources)) {
-            setSources(parsed.sources);
-          } else if (eventName === "delta" && typeof parsed.text === "string") {
-            setAnswer((prev) => prev + parsed.text);
-          } else if (eventName === "error" && typeof parsed.message === "string") {
-            setError(parsed.message);
+        for (const frame of parsed.frames) {
+          if (frame.event === "sources") {
+            setSources(frame.sources as CitedSource[]);
+          } else if (frame.event === "delta") {
+            setAnswer((prev) => prev + frame.text);
+          } else if (frame.event === "error") {
+            setError(frame.message);
           }
         }
       }
     } catch (err) {
       if (!(err instanceof DOMException && err.name === "AbortError")) {
-        setError("Connection interrupted while generating the answer. Please try again.");
+        setError(started ? INTERRUPTED_MESSAGE : UNREACHABLE_MESSAGE);
       }
     } finally {
       if (abortRef.current === controller) abortRef.current = null;
@@ -206,6 +212,13 @@ export function AskGuidePanel({
         </button>
       </div>
 
+      {!config ? (
+        <p role="status" className="mt-3 text-sm text-muted-foreground">
+          {UNAVAILABLE_MESSAGE}
+        </p>
+      ) : null}
+
+      {config ? (
       <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input
           ref={inputRef}
@@ -236,6 +249,7 @@ export function AskGuidePanel({
           </button>
         )}
       </form>
+      ) : null}
 
       {error && (
         <p role="alert" className="mt-3 text-xs text-destructive">
