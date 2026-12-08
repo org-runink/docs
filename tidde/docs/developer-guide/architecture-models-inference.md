@@ -14,9 +14,11 @@ resource: "https://docs.runink.org/tidde/docs/architecture/models-inference/"
 
 # Models & inference
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Everything on the model plane is **sovereign**: the platform serves its own models, and there is no
 hosted-model path. mistral.rs is the only engine for language, vision and speech-to-text models
-(`CLAUDE.md`, section 5). The model cards name the open base models in use.
+. The model cards name the open base models in use.
 
 The servers and what they serve are under Fleet › Clusters; each agent's resolved model (agent
 setting, router tier, backend, adapter, model card, server) is on `GET /api/agent-models`.
@@ -65,7 +67,7 @@ benchmark. Live usage is **absent, not zero**, when no metrics source is availab
 
 ## Calling the plane
 
-Callers use one OpenAI-compatible front door. What a caller can rely on:
+Callers use one chat-completions-compatible front door. What a caller can rely on:
 
 - **Work waits rather than fails.** Each backend has one admission queue with a bounded depth and a bounded wait. When it cannot be served in time, the router answers **503** with `Retry-After`. The defaults are one request at a time, a queue of 32, a 15 minute wait and a 30 second `Retry-After`; the deployment manifest sets them per tier (`grpc/infrastructure/apps/onhost/12-model-router.yaml`).
 - **A caller that leaves takes its work with it.** A disconnect while queued or while running is counted separately (`client_disconnected`, `queued` and `inflight_aborted`) and the slot goes to someone still waiting.

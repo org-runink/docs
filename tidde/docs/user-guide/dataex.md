@@ -14,18 +14,20 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/"
 
 # DataEx › Harness
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **DataEx** is one rail row: the **Harness** (`?tab=harness`). It is the trust posture over the data and
 the platform: what TIDDE found, what it can do about each finding, and who may do what
 (`flutter/lib/features/trust/views/harness_screen.dart`).
 
-> **In the next release** the rail is regrouped. The Harness page opens from **Improve › Findings**
-> (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`). The `?tab=harness` link keeps working.
+> **Regrouped rail:** The Harness page opens from **Improve › Findings**
+>. The `?tab=harness` link keeps working.
 
 ## The page
 
 | Part | What it shows |
 | --- | --- |
-| **Findings** | the failing measures and compliance controls, by severity (High, Medium, Low, Not measured), each with its **Proposed remedy** and the actions TIDDE can really take. See **Harness findings**. |
+| **Findings** | the failing measures and compliance controls, by severity (High, Medium, Low, Not measured), each with its **Proposed remedy** and the actions TIDDE can really take. See [Harness findings](/tidde/user-guide/dataex-trust). |
 | **Access** | the console's allowlists: whether each is set, its size, and whether **you** are on it. It never lists other people. Below it, the instance personas (admin, writer, reader) are counted per tenant instance, never listed (`grpc/operators/tidde/internal/console/access.go`). |
 | **Relationship-based access** | how far relationship-based access (ReBAC) reaches. It decides the console's instance doors and nothing else; every agent, app and other route stays on the allowlists. The page says so rather than showing a bare tick. |
 

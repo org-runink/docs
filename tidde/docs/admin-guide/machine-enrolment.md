@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/machine-enrolment/"
 
 # Machine enrolment
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Enrolment gives a River machine a short-lived mesh identity that TIDDE can verify, with nobody typing on the machine. You mint a one-time **bundle** on the console; the River installer checks it, redeems it over TLS and receives a mesh certificate (a **leaf**) that names the machine. The machine then renews the leaf by itself until you revoke it (`docs/design/machine-enrolment.md`).
 
 Enrolment is not River's own cluster membership, and it does not hand the machine a disk key: that key is generated on the machine and never travels in a bundle.

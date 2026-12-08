@@ -14,9 +14,11 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/getting-started/"
 
 # CLI quickstart
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Your first half hour as a platform developer: build the `tidde` CLI, bring up the local dev stack, sign in to GitHub, and run a first coding session that changes nothing.
 
-1. **Check the CLI.** Config resolves from `./tidde.yaml` or `~/.tidde.yaml`, overridden by `TIDDE_*` environment variables, overridden by flags (see **CLI reference**; `grpc/internal/cli/root.go`).
+1. **Check the CLI.** Config resolves from `./tidde.yaml` or `~/.tidde.yaml`, overridden by `TIDDE_*` environment variables, overridden by flags (see [CLI reference](/tidde/developer-guide/cli-reference); `grpc/internal/cli/root.go`).
    ```sh
    tidde --help
    ```
@@ -41,7 +43,7 @@ Your first half hour as a platform developer: build the `tidde` CLI, bring up th
    tidde auth login        # GitHub Device Flow, cached in ~/.core/auth.json
    tidde auth status
    ```
-5. **Run a first coding session, safely.** `--dry-run` runs the full loop but never pushes or opens a PR; it prints the diff instead. With no `--inference-url`, the CLI probes local endpoints and logs `using inference endpoint … (auto-discovered)`. Every `run_shell` and `browser_*` call stops at an `approve? [y/N]` prompt. See **Coding sessions**.
+5. **Run a first coding session, safely.** `--dry-run` runs the full loop but never pushes or opens a PR; it prints the diff instead. With no `--inference-url`, the CLI probes local endpoints and logs `using inference endpoint … (auto-discovered)`. Every `run_shell` and `browser_*` call stops at an `approve? [y/N]` prompt. See [Coding sessions](/tidde/user-guide/devex-coding-sessions).
    ```sh
    tidde session start --repo <owner>/<repo> \
      --prompt "Summarise the README, then call done" \
@@ -52,8 +54,8 @@ Your first half hour as a platform developer: build the `tidde` CLI, bring up th
 
 In the console, open the **DevEx** group in the rail. Each page can be deep-linked as `?tab=<name>` (for example `?tab=gitops`). The DevEx rows are described on the **DevEx** page, and the whole rail is mapped in the **console map**.
 
-> **In the next release** the DevEx group is replaced by the Fleet, Build and Improve groups. The `?tab=` links keep working (`flutter/lib/features/main/views/main_scaffold.dart`, branch `feat/console-ia-shell`).
+> **Regrouped rail:** the DevEx group is replaced by the Fleet, Build and Improve groups. The `?tab=` links keep working.
 
 ## Deploying to a cluster instead
 
-`tidde dev` is the local run loop. Deploying to k0s is a different layer: `tidde deploy platform|face|pulse|all` with `--mode local` (multipass VMs) or `--mode onhost` (a single-node k0s on the host itself), and `tidde deploy down` to tear the overlays down. See **CLI reference**.
+`tidde dev` is the local run loop. Deploying to k0s is a different layer: `tidde deploy platform|face|pulse|all` with `--mode local` (multipass VMs) or `--mode onhost` (a single-node k0s on the host itself), and `tidde deploy down` to tear the overlays down. See [CLI reference](/tidde/developer-guide/cli-reference).

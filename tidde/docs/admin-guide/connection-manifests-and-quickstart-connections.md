@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/connection-manifests-a
 
 # Connection manifests and first connections
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 A **connection record** says which external system a tenant's apps talk to, where it lives, and which credential reference unlocks it. A **manifest** is a committed, reviewable TOML description of such records. You apply it with the `tidde` command line or let the console reconcile it from a ConfigMap (`connections/README.md`).
 
 > **Go, being ported to Rust.** The CLI and the console's manifest reconcile are Go today. The Rust console mounts `/api/connection-manifests` but answers 503 until a TOML decoder is available in the Rust tree, and the reconcile loop does not run there (`rust/crates/tidde-console/src/s02_connections_store/manifests.rs`). Records that already exist are served and managed through `/api/connections` as usual.
@@ -118,7 +120,7 @@ Put the manifest in a ConfigMap in the console's namespace, labelled `tidde.runi
 - That the source is **reachable**, that the credential is valid, or that the role has a grant. A record is settings plus a credential reference.
 - That a credential bundle is present. The connections list deliberately does not say, because answering would write a credential-read audit record per connection.
 
-There is no `--verify`, and there must not be one: nothing in the CLI dials a data source. The one connector runtime is the console's estate service (or a runner, see **Data runners**), which dials a registered source only when an intelligence administrator asks (Test, Explore, Access patterns, Map estate), read-only, budgeted and audited. The CLI report says **NOT CHECKED** and points there. Test the connection from the console after you register it.
+There is no `--verify`, and there must not be one: nothing in the CLI dials a data source. The one connector runtime is the console's estate service (or a runner, see [Data runners](/tidde/admin-guide/data-runners)), which dials a registered source only when an intelligence administrator asks (Test, Explore, Access patterns, Map estate), read-only, budgeted and audited. The CLI report says **NOT CHECKED** and points there. Test the connection from the console after you register it.
 
 These records are the console's own. TIDDE and the apps share the connection package but hold separate records; nothing here syncs with an app's registry.
 
@@ -132,6 +134,6 @@ go build -o tidde ./cmd/tidde
 ./tidde --help
 ```
 
-Go 1.26 or newer is required (`grpc/go.mod`). There is no Makefile and no Python: the CLI replaced the Makefile. Configuration resolves from `./tidde.yaml` or `~/.tidde.yaml`, then `TIDDE_*` environment variables, then flags. Do not put console credentials in those files.
+Go 1.26 or newer is required (`grpc/go.mod`). There is no Makefile: the CLI replaced the Makefile. Configuration resolves from `./tidde.yaml` or `~/.tidde.yaml`, then `TIDDE_*` environment variables, then flags. Do not put console credentials in those files.
 
 After the build, a first connection is the loop above: write a manifest, `--dry-run`, apply, then run **Test** on it in the console.

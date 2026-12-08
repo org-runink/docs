@@ -12,6 +12,8 @@ x-runink-order: 96
 ---
 # Remote Host Install & Agent Connection Inference Audit
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 This page covers two operational questions: how TIDDE looks at a host it could install the Runink OS onto, and how TIDDE's agents reach inference and your data connections. Both sections say what exists in the code today and what does not.
 
 ## Remote host install
@@ -78,7 +80,7 @@ Every model-calling agent reaches the inference plane through the **model router
 - **Tier tokens.** The reviewer and the fixer ask for the `coder` tier (`REVIEW_MODEL`, default `coder`: `rust/crates/agent-reviewer/src/run.rs`). Other model-calling agents ask for the general tier (`"default"`).
 - **Queue.** The router queues requests per tier. A request that finds no slot in time is answered `503` with `Retry-After`, and the agents wait that out inside their own window. The coder tier waits up to `QUEUE_MAX_WAIT` (15 minutes) and the general tier up to `QUEUE_MAX_WAIT_GENERAL` (8 minutes) (`12-model-router.yaml`).
 - **Two deliberate exceptions go straight to the inference engine, not the router:** the inference benchmark (`eval bench`, which measures the engine's own latency and decode rate) and the ops doctor (it must not depend on a hop it exists to report on).
-- **A missing setting is loud.** The reviewer exits with "INFERENCE_URL not set" rather than skipping, and a run that could not reach the model reports itself as degraded instead of passing (`rust/crates/agent-reviewer/src/run.rs`; `grpc/agents/CLAUDE.md`).
+- **A missing setting is loud.** The reviewer exits with "INFERENCE_URL not set" rather than skipping, and a run that could not reach the model reports itself as degraded instead of passing (`rust/crates/agent-reviewer/src/run.rs`).
 
 To point the agents at a different inference plane, set the `TIDDE_INFERENCE_URL` variable. Do not hard-code a host address in a workflow.
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/developer-guide/conscience-rules-e
 
 # Conscience rules engine
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The conscience is the pre-action check every autonomous door asks before it acts. The user-side view (what the verdicts mean, where blocks go) is in **Conscience, memory and swarm reports**. This page is for developers: how a door calls it, the rule file format, and the contract that lets an app in another language answer the same way. The design is `docs/design/conscience.md`.
 
 ## One engine, one contract
@@ -101,7 +103,7 @@ A persona adds rules and can only restrict. TIDDE's own persona, `tidde`, adds n
 | `tidde session` | before `write_file` and `run_shell`, ahead of the confirmation prompt | the tool call fails with the rule id and reason; a blocked command is never offered for approval |
 | Developer loop | on its plan and on each step | it does not act |
 
-A test, `TestEveryDoorAsksTheConscience`, fails if one of these stops calling it. The console reports every warn and block to the inform store and, as a missed observation in the cluster `conscience-<rule>`, to the self-improvement memory (see **Self-improvement memory**).
+A test, `TestEveryDoorAsksTheConscience`, fails if one of these stops calling it. The console reports every warn and block to the inform store and, as a missed observation in the cluster `conscience-<rule>`, to the self-improvement memory (see [Self-improvement memory](/tidde/user-guide/self-improvement-memory)).
 
 ## Not to be confused with OpenBias
 

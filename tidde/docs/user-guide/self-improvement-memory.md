@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/self-improvement
 
 # Self-improvement memory
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 TIDDE improves its own agents by changing their **harness** (the prompt, sampling, budget or threshold an agent runs with), not by guessing. The **Self-Improvement Memory (SIM)** is the record that makes that safe: every change, why it was made, what it predicted, and what was observed afterwards. This page is the task view. The rules that sit around it are in **Conscience, memory and swarm reports**; what the Improvements tab shows is in **Improvements**; what TIDDE knows about its repos and hosts is in **What TIDDE knows**. The design is `docs/design/self-improvement-memory.md`.
 
 > **Status.** The store, the observations door, the adoption engine, the consolidation pass, the casebook, the inform store and the training scheduler are code on main in Go (`grpc/operators/tidde/internal/selfimprove/`). The Rust ports (`rust/crates/tidde-selfimprove`, `tidde-selfimprove-inform`, `tidde-selfimprove-training`) are proven against recorded Go output; the Go is what the console runs today. The design marks the evaluation workflow and the model-training phase as not finished: until evaluation reports are posted for an edit, it ends as "no measured gain" and is not adopted. Nothing is adopted unmeasured.

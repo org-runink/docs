@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "The new console rail"
-description: "The next release replaces the console rail with nine entries: Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe and Settings."
+title: "Console rail: groups and account footer"
+description: "The TIDDE console rail has eight groups (Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe); Settings is a gear beside the account in the footer."
 tags: [tidde, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,19 +12,18 @@ x-runink-order: 11
 resource: "https://docs.runink.org/tidde/docs/user-guide/console-rail-and-new-ia/"
 ---
 
-# The new console rail
+# Console rail: groups and account footer
 
-> **Next release.** Everything on this page describes the console shell that is not on the main branch yet. The rail you have today is described in **Console map**. When the shell ships it replaces the current rail outright, with no compatibility layer.
 
-The rail is organised by the job you are doing, not by how the pages were built: **Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe**, with **Settings** pinned at the bottom. Build is the group the console used to call Forge.
+TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform console under the Runink apps. Its rail on the left is organised by the job you are doing, not by how the pages were built: **Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe**. Build is the group the console used to call Forge. The account sits in the rail footer: avatar, e-mail, a **Settings** gear and a sign-out button.
 
 ## What you see
 
 - A dark rail with orange accents and a **TIDDE / Control plane** header.
 - A breadcrumb above every page, for example `TIDDE > Build > Canvas`. The group name is left out for a one-row group such as Overview.
 - A **Studio** badge on **Build > Canvas**.
-- **Settings** and the signed-in user at the bottom of the rail; **Admin** sits above Settings and is shown to administrators only.
-- A **Log out** entry.
+- The account footer: avatar, e-mail, a **Settings** gear and sign-out; **Admin** (administrators only) sits above it.
+- A sign-out button in the account footer.
 
 The look, every label and every sentence below come from Barn application metadata (`appmeta/seed/nav.toml`), not from code, so a label can change without a console release.
 
@@ -40,7 +39,7 @@ The look, every label and every sentence below come from Barn application metada
 | **Build** | Sessions, Canvas, Data modeling, Deploy lineage, Repos & reviews, Pipelines, Environments, Templates, Releases |
 | **Govern** | Policies, Compliance, Ontology, Taxonomy, Risk, Identity, Secrets, Audit |
 | **Observe** | Alerts & incidents, Service health, SLOs, Logs, traces & metrics, FinOps |
-| **Settings** | one page, pinned at the bottom |
+| **Settings** (gear in the account footer) | one page |
 
 Improve also has a landing page that opens when you choose the group heading. It shows each stage of the improvement loop with what the console has recorded for it. It has no row of its own.
 

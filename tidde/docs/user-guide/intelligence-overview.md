@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/overview/"
 
 # Intelligence overview
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **Intelligence overview** (`?tab=resolve`) is the one Intelligence row. The older `?tab=lineage` link opens its Overview tab and `?tab=knowledge` opens its Lore tab (`flutter/lib/core/widgets/nav.dart`).
 
 ## Overview
@@ -25,7 +27,7 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/overview/"
 | **CRISP-DM lifecycle** | each phase decided from stored evidence; the gate into a phase is the previous phase's evidence, never a click, and nothing is marked complete by hand | read only |
 | **DAMA-DMBOK coverage** | the eleven DAMA knowledge areas, each mapped to the TIDDE capabilities that serve it, with what is stored and what TIDDE does not serve | open the page that serves an area |
 
-A gap in the lineage is named, not hidden: for example "No lineage edge is stored yet" until a source has been explored, the estate mapped, or an app has published its movements (see **Data audit & lineage**).
+A gap in the lineage is named, not hidden: for example "No lineage edge is stored yet" until a source has been explored, the estate mapped, or an app has published its movements (see [Data audit & lineage](/tidde/user-guide/intelligence-audits-lineage) lineage](/tidde/user-guide/intelligence-audits-lineage)).
 
 A proposal is approved by a **different admin** from whoever generated the proposal or wrote that version. Approving hands the model to the studio as one project with a pipeline lane holding its SQL; the studio builds it only when its owner approves that lane (`flutter/lib/l10n/app_en.arb`, `modellingApproveBody`; `grpc/operators/tidde/internal/console/modelling.go`).
 
@@ -39,7 +41,7 @@ Experiment runs, the models registered from them, and each model version's stage
 
 ## Lore
 
-The knowledge graph of the estate. See **Knowledge graph**.
+The knowledge graph of the estate. See [Knowledge graph](/tidde/user-guide/intelligence-knowledge-graph).
 
 ## Storage and Machines
 

@@ -12,6 +12,8 @@ x-runink-order: 10
 
 # TIDDE Doctor, Developer Loop, Playbooks & Code Review
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 How TIDDE diagnoses cluster and pipeline failures (the doctor), turns a goal into a bounded coding change (the developer loop), runs plan steps (the playbook engine), keeps knowledge fresh (the curator), reviews pull requests, and decides when a green pull request merges.
 
 Where the agents run today: the reviewer, fixer, curator, triage, risk, compliance, datagov, judge, hunter, deployer and eval agents are Rust (`rust/crates/agent-*`, cut over from Go on 2026-12-03, `rust/README.md`). The doctor (all three planes) is still the Go binary `grpc/agents/doctor` that the workflows build; its CI plane is being ported to Rust (`rust/crates/agent-doctor`, `rust/crates/agent-doctor/src/lib.rs`).

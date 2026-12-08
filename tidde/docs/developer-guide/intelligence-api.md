@@ -1,6 +1,6 @@
 ---
 type: API Reference
-title: "API Reference"
+title: "Intelligence API reference"
 description: "This page is the reference for every API behind Intelligence"
 tags: [tidde, developer, apis-cli-mcp]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 15
 resource: "https://docs.runink.org/tidde/docs/developer-guide/intelligence-api/"
 ---
 
-# API Reference
+# Intelligence API reference
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 This page is the reference for every API behind Intelligence:
 
@@ -52,7 +54,7 @@ A method missing from the policy table is admin-write.
 | `ReadAccessPatterns` | admin (dials) | `estate.access` |
 | `MapEstate` | admin (dials) | `estate.map` |
 
-Only an explicit action dials a source: the four admin RPCs are the only ones that do. They carry an optional `runner` field. A source bound to a named runner is dialled by that runner only: when the runner cannot take the action, the action ends with a runner outcome and nothing is dialled anywhere, with no fallback to another runner. See **Estate**.
+Only an explicit action dials a source: the four admin RPCs are the only ones that do. They carry an optional `runner` field. A source bound to a named runner is dialled by that runner only: when the runner cannot take the action, the action ends with a runner outcome and nothing is dialled anywhere, with no fallback to another runner. See [Estate](/tidde/user-guide/intelligence-estate).
 
 ## AskService (runink.core.ask.v1)
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/"
 
 # Intelligence
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **Intelligence** is what TIDDE knows about the data estate it manages. In the console's current rail it is one row, **Intelligence overview** (`?tab=resolve`). Every figure comes from TIDDE's own services: a figure TIDDE cannot compute is drawn as **absent, with the reason**, never as zero (`flutter/lib/core/widgets/absence.dart`).
 
 | Tab | What it holds | Page |
@@ -29,7 +31,7 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/"
 
 Where a source is connected is **Settings › Integrations**, not this page. The service TIDDE uses to test, explore and map a registered source is described under **Estate**.
 
-> **In the next release:** the rail is regrouped (Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe), and Intelligence gains a **Sources** page with a read-only SQL reader for every configured database. This guide describes the console as it is today.
+> **Regrouped rail:** the rail is regrouped (Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe), and Intelligence gains a **Sources** page with a read-only SQL reader for every configured database. This guide describes the console as it is today.
 
 ## Three rules every page follows
 

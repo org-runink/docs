@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/forge/"
 
 # TIDDE Studio
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **TIDDE Studio** is a section of the Runink TIDDE console, next to Overview, Agents, DevEx, DataEx and Intelligence: the studio inside TIDDE that builds web apps and RIVER pipelines. In the console's rail the section is labelled **FORGE** and its one row is **New chat**; the code and the repositories it creates use the name `forge` (the `forge` issue label, the `forged` repository topic, `forge.yaml`). TIDDE Studio and TIDDE are one app, and the studio is its canvas-style side: its services run inside the TIDDE console, on the console's own session, and the studio is a console route, the lanes canvas. It has no domain, no OAuth client, no sign-in, no namespace and no service of its own (`grpc/operators/tidde/internal/console/forge_studio.go`). TIDDE also verifies every repository the studio creates.
 
 > **Warning:** **Who may make the studio write to GitHub.** Creating a repository, filing work and approving lane changes are refused unless you are the installation's studio owner. The owner setting is `FORGE_OWNER_EMAIL` (comma-separated emails or `@domains`). When it is unset, the installation's platform admin (`TIDDE_PLATFORM_ADMIN`) alone may write; when both are unset, nobody may. This is deliberately the opposite of the console's other access lists, where unset means every admitted identity. The studio's reads (the studio, the chat history, the planner) need only a TIDDE session.
@@ -40,4 +42,4 @@ This section covers the studio as TIDDE serves and verifies it.
 
 **One path to file briefs: the studio's.** The console itself files no briefs and creates no repositories (`TestRemovedEndpointsAreNotRegistered` keeps it so).
 
-> **In the next release** the studio appears in the rail as **Build** (its canvas as Build › Canvas), restyled; its behaviour is unchanged.
+> **Regrouped rail:** the studio appears in the rail as **Build** (its canvas as Build › Canvas), restyled; its behaviour is unchanged.

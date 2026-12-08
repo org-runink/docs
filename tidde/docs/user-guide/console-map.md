@@ -14,15 +14,17 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/console-map/"
 
 # Console map
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Every rail row, what it holds, and the `?tab=` name that links to it. An unknown name opens
 Overview; a retired name opens the page that now owns its subject
 (`flutter/lib/core/widgets/nav.dart`, `resolveTabName`).
 
-## The new rail (next release)
+## The rail groups
 
-The console's information architecture is being replaced by one organised by domain: **Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe**, with **Settings** pinned at the bottom. It replaces the current rail outright, with no shim. The shell is not on the main branch yet, so everything in this section is **next release**. Its labels and one-sentence purposes are stored as Barn application metadata (`appmeta/seed/nav.toml`).
+The console rail groups pages by the job you are doing: **Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe**. The account sits in the rail footer: avatar, e-mail, a **Settings** gear and a sign-out button. Settings is a gear next to the account, not a rail row. Its labels and one-sentence purposes are stored as Barn application metadata.
 
-The look: a dark warm-brown rail with orange accents, a "TIDDE / Control plane" header, a breadcrumb such as `TIDDE > Build > Canvas`, a **Studio** badge on Canvas, and Settings with the signed-in user pinned at the bottom.
+The look: a dark warm-brown rail with orange accents, a "TIDDE / Control plane" header, a breadcrumb such as `TIDDE > Build > Canvas`, a **Studio** badge on Canvas, and the account footer at the bottom.
 
 Pages marked *existing* open a page that is in the console today (on the sub-tab shown). Pages marked *new* have their own page; where the backend that feeds it does not exist yet, the page shows its purpose, what will feed it and the real counts it can already get, or none. It never shows an invented number.
 
@@ -42,7 +44,7 @@ Pages marked *existing* open a page that is in the console today (on the sub-tab
 | | Graph | existing: Intelligence overview, graph tab |
 | | Data models | new: operational (OLTP) and analytical (OLAP) models side by side |
 | | Data products | new: products with a named owner and stated purpose |
-| | Lineage (CRISP-DM) | existing: Intelligence overview, lifecycle strip. See **CRISP-DM, DMBOK and ML** |
+| | Lineage (CRISP-DM) | existing: Intelligence overview, lifecycle strip. See [CRISP-DM, DMBOK and ML](/tidde/user-guide/crisp-dm-dama-and-ml) |
 | | DMBOK coverage | new page; the coverage panel is existing today |
 | | Catalog | new: glossary, data products, owners and stewards |
 | | Quality | new: contracts, checks, freshness, SLAs |
@@ -101,7 +103,7 @@ Planned for every resource detail page, not built yet: one tab strip, **Overview
 
 ### Intelligence › Sources: the SQL reader
 
-Planned: a read-only SQL reader for every configured database, through the SQL gateway, in the same manner as BARN's. You run a read-only query and see rows; every query leaves an audit entry; the gateway refuses every write. The per-connection **Test SQL access** check already exists.
+Planned: a read-only SQL reader for every configured database, through the SQL gateway, in the same manner as Barn's. You run a read-only query and see rows; every query leaves an audit entry; the gateway refuses every write. The per-connection **Test SQL access** check already exists.
 
 ## The current rail
 
@@ -127,7 +129,7 @@ This is the rail on main today.
 | Intelligence | Intelligence overview | `resolve` | Overview, Experiments & models, Discovery, Lore (the graph), and Storage and Machines where present |
 | Studio | New chat | `forgeStudio` | the Studio; earlier chats behind **Chats** |
 | Footer | Admin | `admin` | Members and seats, Carrier, platform settings (admins of the instance only) |
-| Footer | Settings | `userSettings` | Account, Integrations, Personas, Briefs, Chat history, Billing |
+| Footer gear | Settings | `userSettings` | Account, Integrations, Personas, Briefs, Chat history, Billing |
 
 A subscriber's own console (someone who uses an instance but does not run the platform) has Overview, Admin when they administer it, and Settings.
 

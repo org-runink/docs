@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/overview/birdseye-insta
 
 # Birdseye: all instances
 
-The **Birdseye** section, titled **All instances**, is one list of every client instance and app control plane you are allowed to see, on one page. It is on the home page (**Overview**) for platform operators and on the subscriber home for members, so you do not have to open each instance to learn how it is doing. For choosing an instance and working in it, see **Overview**; for the app consoles, see **Application consoles**.
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+The **Birdseye** section, titled **All instances**, is one list of every client instance and app control plane you are allowed to see, on one page. It is on the home page (**Overview**) for platform operators and on the subscriber home for members, so you do not have to open each instance to learn how it is doing. For choosing an instance and working in it, see [Overview](/tidde/user-guide/overview-ref); for the app consoles, see [Application consoles](/tidde/user-guide/devex-application-consoles).
 
 ## Who sees which rows
 

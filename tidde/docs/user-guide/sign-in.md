@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/sign-in/"
 
 # Sign in
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 This page takes you from the sign-in screen to your instance on the Overview page.
 
 ## Before you sign in: access is by approval
@@ -47,9 +49,9 @@ After sign-in you land on **Overview**. Its **bird's-eye** shows every instance 
 | **DATAEX** | Harness | Which findings need action, and who may do what? |
 | **Intelligence** | Intelligence overview | What does TIDDE know about the data estate? |
 | **FORGE** | New chat | What is being built? |
-| **Footer** | Admin, Settings | Who may use the instance, and your profile, integrations and billing. |
+| **Footer** | Admin; Settings gear beside the account | Who may use the instance, and your profile, integrations and billing. |
 
-Below a window width of 720 px the rail moves into a drawer (`flutter/lib/features/main/views/main_scaffold.dart`). Every page can be linked with `?tab=<name>`, for example `/?tab=plans`. An unknown name opens Overview; a retired name opens the page that now owns its subject. See the **console map**.
+Below a window width of 720 px the rail moves into a drawer (`flutter/lib/features/main/views/main_scaffold.dart`). Every page can be linked with `?tab=<name>`, for example `/?tab=plans`. An unknown name opens Overview; a retired name opens the page that now owns its subject. See the [console map](/tidde/user-guide/console-map).
 
 A subscriber (someone who uses an instance but does not run the platform) sees a shorter console: their own home, Admin when they administer an instance, and Settings.
 

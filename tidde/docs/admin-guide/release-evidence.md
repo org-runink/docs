@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/release-evidence/"
 
 # Release evidence
 
-A release harness (a package, installer or image test) writes **one evidence document per run**. TIDDE reads it under a strict rule: **a run that did not happen must never look like a pass.** This page is the consumer's contract, `runink.release-evidence/1`. The rules are enforced by the shared evidence module (`grpc/operators/evidence`, ported in `rust/crates/tidde-evidence`) and used by both the `tidde` CLI and the console. For where it appears in the console, see **DevEx › Audit chain** and **Agent runs**.
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+A release harness (a package, installer or image test) writes **one evidence document per run**. TIDDE reads it under a strict rule: **a run that did not happen must never look like a pass.** This page is the consumer's contract, `runink.release-evidence/1`. The rules are enforced by the shared evidence module (`grpc/operators/evidence`, ported in `rust/crates/tidde-evidence`) and used by both the `tidde` CLI and the console. For where it appears in the console, see [DevEx › Audit chain](/tidde/user-guide/devex-audit-chain) and **Agent runs**.
 
 Nothing in TIDDE publishes evidence on every run. Publication is explicit, by an admin, and goes through the install wizard's configuration.
 

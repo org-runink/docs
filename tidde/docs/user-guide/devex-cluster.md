@@ -14,18 +14,20 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/cluster/"
 
 # Clusters
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **DevEx › Clusters** (`?tab=namespaces`) is **one page** of sections for this k0s cluster and every server it reaches: health, namespaces and workloads, nodes and servers, serving tiers, training runs, instances, routing, PKI and delivery (`flutter/lib/features/cluster/views/cluster_screen.dart`). Older links (`?tab=appConsoles`, `metrics`, `instances`, `routing`, `secrets`, `gitops`, `placement`) open the matching section. Every read needs a console session.
 
 > **How to read absence.** A source the console could not read is shown as unread, with the reason.
 > An empty list means "none"; an unreadable one says it was not read. See
 > **Status and provenance**.
 
-> **In the next release** the rail adds **Fleet › Clusters**; **Govern › Secrets** opens the PKI section of this page and **Swarm › Models** opens its Capacity section (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`).
+> **Regrouped rail:** the rail adds **Fleet › Clusters**; **Govern › Secrets** opens the PKI section of this page and **Swarm › Models** opens its Capacity section.
 
 | Section | What it shows |
 | --- | --- |
 | **Health** | one headline for the cluster: required platform workloads ready |
-| **Apps and agent planes** | whether FACE, PULSE, LUNA, TIDDE, CI and the inference plane are being served, graded from their required workloads. See **Clusters (Overview section)** |
+| **Apps and agent planes** | whether FACE, PULSE, LUNA, TIDDE, CI and the inference plane are being served, graded from their required workloads. See [Clusters (Overview section)](/tidde/user-guide/devex-application-consoles) |
 | **Capacity** | per node, in cores and GiB: what the scheduler may hand out, what is requested, the headroom, and live use when it is measured |
 | **Namespaces and workloads** | problems first, each object once; then every namespace: admission level, workloads with ready/desired, their pods, events, quotas, one verdict. Container logs are not read: the console holds no log access by design, because logs can carry secrets (`grpc/operators/tidde/internal/console/cluster_namespaces.go`) |
 | **Self-heal and incidents** | what the platform's own agents fixed, tried or were stopped from doing in the last 24 hours, the **Disk steward** (the node's ZFS pool, what the loop freed, whether builds are paused) and **Managed hosts (outside the cluster)** |
@@ -61,4 +63,4 @@ Delivery is a CI workflow (`tidde-cd.yml`): it builds the images a merge changed
 
 The section counts workloads in sync, drifted and not decidable, and lists the newest delivery runs beside it. GitOps and **Deploy lineage** read one record; each links to the other (`grpc/operators/tidde/internal/console/gitops_delivery.go`).
 
-> **Warning:** A delivery roll pins every workload it rolls to an image digest. A bare restart of the workload restarts onto the **same** digest. To move a workload onto new images, run the delivery workflow for that image (`CLAUDE.md`, "Images").
+> **Warning:** A delivery roll pins every workload it rolls to an image digest. A bare restart of the workload restarts onto the **same** digest. To move a workload onto new images, run the delivery workflow for that image.

@@ -14,11 +14,13 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/forge/pipeline-syntax/"
 
 # Project manifest (tidde-studio.yaml) & pipeline files
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The studio writes a project's layout into a manifest at the repository root. In the current code that file is named **`forge.yaml`** (`grpc/cmd/forgecheck/manifest.go`, `ManifestFile`); this guide's earlier name for it, `tidde-studio.yaml`, is not read by any workflow. Runink TIDDE only **reads** the manifest, to verify each component separately. This page gives the manifest spec exactly as TIDDE's validator enforces it, and describes the narrow check TIDDE applies to RIVER pipeline files.
 
 ## forge.yaml, spec v1
 
-A studio project is **one repository with several lanes**. Each lane is a component folder. When a forged repository (web or pipeline) carries a `forge.yaml`, central verification ignores the repository's topic profile and verifies every lane in its own folder. See **Central verification**.
+A studio project is **one repository with several lanes**. Each lane is a component folder. When a forged repository (web or pipeline) carries a `forge.yaml`, central verification ignores the repository's topic profile and verifies every lane in its own folder. See [Central verification](/tidde/user-guide/studio-deployment-guide).
 
 ```yaml
 version: 1
@@ -107,4 +109,4 @@ forgecheck: 2 pipeline file(s), 1 invalid; 0 Go package(s)
 
 An empty pipeline (no `.dsl`/`.herd` file and no Go package) is a **failure** with the description `Nothing to verify yet: no .dsl or .herd file and no Go package`. It is deliberately not a skip: a skipped check concludes success in GitHub Actions, and the studio would show a pipeline with nothing in it as green.
 
-See **Verification profiles** for the exact commands.
+See [Verification profiles](/tidde/user-guide/studio-builders-reference) for the exact commands.

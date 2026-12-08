@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Release Curator"
-description: "Roster name: curator."
+description: "The Release Curator daily drafts release notes, a documentation report, an audit and test scenarios from what merged, and drops any draft the changes do not support."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/release-curat
 
 # Release Curator
 
-Roster name: `curator`.
+The **Release Curator** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `curator`.
 
 ## What it does
 

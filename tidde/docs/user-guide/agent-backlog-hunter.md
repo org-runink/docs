@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Backlog Hunter"
-description: "It rereads the review conversations on recently closed pull requests and reports the security concerns nobody resolved and the follow-ups nobody picked up."
+description: "The Backlog Hunter rereads review conversations on recently closed pull requests and reports unresolved security concerns and unclaimed follow-ups."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/backlog-hunte
 
 # Backlog Hunter
 
-Roster name: `hunter`.
+The **Backlog Hunter** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `hunter`.
 
 ## What it does
 

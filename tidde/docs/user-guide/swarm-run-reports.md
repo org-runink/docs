@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/swarm-run-report
 
 # Swarm run reports
 
-A run report is the record an application writes after one of its agents runs. FACE, PULSE and LUNA write them; TIDDE reads, judges and audits them, so judgement, the harness, the needs-you queue and run history cover the whole swarm and not only TIDDE's own agents. The result is shown on **AGENTS › Swarm** (see **Swarm**). For the short version of how reports fit with the conscience, see **Conscience, memory and swarm reports**. The contract is `docs/design/swarm-run-reports.md`; the server side is `grpc/operators/tidde/internal/console/swarm_runs.go`.
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+A run report is the record an application writes after one of its agents runs. FACE, PULSE and LUNA write them; TIDDE reads, judges and audits them, so judgement, the harness, the needs-you queue and run history cover the whole swarm and not only TIDDE's own agents. The result is shown on **AGENTS › Swarm** (see [Swarm](/tidde/user-guide/agents-swarm)). For the short version of how reports fit with the conscience, see [Conscience, memory and swarm reports](/tidde/user-guide/conscience-and-memory). The contract is `docs/design/swarm-run-reports.md`; the server side is `grpc/operators/tidde/internal/console/swarm_runs.go`.
 
 ## Two privacy profiles
 
@@ -85,9 +87,9 @@ TIDDE applies the autonomy levels of the loops: only `L3_UNATTENDED` acts with n
 
 TIDDE holds one versioned catalogue of each app's persona ids and persona-scoped rules (`docs/design/swarm-personas.v1.json`). An id is an enum, never a person. FACE declares `ops`, `cfo`, `cro`, `cmo`, `ceo` and `supplier`; PULSE its five marketing personas; LUNA its six aspects (counts only); TIDDE its console personas. FACE and TIDDE instances may add `custom.<token>` personas.
 
-## In the next release: the Swarm pages
+## The Swarm pages
 
-The console's rail gains a **Swarm** group with five read-only pages, built on the same records and configuration (not on main today):
+The console's rail gains a **Swarm** group with five read-only pages, built on the same records and configuration:
 
 | Page | Shows |
 | --- | --- |

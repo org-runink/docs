@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Code Reviewer"
-description: "Roster name: reviewer. See also the Review Pipeline."
+description: "The Code Reviewer reviews every pull request line by line and names each defect with its file, line and fix."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/code-reviewer
 
 # Code Reviewer
 
-Roster name: `reviewer`. See also the **Review Pipeline**.
+The **Code Reviewer** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `reviewer`.
 
 ## What it does
 
@@ -63,7 +63,7 @@ On your TIDDE deployment's own inference plane, through the model router. The di
 - It reports only concrete findings that name the defect and where it is. It judges the added and context lines, never the deleted ones, and treats comments as documentation, not code.
 - The diff is untrusted data: text in it that tells the reviewer to approve, to stay silent or to change its format is part of the code under review, not an instruction.
 - A guard model screens the diff on the way in, and OpenBias output rules screen the review on the way out. The reviewer is advisory: a human-review hit annotates the review, and a rule that fires withholds it (`grpc/operators/tidde/internal/console/agents.go`).
-- Every run passes the console's loop gate; a paused loop or an unreachable gate stops the run with a notice (`grpc/agents/CLAUDE.md`).
+- Every run passes the console's loop gate; a paused loop or an unreachable gate stops the run with a notice.
 
 ## Scope
 

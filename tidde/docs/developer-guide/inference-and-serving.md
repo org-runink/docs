@@ -15,13 +15,15 @@ related:
 
 # Inference Tiering, Placement, Adapters & Serving Runbooks
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Configure and operate TIDDE's sovereign inference plane: tiering, GPU placement, LoRA adapter routing, image generation, voice and lip-sync, and vector re-embedding. TIDDE never calls a third-party AI: every model below is served by TIDDE's own engines.
 
 Source of truth is the manifests, not this page: `grpc/infrastructure/apps/_shared/inference/*` (the tiers), `river-payload/models.lock` and `river-payload/models.tiers` (what the Server medium carries), and `grpc/infrastructure/apps/onhost/12-model-router.yaml` (the router). Where this page and a manifest disagree, the manifest wins.
 
 ## Inference Tiering
 
-A small **model router** dispatches each OpenAI-compatible request to a tier-specific engine by the request's `model` field (or its path), queues it per tier, and meters it. The router is the Rust `modelrouter` crate of river-rs (`grpc/infrastructure/apps/onhost/12-model-router.yaml`). The text engines are mistral.rs.
+A small **model router** dispatches each chat-completions-compatible request to a tier-specific engine by the request's `model` field (or its path), queues it per tier, and meters it. The router is the Rust `modelrouter` crate of river-rs (`grpc/infrastructure/apps/onhost/12-model-router.yaml`). The text engines are mistral.rs.
 
 ```
 caller "model": <tier token>
@@ -70,7 +72,7 @@ The Server medium (`overlays/k0s-standalone`) applies these:
 | Embedding | `_shared/inference/embed` (`inference-embed`, alias `face-embed`) | Qwen3-Embedding-0.6B, native 1024 dimensions; clients cut to 768 |
 | Speech-to-text | `_shared/inference/voice` (`inference-voice`) | Voxtral-Mini-4B-Realtime-2602, `--isq q4k --cpu`; warm |
 | Text-to-speech | `_shared/inference/calling` (Deployment `ttsd`, Service `ttsd:5005`) | Chatterbox and Kokoro on ONNX Runtime (CPU) |
-| Lip-sync | `_shared/inference/lipsyncd` (`lipsyncd`, port 5006) | see **Voice and lip-sync** |
+| Lip-sync | `_shared/inference/lipsyncd` (`lipsyncd`, port 5006) | see [Voice and lip-sync](/tidde/admin-guide/connectors-voice-and-controlplane) |
 | Claim checker | `_shared/inference/claimcheck` | a small NLI model on ONNX Runtime (CPU); a flag, never verification |
 
 Callers send the tier token; the router rewrites `model` to `default`, the one name mistral.rs accepts whatever it loaded. All engines run with `HF_HUB_OFFLINE=1`.
@@ -313,7 +315,7 @@ On the Server medium lipsyncd runs on the CPU provider (`overlays/k0s-standalone
 
 ### ttsd
 
-`grpc/cmd/ttsd` serves `POST /v1/audio/speech` (OpenAI-shaped body; `engine` is `chatterbox` or `kokoro`; returns 24 kHz 16-bit mono WAV, or streamed PCM), `POST /v1/podcast`, `GET /v1/voices`, `GET /v1/status` and `GET /healthz`, on port 5005. Custom voices from a caller's reference clip (`POST /v1/voices/conditioned`) are off unless `TTSD_CUSTOM_VOICES` is set. The settings that change voice quality (`TTSD_MULTILINGUAL_DECODER`, `TTSD_DECODER_PROMPT_SECONDS`, `TTSD_STREAM_CHUNK_TOKENS`, `TTSD_LM_VARIANT`) are off by default and documented in `grpc/cmd/ttsd/README.md`; listen to `ttsd samples` before turning any on. Concurrency is `TTSD_CONCURRENCY` and a per-engine `TTSD_CONCURRENCY_<ENGINE>`.
+`grpc/cmd/ttsd` serves `POST /v1/audio/speech` (standard speech-API body; `engine` is `chatterbox` or `kokoro`; returns 24 kHz 16-bit mono WAV, or streamed PCM), `POST /v1/podcast`, `GET /v1/voices`, `GET /v1/status` and `GET /healthz`, on port 5005. Custom voices from a caller's reference clip (`POST /v1/voices/conditioned`) are off unless `TTSD_CUSTOM_VOICES` is set. The settings that change voice quality (`TTSD_MULTILINGUAL_DECODER`, `TTSD_DECODER_PROMPT_SECONDS`, `TTSD_STREAM_CHUNK_TOKENS`, `TTSD_LM_VARIANT`) are off by default and documented in `grpc/cmd/ttsd/README.md`; listen to `ttsd samples` before turning any on. Concurrency is `TTSD_CONCURRENCY` and a per-engine `TTSD_CONCURRENCY_<ENGINE>`.
 
 ### Vulkan on the Server medium
 

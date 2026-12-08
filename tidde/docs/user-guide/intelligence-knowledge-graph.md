@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/knowledge-
 
 # Knowledge graph
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The knowledge graph is the **Lore** tab of **Intelligence overview** (`?tab=knowledge` opens it). It is TIDDE's graph of what it already stores: sources, datasets and columns, domains, lineage, rules and findings, the swarm's agents, runs and decisions, and the documents indexed from your connections. It holds metadata only, never a row value, and every relationship says where it was recorded (`flutter/lib/l10n/app_en.arb`, `kgIntro`). It draws only relationships TIDDE has stored; it never draws an edge it has not recorded.
 
 ## What you can do

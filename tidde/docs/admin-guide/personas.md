@@ -15,6 +15,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/personas/"
 
 # Personas
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 A **persona** is the role you look at TIDDE as: the head of platform, the finance owner, the
 security and compliance officer, and so on. It decides what the console leads with and who the
 chat answers for. It is a lens, never access: choosing a persona does not grant or remove

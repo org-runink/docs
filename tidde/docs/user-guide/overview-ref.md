@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/overview/"
 
 # Overview
 
-**Runink TIDDE** (Trusted Intelligence for Developer & Data Experience) is the console and platform that runs the Runink applications and governs the work around them: the clusters and servers they run on, the data sources they read, the agents that review, fix, audit and plan, and the record of everything those agents did. **TIDDE Studio**, the studio that turns an approved chat into a web app or a data pipeline, is part of TIDDE: a section of the same console, under the same sign-in (`CLAUDE.md`: "FORGE and TIDDE are one single app"). In the console's rail the studio's section is labelled FORGE.
+**Runink TIDDE** (Trusted Intelligence for Developer & Data Experience) is the console and platform that runs the Runink applications and governs the work around them: the clusters and servers they run on, the data sources they read, the agents that review, fix, audit and plan, and the record of everything those agents did. **TIDDE Studio**, the studio that turns an approved chat into a web app or a data pipeline, is part of TIDDE: a section of the same console, under the same sign-in. In the console's rail the studio's section is labelled FORGE.
 
 ## Who uses it
 
@@ -38,11 +38,11 @@ The rail, from top to bottom (`flutter/lib/core/widgets/nav.dart`, `navGroups`):
 | **DATAEX** | Harness |
 | **Intelligence** | Intelligence overview (with the knowledge graph) |
 | **FORGE** | New chat (the studio) |
-| Footer | Admin (instance admins only), Settings |
+| Footer | Admin (instance admins only); Settings is the gear beside the account |
 
 The **console map** lists every row, its sections and its `?tab=` link.
 
-> **In the next release** the rail is regrouped into Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe and Settings, with the studio shown as Build. This guide describes the console as it is today.
+> The console rail groups pages by the job you are doing: **Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe**. The account sits in the rail footer: avatar, e-mail, a **Settings** gear and a sign-out button. Settings is a gear next to the account, not a rail row. The table above lists the page families those groups open.
 
 ## What a page can and cannot tell you
 
@@ -50,4 +50,4 @@ TIDDE draws what it measured. A figure it cannot compute is shown as absent with
 
 ## Access
 
-TIDDE is not open to the public. Sign-in is for approved accounts only: the sign-in page says "Access is by approval only. Ask your Runink administrator to add you." The console fails closed: with no approved list configured it admits nobody (`grpc/operators/tidde/internal/console/auth.go`). An approved address then signs in with Google. See **Sign in** and **Access and roles**. A trial lasts 14 days (`grpc/operators/tidde/internal/marketplace/trial.go`); to continue after it, contact Runink. Prices and plans are on [runink.org](https://runink.org/products/tidde/), not in this guide.
+TIDDE is not open to the public. Sign-in is for approved accounts only: the sign-in page says "Access is by approval only. Ask your Runink administrator to add you." The console fails closed: with no approved list configured it admits nobody (`grpc/operators/tidde/internal/console/auth.go`). An approved address then signs in with Google. See [Sign in](/tidde/user-guide/sign-in) and **Access and roles**. A trial lasts 14 days (`grpc/operators/tidde/internal/marketplace/trial.go`); to continue after it, contact Runink. Prices and plans are on [runink.org](https://runink.org/products/tidde/), not in this guide.

@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Compliance Evidence"
-description: "Roster name: compliance."
+description: "The Compliance Evidence agent records evidence for the controls the platform claims and flags controls whose cited implementation is gone; it never declares anyone compliant."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/compliance-ev
 
 # Compliance Evidence
 
-Roster name: `compliance`.
+The **Compliance Evidence** agent is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `compliance`.
 
 ## What it does
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/rust-runners-and-runne
 
 # CI runner pools and cloud runners
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 These are the **CI runners**: the processes that run GitHub Actions jobs. They are not the data-access runners of **Integrations › Runners**, which reach a data source for the console; that page is **Runners**. The CI runner pools are listed on **DevEx › Agent runs › CI runners** (`/api/ci-runners`).
 
 > **Status:** the pieces below are Rust ports of Go programs, checked against the Go output. Several are libraries without their last wiring. Each section says what runs and what does not. Where a Go binary is named as "the live path", it still is (`rust/crates/*/src/lib.rs`).

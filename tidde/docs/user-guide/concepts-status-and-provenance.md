@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/concepts/status-and-provenance/"
 
 # Status and provenance
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The console is built around one rule: **it never shows a health or a number that nobody measured.**
 This page explains how that rule appears on screen and in the API, so you can tell *healthy* from
 *not measured*, and a *measured* figure from a *derived* one.
@@ -53,7 +55,7 @@ Many endpoints distinguish *nothing found* from *could not look*. Read the diffe
 | Clusters (GitOps section) | `drift: null` when it could not be decided; `driftBasis` says what was compared | no drift |
 | Live CPU and memory | a node that did not answer is listed under `utilisation.unmeasured` | 0% usage |
 | Connector probe (`/api/connectors/status`) | "NOT MEASURED": no probe exists for that connector type | down |
-| Data governance agent | a source nobody explored is **UNASSESSABLE** (`grpc/agents/CLAUDE.md`) | compliant |
+| Data governance agent | a source nobody explored is **UNASSESSABLE** | compliant |
 | Judge | **unable to judge**, with the reason | agreement |
 | Ask | `COULD_NOT_LOOK` (the source could not be read) | `FOUND_NOTHING` (it was read and holds nothing that matches) |
 | Workloads | `complete: false` with `unreadable` naming each namespace not read | "0 degraded" |

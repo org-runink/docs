@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/developer-guide/model-selection/"
 
 # Model selection
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 TIDDE's inference plane serves a small, fixed set of models. This page says which model backs each tier, where the pins are, and how a file is verified. The serving side (router, engines, placement) is in **Inference and serving** and **Architecture: models and inference**; the sources are `docs/inference/model-selection.md`, `docs/inference/placement.md` and `river-payload/models.lock`.
 
 > The tables in `docs/inference/model-selection.md` below its first section are the earlier September release set, kept there as history. The lock file is the source of truth for what ships.

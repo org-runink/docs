@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Ask TIDDE"
-description: "The console's question service, and its provisioning chat. See also Ask."
+description: "Ask TIDDE answers plain-language questions in the console from its own tools and cites a figure for every claim, and also runs the provisioning chat."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/ask-core/"
 
 # Ask TIDDE
 
-The console's question service, and its provisioning chat. See also **Ask**.
+**Ask TIDDE** is the question service of the TIDDE console (TIDDE is the platform console under the Runink apps): you type a question and it answers only with figures it can point to. It also runs the provisioning chat.
 
 ## What it does
 

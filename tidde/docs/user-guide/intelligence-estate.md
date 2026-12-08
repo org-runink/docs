@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/estate/"
 
 # Estate
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **Estate** is the shared service (`runink.ui.estate.v1.EstateService`) that shows what a tenant's registered sources actually contain:
 
 - how their datasets group into data domains;
@@ -24,7 +26,7 @@ It reuses FACE's estate engine (connect, graph, access) through the store librar
 
 > **Where it is in the console today.** The estate service is served on the console's gRPC-web endpoint, and its results feed Functional Lineage, Discovery and the BI modelling proposals. The console's Flutter build has no Estate page: the Estate and Data audit screens were removed from it, and its Intelligence overview has no Estate & reconciliation tab (`flutter/lib/features/intelligence/views/intelligence_overview_view.dart`). The per-connection **Test SQL access** (Settings › Integrations › Connections, and Intelligence › Storage) is a separate, read-only check through the SQL gateway. In the next release Intelligence gains a Sources page with a read-only SQL reader for every configured database.
 
-> **Warning:** **Estate is the one place TIDDE dials a tenant source.** The only other dialer is the admin-only connectorsync probe, `POST /api/connectors/status/refresh`, which covers the connectors TIDDE publishes and never touches registry records. The agents (the data governance agent included) and `tidde connection register` dial **nothing** (`grpc/operators/tidde/CLAUDE.md`).
+> **Warning:** **Estate is the one place TIDDE dials a tenant source.** The only other dialer is the admin-only connectorsync probe, `POST /api/connectors/status/refresh`, which covers the connectors TIDDE publishes and never touches registry records. The agents (the data governance agent included) and `tidde connection register` dial **nothing**.
 
 ## The service
 

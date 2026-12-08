@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/runners/"
 
 # Integrations › Runners
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 A **data-access runner** is the process that reaches a data source on TIDDE's behalf: a small process on a host you run (on-premises, at the edge, on a network TIDDE's cluster cannot see). It is **not** a CI runner; the GitHub Actions runner pools are a different list, on **DevEx › Agent runs › CI runners** (`/api/ci-runners`). The page is **Settings › Integrations › Runners** (`?tab=runners`).
 
 > **Warning:** **Estate actions run on the Runink managed runner (`console`).** A self-hosted runner can be enrolled and reports its health, but TIDDE has no dispatch path to it yet: an action routed to it is answered `runner_offline`, and nothing runs. Choose `console` for the action (`grpc/operators/tidde/internal/console/estate_engine.go`).

@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Dependency Risk"
-description: "Every day it writes one ranked report on which known vulnerabilities in your Go dependencies your code actually reaches, and what to do about each."
+description: "Dependency Risk writes a daily ranked report of which known vulnerabilities in the platform's dependencies its code actually reaches, with what to do about each."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/dependency-ri
 
 # Dependency Risk
 
-Roster name: `risk`.
+The **Dependency Risk** agent is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `risk`.
 
 ## What it does
 

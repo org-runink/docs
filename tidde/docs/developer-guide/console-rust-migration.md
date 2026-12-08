@@ -12,7 +12,9 @@ x-runink-order: 20
 
 # Console migration to Rust
 
-The console backend is the Go package `grpc/operators/tidde/internal/console`: 285 non-test files and 125,887 lines at the time of the plan, with one `Server` struct and 212 registered routes (`docs/migrations/console-rust-slicing-2026-11-29.md`). The order is to port the whole package to Rust, replacing the Go rather than calling into it, with the Flutter console unchanged: same paths, methods, status codes, JSON, cookies and headers.
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+The console backend is the Go package `grpc/operators/tidde/internal/console`, a single large Go package with one `Server` struct. The order is to port the whole package to Rust, replacing the Go rather than calling into it, with the Flutter console unchanged: same paths, methods, status codes, JSON, cookies and headers.
 
 ## The Rust console
 
@@ -37,7 +39,7 @@ Environment and Secret names are unchanged from Go. Settings are read through an
 
 ## Which slices are Rust today
 
-These are the slices mounted by `mount_all` in `rust/crates/tidde-console/src/slices.rs`. They register 100 route patterns, not counting the three that S00a mounts first (asserted by the test in the same file).
+These are the slices mounted by `mount_all` in `rust/crates/tidde-console/src/slices.rs`. S00a is mounted first by the boot code, before that list.
 
 | Slice | What it holds |
 | --- | --- |
@@ -54,12 +56,16 @@ These are the slices mounted by `mount_all` in `rust/crates/tidde-console/src/sl
 | S12 | servers, the disk steward and managed hosts, data domains, promotion-key rotation |
 | S13 | the data-runner registry, runner enrolment, the runner CA, `/api/ci-runners` |
 | S14a | Forge canvas reads of a project repo: contracts and activity (new in Rust) |
-| S14c | Forge intake: reading uploaded architecture documents and proposing mappings (new in Rust) |
+| S14c | Forge intake (reading uploaded architecture documents and proposing mappings): the module is in the crate but is not in the mount list, so the Go console still serves it |
 | S26 | text-to-speech and speech-to-text |
 | S31 | the native gRPC listener and gRPC-web framing |
 | S32 | the Barn page: status, tables, commit log, events, read-only credential (new in Rust) |
 | S33 appmeta | application metadata served from Barn to the apps (new in Rust) |
 | S33 enrol | River machine enrolment (new in Rust) |
+| S14d | the Forge studio API |
+| S34 | knowledge, cluster API and agents API routes |
+| S35 | the trust and DevEx routes |
+| S36 | Swarm knowledge |
 
 ## What still runs as Go
 
@@ -71,12 +77,12 @@ Some routes of a mounted slice are mounted but **withheld**: they answer 503 wit
 - `/api/account/delete` (S05), until every per-person store has a deleter (`rust/crates/tidde-console/src/s05_audit_sessions/mod.rs`)
 - `/api/connection-manifests` (S02), which needs a TOML decoder
 - `/api/stripe/webhook` (S06), as the shared billing handler has no Rust twin
-- `/comms/twilio/status` (S26) and `/api/stt` for a clip routed to a remote model
+- `/comms/…/status` (S26) and `/api/stt` for a clip routed to a remote model
 - the two estate gRPC services (S03)
 
 A withheld route is not a failure of the Rust console. It marks the exact place where Go still has to serve until cut-over.
 
-The Go source stays in the tree until the end. Because the Go package is one dependency cycle, files cannot be deleted slice by slice; the plan is one final commit that removes the Go console after every slice is merged and the operator no longer embeds it (`docs/migrations/console-rust-slicing-2026-11-29.md`, section 3). Go is frozen meanwhile: a Go bug is fixed by porting that slice, not by patching Go (`grpc/operators/tidde/CLAUDE.md`).
+The Go source stays in the tree until the end. Because the Go package is one dependency cycle, files cannot be deleted slice by slice; the plan is one final commit that removes the Go console after every slice is merged and the operator no longer embeds it (`docs/migrations/console-rust-slicing-2026-11-29.md`, section 3). Go is frozen meanwhile: a Go bug is fixed by porting that slice, not by patching Go.
 
 ## How a slice is proved
 

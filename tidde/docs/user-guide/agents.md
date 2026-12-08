@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/"
 
 # AGENTS
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS** is the rail section directly under Overview. It is where you give TIDDE work, see which
 agents act and under what limits, and read what they decided and learned
 (`flutter/lib/core/widgets/nav.dart`, `navGroups`).
@@ -34,12 +36,12 @@ agents act and under what limits, and read what they decided and learned
 
 Two rules hold across the section:
 
-- **Every write is an agent-admin action, and it is audited.** Reading is open to signed-in operators, with exceptions: What TIDDE checked, Partner agents and the conscience trace are admin reads (`grpc/operators/tidde/internal/console/conscience_trace.go`, `a2a_partners.go`). See **Access and roles**.
+- **Every write is an agent-admin action, and it is audited.** Reading is open to signed-in operators, with exceptions: What TIDDE checked, Partner agents and the conscience trace are admin reads (`grpc/operators/tidde/internal/console/conscience_trace.go`, `a2a_partners.go`). See [Access and roles](/tidde/admin-guide/access-and-roles).
 - **Approvals are separate.** The person who asked for something never approves it (four eyes: `planner_exec.go`).
 
-**Next release.** The new console rail spreads these rows across the **Swarm** and **Improve**
+**Regrouped rail:** The new console rail spreads these rows across the **Swarm** and **Improve**
 groups (Agents, Skills, Knowledge, Guardrails and Sessions under Swarm; Verdicts, Proposals,
 Evaluations, Lessons, Experiments and Feedback under Improve). Every `?tab=` name above keeps
-working. See **Console map**.
+working. See [Console map](/tidde/user-guide/console-map).
 
 The ideas behind the section are in **Goals, plans and autonomy**.

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/barn-console/"
 
 # Barn in the console
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Barn is the application metastore: where TIDDE keeps its own business content, catalogs and configuration values. The Barn page shows what the storage layer is doing, read from the Barn SQL gateway, "like any database allows". It is read-only: nothing on the page changes data.
 
 **Where.** Intelligence overview › **Storage** (`?tab=resolve`). It is shown only to platform administrators; for anyone else the section is not built (`flutter/lib/features/barn/barn_view.dart`). The routes behind it are platform-only on the server as well (`rust/crates/tidde-console/src/s32_barn/mod.rs`).
@@ -76,7 +78,7 @@ Per store node, the buckets it holds, with object counts, whether each is append
 
 Press **Create login**. The dialog shows the host, port, database, user, SSL mode and the password, with a **Copy password** button and the DBeaver steps: create a PostgreSQL connection, enter the host, port, database and user, paste the password and leave **Save password** off, set the SSL mode as shown and press **Test Connection**.
 
-The password is **shown once** and is not kept: the dialog holds it only while it is open, and the page never stores or logs it. The login expires at the time shown. The console records the action in the audit chain without the credential. If the console has no signing secret, the request is refused with "token minting is not configured". For what you can then do with the login, see [BARN SQL gateway](../../developer-guide/barn-sql-gateway/).
+The password is **shown once** and is not kept: the dialog holds it only while it is open, and the page never stores or logs it. The login expires at the time shown. The console records the action in the audit chain without the credential. If the console has no signing secret, the request is refused with "token minting is not configured". For what you can then do with the login, see Barn SQL gateway.
 
 ## Data sources (SQL access)
 

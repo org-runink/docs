@@ -14,14 +14,16 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/audit-chain/"
 
 # Audit chain and lineage
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The **audit chain** is the console's audit **log**: who did what, and whether the record is intact.
 There is no rail row for it. A run's audit records are in its panel on **Agent runs**, and the whole
 chain, the session-admin list and the sign-in log are on the **All audit events** page that the panel
 opens. Deploy lineage, Evidence and Reviews are tabs of Agent runs (`flutter/lib/features/agents/runs/run_audit_section.dart`).
 The audit *verdicts* are a different thing: the Platform audit and the other verdicts on the **Overview page**.
 
-> **In the next release** Deploy lineage and Reviews get their own rows: **Build › Deploy lineage** and
-> **Build › Repos & reviews** (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`).
+> **Regrouped rail:** Deploy lineage and Reviews get their own rows: **Build › Deploy lineage** and
+> **Build › Repos & reviews**.
 
 ## Audit chain
 

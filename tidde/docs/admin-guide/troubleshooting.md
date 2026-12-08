@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting: sign-in, refused changes and the Overview"
 description: "Problems with signing in, with refused changes, and with reading the Overview. Messages are quoted as the console shows them, so you can search for them. For other areas see the tr."
 tags: [tidde, admin, troubleshooting]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 60
 resource: "https://docs.runink.org/tidde/docs/user-guide/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting: sign-in, refused changes and the Overview
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 Problems with signing in, with refused changes, and with reading the Overview. Messages are quoted as
 the console shows them, so you can search for them. For other areas see the troubleshooting page of
@@ -84,5 +86,5 @@ Sources: `flutter/lib/features/dashboard/views/dashboard_view.dart`, `activity_c
 
 | Symptom | Cause |
 | --- | --- |
-| A `?tab=` link opens Overview | the name is not a live or retired tab name (`retiredTabNames` in `flutter/lib/core/widgets/nav.dart` redirects retired names); see the **console map** |
+| A `?tab=` link opens Overview | the name is not a live or retired tab name (`retiredTabNames` in `flutter/lib/core/widgets/nav.dart` redirects retired names); see the [console map](/tidde/user-guide/console-map) |
 | The **Admin** row is missing | the rail shows it only when the server says you are an admin of the instance in focus. Drill into an instance from the Overview's bird's-eye first. |
