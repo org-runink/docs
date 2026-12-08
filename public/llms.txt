@@ -1,0 +1,499 @@
+# Runink Documentation (docs.runink.org)
+
+> Complete OKF v0.3 documentation corpus (446 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
+
+## AI Endpoints
+- Full corpus bundle: /llms-full.txt
+- Individual page raw OKF Markdown: /raw/{product}/{guide}/{slug}.md
+
+## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (88 pages)
+
+### User Guide
+- [Overview](/raw/tidde/user-guide/overview-ref.md): Runink TIDDE (Trusted Intelligence for Developer & Data Experience) is the console and platform that runs the Runink applications and governs the work around them: the clusters and.
+- [Runink TIDDE Documentation](/raw/tidde/user-guide/overview.md): Runink TIDDE documentation: overview, concepts, architecture, and the User, Admin and Developer guides.
+- [Concepts](/raw/tidde/user-guide/concepts.md): The ideas the guides rely on.
+- [Goals, plans and autonomy](/raw/tidde/user-guide/concepts-goals-plans-autonomy.md): A goal is what you want done, in your words, typed on the Overview's goal box or on AGENTS › Command. TIDDE answers a goal with a plan: the steps, the agent that does each one, and.
+- [Status and provenance](/raw/tidde/user-guide/concepts-status-and-provenance.md): The console is built around one rule: it never shows a health or a number that nobody measured. This page explains how that rule appears on screen and in the API, so you can tell h.
+- [Console map](/raw/tidde/user-guide/console-map.md): Every rail row, what it holds, and the ?tab= name that links to it. An unknown name opens Overview; a retired name opens the page that now owns its subject.
+- [Sign in](/raw/tidde/user-guide/sign-in.md): This page takes you from the sign-in screen to your instance on the Overview page.
+- [The Overview page](/raw/tidde/user-guide/overview-page.md): Overview is the first page of the TIDDE console and the first row of its rail. It answers one question: is anything wrong, and where do I go next? It is a summary: each line links.
+- [User guide](/raw/tidde/user-guide/user-guide.md): The User guide follows the TIDDE console in the order you meet it: one page or section per rail row.
+- [Conscience Rules, Self-Improvement Memory & Swarm Reports](/raw/tidde/user-guide/conscience-and-memory.md): Deep dive into TIDDE's Conscience guardrail engine, 22 conscience rule vectors, Self-Improvement Memory, Self-Knowledge, and Swarm Run Reports.
+- [CRISP-DM / DAMA Intelligence, ML Registry & Tenant Agents](/raw/tidde/user-guide/crisp-dm-dama-and-ml.md): How TIDDE implements CRISP-DM and DAMA data governance, ML reuse audits, tenant-scoped agents, and the TIDDE orchestration chatbot.
+- [AGENTS](/raw/tidde/user-guide/agents.md): AGENTS is the rail section directly under Overview. It is where you give TIDDE work, see which agents act and under what limits, and read what they decided and learned.
+- [Autonomy](/raw/tidde/user-guide/agents-autonomy.md): AGENTS › Autonomy (?tab=guardrails) decides what TIDDE may do without a person.
+- [Command](/raw/tidde/user-guide/agents-command.md): AGENTS › Command (?tab=plans) is where you tell TIDDE what to do and follow the work. The What should TIDDE do? box on the Overview page sends its goal here.
+- [Fleet](/raw/tidde/user-guide/agents-fleet.md): AGENTS › Fleet (?tab=agents) lists every agent TIDDE knows. It has three sub-tabs: Agents, Skills and Catalogue.
+- [Improvements](/raw/tidde/user-guide/agents-improvements.md): AGENTS › Improvements (?tab=improvements) is where TIDDE tells you what it changed about itself, and lets you ask for it to be undone.
+- [Judge](/raw/tidde/user-guide/agents-judge.md): AGENTS › Judge (?tab=judgements) is the independent assessor's output.
+- [Loops](/raw/tidde/user-guide/agents-loops.md): AGENTS › Loops (?tab=loops) shows each agent loop and how independent it is allowed to be.
+- [Swarm](/raw/tidde/user-guide/agents-swarm.md): AGENTS › Swarm (?tab=swarm) shows the agents of every Runink application working as one fleet: how they cover each app's personas, and what each run reported. It is read-only, with.
+- [What TIDDE knows](/raw/tidde/user-guide/agents-what-tidde-knows.md): AGENTS › What TIDDE knows (?tab=selfKnowledge) shows what TIDDE knows about itself: what it can do and what it has learned to avoid.
+- [Agent runs](/raw/tidde/user-guide/devex-agent-runs.md): DevEx › Agent runs (?tab=runs) is one history of every autonomous agent run, whatever started it. The agents themselves (what each does, its model, its schedule and arming) are on.
+- [Audit chain and lineage](/raw/tidde/user-guide/devex-audit-chain.md): The audit chain is the console's audit log: who did what, and whether the record is intact. The Audit Chain row left the rail on 2026-11-06: a run's audit records are in its panel.
+- [CLI quickstart](/raw/tidde/user-guide/devex-getting-started.md): Your first half hour as a platform developer: build the tidde CLI, bring up the local dev stack, sign in to GitHub, and run a first coding session that changes nothing.
+- [Clusters](/raw/tidde/user-guide/devex-cluster.md): DEVEX › Clusters (?tab=namespaces) is one page of sections: per cluster its health, namespaces and workloads, nodes and servers, serving tiers, training runs, instances, routing, P.
+- [Clusters (Overview section)](/raw/tidde/user-guide/devex-application-consoles.md): DEVEX › Clusters (Apps and agent planes section) (?tab=appConsoles, the Application consoles row until 2026-10-31) is the first tab of Clusters: a door grid with one card per tool.
+- [Coding sessions](/raw/tidde/user-guide/devex-coding-sessions.md): tidde session is Runink TIDDE's own agentic coding agent. It clones a repository the org's GitHub App can reach, drives the platform's sovereign coder model turn by turn through a.
+- [DevEx](/raw/tidde/user-guide/devex.md): DEVEX is the console section for the people who build and run the platform: what runs and how to open it, whether the cluster runs what was delivered, what the agents did, and whet.
+- [Reviews](/raw/tidde/user-guide/devex-reviews.md): DEVEX › Agent runs › Reviews (?tab=reviews; its own DevEx row until 2026-10-31) shows the findings per review type. Every pull request in the org is reviewed on the platform's own.
+- [Troubleshooting](/raw/tidde/user-guide/devex-troubleshooting.md): Each entry quotes the message exactly as the code emits it (%s, %v and %d are filled in at run time), then gives the cause and the fix.
+- [Data governance](/raw/tidde/user-guide/dataex-governance-rules.md): The datagov agent assesses the tenant's registered data sources. It is deterministic and calls no model: a model-authored governance score would be a fabrication wearing a number..
+- [DataEx › Harness](/raw/tidde/user-guide/dataex.md): DataEx is one rail row since 2026-11-21: the Harness (?tab=harness). It is the trust posture over the data and the platform: what TIDDE found, what it can do about each finding, an.
+- [Harness findings](/raw/tidde/user-guide/dataex-trust.md): The harness findings on DataEx › Harness (?tab=harness) are what TIDDE found about the platform and what it can do about each finding.
+- [Troubleshooting](/raw/tidde/user-guide/dataex-troubleshooting.md): Every message below is quoted from the source named beside it. Placeholders in angle brackets stand for values the console fills in.
+- [Agent model cards](/raw/tidde/user-guide/agent-cards.md): A model card says, in plain words, what one of Runink TIDDE's agents does, what it reads, what it produces, what a person still decides, which model it runs on, and its scope. Ther.
+- [Ask TIDDE](/raw/tidde/user-guide/agent-ask-tidde.md): The console's question service, and its provisioning chat. See also Ask.
+- [Backlog Hunter](/raw/tidde/user-guide/agent-backlog-hunter.md): It rereads the review conversations on recently closed pull requests and reports the security concerns nobody resolved and the follow-ups nobody picked up.
+- [CI Doctor](/raw/tidde/user-guide/agent-ci-doctor.md): Roster names: self-heal and opsdoctor. See also the AGENTS › Fleet.
+- [Code Reviewer](/raw/tidde/user-guide/agent-code-reviewer.md): Roster name: reviewer. See also the Review Pipeline.
+- [Compliance Evidence](/raw/tidde/user-guide/agent-compliance-evidence.md): Roster name: compliance.
+- [Data Governance Checker](/raw/tidde/user-guide/agent-data-governance-checker.md): Roster name: datagov. See also Data governance.
+- [Dependency Risk](/raw/tidde/user-guide/agent-dependency-risk.md): Every day it writes one ranked report on which known vulnerabilities in your Go dependencies your code actually reaches, and what to do about each.
+- [Fix Drafter](/raw/tidde/user-guide/agent-fix-drafter.md): Roster names: fixer and resolver. See also the Review Pipeline.
+- [Independent Assessor](/raw/tidde/user-guide/agent-independent-assessor.md): Roster name: judge. Its docket is the Judgements section of its page on AGENTS › Fleet.
+- [Issue Triager](/raw/tidde/user-guide/agent-issue-triager.md): Each new issue gets a one-line summary, a category, a priority and labels, and the labels go on only when an independent check agrees.
+- [Release Curator](/raw/tidde/user-guide/agent-release-curator.md): Roster name: curator.
+- [TIDDE Studio](/raw/tidde/user-guide/agent-studio.md): The TIDDE Studio planner, and the tidde-studio that builds what it plans. See also TIDDE Studio.
+- [Task Deployer](/raw/tidde/user-guide/agent-task-deployer.md): Roster name: deployer.
+- [Central verification (core/ci)](/raw/tidde/user-guide/studio-deployment-guide.md): Every repository TIDDE Studio creates is verified centrally, by Runink TIDDE, and the verdict is reported as one commit status, core/ci. This is verification, not a deploy pipeline.
+- [Chats and projects](/raw/tidde/user-guide/studio-getting-started.md): TIDDE Studio is the last category of the Runink TIDDE console rail. It has exactly one tab, Studio (forgeStudio). Under the TIDDE Studio label, the rail has one row, New chat; the.
+- [Project manifest (tidde-studio.yaml) & pipeline files](/raw/tidde/user-guide/studio-pipeline-syntax.md): TIDDE Studio writes a project's layout into tidde-studio.yaml at the repository root. Runink TIDDE only reads it, to verify each component separately. This page gives the manifest.
+- [TIDDE Studio](/raw/tidde/user-guide/studio.md): TIDDE Studio is a section of the Runink TIDDE console, next to Overview, AGENTS, DEVEX, DataEx and Intelligence: the studio inside TIDDE that builds web apps and RIVER pipelines. T.
+- [Troubleshooting](/raw/tidde/user-guide/studio-troubleshooting.md): Every message below is quoted as TIDDE Studio and TIDDE show it.
+- [Verification profiles](/raw/tidde/user-guide/studio-builders-reference.md): Verification chooses one profile per target. It derives the profile from the repository's own topics, never from the request.
+- [Data audit & lineage](/raw/tidde/user-guide/intelligence-audits-lineage.md): Three views answer 'what happened' questions
+- [Estate](/raw/tidde/user-guide/intelligence-estate.md): Intelligence overview (?tab=resolve) shows what the tenant's registered sources actually contain
+- [Intelligence](/raw/tidde/user-guide/intelligence.md): Intelligence is what TIDDE knows about the data estate it manages. Since 2026-11-20 it is one rail row, Intelligence overview (?tab=resolve). Every figure comes from TIDDE's own se.
+- [Intelligence overview](/raw/tidde/user-guide/intelligence-overview.md): Intelligence overview (?tab=resolve; the older ?tab=dqOverview and ?tab=lineage links land here) is the one Intelligence row. A data-audit status bar sits above its tabs; Open the.
+- [Knowledge graph](/raw/tidde/user-guide/intelligence-knowledge-graph.md): The Graph tab of Intelligence overview is TIDDE's knowledge graph of the estate: the sources, datasets, documents, rules, agents and runs TIDDE knows about, and how they relate.
+- [Troubleshooting](/raw/tidde/user-guide/intelligence-troubleshooting.md): Each entry below quotes a message exactly as the console returns it, then gives the cause and the fix. The pages draw these messages verbatim, so what you see on screen is the text.
+- [FAQ](/raw/tidde/user-guide/faq.md): Questions that cut across the sections. Each answer links to the page with the detail.
+
+### Developer Guide
+- [Architecture](/raw/tidde/developer-guide/architecture.md): This page explains how Runink TIDDE is built: what runs on the cluster, and how trust, data and traffic move through it.
+- [Models & inference](/raw/tidde/developer-guide/architecture-models-inference.md): Everything on the model plane is sovereign: the platform serves its own models, and there is no hosted-model path. The model cards name the open base models in use.
+- [TIDDE Doctor, Developer Loop, Playbooks & Code Review](/raw/tidde/developer-guide/doctor-and-dev-loop.md): Deep technical reference for TIDDE Doctor self-healing diagnostics, the autonomous Developer Loop, Playbooks Engine, Curator, and Repository Rulesets.
+- [Developer guide](/raw/tidde/developer-guide/developer-guide.md): The Developer guide is for building on TIDDE: its APIs, its command-line interface, TIDDE Studio's MCP tools, and the contracts the agents use.
+- [Inference Tiering, Placement, Adapters & Serving Runbooks](/raw/tidde/developer-guide/inference-and-serving.md): Sovereign AI inference operations in TIDDE: tiering, GPU placement, LoRA adapters, ImageGend, Voice/Lipsync Vulkan acceleration, and re-embedding runbooks.
+- [API Reference](/raw/tidde/developer-guide/dataex-api.md): Every route below is registered in registerRoutes and served by the console on the same origin as the Flutter app. The auth class of each was checked in its handler.
+- [API Reference](/raw/tidde/developer-guide/intelligence-api.md): This page is the reference for every API behind Intelligence
+- [API Reference](/raw/tidde/developer-guide/studio-api.md): These are the Runink TIDDE-side contracts with TIDDE Studio. TIDDE Studio's services (forge.v1) run inside the TIDDE console and are served on the console's own same-origin gRPC-we.
+- [Agent tools & MCP](/raw/tidde/developer-guide/mcp-tools.md): This page describes the tool surfaces Runink TIDDE's agents use.
+- [CI workflows](/raw/tidde/developer-guide/ci-workflows.md): Runink TIDDE's agents run as CI jobs on your Git host. This page lists each one, what starts it, and what it does. Schedules are in UTC. A comment tag goes in an issue or pull-requ.
+- [CLI reference](/raw/tidde/developer-guide/cli-reference.md): The tidde binary is the single control surface for the platform. Everything on this page was taken from its --help output. Run tidde <command> --help for the authoritative text on.
+- [HTTP route reference](/raw/tidde/developer-guide/http-api.md): Every HTTP route the Runink TIDDE console registers. All routes are served by the TIDDE operator process on the console's own origin. There is no separate API host and no bearer-to.
+- [Knowledge Graph & App Entitlements Architecture](/raw/tidde/developer-guide/knowledge-graph-and-entitlements.md): Deep architectural specifications for the TIDDE Knowledge Graph data model, app entitlements, and purchase verification.
+
+### Admin Guide
+- [Admin guide](/raw/tidde/admin-guide/implementation.md): The Admin guide is for a customer's TIDDE administrators: who may use TIDDE, what it connects to, and how it is set up. The rail footer holds the rows it covers: Admin (only for an.
+- [Host Install Guide (Enrollment to Wizard)](/raw/tidde/admin-guide/install-guide.md): Step-by-step installation of a Runink TIDDE sovereign host: enrollment, first boot, platform stack, inference, and setup wizard.
+- [Compliance Gate, Image Supply Chain, Secure Boot & Privacy](/raw/tidde/admin-guide/compliance-and-supply-chain.md): Enterprise compliance framework, automated compliance gate, container image supply-chain verification, secure boot lockdown, evidence collection, and sovereignty roadmap.
+- [GitHub Marketplace configuration](/raw/tidde/admin-guide/github-marketplace-configuration.md): Install and configure TIDDE's GitHub App: repository access, console credentials, Actions secrets, device sign-in, verification, and Marketplace listing readiness.
+- [Cloud Marketplace, GCP Images, Databricks, Snowflake & Mesh CA](/raw/tidde/admin-guide/marketplace-and-cloud-deployments.md): Deploy Runink TIDDE via GCP Marketplace golden/VM images, Databricks, and Snowflake Native App, with Mesh CA certificate authority and payment rails.
+- [Access and roles](/raw/tidde/admin-guide/access-and-roles.md): TIDDE admits approved accounts only. Creating an account on the sign-in page does not give access. This page describes who decides access, the roles, the Admin page, the console's.
+- [Integrations › Connections](/raw/tidde/admin-guide/integrations.md): A connection is a record in Runink TIDDE's console registry. It says which external system a tenant's data lives in, where it is, and which credential bundle unlocks it. The regist.
+- [Integrations › Runners](/raw/tidde/admin-guide/runners.md): A data-access runner is the process that reaches a data source on TIDDE's behalf. It is not a CI runner. The page is Settings › Integrations › Runners (?tab=runners).
+- [Notifications, Telemetry, Data Runners & Mobile Apps (Android/iOS)](/raw/tidde/admin-guide/notifications-mobile-and-telemetry.md): Configure email and WhatsApp notifications, OpenTelemetry observability, self-hosted & cloud data runners, and Android/iOS mobile app distribution.
+- [Personas](/raw/tidde/admin-guide/personas.md): A persona is the role you look at TIDDE as: the head of platform, the finance owner, the security and compliance officer, and so on. It decides what the console leads with and who.
+- [Trial and subscription](/raw/tidde/admin-guide/trial-and-subscription.md): No prices, plans or business-model content on this page (owner rule, 2026-11-23): prices live on runink.org. Keep only what an admin must do.
+- [Troubleshooting](/raw/tidde/admin-guide/troubleshooting.md): Problems with signing in, with refused changes, and with reading the Overview. Messages are quoted as the console shows them, so you can search for them. For other areas see the tr.
+- [Connectors, Console Voice & Control Plane Deployment](/raw/tidde/admin-guide/connectors-voice-and-controlplane.md): Technical reference for TIDDE external connectors, console voice interaction architecture, and control plane deployment.
+- [Runink TIDDE — Privacy Policy](/raw/tidde/admin-guide/privacy-policy.md): The TIDDE privacy policy. Counsel reviews it before it is linked from a store listing.
+- [Remote Host Install & Agent Connection Inference Audit](/raw/tidde/admin-guide/remote-host-and-inference-audit.md): Design and operational audit for remote host installation, agent connections, and sovereign inference routing across TIDDE.
+
+## Runink PULSE — Prescriptive Unified Lead & Social Engine (105 pages)
+
+### User Guide
+- [PULSE Documentation](/raw/pulse/user-guide/overview.md): Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and.
+- [User guide](/raw/pulse/user-guide/user-guide.md): This guide covers every feature you use in Runink PULSE: Prescriptive Unified Lead & Social Engine, one page per feature. Each page says whether the feature is built, switched off.
+- [Sign in and first check-up](/raw/pulse/user-guide/quickstart.md): Runink PULSE: Prescriptive Unified Lead & Social Engine does the weekly marketing work of a small business: it works out what to post, where and for whom, writes it, posts what you.
+- [Agent activity](/raw/pulse/user-guide/concepts-agent-activity.md): A long generation can take minutes. The agent activity card shows it on every screen, not only the one that started it. It is fed by ActivityService.SubscribeAgentActivity.
+- [Drafts, approval and publishing](/raw/pulse/user-guide/concepts-drafts-approval-publishing.md): Every post PULSE prepares goes the same way, and you can follow it on its step trail
+- [How PULSE works](/raw/pulse/user-guide/concepts.md): Four ideas explain almost everything you see in Runink PULSE: Prescriptive Unified Lead & Social Engine.
+- [Measured and not measured](/raw/pulse/user-guide/concepts-measured-and-not-measured.md): PULSE shows a figure only when something measured it. A figure nobody measured is not drawn as 0 and is not estimated: it says Not measured, or shows —. A 0 is a real answer ('we l.
+- [Personas](/raw/pulse/user-guide/concepts-personas.md): A persona is a kind of customer you talk to, such as 'wedding planners' or 'owners of small gyms'. PULSE uses personas to decide who each post and each content idea is for, and in.
+- [Sovereign inference](/raw/pulse/user-guide/concepts-sovereign-inference.md): Every AI feature in PULSE runs on the Runink platform's own inference server. PULSE sends no prompt, no customer data, and no generated text to any third-party model API.
+- [The plan gate](/raw/pulse/user-guide/concepts-plan-gate.md): The plan gate reviews before anything is kept. Before PULSE keeps a proposal, PULSE's reviewer checks it. The app calls it 'PULSE's reviewer'; these docs call it the plan gate.
+- [AI calls to leads](/raw/pulse/user-guide/ai-calls.md): An AI call is a phone call to one lead in which an AI assistant talks to the lead for you. It follows the lead's drafted call script, works toward the goal you pick, and writes the.
+- [Answer vendor pitches](/raw/pulse/user-guide/answer-vendor-pitches.md): Companies and freelancers write to you to sell what you sell, or something close to it: an agency, an outsourcing team, a lead-generation or marketing tool. Answer vendor pitches i.
+- [Assistant and voice](/raw/pulse/user-guide/assistant-and-voice.md): The assistant floats over every screen, and it is told which screen you are on. It sends your messages to ModelService.Complete with the assistant agent and streams the answer back.
+- [Attribution](/raw/pulse/user-guide/attribution.md): Where your leads came from shows, for the chosen period, which channel and which campaign brought each lead and each won deal, and how much won revenue followed. It is on the Brand.
+- [Audit a domain](/raw/pulse/user-guide/audit-a-domain.md): Runink PULSE: Prescriptive Unified Lead & Social Engine can fill most of its pages from one sentence. Type Audit and a web address into the assistant, and PULSE reads the site, sco.
+- [Autopilot and agencies](/raw/pulse/user-guide/autopilot-and-agencies.md): PULSE is your marketing agency in an app. You approve the posts; PULSE does the rest of the work an agency would: it posts them at the right time, keeps an eye on the comments, and.
+- [Brand Analysis](/raw/pulse/user-guide/brand-analysis.md): Brand Analysis (/brand-analysis) is where PULSE opens: how your business looks online, what PULSE did for you, and what to do next. It reads your latest check-up and the accounts y.
+- [Campaigns](/raw/pulse/user-guide/campaigns.md): Campaigns (/campaigns) is where posts are planned, approved, scheduled and followed until they go out. It is one page, built like Leads: what needs you, a few counts, your campaign.
+- [Cold and follow-up calls from Leads](/raw/pulse/user-guide/cold-calls-from-sequences.md): An outreach sequence has a call step. With AI calls switched on for your account, that step can become a real AI call: PULSE drafts a call plan, you read it on an approval card, an.
+- [Comments on YouTube and Instagram](/raw/pulse/user-guide/youtube-and-instagram-engagement.md): Runink PULSE reads the comments on the posts it sent for you on YouTube and Instagram, drafts an answer to each, and keeps every answer in Campaigns › Approvals until a person send.
+- [Connect your accounts](/raw/pulse/user-guide/integrations.md): Settings → Integrations (/settings?tab=integrations) is one grid of cards, one per account or channel, in two sections
+- [Create an image](/raw/pulse/user-guide/create-an-image.md): Create image turns a short description into up to four pictures, made on the platform's own servers. Every picture is a draft marked 'AI-generated'. Nothing is used in a post, publ.
+- [Delete your account](/raw/pulse/user-guide/delete-your-account.md): You can delete your PULSE account yourself, from the app, at any time.
+- [Digital twins and presenter videos](/raw/pulse/user-guide/digital-twins.md): Digital twins are presenters for your presentations and course materials. Open Digital twins in the Content group of the rail. A twin has a name, an optional role ('Course instruct.
+- [Email from your own mailbox](/raw/pulse/user-guide/email-from-your-mailbox.md): PULSE sends email from your own mailbox: Gmail, Microsoft 365, or any mailbox you reach by SMTP. It has no shared sender and never reads your inbox beyond the replies to emails it.
+- [First response to enquiries](/raw/pulse/user-guide/first-response-to-enquiries.md): When someone writes to you through your website form, the first answer matters. First response in Runink PULSE: Prescriptive Unified Lead & Social Engine writes a short acknowledge.
+- [Glossary](/raw/pulse/user-guide/glossary.md): The words the app uses, in alphabetical order.
+- [Google Business Profile and reviews](/raw/pulse/user-guide/google-business-profile.md): With your Google Business Profile connected, PULSE is meant to
+- [Inbox](/raw/pulse/user-guide/inbox.md): Leads › Inbox is one read-only place that shows what Runink PULSE: Prescriptive Unified Lead & Social Engine has read and what it did about it. It covers every channel PULSE reads.
+- [Leads](/raw/pulse/user-guide/leads.md): Leads (/leads) is everyone outside your business in one page: everyone who could buy from you (the people PULSE found and the public tenders that need what you sell) on one board.
+- [Lip-synced presenter videos](/raw/pulse/user-guide/lip-synced-presenter-videos.md): A lip-synced presenter video is a presenter video in which your own twin speaks the script and the mouth follows what is said. It is made from your own photo, or a short video of y.
+- [Meeting detection](/raw/pulse/user-guide/meeting-detection.md): PULSE can notice that a lead may have booked a meeting and ask you to confirm it. It is off until you switch it on in Settings › Account › Weekly results review. It never moves a l.
+- [Old names and addresses](/raw/pulse/user-guide/old-names.md): This page is history. PULSE renamed, merged or removed these pages and words; the rest of these docs use only the current names. If a bookmark, an old email or an older guide uses.
+- [Outreach sequences](/raw/pulse/user-guide/outreach-sequences.md): An outreach sequence takes one lead from the first touch to a booked meeting: a cold email, timed follow-ups, call tasks and a LinkedIn touch as a task. Start one from the lead's c.
+- [Questions from PULSE](/raw/pulse/user-guide/questions-from-pulse.md): Sometimes the assistant or an agent cannot answer from your own data (the check-up, your leads and your plan have nothing on it). It may then ask the account's owner one short ques.
+- [Results and reports](/raw/pulse/user-guide/results-and-reports.md): PULSE shows a result only when something measured it: your own records (what PULSE did), a platform that reported it (Instagram, LinkedIn, YouTube), or an account you connected (Go.
+- [Short videos](/raw/pulse/user-guide/short-videos.md): PULSE can turn the script of a piece into a short video of 15 to 60 seconds: your own pictures (or cards in your brand colours when you have none), each line read aloud and shown a.
+- [Signing in](/raw/pulse/user-guide/sign-in.md): You sign in to PULSE with Sign in with Google. Only approved accounts get in: your Google address must be on your organisation's list of allowed addresses, which Runink keeps. Ther.
+- [Studio](/raw/pulse/user-guide/studio.md): Studio (/studio) makes content and keeps what was made. It has two parts: Make something new, a list of everything Studio can make (on the left on a wide screen, folded at the top.
+- [The 90-day plan](/raw/pulse/user-guide/ninety-day-plan.md): The 90-day plan is first in the rail, under Plan. It is one thread from your check-up to qualified leads: fix, then publish, then convert. Every action comes from something your ch.
+- [The Brand Analysis pages](/raw/pulse/user-guide/brand-analysis-pages.md): Each card on Brand Analysis opens its own page (/brand-analysis?section=…). Every page names the check-up it reads and its date, with a way to pick another check-up, and lists ever.
+- [The site-score report](/raw/pulse/user-guide/site-score-report.md): The site score on Brand Analysis comes from fixed, rule-based checks on your live site, not from the model. Its full report, Site Relevance Audit, is at /site-audit/report: every a.
+- [Voice-over studio](/raw/pulse/user-guide/voice-over-studio.md): The Voice-over studio turns a script into spoken audio: your own script, or a piece PULSE wrote for you (a podcast script, a short, an article). The audio is saved in your library.
+- [Voice-overs in your own voice](/raw/pulse/user-guide/voice-over-own-voice.md): By default a voice-over is spoken by one of the platform's built-in voices. Voice-overs in your own voice is a separate option that is switched off until you, your administrator an.
+- [Website chat](/raw/pulse/user-guide/website-chat.md): The website chat puts a PULSE assistant on your own website, for your visitors, to answer questions about your business.
+- [Website form](/raw/pulse/user-guide/website-form.md): Your website's contact form can send each enquiry straight to Leads. Every enquiry becomes a lead in the New column, so the bell shows it as a lead waiting. When HubSpot is connect.
+- [Weekly growth advisor](/raw/pulse/user-guide/weekly-growth-advisor.md): Once a week PULSE can weigh a few ways to move your 90-day plan forward and suggest one. It is off until you switch it on in Settings › Account › Weekly results review. It only sug.
+- [Weekly results review](/raw/pulse/user-guide/weekly-results-review.md): Once a week PULSE can read what your published and approved work achieved and propose changes to your 90-day plan. It is off until you switch it on in Settings › Account › Weekly r.
+- [Weekly roadmap suggestions](/raw/pulse/user-guide/weekly-roadmap-suggestions.md): Once a week Runink PULSE can suggest new posts for your roadmap, so the roadmap does not wait for you to write it. It is off until you switch on Suggest new roadmap posts every wee.
+- [Weekly site re-audit](/raw/pulse/user-guide/weekly-site-reaudit.md): Once a week PULSE can re-audit your own site and draft a report of what improved and what regressed since the last audit. It is off until you switch it on in Settings › Account › W.
+- [What PULSE has learned about your market](/raw/pulse/user-guide/market-memory.md): PULSE can keep a short list of plain statements about your market, built only from counts of your own results: which channels and campaigns brought leads, which posts got readable.
+- [Why it wasn't sent](/raw/pulse/user-guide/why-it-wasnt-sent.md): One page that answers 'I expected that to go out. Why didn't it?' It lists every outward act PULSE considered that has not gone out: posts and scheduled posts, replies and direct m.
+- [The AI tools and their model cards](/raw/pulse/user-guide/ai-tools.md): Runink PULSE: Prescriptive Unified Lead & Social Engine does its AI work through a small set of agents. Each one has its own instructions, its own limits, and its own guardrails, b.
+- [Channel content creator](/raw/pulse/user-guide/tool-channel-content-creator.md): Status: Built. It drafts only; nothing is published until a person approves the piece and an administrator arms the channel (off by default).
+- [Content strategy and roadmaps](/raw/pulse/user-guide/tool-content-strategy-and-roadmaps.md): It turns your diagnosis and real market signals into content pillars and a roadmap. (It used to write Customer 360 profiles and journey maps; those left PULSE on 2026-10-26 — audie.
+- [Diagnostic analyst](/raw/pulse/user-guide/tool-diagnostic-analyst.md): Status: Built. It runs every check-up on the platform's own models.
+- [Long-form studio](/raw/pulse/user-guide/tool-long-form-studio.md): Status: Built. It drafts only; publishing to a blog, podcast or audiobook feed is off until an administrator arms it.
+- [Market research](/raw/pulse/user-guide/tool-market-research.md): Status: Built. It reads the public web through the shared crawler, which obeys robots.txt.
+- [PULSE assistant](/raw/pulse/user-guide/tool-pulse-assistant.md): Status: Built. The assistant proposes actions; anything that goes outward waits for your confirmation.
+- [Partnership outreach](/raw/pulse/user-guide/tool-partnership-outreach.md): Status: Built. It drafts first-contact messages; nothing is sent without a person's approval and an armed channel.
+- [Sales and voice agent](/raw/pulse/user-guide/tool-sales-and-voice-agent.md): Status: Built. Scripts and call plans are drafted for leads; AI calls are off by default and need an administrator to arm them, the account's switch, the lead's recorded consent an.
+- [Self-healing operations agent](/raw/pulse/user-guide/tool-self-healing.md): Status: Built. It acts only on PULSE's own services, never on your accounts, and an operator can turn it off.
+- [Strategy planner](/raw/pulse/user-guide/tool-strategy-planner.md): It kept your 30-day plan realistic: when you ask, it recalculates the route from how your weekly check-ins have moved.
+
+### Developer Guide
+- [Architecture](/raw/pulse/developer-guide/architecture.md): For administrators and developers: the parts of PULSE and how they fit.
+- [PULSE gRPC Services Catalog (Full RPC Reference)](/raw/pulse/developer-guide/grpc-services-catalog.md): Complete auto-verified reference of all 52 gRPC services and 311 RPC methods in Runink PULSE (pulse.v1).
+- [Calling the API](/raw/pulse/developer-guide/developer-guide-calling-the-api.md): PULSE's API is gRPC, package pulse.v1, plus the shared runink.ui..v1 services. There is no REST or JSON API for business data.
+- [Developer guide](/raw/pulse/developer-guide/developer-guide.md): This guide is for developers building on Runink PULSE: Prescriptive Unified Lead & Social Engine: its API and its extension points.
+- [API reference](/raw/pulse/developer-guide/api-reference.md): The API of Runink PULSE: Prescriptive Unified Lead & Social Engine is gRPC, package pulse.v1. The contracts are PULSE's .proto files. Browsers use gRPC-Web on the same port. The fe.
+- [AI and platform](/raw/pulse/developer-guide/api-ai-and-platform.md): Model access, the agent-activity feed, sign-in, the business profile and self-healing status. Package pulse.v1; the least role of each method is in its table.
+- [Brand analysis and audits](/raw/pulse/developer-guide/api-analysis.md): The services behind Brand Analysis: the one-line audit and its stages, the diagnosis, material attached to a new-site audit, content research, market research, Google Search Consol.
+- [Campaigns and results](/raw/pulse/developer-guide/api-campaigns-and-results.md): The services behind Campaigns (the board, campaign pages, plans, approvals and Autopilot) and the measured results. Package pulse.v1; the least role of each method is in its table.
+- [Common types](/raw/pulse/developer-guide/api-common-types.md): Shared messages and enums from commons.proto, and any declared type no method reaches.
+- [HTTP endpoints](/raw/pulse/developer-guide/api-http-endpoints.md): Besides gRPC and gRPC-Web, the backend answers a short, fixed list of plain HTTP routes on the same port. None of them is a data API. Campaigns, content, leads, and everything else.
+- [Leads, tenders and accounts](/raw/pulse/developer-guide/api-leads-and-accounts.md): The services behind Leads (people and public tenders), AI calls, agency clients and Settings › Integrations. Package pulse.v1; the least role of each method is in its table. See Le.
+- [Shared components](/raw/pulse/developer-guide/api-shared-components.md): These services are defined in Runink's shared component library, not in PULSE, and PULSE serves them with its own behaviour. This page covers what PULSE does with each service.
+- [Studio and content](/raw/pulse/developer-guide/api-content.md): The services behind Studio (formats, skills, the library) and the content records that Campaigns show and publish. Package pulse.v1; the least role of each method is in its table..
+- [Owner Reach Contract & Contributing Guide](/raw/pulse/developer-guide/owner-reach-and-contributing.md): Technical contract for PULSE Owner Reach delivery guarantees, repository conventions, and contributor development workflow.
+
+### Admin Guide
+- [Admin guide](/raw/pulse/admin-guide/implementation.md): This guide is for the administrator of a PULSE deployment: who may sign in and with which role, the settings, the connections to outside accounts, and the switches that decide what.
+- [Agents that reach the user](/raw/pulse/admin-guide/agents-reach-the-user.md): When PULSE's assistant cannot answer from the account's own data, it can ask the account's owner one short question. The owner answers in the app or by replying to a message on the.
+- [Answer vendor pitches](/raw/pulse/admin-guide/answer-vendor-pitches.md): Answer vendor pitches lets an account's PULSE answer an unsolicited vendor pitch with that account's own counter-offer (see the user guide). It is the first thing PULSE sends to a.
+- [Billing](/raw/pulse/admin-guide/billing.md): Settings → Subscription (/settings?tab=subscription) is the shared Runink billing page from org-runink/ui. It is its own tab, beside Account and never inside it: plan, seats, usage.
+- [Configuration reference](/raw/pulse/admin-guide/configuration.md): PULSE is configured through environment variables. This page lists the ones the backend reads, grouped by purpose. It names variables and describes their effect. It does not show v.
+- [First response to enquiries](/raw/pulse/admin-guide/first-response-to-enquiries.md): First response lets an account's PULSE acknowledge a new website enquiry (see the user guide). This page is what an administrator needs: the switches, the order to arm them, and ev.
+- [Knowledge probe](/raw/pulse/admin-guide/knowledge-probe.md): The knowledge probe is a command an administrator (or Runink's TIDDE platform) runs on demand. It asks the model plane PULSE already uses a fixed set of questions from PULSE's own.
+- [Operations](/raw/pulse/admin-guide/operations.md): GET /health always answers HTTP 200 with
+- [Plans and the trial](/raw/pulse/admin-guide/plans.md): This page holds only what an administrator needs to know. For plans and prices, see the PULSE product page.
+- [Publishing controls](/raw/pulse/admin-guide/publishing-controls.md): PULSE drafts a great deal on its own: daily social copy, blog posts, podcast episodes, videos. Whether any of it leaves the building is decided by two layers of switches, and nothi.
+- [Setup](/raw/pulse/admin-guide/setup.md): Runink PULSE: Prescriptive Unified Lead & Social Engine writes and publishes in your brand's name, so it starts by learning who you are and which accounts it may read from or publi.
+- [Site pipeline](/raw/pulse/admin-guide/site-pipeline.md): PULSE can run a company website's content loop end to end: it writes blog posts and publishes them to the site's Hugo repository, audits the live site every day, and opens pull req.
+- [Switches and arming order](/raw/pulse/admin-guide/switches-and-arming-order.md): Runink PULSE: Prescriptive Unified Lead & Social Engine ships with every outward action switched off. This page lists each switch in one place: what it defaults to, what it does, a.
+- [Telephony and messaging](/raw/pulse/admin-guide/telephony-and-messaging.md): PULSE has four voice and messaging paths. All of them are off until you configure them.
+- [Users and access](/raw/pulse/admin-guide/users-and-access.md): PULSE keeps its own accounts. Each account has one role: admin, editor, or viewer. There are three ways an account comes to exist.
+- [Web reading settings](/raw/pulse/admin-guide/web-reading.md): Every page PULSE reads from the public web (search results, lead and buyer pages, trending posts, competitor channels, the site audit, the new-audit preview, tender searches) goes.
+- [Business profile](/raw/pulse/admin-guide/setup-business-profile.md): Settings › Account (/settings?tab=account) holds your profile, the appearance, and your business profile and content defaults. The page reads them with ConfigService.GetConfig and.
+- [Connections](/raw/pulse/admin-guide/setup-connections.md): Settings › Integrations (/settings?tab=integrations) is one grid of cards, one per account or channel. Publish to holds the places PULSE can publish to; Measure & CRM holds the acc.
+- [Email](/raw/pulse/admin-guide/setup-email.md): The Email card connects your own mailbox, so that Send on a lead's email draft sends from your address. PULSE has no shared sender and uses no email service provider. Connect one o.
+- [Google](/raw/pulse/admin-guide/setup-google.md): For the administrator. One Google OAuth web client serves Google sign-in, Connect with YouTube, Connect Search Console, Connect Google Business Profile and Connect Gmail. Its id an.
+- [LinkedIn](/raw/pulse/admin-guide/setup-linkedin.md): For the administrator: what to set up so people can press Connect with LinkedIn, and optionally post as a company page. Without it, the LinkedIn card accepts a pasted token instead.
+- [Meta (Instagram)](/raw/pulse/admin-guide/setup-meta.md): For the administrator: what to set up so people can press Connect with Instagram under Settings › Integrations. Without it, the Instagram card says sign-in is not set up and accept.
+- [Public address and redirects](/raw/pulse/admin-guide/setup-public-address.md): For the administrator. Several connections send a person's browser to a platform and back, and some platforms fetch files from PULSE. Both need the instance's public address.
+- [Voice](/raw/pulse/admin-guide/setup-voice.md): For the administrator. Everything PULSE says aloud comes from the platform's shared speech service: the voiceover on Reels and Stories PULSE makes, read-back in the app, podcast an.
+- [Website repository](/raw/pulse/admin-guide/setup-website-repository.md): The customer's own website repository on GitHub. When a site audit finds something PULSE can fix in the site's files, Propose as pull request opens one branch and one pull request.
+- [Troubleshooting](/raw/pulse/admin-guide/troubleshooting.md): Find the message you see, then read the cause and the fix. Messages are quoted from the source; ... marks a part that varies.
+- [House Deployment & Google Play Release Guide](/raw/pulse/admin-guide/deployment-and-play-release.md): Deployment runbook for running PULSE on Runink house infrastructure and publishing Android releases to Google Play.
+- [PULSE — Privacy Policy](/raw/pulse/admin-guide/privacy-policy.md): This policy covers the PULSE app published by Runink (Android application id org.runink.pulse, and the web app) and the PULSE backend it talks to. For the rest of the Runink platfo.
+
+## Runink FACE — Fulfilment Autonomous Claims Engine (152 pages)
+
+### User Guide
+- [FACE Documentation](/raw/face/user-guide/overview.md): FACE by Runink (Fulfilment Autonomous Claims Engine) is Runink's sovereign operational-intelligence product: it connects to your warehouses, ERPs, telematics, sensors and cameras.
+- [Overview](/raw/face/user-guide/overview-ref.md): FACE by Runink (Fulfilment Autonomous Claims Engine) takes the chasing out of logistics claims and exceptions. Today a shortage, a warm reefer or an overbilled accessorial is found.
+- [User guide](/raw/face/user-guide/user-guide.md): You ask FACE a question about your operation. It answers first, shows the options it tested and why it believes them, and drafts the decisions for a person to approve. Nothing goes.
+- [Sustainability: dangerous goods and luxury assets](/raw/face/user-guide/overview-sustainability-dangerous-goods-luxury.md): A use case on the quickstart estate: from waste-by-default to recovered-by-design. Hazardous goods and high-value assets move across road, rail and sea. When one is distressed (a l.
+- [What FACE is](/raw/face/user-guide/overview-what-is-face.md): FACE by Runink (Fulfilment Autonomous Claims Engine) is for the people who chase logistics losses: claims, cold-chain excursions, customs holds, deductions and invoice disputes. In.
+- [Live Sensors, OCR Forms, Customs/eBL & Voice TTS](/raw/face/user-guide/live-sensors-ocr-and-voice.md): Connecting live MQTT cold-chain sensors, extracting structured OCR forms and electronic Bills of Lading, and running Orpheus TTS voice dispatch.
+- [Supply Chain Digital Twin & Customs / eBL Workflows](/raw/face/user-guide/digital-twin-and-customs-ebl.md): Comprehensive reference for FACE's Supply Chain Digital Twin optimization template and Customs / Electronic Bill of Lading (eBL) automation.
+- [Action cards & money](/raw/face/user-guide/concepts-action-cards-and-money.md): An action card (ActionCard) is a recommended action waiting for a person to approve or reject it. You decide cards on Actionable Twins, where they sit in three lanes
+- [Agents & oversight](/raw/face/user-guide/concepts-agents-and-oversight.md): FACE's agents draft; a person decides. Nothing an agent proposes is sent, filed or paid until a named person approves it on Actionable Twins, and FACE recommends an option only whe.
+- [Compliance, finance, operations](/raw/face/user-guide/concepts-compliance-finance-operations.md): You open the Compliance, Finance and Operations views from the Remediation links on Actionable Twins. Each runs its own analysis and lists what it found, with a remediation order f.
+- [Concepts](/raw/face/user-guide/concepts.md): FACE is multi-agent analysis over your own logistics data: it fetches from the systems you connect, extracts and profiles what it read, reasons over it with agents bounded by guard.
+- [Evidence documents](/raw/face/user-guide/concepts-evidence-documents.md): An evidence document (EvidenceDocument) is a document a third party acts on, such as an adjuster, a carrier's claims desk or a court. FACE attaches one to an ActionCard in evidence.
+- [Fetch pipeline](/raw/face/user-guide/concepts-fetch-pipeline.md): You ask a question on Ask, and FACE answers it from your own connected sources. That answer is one fetch: one run of FACE's analysis. A fetch reads the data, profiles and clusters.
+- [Grounding](/raw/face/user-guide/concepts-grounding.md): Grounding means giving an agent evidence from the tenant's own records, so that it reasons over what your data says rather than only its prompt. Every grounded result cites the pas.
+- [Posture & maturity](/raw/face/user-guide/concepts-posture-and-maturity.md): On Why you see what your data estate looks like and how ready it is: each business area's health, the domains and how they relate, and the readiness indicators. PostureService serv.
+- [Simulation & twins](/raw/face/user-guide/concepts-simulation-and-twins.md): After a run answers your question on Ask, two pages carry it forward
+- [Sovereign models](/raw/face/user-guide/concepts-sovereign-models.md): All of FACE's inference, including text reasoning, vision and voice, runs on models served by the inference plane of your deployment: Runink's machines on a trial or when Runink ru.
+- [Statistics & ML](/raw/face/user-guide/concepts-statistics-and-ml.md): FACE's classical analysis comes from Runink's own ml library. It's pure Go and calls no external model server. The statistics on this page use no neural network; the few packages t.
+- [Structured output](/raw/face/user-guide/concepts-structured-output.md): Model answers reach FACE in a fixed, structured form and are turned into typed results before anything is shown. An answer that cannot be turned into a typed result is not shown as.
+- [Twin ontology & graph](/raw/face/user-guide/concepts-twin-ontology.md): FACE models an operation as a twin graph: entities (a site, a dock, a reefer trailer, a sensor) and the relations between them, each fact stamped with where it came from, how it is.
+- [Vision & CCTV](/raw/face/user-guide/concepts-vision.md): FACE grades what a camera sees with the sovereign vision tier: whether a pallet, crate or container door is damaged, how badly, and what it's made of. The camera surface is Surveil.
+- [Overview](/raw/face/user-guide/user-guide-overview.md): The Overview (/overview) is where FACE opens after sign-in, and the first entry in the rail. It answers What needs you now, from the fetch run shown. Each card opens the page that.
+- [Accessibility and languages](/raw/face/user-guide/accessibility.md): FACE works with a keyboard and a screen reader, never relies on colour alone, comes in light and dark themes, and speaks English, French, Spanish and Portuguese.
+- [Actionable Twins](/raw/face/user-guide/actionable-twins.md): Actionable Twins is where you decide. It lists every decision the twins drafted for the selected run, in three lanes: what waits for you, what is on its way, and what came back. Yo.
+- [Ask](/raw/face/user-guide/ask.md): Ask is where you put a question to your own data and get the answer first: what the run found, how many decisions wait for you and what they add up to. Open it with Ask, the first.
+- [Briefs](/raw/face/user-guide/briefs.md): Briefs asks your questions for you, on a schedule, and tells the right people what needs a decision. Each persona gets a weekly brief with one tap, and you can schedule any questio.
+- [Contacts and verification](/raw/face/user-guide/contacts-and-verification.md): Settings › Integrations › Contacts lists who FACE's agents may message or call: one row per contact and channel, with whether that channel can reach them. Contacts can be imported.
+- [Delete your account](/raw/face/user-guide/account-deletion.md): You can delete your own FACE account from inside the app. This page says where, what is deleted, what your organisation keeps, and how to ask for deletion if you can no longer use.
+- [Live sensing and vision](/raw/face/user-guide/live-sensing.md): Cameras, sensors, field readers and devices are connection types: an admin connects them under Data sources, and each one's card on the Ask page (How FACE knows this › Connections).
+- [Navigation](/raw/face/user-guide/navigation.md): Every page after sign-in shares one frame: the rail on the left, one title line across the top, and the assistant at the bottom right. The rail is the only menu.
+- [Options](/raw/face/user-guide/options.md): Options answers 'what could we do, and what is each option worth?' for the selected run. It compares the options for each decision the run's checks stand behind, recommends one onl.
+- [Routes, fleet and the twin map](/raw/face/user-guide/fleet-and-control.md): FACE places each asset where your fetched data says it is, proposes route changes, and drafts orders for connected equipment. Everything here waits for a named person's approval.
+- [Settings](/raw/face/user-guide/settings.md): Settings is where you set up who you are, who your briefs are for, what FACE connects to, and your plan. Open it with Settings at the foot of the rail (/settings). It has five tabs.
+- [Sign in](/raw/face/user-guide/sign-in.md): Sign in with your email and password, or with Google when your deployment offers it, then FACE opens on the Overview. Only accounts Runink has approved can sign in: there is no pub.
+- [Voice and calls](/raw/face/user-guide/voice-and-calls.md): FACE can speak with people on your behalf: follow-ups to the people responsible for an item, requests for quotation to carriers and suppliers, and voice dispatch. Every call uses a.
+- [Why](/raw/face/user-guide/why.md): Why tells you what is happening and what is causing it, for the selected run. It answers the run's question first, then shows every check FACE ran on the rows the run read, what yo.
+- [Agent model cards](/raw/face/user-guide/agents-catalog.md): A model card describes one of FACE's agents in plain language: what it is for, what it reads, what it hands a person, who has to approve it, which model it runs on, and where it st.
+- [Claims & recovery](/raw/face/user-guide/agent-claims-recovery.md): Agent: the claims agent (claims in ExecuteLoop), with the claims and recovery evidence documents.
+- [Claims leakage](/raw/face/user-guide/agent-claims-leakage.md): Agent: the claims leakage agent (claimsleakage in ExecuteLoop), with the CLAIMSLEAKAGE evidence document and the ReviewClaimsLeakage call.
+- [Cold chain & telemetry](/raw/face/user-guide/agent-cold-chain-telemetry.md): Agent: the telemetry agent (telemetry in ExecuteLoop), with the TEMPERATUREEXCURSION and CHAINOFCUSTODYAUDIT evidence documents.
+- [Compliance review](/raw/face/user-guide/agent-compliance-review.md): Agents: the compliance agent (compliance) and Rules Recon (rulesrecon).
+- [Counterparty background check](/raw/face/user-guide/agent-counterparty-background-check.md): Agent: the counterparty check (counterpartycheck), run from the Counterparty background check card on Why (/simulate?tab=knowledge&card=counterparty; &name= starts the check with a.
+- [Customer analysis](/raw/face/user-guide/agent-customer-analysis.md): Agent: the customer analysis (customeranalysis), run from the Customer analysis card on Why (/simulate?tab=knowledge&card=customers). The old /marketdiligence address redirects to.
+- [Customs & trade documents](/raw/face/user-guide/agent-customs-trade-documents.md): Agent: the documentation agent (documentation in ExecuteLoop), with the customs cards and the CUSTOMSMANIFESTEXCEPTION evidence document.
+- [Data posture](/raw/face/user-guide/agent-data-posture.md): Agent: the posture agent (aiposture), behind PostureService.
+- [Documents & plans (vision)](/raw/face/user-guide/agent-documents-and-plans.md): What it is: FACE's image work: grading camera frames (Vision & CCTV), the vision agent (vision), reading photographed or scanned forms, and proposing elements from a picture of a s.
+- [Field readings (edge)](/raw/face/user-guide/agent-field-readings.md): What it is: the field-reading narrative, which writes up a walk with a handheld reader such as the Flipper edge reader.
+- [Fraud indicators](/raw/face/user-guide/agent-fraud-detection.md): Agent: the fraud indicator agent (frauddetection in ExecuteLoop), with the FRAUDINDICATORREVIEW evidence document and the ReviewFraudIndicators call.
+- [Freight invoice audit](/raw/face/user-guide/agent-freight-invoice-audit.md): Agent: the finance agent (finance in ExecuteLoop), with the rate-confirmation and SLA evidence documents.
+- [Freight market analyst](/raw/face/user-guide/agent-freight-market-analyst.md): Agent: the freight market analyst (freightmarket), run from the Freight market card on Why (/simulate?tab=knowledge&card=freight). The old /marketdiligence address redirects to tha.
+- [Insurance claim files](/raw/face/user-guide/agent-insurance-claim-files.md): What it is: FACE's cargo insurance evidence documents, and the general model when you ask questions about a file.
+- [Maintenance](/raw/face/user-guide/agent-maintenance.md): Agent: the predictive maintenance agent (predictivemaintenance in ExecuteLoop), with the EQUIPMENTLIMITAPPROACH evidence document and the AnalyzeTelemetry API call. Its cards wait.
+- [Options & approvals](/raw/face/user-guide/agent-options-and-approvals.md): What it is: what you use on Simulate › Options to see what you could do about a run's findings and what each option is worth, and FACE's decision-authority policy, which decides wh.
+- [Returns](/raw/face/user-guide/agent-returns.md): Agent: the reverse logistics agent (reverselogistics in ExecuteLoop), with dock triage (TriageReturnItem) and the RETURNDISPOSITION evidence document.
+- [Self-healing](/raw/face/user-guide/agent-self-healing.md): Agent: the self-healing agent, which watches FACE's own health and the endpoints FACE depends on.
+- [Stock & demand](/raw/face/user-guide/agent-stock-and-demand.md): Agent: the fulfilment agent (fulfilment in ExecuteLoop), working with FACE's statistics engine.
+- [Voice dispatch](/raw/face/user-guide/agent-voice-dispatch.md): Agent: the voice dispatcher (voice), behind the phone line and the calling screen. The FACE app's navigation has no calling page today: the calling screen is not one of its routes.
+- [Yard & transport](/raw/face/user-guide/agent-yard-and-transport.md): Agents: the twins orchestrator (twins), the route twin (routetwin) and the common operational picture (cop), with the yard, border, custody and disruption cards.
+
+### Developer Guide
+- [Architecture](/raw/face/developer-guide/architecture.md): FACE is a Go gRPC backend and a Flutter web cockpit that runs on the Runink platform layer. The platform layer ships with FACE (you do not buy Runink TIDDE, Trusted Intelligence fo.
+- [MCP Integration, Tools & Evaluation](/raw/face/developer-guide/mcp-tools-and-evaluation.md): Integrating FACE with Model Context Protocol servers, built-in operational tools, evaluation benchmarks, and local dev setup.
+- [Connector model](/raw/face/developer-guide/developer-guide-connector-model.md): Every data source FACE reads goes through one connector model. A connector is code in FACE; a connection is your configuration of one. You add and manage connections through Config.
+- [Developer guide](/raw/face/developer-guide/developer-guide.md): FACE is a gRPC API first. The FACE app uses the same public services described in the API reference, so anything a person does in the app an integration can do too, under the same.
+- [gRPC API reference](/raw/face/developer-guide/api-reference.md): FACE is a gRPC API first. The FACE app uses the same public services described here, so any action in the app can also be done by an integration. This section is the reference for.
+- [Agent orchestrator](/raw/face/developer-guide/api-orchestrator.md): RalphOrchestratorService runs one of FACE's agents as a agent loop on the sovereign model plane and streams every step to the caller. The final answer carries the platform's judgem.
+- [Analysis, posture & rules](/raw/face/developer-guide/api-analysis.md): Statistics, estate posture and business-rule reconciliation.
+- [CCTV, surveillance & documents](/raw/face/developer-guide/api-vision.md): Cameras, visual inspection and documents. A camera source is tested and described like any other connection, through ConfigService (see Configuration, connections & runners). In th.
+- [Calling & support](/raw/face/developer-guide/api-calling-support.md): Voice calls with the FACE agent, and the support log that keeps their transcripts. CallingService carries WebRTC signalling (the SDP offer and answer exchange) over the authenticat.
+- [Compliance, finance & operations](/raw/face/developer-guide/api-compliance.md): Domain analyses and remediation routing. ComplianceService, FinanceService and OperationsService each ask the sovereign model plane to assess one domain, and all three return the s.
+- [Configuration, connections & runners](/raw/face/developer-guide/api-connections.md): This page covers how a FACE instance is told about the systems it reads from and the compute it runs on. ConfigService stores connections: a source system, its non-secret settings.
+- [Crawler, metasearch & CRM](/raw/face/developer-guide/api-web-crm.md): Web collection and CRM access. CrawlerService scrapes and crawls public web pages. MetasearchService runs the sovereign metasearch engine and carries the RPCs used to administer th.
+- [Fetch & traces](/raw/face/developer-guide/api-fetch.md): A fetch is FACE's main pipeline. It reads the selected data sources on a runner, profiles and reconciles them, runs the posture, rules, hypothesis and twin agents on the sovereign.
+- [Identity, licences & landing](/raw/face/developer-guide/api-identity.md): Sign-in, sessions, two-factor enrolment, service-account keys, licence validation and the landing dashboard. IdentityService is where every client starts: Login is one of only two.
+- [Lineage & activity](/raw/face/developer-guide/api-lineage-activity.md): Two observability surfaces. LineageService answers 'what has actually arrived, from where, and when' for each configured source, from the connector-run log. ActivityService streams.
+- [SQL](/raw/face/developer-guide/api-sql.md): SqlService runs read-only SQL against one of the instance's configured connections (see Configuration, connections & runners). The statement goes to the connection's own engine, wi.
+- [Schedules (and the deprecated metering service)](/raw/face/developer-guide/api-metering-schedules.md): SchedulesService keeps the recurring fetches that the FACE app shows as Briefs (Fetch section). In the protos a brief is a Schedule. MeteringService is deprecated: FACE does not ch.
+- [Twins, simulation & claims](/raw/face/developer-guide/api-twins.md): - TwinsService is the 'actionable twin'. It reasons over the fetched estate, proposes action cards (outreach, claims, documents, route changes), and records the human decision on e.
+- [Local Development Setup](/raw/face/developer-guide/local-development-setup.md): Setting up a local FACE development environment with Go services, gRPC codegen, Flutter console, and test fixtures.
+
+### Admin Guide
+- [Admin guide](/raw/face/admin-guide/implementation.md): This guide is for your organisation's FACE administrators: the people who connect your systems, set FACE's own policies, and decide who works with FACE. Infrastructure is not part.
+- [Access and the trial](/raw/face/admin-guide/access-and-trial.md): FACE has no public sign-up. Only accounts Runink has approved can sign in, with an email and password or with Google single sign-on where your deployment offers it. Anyone else is.
+- [Deployment](/raw/face/admin-guide/deployment.md): Runink deploys, configures, upgrades and monitors FACE for you. FACE runs on the Runink platform layer, which ships with FACE: you do not buy Runink TIDDE (Trusted Intelligence for.
+- [The Admin page](/raw/face/admin-guide/admin-page.md): Admin (/admin) holds the settings that govern FACE itself for your organisation: its guard rules, what may be searched outside, the thresholds the market agents apply, the standing.
+- [CCTV and video](/raw/face/admin-guide/data-sources-cctv-video.md): A camera is a data source in FACE. It can be an IP camera or NVR over RTSPS, an ONVIF device over HTTPS, an HTTPS feed, a video file, or the operator's own device camera pushing fr.
+- [Connections and credentials](/raw/face/admin-guide/data-sources-connections.md): You add a connection once, in Settings › Integrations › Systems, and then choose it as a source wherever you ask a question: on Ask, and per brief on Briefs. FACE refuses any conne.
+- [Data sources](/raw/face/admin-guide/data-sources.md): FACE starts from the systems you already run: warehouses and databases, ERPs and SaaS platforms, files and buckets, event buses, telemetry from pallets, readers and trucks, and cam.
+- [Enterprise SaaS and ERP](/raw/face/admin-guide/data-sources-enterprise-saas.md): The SaaS and ERP connectors speak each vendor's REST or OData API directly. Each section below lists what the connector reads, the settings it takes and what Test checks.
+- [Event listeners](/raw/face/admin-guide/data-sources-event-listeners.md): A data listener follows one connection's stream of business changes: rows changed in a transactional database, records produced to a Kafka topic. It counts them, meters them, and h.
+- [Explore, sample and profile](/raw/face/admin-guide/data-sources-discovery.md): FACE learns about a source in three steps. Each step reads more than the one before it, and each is bounded separately.
+- [Files and object storage](/raw/face/admin-guide/data-sources-files-object-storage.md): FACE reads spreadsheets, delimited and JSON files, Parquet, and objects in your own cloud buckets. Every read is streamed and bounded, and a clipped read is always marked as trunca.
+- [Flipper edge reader](/raw/face/admin-guide/data-sources-edge-flipper.md): The Flipper connector reads a handheld field reader: a Flipper Zero that an operator carries on a yard walk, a dock inspection or a cold-store sweep. It covers the places fixed tel.
+- [Logistics systems of record](/raw/face/admin-guide/data-sources-logistics-systems.md): Order, transport, warehouse, yard and inventory management systems are read by one REST implementation, parameterised by system. Across these systems, what differs is the default r.
+- [Networking and address policy](/raw/face/admin-guide/data-sources-networking.md): The Runink platform is IPv6-first, and many data platforms are still reachable only over IPv4. FACE supports both, so no connector pins an address family.
+- [Quickstarts](/raw/face/admin-guide/data-sources-quickstarts.md): FACE by Runink (Fulfilment Autonomous Claims Engine) connects to the systems a logistics team already runs. These quickstarts give 32 of the catalogue's 36 connection types the qui.
+- [Runners](/raw/face/admin-guide/data-sources-runners.md): A runner is the process that executes a fetch. It dials your sources, runs the queries and reads the telemetry. The FACE control plane orchestrates, stores connections and serves t.
+- [SQL warehouses and databases](/raw/face/admin-guide/data-sources-sql-warehouses.md): FACE reads Snowflake, Databricks SQL, PostgreSQL and MySQL through their standard drivers.
+- [Streaming: Kafka](/raw/face/admin-guide/data-sources-streaming-kafka.md): FACE connects to Kafka (and to Redpanda, which speaks the same protocol) to enumerate its topic catalogue and read declared structure from a Confluent-compatible Schema Registry. F.
+- [Telemetry: MQTT, RFID, GPS, sensors](/raw/face/admin-guide/data-sources-telemetry.md): Four connectors read physical telemetry: a sensor bus, a tag reader, a fleet tracker and a fixed probe gateway. Every protocol is implemented natively against its wire format. MQTT.
+- [Troubleshooting](/raw/face/admin-guide/data-sources-troubleshooting.md): These are the messages FACE connectors actually return, grouped by where you see them. An ellipsis (…) stands for a value the message fills in.
+- [Web and crawler](/raw/face/admin-guide/data-sources-web.md): FACE reads the web in two ways
+- [Amazon Redshift](/raw/face/admin-guide/ds-databases-redshift.md): Grade D · dataset: SQL (DDL and rows in the engine's dialect) · type redshift
+- [Apache Kafka](/raw/face/admin-guide/ds-streams-kafka.md): Grade A · dataset: Stream (a timestamped recording) · type kafka
+- [Apache Kafka, live estate](/raw/face/admin-guide/ds-streams-kafka-live.md): Streaming · type kafka · a broker on your machine, fed without end
+- [Business apps](/raw/face/admin-guide/ds-business-apps.md): Official documentation for Business apps.
+- [CCTV cameras](/raw/face/admin-guide/ds-streams-cctv.md): Grade D · dataset: Stream (a timestamped recording) · type cctv
+- [Databases & warehouses](/raw/face/admin-guide/ds-databases.md): Official documentation for Databases & warehouses.
+- [Databricks](/raw/face/admin-guide/ds-databases-databricks.md): Grade B · dataset: SQL (DDL and rows in the engine's dialect) · type databricks
+- [Document (legacy type)](/raw/face/admin-guide/ds-files-document.md): Grade D · dataset: Files (real PDFs, images, video and sheets) · type document
+- [Excel](/raw/face/admin-guide/ds-files-excel.md): Grade D · dataset: Files (real PDFs, images, video and sheets) · type excel
+- [Files](/raw/face/admin-guide/ds-files-files.md): Grade D · dataset: Files (real PDFs, images, video and sheets)
+- [Files](/raw/face/admin-guide/ds-files.md): Official documentation for Files.
+- [GPS and telematics](/raw/face/admin-guide/ds-streams-gps.md): Grade D · dataset: Stream (a timestamped recording) · type gps
+- [GitHub](/raw/face/admin-guide/ds-business-apps-github.md): Grade D · dataset: API (the vendor's response payloads) · type github
+- [Google BigQuery](/raw/face/admin-guide/ds-databases-bigquery.md): Grade D · dataset: SQL (DDL and rows in the engine's dialect) · type bigquery
+- [Guidewire](/raw/face/admin-guide/ds-business-apps-guidewire.md): Grade C · dataset: API (the vendor's response payloads) · type guidewire
+- [HubSpot](/raw/face/admin-guide/ds-business-apps-hubspot.md): Grade D · dataset: API (the vendor's response payloads) · type hubspot
+- [Inventory](/raw/face/admin-guide/ds-logistics-inventory.md): Grade D · dataset: API (the vendor's response payloads) · type inventory
+- [Inventory management (IMS)](/raw/face/admin-guide/ds-logistics-ims.md): Grade D · dataset: API (the vendor's response payloads) · type ims
+- [IoT](/raw/face/admin-guide/ds-streams-iot.md): Grade D · dataset: Stream (a timestamped recording) · type iot
+- [Logistics API](/raw/face/admin-guide/ds-logistics-logisticsapi.md): Grade D · dataset: API (the vendor's response payloads) · type logisticsapi
+- [Logistics systems](/raw/face/admin-guide/ds-logistics.md): Official documentation for Logistics systems.
+- [MQTT](/raw/face/admin-guide/ds-streams-mqtt.md): Grade D · dataset: Stream (a timestamped recording) · type mqtt
+- [Microsoft Dynamics 365](/raw/face/admin-guide/ds-business-apps-d365.md): Grade D · dataset: API (the vendor's response payloads) · type d365
+- [MySQL](/raw/face/admin-guide/ds-databases-mysql.md): Grade A · dataset: SQL (DDL and rows in the engine's dialect) · type mysql
+- [Object store](/raw/face/admin-guide/ds-files-objectstore.md): Grade D · dataset: Files (real PDFs, images, video and sheets) · type objectstore
+- [Order management (OMS)](/raw/face/admin-guide/ds-logistics-oms.md): Grade D · dataset: API (the vendor's response payloads) · type oms
+- [PostgreSQL](/raw/face/admin-guide/ds-databases-postgres.md): Grade A · dataset: SQL (DDL and rows in the engine's dialect) · type postgres
+- [RFID readers](/raw/face/admin-guide/ds-streams-rfid.md): Grade D · dataset: Stream (a timestamped recording) · type rfid
+- [SAP](/raw/face/admin-guide/ds-business-apps-sap.md): Grade C · dataset: API (the vendor's response payloads) · type sap
+- [Salesforce](/raw/face/admin-guide/ds-business-apps-salesforce.md): Grade B · dataset: API (the vendor's response payloads) · type salesforce
+- [See all connectors at once](/raw/face/admin-guide/ds-all-connectors.md): This is the end-to-end walkthrough: one company in every connector, and FACE making sense of all of them together. Every source below is a view of the same company, Quillmere Freig.
+- [Sensor gateway](/raw/face/admin-guide/ds-streams-sensorgateway.md): Grade D · dataset: Stream (a timestamped recording) · type sensorgateway
+- [ServiceNow](/raw/face/admin-guide/ds-business-apps-servicenow.md): Grade D · dataset: API (the vendor's response payloads) · type servicenow
+- [SharePoint lists](/raw/face/admin-guide/ds-business-apps-sharepoint.md): Grade D · dataset: API (the vendor's response payloads) · type sharepoint
+- [Snowflake](/raw/face/admin-guide/ds-databases-snowflake.md): Grade B · dataset: SQL (DDL and rows in the engine's dialect) · type snowflake
+- [Streams](/raw/face/admin-guide/ds-streams.md): Streams are dialled and held open. Their datasets are timestamped recordings, never file bundles, and never folded into files or into each other. Kafka also has a live estate: a lo.
+- [Transport management (TMS)](/raw/face/admin-guide/ds-logistics-tms.md): Grade D · dataset: API (the vendor's response payloads) · type tms
+- [Warehouse (WHS)](/raw/face/admin-guide/ds-logistics-whs.md): Grade D · dataset: API (the vendor's response payloads) · type whs
+- [Yard management (YMS)](/raw/face/admin-guide/ds-logistics-yms.md): Grade D · dataset: API (the vendor's response payloads) · type yms
+- [Security & trust](/raw/face/admin-guide/security.md): This section describes the security controls FACE implements. It is written for the security reviewers, assessors and architects who have to decide whether FACE can hold their data.
+- [AI safety](/raw/face/admin-guide/sec-ai-safety.md): FACE's agents read a customer's records and propose actions. The controls on this page sit at the points where untrusted text reaches a model, and where a model's output could turn.
+- [Auditability & lineage](/raw/face/admin-guide/sec-audit-lineage.md): FACE keeps two different records. The audit log records security-relevant events: who did what, and which control refused what. The lineage log records data movement: which source.
+- [Compliance posture](/raw/face/admin-guide/sec-compliance.md): FACE's controls are designed around the concerns that SOC 2's trust services criteria address: access control, confidentiality, change and configuration integrity, and monitoring..
+- [Defence in depth](/raw/face/admin-guide/sec-zero-trust.md): FACE layers independent checks rather than relying on any one of them. Every user request carries an authenticated session and passes a role check (see Identity & access). Services.
+- [Encryption at rest](/raw/face/admin-guide/sec-encryption.md): FACE encrypts what it persists before it is written. It does this with one envelope scheme, from Runink's shared envelope-encryption library, under one key-encryption key (KEK) tha.
+- [Identity & access](/raw/face/admin-guide/sec-identity-access.md): Every gRPC call to FACE passes through one of two interceptors, AuthInterceptor (unary calls) or StreamAuthInterceptor (streaming calls). Both live in the backend's authentication.
+- [Network egress controls](/raw/face/admin-guide/sec-network-egress.md): Connectors dial addresses that a person typed into a form, from inside your cluster. A fetcher with no address policy can be turned into a request-tidde-studioy tool: pointed at th.
+- [Sovereign inference](/raw/face/admin-guide/sec-sovereign-inference.md): FACE calls no outside AI service. Every model request FACE makes for text, vision and speech recognition goes to the inference plane the deployment configures, a mistral.rs server.
+- [Troubleshooting](/raw/face/admin-guide/troubleshooting.md): FACE tells two situations apart. It could not look: the request failed, so nothing is known. Or it looked and found nothing: the answer came back and was empty. The messages below.
+- [Deployment, Kubernetes Namespace & Security Reference](/raw/face/admin-guide/deployment-namespace-and-security.md): Production deployment guide for FACE, the face-system Kubernetes namespace layout, and defense-in-depth security controls.
+- [FACE app privacy policy](/raw/face/admin-guide/privacy-policy.md): THE POLICY GOOGLE PLAY LINKS TO (store/data-safety.md, 'Privacy policy URL'). Every fact here is a row of store/data-safety.md; change both together, and the three translations bes.
+- [Política de privacidad de la app FACE (ES)](/raw/face/admin-guide/privacy-es.md): SPDX-FileCopyrightText: 2026 Runink
+- [Politique de confidentialité de l'application FACE (FR-CA)](/raw/face/admin-guide/privacy-fr-ca.md): SPDX-FileCopyrightText: 2026 Runink
+- [Política de privacidade do app FACE (PT-BR)](/raw/face/admin-guide/privacy-pt-br.md): SPDX-FileCopyrightText: 2026 Runink
+
+## Runink LUNA — Sovereign Personal Companion App (33 pages)
+
+### User Guide
+- [LUNA](/raw/luna/user-guide/overview.md): The landing page of the LUNA docs. A book needs a README; Hugo tolerated its absence. Keep it short and honest: what the docs cover and where each audience starts. No prices (they.
+- [Getting Started](/raw/luna/user-guide/quickstart.md): Sign in, choose Luna's companion, and learn the one screen.
+- [User guide](/raw/luna/user-guide/guide.md): Section index for the user guide: every feature a person touches.
+- [Body, activity and weather](/raw/luna/user-guide/body-and-activity.md): Profile, body composition, wearable days, tracked activities, inner context.
+- [Chat, photos and documents](/raw/luna/user-guide/chat-and-photos.md): Chat, memory, the on-device fallback, and every photo and document feature.
+- [Free tier and paid plan](/raw/luna/user-guide/plans.md): What an account can do on the free tier, and what the coming paid plan adds. No prices: those are on the product page.
+- [Habits and streaks](/raw/luna/user-guide/habits-and-streaks.md): The three tracked habits, what qualifies a day, streak rules and the habit score.
+- [Levels, traits and skills](/raw/luna/user-guide/level-economy.md): Levels, step traits and persona skill paths, as a person sees them.
+- [Nutrition and pantry](/raw/luna/user-guide/meals.md): Meal targets, example meals, the meal checklist, meal photos and the pantry.
+- [Pets](/raw/luna/user-guide/pets.md): The person's typed pet records and the vet sheet.
+- [Privacy and data](/raw/luna/user-guide/privacy.md): Where Luna's data lives, who can read it, third-party contacts, deletion.
+- [Reminders, tone and languages](/raw/luna/user-guide/preferences.md): Gentle reminders, how Luna sounds, and the app's languages.
+- [The companion](/raw/luna/user-guide/companion.md): Luna's cartoon companions, how they grow and move, the aspects and the backdrop.
+- [Training plans](/raw/luna/user-guide/training.md): Training plans, revisions, photo import, set logging and form review.
+- [Voice](/raw/luna/user-guide/voice.md): Dictation, hands-free conversation, the AI statement, and the phone's own voice.
+- [Concepts](/raw/luna/user-guide/concepts.md): The ideas a person must understand to use LUNA.
+- [How Luna checks a proposal](/raw/luna/user-guide/concepts-conscience.md): The conscience from the person's side: what is checked before a proposal is offered, the aspects' consensus, and the 'Why' panel. Describe that the checks exist and what they prote.
+- [Model cards](/raw/luna/user-guide/model-cards.md): Section index for LUNA's public model cards.
+- [Counsel](/raw/luna/user-guide/model-counsel.md): Model card for the counsel aspect.
+- [Keeper](/raw/luna/user-guide/model-keeper.md): Model card for the keeper aspect.
+- [Muse](/raw/luna/user-guide/model-muse.md): Model card for the muse aspect.
+- [Naturalist](/raw/luna/user-guide/model-naturalist.md): Model card for the naturalist aspect.
+- [Nutritionist](/raw/luna/user-guide/model-nutritionist.md): Model card for the nutritionist aspect.
+- [On-device model](/raw/luna/user-guide/model-on-device.md): Model card for the on-device model (free tier and offline chat). User behaviour only.
+- [Plan drafting](/raw/luna/user-guide/model-plan-drafting.md): Model card for the model-backed parts of training and meal plans.
+- [Safety](/raw/luna/user-guide/model-safety.md): Model card for LUNA's safety behaviour: refusals and referrals.
+- [Trainer](/raw/luna/user-guide/model-trainer.md): Model card for the trainer aspect.
+
+### Developer Guide
+- [Architecture](/raw/luna/developer-guide/architecture.md): Public-safe architecture: components and how they fit. Operator detail lives in the repository's docs/ folder, not here.
+- [Developer guide](/raw/luna/developer-guide/developer-guide.md): Public-safe developer guide: what can be built on LUNA, the API concepts and the data model. Build, run and deploy instructions for Runink staff live in the repository's docs/ fold.
+- [Data model](/raw/luna/developer-guide/data-model.md): The data model at concept level.
+- [Services](/raw/luna/developer-guide/api-reference.md): The luna.v1 services at concept level, from grpc/api/proto/luna/v1/luna.proto. The full RPC-by-RPC reference for Runink staff is docs/developers/api-reference.md.
+
+### Admin Guide
+- [Admin guide](/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
+- [Troubleshooting](/raw/luna/admin-guide/troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.
+
+## Runink River — Hardened Workstation OS (Open Source) (42 pages)
+
+### User Guide
+- [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
+- [First boot](/raw/river/user-guide/quickstart.md): The stick is out, the machine restarts, and the puppy greets you on the boot screen. Here is what happens next.
+- [Create a USB stick](/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models and voice, is about 7.
+- [Download & verify](/raw/river/user-guide/getting-started-download.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
+- [Install with the graphical installer](/raw/river/user-guide/getting-started-install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
+- [Using the desktop](/raw/river/user-guide/getting-started-desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
+- [Firewall](/raw/river/user-guide/features-firewall.md): Your machine keeps its doors shut unless you open them. Nothing gets in that you did not ask for, from the first moment of boot.
+- [Installer & hardware planner](/raw/river/user-guide/features-installer.md): The installer looks at your machine before it asks you anything. It measures the machine and works out the plan itself, so it needs just one serious answer from you: which disks to.
+- [Offline install guide](/raw/river/user-guide/features-install-guide.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
+- [The linux-runink kernel](/raw/river/user-guide/features-kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
+- [ZFS & encryption](/raw/river/user-guide/features-zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
+- [river-sandbox](/raw/river/user-guide/features-sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
+- [s6 init](/raw/river/user-guide/features-s6.md): Runink River starts up with s6: small, quick and easy to read. It keeps every service running and picks it back up if it trips.
+- [Brand assets](/raw/river/user-guide/brand.md): The terms below summarise LicenseRef-Runink-Trademark as published in this repository (LICENSES/LicenseRef-Runink-Trademark.txt, NOTICE). Grant nothing here that text does not.
+- [Design principles](/raw/river/user-guide/concepts.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
+- [FAQ & troubleshooting](/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
+- [Features](/raw/river/user-guide/features.md): What is under the hood of Runink River, one page each. Every page says what works now and what is still coming.
+- [Getting started](/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
+- [Hardware support](/raw/river/user-guide/hardware.md): What a machine needs to run Runink River, how the installer decides, which disks it will and will not use, and which graphics and firmware the image carries.
+- [Releases & versioning](/raw/river/user-guide/releases.md): How Runink River versions its releases, what a release contains, the checks a release must pass, and which versions are supported.
+- [Roadmap](/raw/river/user-guide/roadmap.md): Where Runink River is headed, and what it will never do. Milestones are in the order they depend on each other, not by date: with one maintainer, dates would only be guesses. The f.
+
+### Developer Guide
+- [Architecture](/raw/river/developer-guide/architecture.md): How a Runink River machine is put together: the image's two layers, the boot chain from GRUB to the desktop, the s6 service graph, and the packages Runink River builds itself.
+- [Bug reports & feature requests](/raw/river/developer-guide/contributing-issues.md): How to report a Runink River bug that can be acted on, how to propose a feature, and what will be declined because it breaks an invariant.
+- [Build from source](/raw/river/developer-guide/build.md): Build the Runink River ISO yourself: prerequisites, the local build with one root step, the make targets, VM tests, and what is and is not reproducible today.
+- [Contributing](/raw/river/developer-guide/contributing.md): Contributions are welcome: issues, reviews, documentation and code. Everyone taking part follows the Code of Conduct. Security problems go through the private process, never a publ.
+- [Governance & community](/raw/river/developer-guide/contributing-governance.md): How Runink River is governed, how decisions are made, how to become a maintainer, where the community talks, and the documents that set it all down.
+- [Kernel on Arch (AUR)](/raw/river/developer-guide/kernel-on-arch.md): linux-runink, the Runink River kernel, is also packaged for Arch Linux, in the AUR, as a community package. Already happy on Arch? You can run it next to your current kernel.
+- [Licensing](/raw/river/developer-guide/governance.md): Which licence covers which part of Runink River: MIT userspace and docs, a GPL-2.0-only kernel tree, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserv.
+
+### Admin Guide
+- [Boot environments & rollback](/raw/river/admin-guide/configuration-boot-environments.md): Made a change you regret? Take a snapshot before a big change, and you can go back to it if things go wrong.
+- [Configuration](/raw/river/admin-guide/configuration.md): Small how-tos for everyday life with Runink River: going back after a change, services, updates, keyboard, language and the network.
+- [Keyboard & language](/raw/river/admin-guide/configuration-keyboard-locale.md): Pick your language and keyboard once, in the installer, and Runink River uses them everywhere.
+- [Networking](/raw/river/admin-guide/configuration-networking.md): Getting online should be easy. Click the network icon in the panel, or use a terminal if you prefer.
+- [Security tools on the live stick (BlackArch)](/raw/river/admin-guide/configuration-blackarch.md): The Runink River live stick has the BlackArch repository configured and signed, so you can try a security tool in the live session. The image installs no tool, and installed system.
+- [Services (s6)](/raw/river/admin-guide/configuration-services.md): Inspect, start and stop services on Runink River, read how a service is defined, and add one of your own, with s6-rc and the s6 front end.
+- [The runink-* package repositories](/raw/river/admin-guide/configuration-package-repository.md): The signed runink-base, runink-core, runink-desktop and runink-cluster pacman repositories: what they carry, the pacman.conf stanzas and mirror lists the image installs, the releas.
+- [Updates](/raw/river/admin-guide/configuration-updates.md): Updates come from one signed place, runink, with one familiar command, pacman -Syu.
+- [Release signing](/raw/river/admin-guide/security-release-signing.md): Runink River releases are signed with a dedicated release-signing key. It is published and pinned in KEYS.
+- [Report a vulnerability](/raw/river/admin-guide/security-reporting.md): Thank you for looking out for Runink River and the people who use it.
+- [Secure Boot](/raw/river/admin-guide/security-secure-boot.md): Secure Boot makes your computer check, every time it starts, that what it starts was signed by a key it trusts. Runink River can set it up with your computer's own keys: made on yo.
+- [Security](/raw/river/admin-guide/security.md): Keeping the puppy's home safe. Here is how to report a problem, how to check what you download, and how Runink River is protected.
+- [Verify a release](/raw/river/admin-guide/security-verify.md): Check a Runink River ISO before you write it: the OpenPGP signature on SHA256SUMS, the checksum, the build provenance, the Sigstore bundle and the evidence the release gate attache.
+- [Troubleshooting](/raw/river/admin-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.
+
+## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (26 pages)
+
+### User Guide
+- [Runi](/raw/runi/user-guide/overview.md): BSD-3-Clause · zero dependencies
+- [User Guide](/raw/runi/user-guide/quickstart.md): How to install runi, pick the package you need, and understand where it is designed to run. For signatures, see the API Reference.
+- [Choosing a package](/raw/runi/user-guide/choosing.md): Eighteen packages, indexed by the job rather than the name.
+- [Compatibility](/raw/runi/user-guide/compatibility.md): runi follows semantic versioning. Within a major version, code that compiles against an earlier minor release compiles against a later one.
+- [Installing](/raw/runi/user-guide/install.md): Then import only the packages you use
+- [Where it runs](/raw/runi/user-guide/where-it-runs.md): runi is written for code that runs inside a long-lived Go process — a service, a Kubernetes pod, an agent harness next to a local inference server. That shapes the design more than.
+
+### Developer Guide
+- [Developer Guide](/raw/runi/developer-guide/developer-guide.md): How to build and test runi, the rules every change keeps, and how to add to it. The source is at github.com/org-runink/runi, under BSD-3-Clause.
+- [API Reference](/raw/runi/developer-guide/api-reference.md): Every exported symbol in every package, generated from the source so it cannot drift from it. For the canonical reference, including example output and unexported detail, see pkg.g.
+- [runi/arimax](/raw/runi/developer-guide/pkg-arimax.md): Package arimax fits and forecasts ARIMAX models — ARIMA with exogenous regressors — using only the Go standard library.
+- [runi/avro](/raw/runi/developer-guide/pkg-avro.md): Package avro is a dependency-free (standard-library-only) implementation of the Apache Avro binary encoding and the Avro Object Container File (OCF) format — enough of the spec to.
+- [runi/barn](/raw/runi/developer-guide/pkg-barn.md): Package barn is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg table-format pattern, scaled down to application m.
+- [runi/bm25](/raw/runi/developer-guide/pkg-bm25.md): Package bm25 ranks documents against a query by the words they share.
+- [runi/budget](/raw/runi/developer-guide/pkg-budget.md): Package budget splits one deadline between the phases of a piece of work, and keeps an honest record of how each phase spent its share.
+- [runi/chain](/raw/runi/developer-guide/pkg-chain.md): Package chain makes a sequence of records tamper-evident: each record is sealed with a hash that covers the record before it, so changing, moving or swapping one breaks the chain a.
+- [runi/drift](/raw/runi/developer-guide/pkg-drift.md): Package drift tells you when a stream of measurements has changed regime.
+- [runi/lazy](/raw/runi/developer-guide/pkg-lazy.md): Package lazy provides deferred values that can be started early.
+- [runi/memo](/raw/runi/developer-guide/pkg-memo.md): Package memo is an in-process memoization cache with single-flight coalescing, TTL expiry and LRU eviction, using only the standard library.
+- [runi/rate](/raw/runi/developer-guide/pkg-rate.md): Package rate turns cumulative counters into per-interval rates, and keeps bounded-memory summaries of those rates.
+- [runi/salvage](/raw/runi/developer-guide/pkg-salvage.md): Package salvage gets JSON out of text that was supposed to be JSON and is not quite: a language model's reply.
+- [runi/season](/raw/runi/developer-guide/pkg-season.md): Package season finds the repeating pattern in a series and the points where its trend breaks, and splits the series into trend, season and residual.
+- [runi/stats](/raw/runi/developer-guide/pkg-stats.md): Package stats is the first ten minutes of a data problem: look at the numbers, split them, scale them, and check whether two columns move together.
+- [runi/sustain](/raw/runi/developer-guide/pkg-sustain.md): Package sustain keeps a decision made on a noisy series from flapping around its threshold.
+- [runi/throttle](/raw/runi/developer-guide/pkg-throttle.md): Package throttle caps how often something may act: per interval, per target, and after failures.
+- [runi/toml](/raw/runi/developer-guide/pkg-toml.md): Package toml reads TOML v1.0.0, the configuration format of model sampling files, tool manifests and frontmatter, into Go values.
+- [runi/toon](/raw/runi/developer-guide/pkg-toon.md): Package toon reads and writes TOON, a token-oriented object notation that models emit instead of JSON when the point is to spend fewer tokens.
+- [runi/tree](/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.

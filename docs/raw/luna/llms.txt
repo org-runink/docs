@@ -1,0 +1,48 @@
+# Runink LUNA Documentation
+
+> Personal companion for habits, streaks, nutrition, training plans, voice coaching, and on-device models governed by Conscience.
+
+Product hub: https://docs.runink.org/luna
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [Getting Started](https://docs.runink.org/raw/luna/user-guide/quickstart.md): Sign in, choose Luna's companion, and learn the one screen.
+- [User guide](https://docs.runink.org/raw/luna/user-guide/guide.md): Section index for the user guide: every feature a person touches.
+- [Body, activity and weather](https://docs.runink.org/raw/luna/user-guide/body-and-activity.md): Profile, body composition, wearable days, tracked activities, inner context.
+- [Chat, photos and documents](https://docs.runink.org/raw/luna/user-guide/chat-and-photos.md): Chat, memory, the on-device fallback, and every photo and document feature.
+- [Free tier and paid plan](https://docs.runink.org/raw/luna/user-guide/plans.md): What an account can do on the free tier, and what the coming paid plan adds. No prices: those are on the product page.
+- [Habits and streaks](https://docs.runink.org/raw/luna/user-guide/habits-and-streaks.md): The three tracked habits, what qualifies a day, streak rules and the habit score.
+- [Levels, traits and skills](https://docs.runink.org/raw/luna/user-guide/level-economy.md): Levels, step traits and persona skill paths, as a person sees them.
+- [Nutrition and pantry](https://docs.runink.org/raw/luna/user-guide/meals.md): Meal targets, example meals, the meal checklist, meal photos and the pantry.
+- [Pets](https://docs.runink.org/raw/luna/user-guide/pets.md): The person's typed pet records and the vet sheet.
+- [Privacy and data](https://docs.runink.org/raw/luna/user-guide/privacy.md): Where Luna's data lives, who can read it, third-party contacts, deletion.
+- [Reminders, tone and languages](https://docs.runink.org/raw/luna/user-guide/preferences.md): Gentle reminders, how Luna sounds, and the app's languages.
+- [The companion](https://docs.runink.org/raw/luna/user-guide/companion.md): Luna's cartoon companions, how they grow and move, the aspects and the backdrop.
+- [Training plans](https://docs.runink.org/raw/luna/user-guide/training.md): Training plans, revisions, photo import, set logging and form review.
+- [Voice](https://docs.runink.org/raw/luna/user-guide/voice.md): Dictation, hands-free conversation, the AI statement, and the phone's own voice.
+- [Concepts](https://docs.runink.org/raw/luna/user-guide/concepts.md): The ideas a person must understand to use LUNA.
+- [How Luna checks a proposal](https://docs.runink.org/raw/luna/user-guide/concepts-conscience.md): The conscience from the person's side: what is checked before a proposal is offered, the aspects' consensus, and the 'Why' panel. Describe that the checks exist and what they prote.
+- [Model cards](https://docs.runink.org/raw/luna/user-guide/model-cards.md): Section index for LUNA's public model cards.
+- [Counsel](https://docs.runink.org/raw/luna/user-guide/model-counsel.md): Model card for the counsel aspect.
+- [Keeper](https://docs.runink.org/raw/luna/user-guide/model-keeper.md): Model card for the keeper aspect.
+- [Muse](https://docs.runink.org/raw/luna/user-guide/model-muse.md): Model card for the muse aspect.
+- [Naturalist](https://docs.runink.org/raw/luna/user-guide/model-naturalist.md): Model card for the naturalist aspect.
+- [Nutritionist](https://docs.runink.org/raw/luna/user-guide/model-nutritionist.md): Model card for the nutritionist aspect.
+- [On-device model](https://docs.runink.org/raw/luna/user-guide/model-on-device.md): Model card for the on-device model (free tier and offline chat). User behaviour only.
+- [Plan drafting](https://docs.runink.org/raw/luna/user-guide/model-plan-drafting.md): Model card for the model-backed parts of training and meal plans.
+- [Safety](https://docs.runink.org/raw/luna/user-guide/model-safety.md): Model card for LUNA's safety behaviour: refusals and referrals.
+- [Trainer](https://docs.runink.org/raw/luna/user-guide/model-trainer.md): Model card for the trainer aspect.
+- [LUNA](https://docs.runink.org/raw/luna/user-guide/overview.md): "This is the documentation for **Runink LUNA (Lifestyle Understanding & Navigation Assistant)**, a personal companion
+
+## Developer Guide
+
+- [Architecture](https://docs.runink.org/raw/luna/developer-guide/architecture.md): Public-safe architecture: components and how they fit. Operator detail lives in the repository's docs/ folder, not here.
+- [Developer guide](https://docs.runink.org/raw/luna/developer-guide/developer-guide.md): Public-safe developer guide: what can be built on LUNA, the API concepts and the data model. Build, run and deploy instructions for Runink staff live in the repository's docs/ fold.
+- [Data model](https://docs.runink.org/raw/luna/developer-guide/data-model.md): The data model at concept level.
+- [Services](https://docs.runink.org/raw/luna/developer-guide/api-reference.md): The luna.v1 services at concept level, from grpc/api/proto/luna/v1/luna.proto. The full RPC-by-RPC reference for Runink staff is docs/developers/api-reference.md.
+
+## Admin Guide
+
+- [Admin guide](https://docs.runink.org/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
+- [Troubleshooting](https://docs.runink.org/raw/luna/admin-guide/troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.

@@ -1,0 +1,57 @@
+# Runink River Documentation
+
+> Boot-from-USB Linux desktop built on s6 init (never systemd), linux-runink zen kernel, encrypted ZFS boot environments, default-deny nftables, and river-sandbox.
+
+Product hub: https://docs.runink.org/river
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [Runink River](https://docs.runink.org/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
+- [First boot](https://docs.runink.org/raw/river/user-guide/quickstart.md): The stick is out, the machine restarts, and the puppy greets you on the boot screen. Here is what happens next.
+- [Create a USB stick](https://docs.runink.org/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models and voice, is about 7.
+- [Download & verify](https://docs.runink.org/raw/river/user-guide/getting-started-download.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
+- [Install with the graphical installer](https://docs.runink.org/raw/river/user-guide/getting-started-install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
+- [Using the desktop](https://docs.runink.org/raw/river/user-guide/getting-started-desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
+- [Firewall](https://docs.runink.org/raw/river/user-guide/features-firewall.md): Your machine keeps its doors shut unless you open them. Nothing gets in that you did not ask for, from the first moment of boot.
+- [Installer & hardware planner](https://docs.runink.org/raw/river/user-guide/features-installer.md): The installer looks at your machine before it asks you anything. It measures the machine and works out the plan itself, so it needs just one serious answer from you: which disks to.
+- [Offline install guide](https://docs.runink.org/raw/river/user-guide/features-install-guide.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
+- [river-sandbox](https://docs.runink.org/raw/river/user-guide/features-sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
+- [s6 init](https://docs.runink.org/raw/river/user-guide/features-s6.md): Runink River starts up with s6: small, quick and easy to read. It keeps every service running and picks it back up if it trips.
+- [The linux-runink kernel](https://docs.runink.org/raw/river/user-guide/features-kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
+- [ZFS & encryption](https://docs.runink.org/raw/river/user-guide/features-zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
+- [Brand assets](https://docs.runink.org/raw/river/user-guide/brand.md): The terms below summarise LicenseRef-Runink-Trademark as published in this repository (LICENSES/LicenseRef-Runink-Trademark.txt, NOTICE). Grant nothing here that text does not.
+- [Design principles](https://docs.runink.org/raw/river/user-guide/concepts.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
+- [FAQ & troubleshooting](https://docs.runink.org/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
+- [Features](https://docs.runink.org/raw/river/user-guide/features.md): What is under the hood of Runink River, one page each. Every page says what works now and what is still coming.
+- [Getting started](https://docs.runink.org/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
+- [Hardware support](https://docs.runink.org/raw/river/user-guide/hardware.md): What a machine needs to run Runink River, how the installer decides, which disks it will and will not use, and which graphics and firmware the image carries.
+- [Releases & versioning](https://docs.runink.org/raw/river/user-guide/releases.md): How Runink River versions its releases, what a release contains, the checks a release must pass, and which versions are supported.
+- [Roadmap](https://docs.runink.org/raw/river/user-guide/roadmap.md): Where Runink River is headed, and what it will never do. Milestones are in the order they depend on each other, not by date: with one maintainer, dates would only be guesses. The f.
+
+## Developer Guide
+
+- [Architecture](https://docs.runink.org/raw/river/developer-guide/architecture.md): How a Runink River machine is put together: the image's two layers, the boot chain from GRUB to the desktop, the s6 service graph, and the packages Runink River builds itself.
+- [Bug reports & feature requests](https://docs.runink.org/raw/river/developer-guide/contributing-issues.md): How to report a Runink River bug that can be acted on, how to propose a feature, and what will be declined because it breaks an invariant.
+- [Build from source](https://docs.runink.org/raw/river/developer-guide/build.md): Build the Runink River ISO yourself: prerequisites, the local build with one root step, the make targets, VM tests, and what is and is not reproducible today.
+- [Contributing](https://docs.runink.org/raw/river/developer-guide/contributing.md): Contributions are welcome: issues, reviews, documentation and code. Everyone taking part follows the Code of Conduct. Security problems go through the private process, never a publ.
+- [Governance & community](https://docs.runink.org/raw/river/developer-guide/contributing-governance.md): How Runink River is governed, how decisions are made, how to become a maintainer, where the community talks, and the documents that set it all down.
+- [Kernel on Arch (AUR)](https://docs.runink.org/raw/river/developer-guide/kernel-on-arch.md): linux-runink, the Runink River kernel, is also packaged for Arch Linux, in the AUR, as a community package. Already happy on Arch? You can run it next to your current kernel.
+- [Licensing](https://docs.runink.org/raw/river/developer-guide/governance.md): Which licence covers which part of Runink River: MIT userspace and docs, a GPL-2.0-only kernel tree, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserv.
+
+## Admin Guide
+
+- [Boot environments & rollback](https://docs.runink.org/raw/river/admin-guide/configuration-boot-environments.md): Made a change you regret? Take a snapshot before a big change, and you can go back to it if things go wrong.
+- [Configuration](https://docs.runink.org/raw/river/admin-guide/configuration.md): Small how-tos for everyday life with Runink River: going back after a change, services, updates, keyboard, language and the network.
+- [Keyboard & language](https://docs.runink.org/raw/river/admin-guide/configuration-keyboard-locale.md): Pick your language and keyboard once, in the installer, and Runink River uses them everywhere.
+- [Networking](https://docs.runink.org/raw/river/admin-guide/configuration-networking.md): Getting online should be easy. Click the network icon in the panel, or use a terminal if you prefer.
+- [Security tools on the live stick (BlackArch)](https://docs.runink.org/raw/river/admin-guide/configuration-blackarch.md): The Runink River live stick has the BlackArch repository configured and signed, so you can try a security tool in the live session. The image installs no tool, and installed system.
+- [Services (s6)](https://docs.runink.org/raw/river/admin-guide/configuration-services.md): Inspect, start and stop services on Runink River, read how a service is defined, and add one of your own, with s6-rc and the s6 front end.
+- [The runink-* package repositories](https://docs.runink.org/raw/river/admin-guide/configuration-package-repository.md): The signed runink-base, runink-core, runink-desktop and runink-cluster pacman repositories: what they carry, the pacman.conf stanzas and mirror lists the image installs, the releas.
+- [Updates](https://docs.runink.org/raw/river/admin-guide/configuration-updates.md): Updates come from one signed place, runink, with one familiar command, pacman -Syu.
+- [Release signing](https://docs.runink.org/raw/river/admin-guide/security-release-signing.md): Runink River releases are signed with a dedicated release-signing key. It is published and pinned in KEYS.
+- [Report a vulnerability](https://docs.runink.org/raw/river/admin-guide/security-reporting.md): Thank you for looking out for Runink River and the people who use it.
+- [Secure Boot](https://docs.runink.org/raw/river/admin-guide/security-secure-boot.md): Secure Boot makes your computer check, every time it starts, that what it starts was signed by a key it trusts. Runink River can set it up with your computer's own keys: made on yo.
+- [Security](https://docs.runink.org/raw/river/admin-guide/security.md): Keeping the puppy's home safe. Here is how to report a problem, how to check what you download, and how Runink River is protected.
+- [Verify a release](https://docs.runink.org/raw/river/admin-guide/security-verify.md): Check a Runink River ISO before you write it: the OpenPGP signature on SHA256SUMS, the checksum, the build provenance, the Sigstore bundle and the evidence the release gate attache.
+- [Troubleshooting](https://docs.runink.org/raw/river/admin-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.

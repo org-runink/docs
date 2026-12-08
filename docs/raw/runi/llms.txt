@@ -1,0 +1,38 @@
+# Runi Go Packages Documentation
+
+> Open-source Go library collection covering TOON encoding, BM25 search, drift detection, ARIMAX forecasting, Avro, rate/throttle control, and statistics with zero external dependencies.
+
+Product hub: https://docs.runink.org/runi
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [Runi](https://docs.runink.org/raw/runi/user-guide/overview.md): BSD-3-Clause · zero dependencies
+- [User Guide](https://docs.runink.org/raw/runi/user-guide/quickstart.md): How to install runi, pick the package you need, and understand where it is designed to run. For signatures, see the API Reference.
+- [Choosing a package](https://docs.runink.org/raw/runi/user-guide/choosing.md): Eighteen packages, indexed by the job rather than the name.
+- [Compatibility](https://docs.runink.org/raw/runi/user-guide/compatibility.md): runi follows semantic versioning. Within a major version, code that compiles against an earlier minor release compiles against a later one.
+- [Installing](https://docs.runink.org/raw/runi/user-guide/install.md): Then import only the packages you use
+- [Where it runs](https://docs.runink.org/raw/runi/user-guide/where-it-runs.md): runi is written for code that runs inside a long-lived Go process — a service, a Kubernetes pod, an agent harness next to a local inference server. That shapes the design more than.
+
+## Developer Guide
+
+- [Developer Guide](https://docs.runink.org/raw/runi/developer-guide/developer-guide.md): How to build and test runi, the rules every change keeps, and how to add to it. The source is at github.com/org-runink/runi, under BSD-3-Clause.
+- [API Reference](https://docs.runink.org/raw/runi/developer-guide/api-reference.md): Every exported symbol in every package, generated from the source so it cannot drift from it. For the canonical reference, including example output and unexported detail, see pkg.g.
+- [runi/arimax](https://docs.runink.org/raw/runi/developer-guide/pkg-arimax.md): Package arimax fits and forecasts ARIMAX models — ARIMA with exogenous regressors — using only the Go standard library.
+- [runi/avro](https://docs.runink.org/raw/runi/developer-guide/pkg-avro.md): Package avro is a dependency-free (standard-library-only) implementation of the Apache Avro binary encoding and the Avro Object Container File (OCF) format — enough of the spec to.
+- [runi/barn](https://docs.runink.org/raw/runi/developer-guide/pkg-barn.md): Package barn is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg table-format pattern, scaled down to application m.
+- [runi/bm25](https://docs.runink.org/raw/runi/developer-guide/pkg-bm25.md): Package bm25 ranks documents against a query by the words they share.
+- [runi/budget](https://docs.runink.org/raw/runi/developer-guide/pkg-budget.md): Package budget splits one deadline between the phases of a piece of work, and keeps an honest record of how each phase spent its share.
+- [runi/chain](https://docs.runink.org/raw/runi/developer-guide/pkg-chain.md): Package chain makes a sequence of records tamper-evident: each record is sealed with a hash that covers the record before it, so changing, moving or swapping one breaks the chain a.
+- [runi/drift](https://docs.runink.org/raw/runi/developer-guide/pkg-drift.md): Package drift tells you when a stream of measurements has changed regime.
+- [runi/lazy](https://docs.runink.org/raw/runi/developer-guide/pkg-lazy.md): Package lazy provides deferred values that can be started early.
+- [runi/memo](https://docs.runink.org/raw/runi/developer-guide/pkg-memo.md): Package memo is an in-process memoization cache with single-flight coalescing, TTL expiry and LRU eviction, using only the standard library.
+- [runi/rate](https://docs.runink.org/raw/runi/developer-guide/pkg-rate.md): Package rate turns cumulative counters into per-interval rates, and keeps bounded-memory summaries of those rates.
+- [runi/salvage](https://docs.runink.org/raw/runi/developer-guide/pkg-salvage.md): Package salvage gets JSON out of text that was supposed to be JSON and is not quite: a language model's reply.
+- [runi/season](https://docs.runink.org/raw/runi/developer-guide/pkg-season.md): Package season finds the repeating pattern in a series and the points where its trend breaks, and splits the series into trend, season and residual.
+- [runi/stats](https://docs.runink.org/raw/runi/developer-guide/pkg-stats.md): Package stats is the first ten minutes of a data problem: look at the numbers, split them, scale them, and check whether two columns move together.
+- [runi/sustain](https://docs.runink.org/raw/runi/developer-guide/pkg-sustain.md): Package sustain keeps a decision made on a noisy series from flapping around its threshold.
+- [runi/throttle](https://docs.runink.org/raw/runi/developer-guide/pkg-throttle.md): Package throttle caps how often something may act: per interval, per target, and after failures.
+- [runi/toml](https://docs.runink.org/raw/runi/developer-guide/pkg-toml.md): Package toml reads TOML v1.0.0, the configuration format of model sampling files, tool manifests and frontmatter, into Go values.
+- [runi/toon](https://docs.runink.org/raw/runi/developer-guide/pkg-toon.md): Package toon reads and writes TOON, a token-oriented object notation that models emit instead of JSON when the point is to spend fewer tokens.
+- [runi/tree](https://docs.runink.org/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.

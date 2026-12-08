@@ -1,0 +1,41 @@
+# Runink BARN Documentation
+
+> Where an application keeps its own data: settings, catalogs, business content, logs and state, held as tables on an object server and read through the SQL gateway.
+
+Product hub: https://docs.runink.org/barn
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [Runink BARN Documentation](https://docs.runink.org/raw/barn/user-guide/overview.md): Runink BARN documentation: the application metastore engine, with the User, Developer and Admin guides.
+- [What is BARN](https://docs.runink.org/raw/barn/user-guide/what-is-barn.md): BARN is the application metastore engine: apps keep their data in sealed BARN tables, no app owns a database.
+- [BARN concepts](https://docs.runink.org/raw/barn/user-guide/concepts.md): The words used in every BARN page: tables, tenants, groups, sealing, tombstones, versions, put-if-absent, retention and vacuum, and the naming rule.
+- [User guide](https://docs.runink.org/raw/barn/user-guide/user-guide.md): For people who want to know what BARN is and try it on data.
+- [BARN FAQ and limits](https://docs.runink.org/raw/barn/user-guide/faq-and-limits.md): What BARN does not do, from the code: no joins, no cross-app transactions, history that vacuum removes, and more.
+- [Quickstart BARN](https://docs.runink.org/raw/barn/user-guide/quickstart.md): A single-node object server (objectd) deployed beside the other quickstart data sources, in the data-systems namespace. It holds the Quillmere Freight Lines demo data: the same business the other quickstart sources describe, kept
+- [The quickstart data](https://docs.runink.org/raw/barn/user-guide/quickstart-data.md): The quickstart BARN holds Quillmere Freight Lines, a made-up freight company, as BARN tables. The data is the committed quickstart of the FACE product: customers, warehouses, orders, shipments, vehicles, claims, and a second
+- [Query the quickstart data](https://docs.runink.org/raw/barn/user-guide/query-the-quickstart-data.md): You query BARN tables with any PostgreSQL client. The gateway is read-only: every write is refused. See the SQL gateway reference for the protocol, tokens and limits.
+- [Troubleshooting](https://docs.runink.org/raw/barn/user-guide/troubleshooting.md): What you see, why, and what to do. Codes are in Error codes.
+
+## Developer Guide
+
+- [Tables and groups API (Fs, Table, TableGroup)](https://docs.runink.org/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
+- [Migrations on BARN](https://docs.runink.org/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
+- [Developer guide](https://docs.runink.org/raw/barn/developer-guide/developer-guide.md): For people who build on BARN.
+- [Sealing and keys](https://docs.runink.org/raw/barn/developer-guide/sealing-and-keys.md): Everything BARN stores is encrypted before it reaches the disk or the object store. There is no switch to turn this off. This page says what is sealed, how a sealed object is tied to its place, how to rotate a key, and what an
+- [SQL gateway reference](https://docs.runink.org/raw/barn/developer-guide/sql-gateway-reference.md): The gateway (tidde-barnsql) is a read-only PostgreSQL-wire (v3) server. It lets any PostgreSQL client read BARN tables with SELECT. It never writes to BARN. This page is the contract: what is accepted, what is refused, who may
+- [MCP reference](https://docs.runink.org/raw/barn/developer-guide/mcp-reference.md): barn-mcp is a Model Context Protocol server that lets an agent read BARN. It is read-only in this version: every tool is annotated readOnlyHint: true and none writes. Tool results are stored data, so every result says so: do not
+- [Graph language reference (BGL)](https://docs.runink.org/raw/barn/developer-guide/graph-language-reference.md): BGL asks graph-shaped questions about entities stored in a BARN table: which entities carry a tag, what is next to this one, how two are connected. It is small on purpose. It has four statements, it is read-only, and every answer
+- [Vectors reference (barn-vec)](https://docs.runink.org/raw/barn/developer-guide/vectors-reference.md): barn-vec is a Rust library crate. Read this page first for what is not there:
+- [Quickstart seeder reference](https://docs.runink.org/raw/barn/developer-guide/quickstart-seeder-reference.md): tidde-demo-seed loads FACE's committed Quillmere quickstart into the quickstart BARN. It writes only what the sources hold; a statement or file it does not understand is an error, never skipped.
+- [BARN error code registry](https://docs.runink.org/raw/barn/developer-guide/error-codes.md): A BARN error code looks like BARN-<FAMILY>-<NNN>. The family says which part of the system raised it. This page lists every code found in the error lists of the store and of the TIDDE source, plus the migration codes of an open
+
+## Admin Guide
+
+- [Admin guide](https://docs.runink.org/raw/barn/admin-guide/admin-guide.md): For the people who run BARN: deploy it, give access, keep it healthy and safe.
+- [Topology and the replicated object server](https://docs.runink.org/raw/barn/admin-guide/topology-and-objectd-ha.md): BARN, the application metastore engine, keeps its tables as objects. The object store under it is objectd. For a metastore that must keep answering when a machine is lost, objectd runs replicated (the objectd-ha binary): three
+- [Operating BARN](https://docs.runink.org/raw/barn/admin-guide/operating-barn.md): This page is the day-to-day runbook for the replicated object store under BARN: bring a voter up, check it, watch it, find out why it is unhappy. Read Topology and the replicated object server first for the roles, ports and
+- [Backup, restore and key rotation](https://docs.runink.org/raw/barn/admin-guide/backup-restore-and-rotation.md): This page covers four jobs: the tools that copy and verify a store, the staged move from a single-node store to the replicated group, the key-encryption key, and retention. Roles and ports are on Topology and the replicated
+- [BARN security model](https://docs.runink.org/raw/barn/admin-guide/security-model.md): This page lists each protection BARN gives you, where it is enforced, and the error you see when it says no. It also lists what BARN does not do, so you do not assume it. Everything here comes from the store code and its error
+- [Deploy the quickstart BARN](https://docs.runink.org/raw/barn/admin-guide/deploy-the-quickstart-barn.md): The quickstart BARN is a one-replica object server in the data-systems namespace plus a seed Job that loads the Quillmere demo data (The quickstart data).
+- [Access and credentials](https://docs.runink.org/raw/barn/admin-guide/access-and-credentials.md): Who may read or write BARN data, and with what. Three kinds of credential exist; none is stored in git.
