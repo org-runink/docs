@@ -2,27 +2,37 @@
 type: Concepts
 title: "How Luna checks a proposal"
 description: "What is checked before Luna offers a proposal, how the six aspects agree, and the Why panel."
-tags: [luna, user, concepts-conscience]
+tags: [luna, user, concepts]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Concepts & Conscience"
-x-runink-order: 20
+x-runink-order: 31
 resource: "https://docs.runink.org/luna/docs/concepts/conscience/"
 ---
 
 # How Luna checks a proposal
 
+Before Luna shows you a training plan or meal targets, a review called the conscience checks them against your own limits.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Why panel**: opens from the **Why** link under a checked reply and shows what was checked.
+
 When Luna **proposes** something for you (a training plan, or meal targets),
 it checks the proposal before showing it. This is Luna's conscience. It runs
 on the LUNA backend, so it applies to the server features of the
-**paid plan**.
+paid plan (Luna Plus, not on sale yet).
 
 ## What is checked
 
 1. **Your own limits.** Every movement and target is checked against what you told Luna (an injury or pain, an allergy, a rest day), and against your body mass and your age. A movement that conflicts with a stated limit is left out, and the reply says so. Targets that conflict are not offered.
-2. **The safety review.** The proposal goes through the same safety review as the rest of Luna. See **Safety**.
+2. **The safety review.** The proposal goes through the same safety review as the rest of Luna. See [Safety model card](/luna/user-guide/safety-model-card).
 3. **The six aspects agree.** Counsel, trainer, nutritionist, keeper, muse and naturalist each review the proposal and vote. Which aspects have a say depends on what is proposed, never on a model's guess: the trainer reviews workouts, the nutritionist reviews targets and meals, and the keeper and counsel review everything. The muse and the naturalist have no stake in fitness proposals.
   - **Any aspect that holds back stops it.** A single "no" is enough.
   - **A split goes to you.** If some aspects agree and others don't, Luna does not decide on its own.
@@ -66,5 +76,5 @@ replies.
 
 ## Related
 
-- **What Luna remembers**: where the facts Luna holds are listed, and where you can change or forget them.
-- **Safety** under **Model cards**: the crisis and no-diagnosis layers that also apply to chat replies.
+- [What Luna remembers](/luna/user-guide/what-luna-remembers): where the facts Luna holds are listed, and where you can change or forget them.
+- The [Safety model card](/luna/user-guide/safety-model-card), one of the [Model cards](/luna/user-guide/model-cards): the crisis and no-diagnosis layers that also apply to chat replies.

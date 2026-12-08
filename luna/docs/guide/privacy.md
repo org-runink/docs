@@ -4,17 +4,26 @@ title: "Privacy and data"
 description: "Where Luna's data lives, who can read it, third-party contacts, deletion."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 24
 resource: "https://docs.runink.org/luna/docs/guide/privacy/"
 ---
 
 # Privacy and data
 
-Where Luna's data lives, who can read it, third-party contacts, deletion.
+Where LUNA keeps your data, who can read it and what leaves your phone.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Not verified**: the label on a proposal that Luna's check could not confirm.
+- **Inner context**: three lists you write yourself (baseline, stressors, strategies) that change what Luna suggests.
 
 This page describes what LUNA stores, where, and who can read it. The published privacy policy
 is at [runink.org/luna-privacy](https://runink.org/luna-privacy/).
@@ -25,7 +34,7 @@ Everything Luna keeps about you is **encrypted and private to your account**, on
 storage:
 
 - Chat turns (text and voice transcripts), habit events, avatars, training and meal plans, body records and logged sets.
-- Long-term memory of earlier conversations, and the facts listed on **What Luna remembers**.
+- Long-term memory of earlier conversations, and the facts listed on [What Luna remembers](/luna/user-guide/what-luna-remembers).
 - Pets, wearable days (sleep and heart rate you connected) and your profile and tone settings.
 - Your sessions, which last 12 hours.
 - Avatar video loops (custom avatars only).
@@ -68,7 +77,7 @@ The reminders and the home-screen widget stay on the phone. The widget shows two
 
 ## Seeing, forgetting and erasing
 
-- **What Luna remembers** (profile page) lists the facts Luna keeps and lets you change or forget them, one by one or all at once. It does not touch your plans, meals or chat history. See **What Luna remembers**.
-- **Erase my data** (profile page, when the server offers it) asks Runink's storage to erase what LUNA keeps for your account. See **Erase my data**.
+- [What Luna remembers](/luna/user-guide/what-luna-remembers) (profile page) lists the facts Luna keeps and lets you change or forget them, one by one or all at once. It does not touch your plans, meals or chat history.
+- [Erase my data](/luna/user-guide/erase-my-data) (profile page, when the server offers it) asks Runink's storage to erase what LUNA keeps for your account.
 - Records are otherwise kept until they are erased; there is no automatic retention window. Changing or removing a record, such as a pantry item or your inner context, may leave earlier versions in place until the data is erased.
 - Removing an account's approval revokes all of its sessions immediately; its data stays in place until it is erased.

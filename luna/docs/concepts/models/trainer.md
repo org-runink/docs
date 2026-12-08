@@ -1,20 +1,31 @@
 ---
 type: Concepts
-title: "Trainer"
+title: "Trainer model card"
 description: "Model card for the trainer aspect."
 tags: [luna, user, model-cards]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
-x-runink-order: 40
+x-runink-order: 41
 resource: "https://docs.runink.org/luna/docs/concepts/models/trainer/"
 ---
 
-# Trainer
+# Trainer model card
 
-Model card for the trainer aspect.
+The trainer is the aspect that coaches training from what you logged; this card says what it reads, produces and refuses.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Inner context**: three lists you write yourself (baseline, stressors, strategies) that change what Luna suggests.
+- **Judging ladder**: the check every model-made proposal goes through before you see it: concur (shown), dissent (withheld) or unable to judge (shown as not verified).
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 ## What it does
 
@@ -42,7 +53,7 @@ body part, streaks, loads you logged) come from your records. In server chat, a
 sentence that states a figure about your own record and does not match it is
 replaced or corrected. Plans use real
 exercises with real instructions, and LUNA never derives a weight you haven't lifted (see
-**Training coaching**).
+[Training plans](/luna/user-guide/training-plans)).
 
 ## Human oversight
 
@@ -56,15 +67,15 @@ exercises with real instructions, and LUNA never derives a weight you haven't li
 An open model, run on Runink-operated servers.
 Form review, exercise-video review and rebuilding a plan from photos use a separate vision model.
 They are described in
-**Training coaching**.
+[Training plans](/luna/user-guide/training-plans).
 
 ## Where it runs and data handling
 
-On the paid plan (coming), on Runink-operated servers; on the free tier, Luna
-answers from the **on-device model** on your phone instead, with
+On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
+answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
 shorter replies. No third-party AI service is called. Your training data is encrypted and private to your account. On the
 phone apps, spoken replies are read aloud by the phone's own speech engine. See
-**Privacy and data**.
+[Privacy and data](/luna/user-guide/privacy-and-data).
 
 ## Guardrails
 
@@ -73,14 +84,14 @@ phone apps, spoken replies are read aloud by the phone's own speech engine. See
 - It won't write dosing or cycle protocols for performance-enhancing drugs, and points you to a doctor who knows your bloodwork. The topic itself can still be discussed.
 - It trusts your logged history and never invents a workout you didn't report.
 
-See **Safety** for the full list.
+See [Safety model card](/luna/user-guide/safety-model-card) for the full list.
 
 ## Scope
 
 - It doesn't diagnose or rehab an injury. A limit you state is treated as a limit, not a diagnosis.
 - When a reading is missing, it says so rather than guessing.
 - Plan proposals are checked by the **judging ladder**. Free chat replies stream as they are written, so they are not judged by the ladder.
-- With the **Periodization** and **Conditioning** skills unlocked, plans gain week-by-week progression with a deload week, and training days end with a conditioning finisher (see **Levels, traits and skills**).
+- With the **Periodization** and **Conditioning** skills unlocked, plans gain week-by-week progression with a deload week, and training days end with a conditioning finisher (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)).
 - Its limits are written into the prompt. They are guidance, not medical safeguards; the checks listed above are fixed rules on top of them.
 
 ## Illustrative example

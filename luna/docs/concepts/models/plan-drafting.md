@@ -1,20 +1,31 @@
 ---
 type: Concepts
-title: "Plan drafting"
+title: "Plan drafting model card"
 description: "Model card for the model-backed parts of training and meal plans."
 tags: [luna, user, model-cards]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
-x-runink-order: 40
+x-runink-order: 47
 resource: "https://docs.runink.org/luna/docs/concepts/models/plan-drafting/"
 ---
 
-# Plan drafting
+# Plan drafting model card
 
-Model card for the model-backed parts of training and meal plans.
+Plan drafting is the model's part in building your training and meal plans; this card says what it does, reads and refuses.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Not verified**: the label on a proposal that Luna's check could not confirm.
+- **Judging ladder**: the check every model-made proposal goes through before you see it: concur (shown), dissent (withheld) or unable to judge (shown as not verified).
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 ## What it does
 
@@ -63,17 +74,17 @@ An open model, for revisions, food choices and the check.
 
 ## Where it runs and data handling
 
-On Runink-operated servers (paid plan, coming); plan revisions, meal foods and
+On Runink-operated servers (Luna Plus, the paid plan, not on sale yet); plan revisions, meal foods and
 photo plans are not available on the free tier. No third-party AI service is
 called. Saved plans are encrypted and private to your account. See
-**Privacy and data**.
+[Privacy and data](/luna/user-guide/privacy-and-data).
 
 ## Guardrails
 
 - Only real exercises; nothing invented.
 - LUNA never derives a weight from your body mass, experience or goal. A load shows as a dash until you lift.
 - A figure or date in the model's explanation that the request did not contain is removed. If most of the text goes, the explanation is withheld and the plan or meal stands without it.
-- It won't plan training through pain, or meals at a dangerously low level. See **Safety**.
+- It won't plan training through pain, or meals at a dangerously low level. See [Safety model card](/luna/user-guide/safety-model-card).
 - Extras from unlocked skills (such as a deload week or a conditioning finisher) appear only once you have unlocked them.
 
 ## Scope

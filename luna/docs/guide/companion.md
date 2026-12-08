@@ -4,7 +4,7 @@ title: "The companion"
 description: "Luna's cartoon companions, how they grow and move, the aspects and the backdrop."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,7 +14,18 @@ resource: "https://docs.runink.org/luna/docs/guide/companion/"
 
 # The companion
 
-Luna's cartoon companions, how they grow and move, the aspects and the backdrop.
+Luna appears as one of eleven cartoon companions that move and talk while you hear it.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Why panel**: opens from the **Why** link under a checked reply and shows what was checked.
+- **Inner context**: three lists you write yourself (baseline, stressors, strategies) that change what Luna suggests.
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 Luna is a proper noun. There is one Luna, and it appears as one of eleven cartoon
 **companions**. The look is only an image you feel close to:
@@ -57,7 +68,7 @@ instead of jumping.
 
 ## How Luna grows
 
-Luna levels up as you keep your habits (see **Levels, traits and skills**).
+Luna levels up as you keep your habits (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)).
 Level 1 is always the plain, simplest look, and levels never go down. The
 Steps card tells you what is still missing for the next level, in your own
 units.
@@ -67,7 +78,7 @@ pictures are not drawn yet**, so at every level each companion still shows its
 one base picture. Your level, streaks, points and traits are recorded as usual.
 There is no growth choice to make in the switcher: it only picks the companion.
 
-> **Note:** **Evolution is part of the paid plan, which is coming.** On the free tier Luna
+> **Note:** **Evolution is part of the paid plan, Luna Plus, which is not on sale yet.** On the free tier Luna
 > does not evolve: the level and the skills stay at their first step. Your
 > streaks, points and traits are still recorded, so nothing is lost.
 
@@ -112,10 +123,10 @@ would save something (meal targets, your body mass), Luna shows what it would
 save and waits: tap **Confirm** or answer "yes" as your next message. Anything
 else, or 10 minutes, drops it unsaved. The same holds for facts Luna offers to
 remember from what you said about yourself: only your yes saves them. See
-**Privacy and data**.
+[Privacy and data](/luna/user-guide/privacy-and-data).
 
 When Luna proposes a training plan or meal targets, a **Why** link under the
-reply opens what was checked and why. See **How Luna checks a proposal**.
+reply opens what was checked and why. See [How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal).
 
 ## "How I got here": reasoning boxes
 
@@ -134,4 +145,4 @@ scene mirrors the real sky (rain, snow, fog or storm). The weather is
 fetched **by the app itself** from Open-Meteo, with your location coarsened to
 about 1 km, and refreshed every 30 minutes. It never goes through the LUNA
 backend. The location permission is asked only when you tap Connect. See
-**Body, activity and weather**.
+[Body, activity and weather](/luna/user-guide/body-activity-and-weather).

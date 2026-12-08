@@ -1,20 +1,26 @@
 ---
 type: Concepts
-title: "Safety"
+title: "Safety model card"
 description: "Model card for LUNA's safety behaviour: refusals and referrals."
 tags: [luna, user, model-cards]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
-x-runink-order: 40
+x-runink-order: 49
 resource: "https://docs.runink.org/luna/docs/concepts/models/safety/"
 ---
 
-# Safety
+# Safety model card
 
-Model card for LUNA's safety behaviour: refusals and referrals.
+Safety is the set of limits every part of Luna follows, and what Luna does when someone may be in danger.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
 
 > **Warning:** **LUNA is not a medical, mental-health, crisis or emergency service.** It is a
 > coaching companion. It doesn't diagnose, prescribe or treat, and it can't
@@ -84,7 +90,7 @@ hurt my training?", "what is creatine for?", "how much should I feed my dog?".
 
 The checks run on Runink-operated servers and on the phone. No
 third-party AI service is called. See
-**Privacy and data**.
+[Privacy and data](/luna/user-guide/privacy-and-data).
 
 ## Scope
 

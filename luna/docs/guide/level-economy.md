@@ -4,17 +4,26 @@ title: "Levels, traits and skills"
 description: "Levels, step traits and persona skill paths, as a person sees them."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
-x-runink-order: 10
+x-runink-order: 14
 resource: "https://docs.runink.org/luna/docs/guide/level-economy/"
 ---
 
 # Levels, traits and skills
 
-Levels, step traits and persona skill paths, as a person sees them.
+Your streaks earn points, points buy levels, and walking earns traits that unlock persona skills.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 Luna grows as your streaks hold. Your streaks earn points, points buy **levels**, and the
 walking you do earns **traits** that unlock persona skills. All of it is worked out from what
@@ -42,7 +51,7 @@ Points buy Luna **levels**, from level 0 up to a maximum of **10**. Reaching lev
 stays bought. Luna never gets worse because of a bad week, and there is no shaming.
 
 The level ring on the home screen reads "Lv" and the level, and its arc shows points toward the
-next level. Its tooltip shows the points you have and the next price, your habit score, and a
+next level. Its tooltip shows the points you have and what the next level costs, your habit score, and a
 tier name (baseline, standard or priority; standard starts at level 4 and priority at level 7).
 When you can afford the next level, the ring turns gold and reads "Level *N* is ready — tap to
 level up! (*X* pts)". Tapping it buys the level. At level 10 it reads "Luna is at the highest
@@ -63,8 +72,8 @@ Luna says so rather than going quiet. Tapping the ring answers "Levels, forms an
 better hardware are not part of the free plan."
 
 Your streaks, points and traits are recorded exactly as you earned them, so on the paid plan
-Luna picks up from what is already there. Fourteen days after your account is first seen, a
-free account becomes read-only. See **Free tier and Luna Plus**.
+Luna picks up from what is already there. Fourteen days after LUNA first sees your account, a
+free account becomes read-only. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus).
 
 ## Traits: what the walking earns
 

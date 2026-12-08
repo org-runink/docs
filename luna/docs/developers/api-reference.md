@@ -1,22 +1,35 @@
 ---
 type: API Reference
-title: "Services"
+title: "LUNA API services"
 description: "The luna.v1 gRPC services: what each service does, its calls, and the rules every call follows."
 tags: [luna, developer, developer-reference]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-08"
 x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Developer Reference"
-x-runink-order: 10
+x-runink-order: 6
 resource: "https://docs.runink.org/luna/docs/developers/api-reference/"
 ---
 
-# Services
+# LUNA API services
 
-The LUNA API is gRPC, package `luna.v1`: 10 services and 76 calls. The LUNA app
-is its only client today (see the **Developer guide**). This page describes the
-shape of the API at the level a client developer needs.
+The luna.v1 gRPC API: its services, its calls, and the rules every call follows.
+
+LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+
+Terms used on this page:
+
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
+- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
+- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
+- **Not verified**: the label on a proposal that Luna's check could not confirm.
+- **Inner context**: three lists you write yourself (baseline, stressors, strategies) that change what Luna suggests.
+- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
+
+The LUNA API is gRPC, package `luna.v1`. The LUNA app
+is its only client today (see the [Developer guide](/luna/developer-guide/developer-guide)). This page describes the
+shape of the client-facing API at the level a client developer needs. Totals are not repeated here, so they cannot go stale: the contract is `luna.proto` in the LUNA source, and counting its `service` and `rpc` entries gives the services and calls (that file also declares internal services this page does not document).
 
 ## Rules every call follows
 
@@ -42,6 +55,7 @@ shape of the API at the level a client developer needs.
 | `HabitService` | Habit events, the score and streaks, levels, the steps goal, tracked activities | `LogEvent`, `GetScore`, `LevelUp`, `SetStepsGoal`, `RecordActivity`, `ListActivities` |
 | `ProfileService` | Profile, body readings, wearable days, inner context, what Luna remembers, conscience checks, the daily budget | `GetProfile`, `UpdateProfile`, `RecordBodyComposition`, `ListBodyComposition`, `RecordWearableDay`, `ListWearableDays`, `GetInnerContext`, `UpdateInnerContext`, `ListKnowledge`, `EditKnowledge`, `ForgetKnowledge`, `ForgetAllKnowledge`, `GetConscienceTrace`, `ListConscienceTraces`, `GetChatBudget` |
 | `PetService` | The person's typed pet records and the vet sheet | `ListPets`, `GetPet`, `SavePet`, `DeletePet`, `AddWeight`, `RemoveWeight`, `AddVetEvent`, `RemoveVetEvent`, `GetVetSummary` |
+| `MetaService` | The app's own text (labels, strings, menus and value sentences) as read-only rows per area and language | `ListAppMeta`, `GetAppMetaVersion` |
 
 ## IdentityService
 
@@ -167,6 +181,15 @@ Each exercise in a plan has a `LoadSource` that says where its load came from: n
 
 `SavePet` creates or updates a pet's descriptive fields (name, species, breed, birth date or age note, notes). Weights and vet events change only through `AddWeight`, `RemoveWeight`, `AddVetEvent` and `RemoveVetEvent`, so editing a name can never rewrite a history. Values are kept as typed and never converted. `GetVetSummary` returns a plain-text sheet built from the recorded entries only.
 
+## MetaService
+
+Read-only, and served by the Rust server only (the first, Go server answers "unimplemented"). It carries product text, never a person's data, and it is the way the app reads the labels it draws.
+
+| Call | Notes |
+| --- | --- |
+| `ListAppMeta(locale, areas)` | The rows of the requested areas for one language, plus English as the fallback. `locale` is a language tag of which only the primary part counts; an empty list of areas means every area; an empty `locale` means every language. The reply carries a version tag (an ETag) so a client can cache and revalidate. |
+| `GetAppMetaVersion` | Only the version tag that `ListAppMeta` would answer with, for a cheap revalidation. |
+
 ## Free tier, trial and paid plan
 
 The plan is checked on the server before any handler runs.
@@ -174,7 +197,7 @@ The plan is checked on the server before any handler runs.
 | Account | What the API does |
 | --- | --- |
 | Free | Calls that run a server model are refused with `FailedPrecondition` and a plain reason: chat, server speech recognition, every `VisionService` photo and document call, `DraftPlan`, `RevisePlan`, `PlanFromImages` and `DraftMealPlan`. Chat is answered by the on-device model in the app. `LevelUp` is refused and `GetScore` withholds form and skills. |
-| Free, 14 days after creation | Read-only. Every write and every model call is refused with the day the period ended. Signing in and out, every list and get, your history, saved plans, the catalogue, insights and `ExportSets` keep working. Reading, forgetting what Luna remembers, buying the paid plan and erasing the account stay allowed. |
+| Free, 14 days after the account is first seen | Read-only. Every write and every model call is refused with the day the period ended. Signing in and out, every list and get, your history, saved plans, the catalogue, insights and `ExportSets` keep working. Reading, forgetting what Luna remembers, buying the paid plan and erasing the account stay allowed. |
 | Paid | Server models, levels and forms. Chat has a daily allowance of deeper server conversations; when it is used, `server_budget_spent` is set and the app answers from the phone. |
 
 A client should ask `WhoAmI` for the plan rather than assume it. If the plan cannot be read, the call is refused as `Unavailable` instead of guessing.
@@ -191,4 +214,4 @@ A client should ask `WhoAmI` for the plan rather than assume it. If the plan can
 | `Unavailable` | The model service is busy or unreachable, or storage could not be read. Retry later. |
 | `DeadlineExceeded` | The model took longer than Luna waits |
 
-The app shows a refusal's sentence as written. See **Troubleshooting**.
+The app shows a refusal's sentence as written. See [Troubleshooting](/luna/user-guide/troubleshooting).
