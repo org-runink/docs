@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Marketing services: channels, journeys, autonomy, experiments and presence"
-description: "The pulse.crm.v1 marketing services: email deliverability and SMS and WhatsApp channels, journeys, autonomy levels with the kill switch and weekly owner report, experiments and creative learning, and presence. Built, but not served by the deployed backend yet."
+description: "Developer reference for the pulse.crm.v1 marketing services: email deliverability and the SMS channel, journeys, autonomy with the kill switch, the weekly owner report and recap, the month calendar, experiments and presence. Served only by the Rust server."
 tags: [pulse, developer, api-reference, marketing]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,11 +14,11 @@ resource: "https://docs.runink.org/pulse/docs/api-reference/marketing/"
 
 # Marketing services: channels, journeys, autonomy, experiments and presence
 
-The marketing-automation services of PULSE: email deliverability and the SMS and WhatsApp channels, journeys, autonomy levels with the kill switch and the weekly owner report, experiments and creative learning, and presence (landing forms, reviews, competitor watch, search and answer visibility). Package **`pulse.crm.v1`**. The least role of each method is in its table.
+The marketing-automation services of PULSE: email deliverability and the SMS channel, journeys, autonomy levels with the kill switch and the weekly owner report, experiments and creative learning, and presence (landing forms, reviews, competitor watch, search and answer visibility). Package **`pulse.crm.v1`**. The least role of each method is in its table.
 
-## Read this first: built, not served yet
+## Read this first: served only by the Rust server
 
-- **These services are not served by the deployed backend.** The backend that runs today does not implement `pulse.crm.v1`. The services are implemented in PULSE's Rust server, which is replacing that backend. There, autonomy, experiments and creative learning are mounted only when the server has its sealed app root; channels and journeys answer `Unavailable` until their storage and carriers are wired, and presence needs the sealed app root too. A call to a service that is not served answers `Unimplemented` or `Unavailable`, and the app shows "Not available on this server yet, or the server cannot be reached right now."
+- **These services are served only by PULSE's Rust server.** The Go backend does not implement `pulse.crm.v1`. The Rust server is replacing the Go backend. There, autonomy, experiments and creative learning are mounted only when the server has its sealed app root; channels and journeys answer `Unavailable` until their storage and carriers are wired, and presence needs the sealed app root too. A call to a service that is not served answers `Unimplemented` or `Unavailable`, and the app shows "Not available on this server yet, or the server cannot be reached right now."
 - **The screens exist.** Settings has **Autonomy and approvals** (levels, the kill switch, the guardrails and audit, and the weekly owner report). The app has screens titled **Email deliverability**, **Messages and templates**, **Journeys**, **Consent and quiet hours** and **Source to revenue**. On a server that does not serve the API they show the line above, not data.
 - **Consent records** are not documented here: that contract is in review and is not on the main branch.
 
@@ -36,15 +36,15 @@ The marketing-automation services of PULSE: email deliverability and the SMS and
 
 ```text
 SERVICE: ChannelsService
-MARKETING CHANNELS (owner order 2026-12-04): email deliverability and SMS and
-WhatsApp as outbound channels. This service manages what a person sees and
+MARKETING CHANNELS: email deliverability and SMS as an outbound channel. This
+service manages what a person sees and
 decides: how healthy the sending domain is, the daily cap and warm-up, the
 message templates and their approval, and the messages waiting for approval.
 Nothing here sends on its own: a message is prepared by PULSE's agents, held
 for a person when the autonomy level says so, and sent only after consent for
 that channel, the kill switch and the caps all agree. A measure that cannot be
 read says so (measured = false); it is never shown as zero.
-Package pulse.crm.v1: not served by the deployed backend today.
+Package pulse.crm.v1: served only by PULSE's Rust server, not by the Go backend.
 ```
 
 | Method | Request → Response | Least role | Notes |
@@ -136,7 +136,7 @@ message DomainStatus {
 
 message MessageTemplate {
   string id = 1;
-  // email, sms or whatsapp.
+  // email or sms.
   string channel = 2;
   // marketing, transactional.
   string kind = 3;
@@ -149,8 +149,6 @@ message MessageTemplate {
   int32 version = 9;
   string approved_by = 10;
   int64 approved_at = 11;
-  // WhatsApp: whether the provider approved this template too.
-  bool provider_approved = 12;
   int64 updated_at = 13;
 }
 
@@ -440,6 +438,7 @@ caps, and an audit record. Defaults: every outward act waits for a person
 | `GetWeeklyOwnerReport` | `GetWeeklyOwnerReportRequest` → `WeeklyOwnerReport` | viewer | Builds (or returns the saved) report of one week and keeps it as an email draft pending the owner's approval. |
 | `ListWeeklyOwnerReports` | `ListWeeklyOwnerReportsRequest` → `ListWeeklyOwnerReportsResponse` | viewer | The caller's saved reports, newest first. |
 | `DecideWeeklyOwnerReport` | `DecideWeeklyOwnerReportRequest` → `WeeklyOwnerReport` | admin | Approves or dismisses a saved report's email draft. Administrators only. Approving sends nothing: the send itself goes through the gate like any other. |
+| `GetWeeklyRecap` | `GetWeeklyRecapRequest` → `WeeklyRecap` | viewer | The week's recap, read only: what ran, what the gate held, what waits for approval, what worked, posts, leads and replies, the weekly loops and spend by channel when spend was imported. The request names an ISO week such as `2026-W49`; empty means the last full week. Every figure carries its source and period; a figure with `measured = false` is not a number and must not be read as 0, and `not_measured` lists each source that could not be read, with the reason. The week is cut in the account's time zone (`zone_resolved = false` means it was cut in UTC). Builds nothing that is saved and sends nothing. |
 
 ### Messages in `mkt_autonomy.proto`
 
@@ -628,6 +627,14 @@ message DecideWeeklyOwnerReportRequest {
 }
 
 ```
+
+## CalendarService
+
+`pulse.crm.v1.CalendarService`, declared in `calendar.proto`. It shows what goes out when, one calendar month at a time, across posts, emails, blogs and ads. It is read only: nothing here sends, moves or spends. Moving an item stays with `PublishingService.ReschedulePost`, which has its own gate.
+
+| Method | Request → Response | Least role | Notes |
+| --- | --- | --- | --- |
+| `ListMonth` | `ListMonthRequest` → `MonthCalendar` | viewer | ListMonth returns the items scheduled in one month (`year` 2007 to 2100, `month` 1 to 12), soonest first, at most `item_cap` of them (`more_not_shown` is true when more exist). `kinds` filters to `post`, `email`, `blog` or `ad`; any other word is refused. Days are in the account's time zone; when none is set or it is unknown, the month is in UTC and `timezone_is_fallback` is true. Each item has a `status` (scheduled, held, failed or published) and, for a scheduled item, a `readiness` of `ready`, `not_ready` or `unknown`. A kind with no source answers `not_connected` in its lane and a source that could not answer says `unavailable`; neither is an empty month. |
 
 ## ExperimentService
 

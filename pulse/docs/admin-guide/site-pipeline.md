@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Site pipeline"
-description: "PULSE can run a company website's content loop end to end: it writes blog posts and publishes them to the site's Hugo repository, audits the live site every day, and opens pull req."
+description: "Administrator page on the site pipeline: blog posts written and published to a site's Hugo repository, a daily audit of the live site, and pull requests that fix what the audit finds."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"

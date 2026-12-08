@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Public address and redirects"
-description: "For the administrator. Several connections send a person's browser to a platform and back, and some platforms fetch files from PULSE. Both need the instance's public address."
+description: "Administrator page on the instance's public address: set PULSE_PUBLIC_BASE_URL, register the redirect addresses with each platform, and route the PULSE host so platform callbacks reach it."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

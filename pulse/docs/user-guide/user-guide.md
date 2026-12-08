@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "User guide"
-description: "This guide covers every feature you use in Runink PULSE, one page per feature. Each page says whether the feature is built, switched off by default, or not yet available."
+description: "Start page of the PULSE user guide: every feature you use, one page each, with whether it is built, off by default or not yet available, and a map of the app's navigation."
 tags: [pulse, user, overview]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -57,10 +57,12 @@ installs it for approved organisations, and you sign in with Google.
 | Create an image | **Create an image** | Built; off until your administrator and you switch it on |
 | Voice-overs | **Voice-over studio**, **Voice-overs in your own voice** | Built; your own voice off until allowed |
 | Autopilot and agencies | **Autopilot and agencies** | Built; off by default |
-| Results and reports | **Results and reports** | Built |
+| Results and reports | **Results and reports**, **Weekly recap** | Built |
+| What goes out when | **Calendar** | Built; read only |
+| Ad spend from a CSV and proposed moves | **Spend** | Built; nothing is spent from it |
 | Connect your accounts | **Integrations** | Built |
 | Assistant and voice | **Assistant and voice** | Built |
-| Questions from PULSE | **Questions from PULSE** | Built; phone delivery off by default |
+| Questions from PULSE | **Agents that reach the user** (administrator guide) | Built; phone delivery off by default |
 | Delete your account | **Delete your account** | Built |
 
 The AI behind each feature has its own card: what it does, what it reads and
@@ -75,7 +77,7 @@ menu.
 | --- | --- |
 | **Plan** | **90-day plan** |
 | **Audience** | **Brand Analysis** (where PULSE opens), **Leads** (people and public tenders on one board, with **Partners** and **Inbound**) |
-| **Content** | **Campaigns**, **Studio**, **Digital twins** |
+| **Content** | **Campaigns**, **Studio**, **Digital twins**, **Spend** |
 
 At the foot of the rail is your account: the **Settings** gear and **Sign
 out**. **Settings** has the tabs **Account**, **Integrations**, **Autonomy**,

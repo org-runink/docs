@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Channel content creator"
-description: "Status: Built. It drafts only; nothing is published until a person approves the piece and an administrator arms the channel (off by default)."
+description: "AI tool card for the Channel content creator: the agent that drafts channel-native posts, daily campaign copy and lead outreach. It drafts only; nothing is published until a person approves and an administrator arms the channel."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/channel-content-c
 ---
 
 # Channel content creator
+
+The **Channel content creator** is the PULSE agent that writes posts, daily campaign copy and first-contact outreach for each channel.
 
 **Status:** Built. It drafts only; nothing is published until a person approves the piece and an administrator arms the channel (off by default).
 

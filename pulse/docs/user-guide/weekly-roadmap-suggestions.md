@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Weekly roadmap suggestions"
-description: "Once a week Runink PULSE can suggest new posts for your roadmap, so the roadmap does not wait for you to write it. It is off until you switch on Suggest new roadmap posts every week in Settings › Account › Weekly reviews."
+description: "How Weekly roadmap suggestions work: once a week PULSE suggests new posts for your roadmap so it does not wait for you to write it. Off until you switch it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

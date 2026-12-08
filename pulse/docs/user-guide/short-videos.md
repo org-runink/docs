@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Short videos"
-description: "PULSE can turn the script of a piece into a short video of 15 to 60 seconds: your own pictures (or cards in your brand colours when you have none), each line read aloud and shown a."
+description: "How Short videos work: PULSE turns a piece's script into a 15 to 60 second video with your pictures or brand-colour cards, each line read aloud and shown as text."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

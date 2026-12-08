@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Cold and follow-up calls from Leads"
-description: "An outreach sequence has a call step. With AI calls switched on for your account, that step can become a real AI call: PULSE drafts a call plan, you read it on an approval card, an."
+description: "How the call step of an outreach sequence works: with AI calls on, PULSE drafts a call plan, you approve it on a card, and the AI places the call under the same guards as any AI call."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

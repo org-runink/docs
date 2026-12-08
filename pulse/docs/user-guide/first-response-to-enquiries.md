@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "First response to enquiries"
-description: "When someone writes through your website form, PULSE can draft a short acknowledgement for your tap, and it measures how long you take to answer. It is off until you switch it on."
+title: "First response to enquiries (user guide)"
+description: "User page on First response: when someone writes through your website form, PULSE can draft a short acknowledgement for your tap and measures how long you take to answer. Off until you switch it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,7 +12,7 @@ x-runink-order: 15
 resource: "https://docs.runink.org/pulse/docs/user-guide/first-response-to-enquiries/"
 ---
 
-# First response to enquiries
+# First response to enquiries (user guide)
 
 When someone writes to you through your **website form**,
 the first answer matters. **First response** in Runink PULSE: Prescriptive Unified

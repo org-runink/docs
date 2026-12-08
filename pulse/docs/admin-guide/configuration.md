@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Configuration reference"
-description: "PULSE is configured through environment variables. This page lists the ones the backend reads, grouped by purpose. It names variables and describes their effect. It does not show v."
+description: "Reference for administrators: the environment variables the PULSE backend reads, grouped by purpose, with what each one does. It lists names and effects, never values."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -53,7 +53,7 @@ platform sets the rest.
 | `PULSE_TLS_CERT`, `PULSE_TLS_KEY` | In-process TLS for direct exposure. Set both or neither. TLS 1.2 minimum, forward-secret AEAD suites only. |
 | `MESH_MTLS` | `true` requires mutual TLS on the listener, with rotating certificates from the shared mesh CA. Takes precedence over `PULSE_TLS_*`. TLS 1.3 only. |
 | `MESH_CA_CERT`, `MESH_CA_KEY` | The mesh CA, from the secret store. Needed when `MESH_MTLS=true`. |
-| `MESH_ISSUER_URL`, `MESH_ISSUER_TOKEN_FILE` | The preferred mesh identity: the pod makes its own key and enrols it with TIDDE's mesh issuer, authenticated by the projected ServiceAccount token in the file. `MESH_CA_CERT` is then only the trust bundle and `MESH_CA_KEY` is not read. Without `MESH_ISSUER_URL`, the older shared-CA path (`MESH_CA_CERT` + `MESH_CA_KEY`) still works and logs an error on every start. |
+| `MESH_ISSUER_URL`, `MESH_ISSUER_TOKEN_FILE` | The preferred mesh identity: the server makes its own key and enrols it with the platform's mesh issuer, authenticated by the token in that file. `MESH_CA_CERT` is then only the trust bundle and `MESH_CA_KEY` is not read. Without `MESH_ISSUER_URL`, the older shared-CA path (`MESH_CA_CERT` + `MESH_CA_KEY`) still works and logs an error on every start. |
 | `MESH_ADVERTISE_IP`, `MESH_ADVERTISE_HOST` | Extra IP and DNS names on the mesh certificate. |
 | `LICENSE`, `LICENSE_FILE`, `LICENSE_PUBLIC_KEY` | An offline licence, inline or as a file, and the key that verifies it. With no licence there is no gating. |
 
@@ -134,7 +134,7 @@ Search Console and Gmail too.
 | Variable | Effect |
 | --- | --- |
 | `PULSE_APPLY_ENABLED` | The global kill switch. Only the exact value `true` arms anything. |
-| `PULSE_PUBLISH_<CHANNEL>` | Narrows one channel: `BLOG`, `PODCAST`, `AUDIOBOOK`, `YOUTUBE`, `INSTAGRAM`, `SPOTIFY`, `LINKEDIN`, `EMAIL`, `WHATSAPP`, `SMS`, and the reply keys `LINKEDIN_REPLIES`, `INSTAGRAM_REPLIES`, `INSTAGRAM_DMS`, `YOUTUBE_REPLIES`. |
+| `PULSE_PUBLISH_<CHANNEL>` | Narrows one channel: `BLOG`, `PODCAST`, `AUDIOBOOK`, `YOUTUBE`, `INSTAGRAM`, `SPOTIFY`, `LINKEDIN`, `EMAIL`, `SMS`, and the reply keys `LINKEDIN_REPLIES`, `INSTAGRAM_REPLIES`, `INSTAGRAM_DMS`, `YOUTUBE_REPLIES`. |
 | `PULSE_PUBLISH_AUTOMATIONS` | Lets automations do outbound work. Off by default. |
 | `PULSE_EMAIL_DAILY_LIMIT` | Emails one person may send per 24 hours. Default 50. |
 | `PULSE_OPPORTUNITIES_DISCOVERY` | The daily read of open procurement data. On by default. |
@@ -169,10 +169,10 @@ The defaults and the safe order to turn these on are on
 | Variable | Effect |
 | --- | --- |
 | `PULSE_OUTBOUND_CALLS` | One of the switches an AI call needs (with `PULSE_AI_CALLS`). Off by default. Callers must also be editor or admin. |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | The carrier account behind WhatsApp, SMS and Send / Call. Both are secrets. |
-| `TWILIO_WHATSAPP_FROM`, `TWILIO_FROM_NUMBER`, `TWILIO_VOICE_FROM` | The WhatsApp sender, the SMS number, and the number calls are placed from. `TWILIO_VOICE_FROM` is optional and falls back to `TWILIO_FROM_NUMBER`. |
-| `PULSE_WHATSAPP_USER_ID` | Which user's HubSpot connection backs the WhatsApp sender allowlist, and as whom replies run. |
-| `PULSE_WHATSAPP_AUTOREPLY` | `true` turns automatic WhatsApp/SMS replies on; they also need `PULSE_APPLY_ENABLED=true` and `PULSE_PUBLISH_WHATSAPP` / `PULSE_PUBLISH_SMS`. Default: off. |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | The carrier account behind SMS and Send / Call. Both are secrets. |
+| `TWILIO_FROM_NUMBER`, `TWILIO_VOICE_FROM` | The SMS number, and the number calls are placed from. `TWILIO_VOICE_FROM` is optional and falls back to `TWILIO_FROM_NUMBER`. |
+| `PULSE_WHATSAPP_USER_ID` | Legacy name, SMS only. Which user's HubSpot connection backs the inbound SMS sender allowlist, and as whom replies run. |
+| `PULSE_WHATSAPP_AUTOREPLY` | Legacy name, SMS only. `true` turns automatic SMS replies on; they also need `PULSE_APPLY_ENABLED=true` and `PULSE_PUBLISH_SMS`. Default: off. |
 
 See **Telephony and messaging**.
 

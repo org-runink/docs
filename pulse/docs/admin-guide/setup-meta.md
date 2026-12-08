@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Meta (Instagram)"
-description: "For the administrator: what to set up so people can press Connect with Instagram under Settings › Integrations. Without it, the Instagram card says sign-in is not set up and accept."
+description: "Administrator page for the Meta (Instagram) connection: what to set up so people can press Connect with Instagram, the optional Instagram webhook, and the permissions PULSE does and does not claim."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -122,7 +122,7 @@ rules and the conscience check, and is traced.
 **Setup, in this order.**
 
 1. In the Meta app, add the Instagram webhooks product and note the App Secret (App settings › Basic). Choose a verify token: a long random value.
-2. Create the Secret `meta-webhook-secrets` in the PULSE namespace with two keys, `verify-token` and `app-secret`. They are mounted read-only as files in `/etc/runink/meta-webhook/` (`deploy/gx10/SECRETS.md`) and are never read from an environment variable, never logged and never shown in the app.
+2. Give the instance two secrets, `verify-token` and `app-secret`, through its secret store (the person who runs your instance does this). They are read as files, never from an environment variable, never logged and never shown in the app.
 3. Set `PULSE_PUBLIC_BASE_URL` (https) and `PULSE_META_WEBHOOK=on`, then restart. The route is registered only when the switch is on **and** both files are present; otherwise `/meta/webhook` answers 404 as if it did not exist.
 4. In the Meta console, enter the callback URL that Settings › Integrations shows under the Instagram card (`<PULSE_PUBLIC_BASE_URL>/meta/webhook`) and the same verify token. Meta then calls PULSE once to verify it.
 5. Subscribe the app to the fields `comments` and `messages`. Meta's own pages say which permission and which Instagram API setup each field needs; PULSE does not claim more than they say.

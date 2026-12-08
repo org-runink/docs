@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Inbox"
-description: "Leads › Inbox is one read-only place that shows what Runink PULSE: Prescriptive Unified Lead & Social Engine has read and what it did about it. It covers every channel PULSE reads."
+description: "User page on Leads › Inbox, a read-only view of what PULSE has read on each channel and what it did about it, with how fast you answered."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

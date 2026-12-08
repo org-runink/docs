@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "API reference"
-description: "The API of Runink PULSE is gRPC: package pulse.v1 and the newer pulse.crm.v1, plus the shared runink.ui services. The contracts are the .proto files; browsers use gRPC-Web on the same port."
+description: "Landing page of the PULSE API reference: the gRPC packages pulse.v1 and pulse.crm.v1, the shared runink.ui services, authentication and conventions, and a list of the reference page for each area."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -15,7 +15,7 @@ resource: "https://docs.runink.org/pulse/docs/api-reference/"
 
 # API reference
 
-The API of **Runink PULSE: Prescriptive Unified Lead & Social Engine** is **gRPC**. It has two packages: `pulse.v1`, which the deployed backend serves, and `pulse.crm.v1`, the CRM and marketing services, which are built but not served by the deployed backend yet (see **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**). The contracts are PULSE's `.proto` files. gRPC-Web is available on the same port from an allowed origin. The few plain HTTP routes are listed under **HTTP endpoints**. To call the API, see **Calling the API**.
+The API of **Runink PULSE: Prescriptive Unified Lead & Social Engine** is **gRPC**. It has two packages: `pulse.v1`, which both the Go backend and the Rust server serve, and `pulse.crm.v1`, the CRM and marketing services, which only the Rust server serves (see **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**). The contracts are PULSE's `.proto` files. gRPC-Web is available on the same port from an allowed origin. The few plain HTTP routes are listed under **HTTP endpoints**. To call the API, see **Calling the API**.
 
 The `pulse.v1` service pages are generated from the protos and from the server's role table, and a check fails when they fall behind, so every method listed is one the server has. The two `pulse.crm.v1` pages are generated from the protos and from the Rust server's role table in the same way.
 
@@ -28,7 +28,7 @@ The `pulse.v1` service pages are generated from the protos and from the server's
 - **Shared components**: Billing, Connections, Profile, Access, Voice, Comms
 - **Common types**: commons.proto and unused types
 - **CRM services: pipeline, triage and spend**: pipeline stages and the weekly touch list, inbound triage and vendor pitches, spend control, attribution, lead scoring (`pulse.crm.v1`)
-- **Marketing services: channels, journeys, autonomy, experiments and presence**: email deliverability and SMS and WhatsApp channels, journeys, autonomy levels and the kill switch, experiments, presence (`pulse.crm.v1`)
+- **Marketing services: channels, journeys, autonomy, experiments and presence**: email deliverability and the SMS channel, journeys, autonomy levels and the kill switch, experiments, presence (`pulse.crm.v1`)
 
 ## Conventions
 

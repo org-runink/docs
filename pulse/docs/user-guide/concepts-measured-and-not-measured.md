@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Measured and not measured"
-description: "PULSE shows a figure only when something measured it. A figure nobody measured is not drawn as 0 and is not estimated: it says Not measured, or shows —. A 0 is a real answer ('we l."
+description: "Concept page: PULSE shows a figure only when something measured it. An unmeasured figure reads Not measured and is never drawn as 0 or estimated; a real zero is shown as 0."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"

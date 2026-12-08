@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Weekly results review"
-description: "Once a week PULSE can read what your published and approved work achieved and propose changes to your 90-day plan. It is off until you switch it on in Settings › Account › Weekly reviews."
+description: "How the Weekly results review works: once a week PULSE reads what your published and approved work achieved and proposes changes to your 90-day plan. Off until you switch it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

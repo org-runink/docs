@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Connect your accounts"
-description: "Settings → Integrations is one grid of cards, one per account or channel, in two sections: Publish to, and Measure & CRM. This page is what you click and what you get."
+description: "User page on Settings › Integrations: the grid of cards, one per account or channel, in two sections (Publish to; Measure and CRM), what you click on each and what you get."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -155,7 +155,7 @@ kept and the calling hours.
 Four cards are built in the app but read from services that some servers do
 not provide yet: **Email deliverability** (whether your sending domain is set
 up to be trusted, the daily cap and the warm-up), **Messages and templates**
-(email, SMS and WhatsApp messages and their templates, which wait for your
+(email and SMS messages and their templates, which wait for your
 approval), **Journeys** (multi-step journeys whose send steps prepare a
 message that waits for your approval) and **Consent and quiet hours** (the
 hours when chosen channels are not contacted, which channels need a recorded

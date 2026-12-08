@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Autonomy, kill switch and weekly owner report"
-description: "Settings > Autonomy sets how much PULSE may do on its own, per channel and kind of act, with a kill switch, daily caps, a spending cap, an audit trail and a weekly owner report."
+description: "User page on Settings › Autonomy: how much PULSE may do on its own per channel and kind of act, the kill switch, daily caps, a spending cap, the audit trail and the weekly owner report."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

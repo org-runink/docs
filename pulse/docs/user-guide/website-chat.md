@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Website chat"
-description: "The website chat puts a PULSE assistant on your own website, for your visitors, to answer questions about your business."
+description: "How the website chat works: a PULSE assistant on your own website answers visitors' questions about your business; what it answers from, what a visitor sees, how to set it up and what happens when a visitor asks for a person."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

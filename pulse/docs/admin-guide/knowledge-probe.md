@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Knowledge probe"
-description: "The knowledge probe is a command an administrator (or Runink's TIDDE platform) runs on demand. It asks the model plane PULSE already uses a fixed set of questions from PULSE's own."
+description: "Administrator page for the knowledge probe, a command that asks the model PULSE uses a fixed set of questions from PULSE's own domains, reads no customer data, and records what the model does and does not know."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"

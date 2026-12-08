@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Old names and addresses"
-description: "This page is history. PULSE renamed, merged or removed these pages and words; the rest of these docs use only the current names. If a bookmark, an old email or an older guide uses."
+description: "History page: the PULSE pages, settings and words that were renamed, merged or removed, with the current name of each, for anyone holding an old bookmark, email or guide."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -55,7 +55,7 @@ email or an older guide uses one of them, here is where it went.
 | Old name | Now |
 | --- | --- |
 | TIDDE (the platform PULSE runs on) | **Runink TIDDE: Trusted Intelligence for Developer & Data Experience** |
-| `LLAMA_*` (`LLAMA_MODEL`, `LLAMA_REMOTE_URL`), `SD_REMOTE_URL` and `TTS_REMOTE_URL` | Read by nothing. Set `INFERENCE_MODEL` and `INFERENCE_REMOTE_URL` |
-| The GLM default model | Retired 2026-09-24; the platform picks the model |
+| The retired per-engine variables for text, image and speech generation | Read by nothing. Set `INFERENCE_MODEL` and `INFERENCE_REMOTE_URL` |
+| The earlier default model | Retired 2026-09-24; the platform picks the model |
 | GKE and Cloud Run deployments | Retired; Runink's TIDDE platform runs PULSE |
 | `UpdatePlannedPost`, `RemovePlannedPost` | Removed with the old plan board |

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "What PULSE has learned about your market"
-description: "PULSE can keep a short list of plain statements about your market, built only from counts of your own results: which channels and campaigns brought leads, which posts got readable."
+description: "How What PULSE has learned about your market works: a short list of plain statements built only from counts of your own results, off until you switch it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

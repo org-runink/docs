@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Autopilot and agencies"
-description: "PULSE is your marketing agency in an app. You approve the posts; PULSE does the rest of the work an agency would: it posts them at the right time, keeps an eye on the comments, and."
+description: "How Autopilot works: PULSE posts approved content at the right time, watches comments and answers simple ones, and how an agency can run several clients from one account."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -22,7 +22,7 @@ space.
 
 ## Autopilot: PULSE runs the account after you approve
 
-Turn it on per account under **Settings › Integrations › Autopilot**. With
+Autopilot is a per-account setting and is off until you turn it on, under **Settings › Integrations › Autopilot**. Every send it makes still goes through consent, the conscience check and the autonomy gate. With
 Autopilot on:
 
 - **Approving a post queues it** at the account's best time instead of sending it at once. Nothing you have not approved is ever queued.

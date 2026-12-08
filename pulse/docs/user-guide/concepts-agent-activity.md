@@ -1,7 +1,7 @@
 ---
 type: Concepts
-title: "Agent activity"
-description: "A long generation can take minutes. The agent activity card shows it on every screen, not only the one that started it. It is fed by ActivityService.SubscribeAgentActivity."
+title: "The activity card"
+description: "What the activity card is: the small card that shows PULSE's work in progress, only while a check-up runs or the assistant is working on an answer, and how it opens, narrates and closes itself."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,35 +12,21 @@ x-runink-order: 5
 resource: "https://docs.runink.org/pulse/docs/concepts/agent-activity/"
 ---
 
-# Agent activity
+# The activity card
 
-A long generation can take minutes. The agent activity card shows it on every
-screen, not only the one that started it. It is fed by
-`ActivityService.SubscribeAgentActivity`.
+The **activity card** is a small card in the corner of the app that shows PULSE's work in progress while it happens. It appears only in two cases: while a check-up (audit) is running, and while the assistant is working on an answer. At any other time nothing is drawn: there is no icon and no card standing there empty.
 
-## What you see
+## When it appears
 
-Each run shows its agent (for example `pulse:whitepaper`), its status
-(running, done, or failed), and its steps, in your language. A step you have
-no line for in your language is not shown. An answer that was reused or that
-was produced in a reduced mode is marked as such.
+- **A check-up is running.** The card lists the stage in progress, every stage that failed or finished only in part (with its error), the last two stages that finished, and a summary such as "3 of 8 done". The full stage list stays on **Brand Analysis**. The card is still shown for a short time after the check-up ends.
+- **The assistant is working.** The card shows the steps the assistant took, then the result: **Done**, or **Something went wrong.** While the assistant panel is open it narrates its own turn, so the card is not drawn over it; a running check-up still gets the card.
 
-## Whose runs you see
+## How it behaves
 
-By default you see **your own session's runs**. The server uses the `session`
-field of the request, or, when that is empty, the caller's `x-agent-trace-id`
-header. Work that no request started (a schedule, an inbound message, a
-background job) is not shown to a scoped subscriber.
+- A card for finished work closes itself after about 15 seconds.
+- You can minimise it or dismiss it for that run. On a small screen it is a single line.
+- It never covers the page's own controls: it is limited to a fraction of the page height.
 
-## Opening the page mid-run
+## For developers
 
-A page opened halfway through a run still shows that run: when you subscribe,
-the server first sends the runs in progress, then `snapshot_complete`, then
-live events.
-
-## The featured strip
-
-`ActivityService.ListFeaturedMessages` returns operator-written sponsor and
-partner cards for the rotating strip. The server reads them from a file named by
-`FEATURED_MESSAGES_PATH`. No file means an empty strip, not an error. You can
-change the cards without rebuilding the app.
+The server also offers `ActivityService.SubscribeAgentActivity`, a stream of agent runs, for API clients (see **AI and platform**). The app's activity card does not read that stream: it is drawn from the check-up run and the assistant's own turn.

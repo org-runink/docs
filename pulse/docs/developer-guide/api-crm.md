@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "CRM services: pipeline, triage and spend"
-description: "The pulse.crm.v1 CRM services: the deal pipeline and weekly touch list, inbound triage and vendor pitches, spend control, attribution and lead scoring. Built, but not served by the deployed backend yet."
+description: "Developer reference for the pulse.crm.v1 CRM services: the deal pipeline and weekly touch list, inbound triage and vendor pitches, spend control and spend import, attribution and lead scoring. Served only by the Rust server."
 tags: [pulse, developer, api-reference, crm]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -16,9 +16,9 @@ resource: "https://docs.runink.org/pulse/docs/api-reference/crm/"
 
 The CRM services of PULSE: the deal pipeline and the weekly list of people who need a touch, inbound triage (including vendor pitches), spend control, multi-touch attribution and learned lead scoring. Package **`pulse.crm.v1`**, a separate package from `pulse.v1`. The least role of each method is in its table.
 
-## Read this first: built, not served yet
+## Read this first: served only by the Rust server
 
-- **These services are not served by the deployed backend.** The backend that runs today does not implement `pulse.crm.v1`. The services are implemented in PULSE's Rust server, which is replacing that backend, and only part of them is wired to storage there. A call to a service that is not served answers `Unimplemented` or `Unavailable`; the app turns either into the line "Not available on this server yet, or the server cannot be reached right now."
+- **These services are served only by PULSE's Rust server.** The Go backend does not implement `pulse.crm.v1`. The Rust server is replacing the Go backend, and only part of them is wired to storage there. A call to a service that is not served answers `Unimplemented` or `Unavailable`; the app turns either into the line "Not available on this server yet, or the server cannot be reached right now."
 - **The screens exist.** The Leads board has a **Pipeline** page (Stages, Deals, Next steps, Due now, Held back) and a **Classified inbound** section; Settings has **Autonomy and approvals**. On a server that does not serve the API they show the line above, not data. A figure that cannot be read says "Not measured", never zero.
 - **Not documented here.** The contracts for consent records and for the contact timeline, duplicate proposals and company grouping are in review and are not on the main branch; this page does not describe them.
 
@@ -580,8 +580,8 @@ NOTHING is spent without an explicit cap for the account and the channel and
 an autonomy level that allows it. Money is in minor units of one currency.
 A figure that was not measured is absent (a presence flag or an unset
 message), never 0. Proposals spend nothing; pushing one to an ads platform
-goes through the same gate and needs the ads connection, which this server
-does not have yet (ExecuteProposal answers Unavailable until it is wired).
+goes through the same gate and needs an ads connection, which this server
+does not have until one is wired (ExecuteProposal answers Unavailable until then).
 ```
 
 | Method | Request → Response | Least role | Notes |
@@ -596,6 +596,10 @@ does not have yet (ExecuteProposal answers Unavailable until it is wired).
 | `ListProposals` | `ListProposalsRequest` → `ListProposalsResponse` | viewer | ListProposals lists the account's proposals, newest first. |
 | `DecideProposal` | `DecideProposalRequest` → `Proposal` | admin | DecideProposal records a person's approval or rejection of a proposal. |
 | `ExecuteProposal` | `ExecuteProposalRequest` → `ExecuteProposalResponse` | admin | ExecuteProposal pushes an approved proposal (or any, at the "auto" level) to the ads platform through the gate. Unavailable until the ads connection is wired into this server. |
+| `ImportSpend` | `ImportSpendRequest` → `ImportSpendResponse` | editor | ImportSpend reads a CSV that an ads platform exported (UTF-8, at most 2 MiB and 20,000 rows; header `date`, `channel`, `campaign`, `spend`, `currency`, optionally `clicks`, `impressions`, `leads`, `revenue`) and stores it. Every row that fails a check is listed with its row number and reason (the first 100 are returned, with the full count); nothing is dropped silently and no value is filled in. Rows of the same channel, campaign and day replace the earlier ones. |
+| `GetSpendReport` | `GetSpendReportRequest` → `SpendReport` | viewer | GetSpendReport lists the imported spend by channel and campaign. A figure the file did not report for every row of a campaign is absent (a presence flag), never 0. |
+| `ProposeCampaignMoves` | `ProposeCampaignMovesRequest` → `ProposeCampaignMovesResponse` | editor | ProposeCampaignMoves judges the campaigns of each channel from the imported rows, at a confidence you must give (no default), and stores the pause and scale proposals it makes. It spends nothing, honours the caps and the kill switch (with the switch engaged no scale is proposed), and ExecuteProposal refuses these campaign-level proposals. |
+| `AdsConnectionStatus` | `AdsConnectionStatusRequest` → `AdsConnectionStatusResponse` | viewer | AdsConnectionStatus says whether an ads platform is connected to this server. Until one is, it answers connected = false with the reason, never an empty success. |
 
 ## AttributionCompareService
 

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Channels, deliverability, consent and quiet hours"
-description: "Settings › Integrations cards for email deliverability, SMS and WhatsApp templates and messages, journeys, and consent and quiet hours. Built in the app; the server side is not yet served by the deployed server."
+description: "Administrator page for the four Settings › Integrations cards that control email deliverability, SMS templates and messages, journeys, and consent with quiet hours. Needs a server that serves pulse.crm.v1."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -21,10 +21,10 @@ sends by itself. A message is prepared, waits for a person when the autonomy
 level says so (see **Autonomy levels and the kill switch**), and leaves only
 after consent for that channel, the kill switch and the caps all agree.
 
-> **Status: built in the app, not yet served by the deployed server.** The
-> email deliverability and the SMS/WhatsApp channel services
+> **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The
+> email deliverability and the SMS channel service
 > (`pulse.crm.v1.ChannelsService`) and the journeys service are on `main`, and
-> so are the four cards. The server that runs today does not serve package
+> so are the four cards. The Go server does not serve package
 > `pulse.crm.v1`, so a card shows **Not available on this server yet, or the
 > server cannot be reached right now.** The carrier and mail adapters that
 > would actually deliver these messages are not wired in yet, and the server
@@ -56,7 +56,7 @@ warm-up:
 
 ## Messages and templates
 
-Email, SMS and WhatsApp messages are prepared for you and wait here when your
+Email and SMS messages are prepared for you and wait here when your
 approval is needed.
 
 - **Templates**: a template (name, language, subject for email, message text)
@@ -70,8 +70,7 @@ approval is needed.
   leaves.
 - **Delivery receipts** show each message as queued, sent, delivered, read,
   bounced, not delivered, failed or cancelled.
-- **WhatsApp** messages follow the channel's 24-hour window, and email
-  marketing carries an unsubscribe link. **STOP** and its equivalents in
+- Email marketing carries an unsubscribe link. **STOP** and its equivalents in
   English, French, Spanish and Portuguese are read as an opt-out.
 
 ## Journeys

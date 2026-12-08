@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Leads"
-description: "Leads is everyone outside your business in one page: people who could buy from you and public tenders on one board, plus Inbound, Inbox, Pipeline, Contacts and Partners."
+description: "User page on Leads: people who could buy from you and public tenders on one board, plus the Inbound, Inbox, Pipeline, Contacts and Partners canvases."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Partnership outreach"
-description: "Status: Built. It drafts first-contact messages; nothing is sent without a person's approval and an armed channel."
+description: "AI tool card for Partnership outreach: the agent that drafts a first-contact message to a podcast, channel or brand that Market research found. Nothing is sent without a person's approval and an armed channel."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/partnership-outre
 ---
 
 # Partnership outreach
+
+**Partnership outreach** is the PULSE agent that drafts a short collaboration message to a partner found by Market research.
 
 **Status:** Built. It drafts first-contact messages; nothing is sent without a person's approval and an armed channel.
 

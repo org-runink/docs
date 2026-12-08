@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Glossary"
-description: "The words the app uses, in alphabetical order."
+description: "Glossary of the words the PULSE app uses, in alphabetical order, each defined in one or two sentences."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Delete your account"
-description: "You can delete your PULSE account yourself, from the app, at any time."
+description: "How to delete your own PULSE account from the app at any time: take a copy of your data first, the steps in the app, what is not deleted, and how to ask without the app."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -46,7 +46,7 @@ Two cases are refused, with the reason shown, and nothing is deleted:
 
 ## What is not deleted
 
-- Posts and messages already published stay on the networks they were sent to (LinkedIn, Instagram, YouTube, email, WhatsApp, SMS). Remove them there.
+- Posts and messages already published stay on the networks they were sent to (LinkedIn, Instagram, YouTube, email, SMS). Remove them there.
 - If your organisation still lists your email as a member, signing in with Google again creates a new, empty account. Ask your PULSE admin to remove you from the members list.
 
 ## Without the app
@@ -55,4 +55,4 @@ If you no longer have the app, email **contact@runink.org** (subject "Delete my
 PULSE account") from the address
 of your PULSE account and ask for your account to be deleted. Name the
 organisation whose PULSE you use. PULSE's privacy policy is at
-[docs.runink.org/pulse/privacy](/pulse/admin-guide/privacy-policy).
+[docs.runink.org/pulse/privacy](/pulse/privacy/).

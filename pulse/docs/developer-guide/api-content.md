@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Studio and content"
-description: "The services behind Studio (formats, skills, the library) and the content records that Campaigns show and publish. Package pulse.v1; the least role of each method is in its table.."
+description: "Developer reference for the pulse.v1 services behind Studio (formats, skills, the library) and the content records that Campaigns show and publish, with each method's least role."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"

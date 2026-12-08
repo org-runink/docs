@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Strategy planner"
-description: "Retired on 2026-11-06 with the 30-day follow-up cycle: the 90-day plan replaces both. This page says what the agent did."
+description: "Retired AI tool: the Strategy planner kept a 30-day plan realistic from weekly check-ins until the 90-day plan replaced it on 2026-11-06. This page records what the agent did."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/strategy-planner/
 ---
 
 # Strategy planner
+
+The **Strategy planner** was the PULSE agent that kept a 30-day plan realistic from your weekly check-ins.
 
 > **Warning:** Retired on 2026-11-06 with the 30-day follow-up cycle: the **90-day plan**
 > replaces both. Its targets are reasoned per business from public

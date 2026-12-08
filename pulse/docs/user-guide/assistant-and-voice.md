@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Assistant and voice"
-description: "The assistant floats over every screen, and it is told which screen you are on. It sends your messages to ModelService.Complete with the assistant agent and streams the answer back."
+description: "How the PULSE assistant works: it floats over every screen, is told which screen you are on, streams answers back, runs typed and spoken commands in English, Spanish, French and Portuguese, and takes voice calls."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -89,7 +89,7 @@ go in the conversation and in your chat history like any other message.
 | --- | --- | --- |
 | Audit a site | **audit rosasbakery.com**, **audite rosasbakery.com**, **audita rosasbakery.com**, **analisa rosasbakery.com** | Starts the audit and opens Brand Analysis on it |
 | Read the verdict | **read**, **read the verdict**, **lis le verdict**, **lee el veredicto**, **lê o veredito** | Writes the last audit's verdict (the first thing to fix, and what it was based on) and reads it aloud, whether or not spoken replies are on |
-| Send it to a contact | **notify Ana**, **préviens Ana**, **avisa a Ana**, **envia para a Ana** | Opens the same Send / Call window Leads uses, with Ana and WhatsApp chosen, and the verdict as the message |
+| Send it to a contact | **notify Ana**, **préviens Ana**, **avisa a Ana**, **envia para a Ana** | Opens the same Send / Call window Leads uses, with Ana and SMS chosen (you can change it in the window), and the verdict as the message |
 | Call a contact | **call Ana**, **appelle Ana**, **llama a Ana**, **liga para a Ana** | The same window, with a call chosen |
 | Open a page | **open leads**, **ouvre les campagnes**, **abre el estudio**, **abre o histórico de conversas** | Opens Brand Analysis, Leads, Tenders, Campaigns, Studio, Settings, or a Settings tab (Account, Integrations, Clients, Subscription, Chat history) |
 

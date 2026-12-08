@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "First response to enquiries"
-description: "First response lets an account's PULSE acknowledge a new website enquiry (see the user guide). This page is what an administrator needs: the switches, the order to arm them, and ev."
+title: "First response to enquiries (administrator)"
+description: "Administrator page for First response: the switches, the order to arm them and every gate that applies before PULSE acknowledges a new website enquiry."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,7 +12,7 @@ x-runink-order: 10
 resource: "https://docs.runink.org/pulse/docs/admin-guide/first-response-to-enquiries/"
 ---
 
-# First response to enquiries
+# First response to enquiries (administrator)
 
 **First response** lets an account's PULSE acknowledge a new website enquiry (see
 the **user guide**). This page is what
@@ -52,7 +52,7 @@ composed from a Go template (no model call); a draft is stored (loop
 
 An automatic send additionally passes, in the one function `deliver`: the account's
 working hours and daily cap; the loop gate (`Allow("send first response")`); the
-outreach footer and its compliance check; OpenBias on the text; My rules and the
+outreach footer and its compliance check; a bias check on the text; My rules and the
 conscience gate, acting as the role pack `partnerships-agent` (contact hours 9-18,
 ten a day, no first-contact approval of its own; the account's own rules still
 apply); the shared mail service (the kill switch, `PULSE_PUBLISH_EMAIL`, the

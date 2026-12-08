@@ -1,7 +1,7 @@
 ---
 type: Quickstart
 title: "Sign in and first check-up"
-description: "Runink PULSE: Prescriptive Unified Lead & Social Engine does the weekly marketing work of a small business: it works out what to post, where and for whom, writes it, posts what you."
+description: "Getting started with PULSE: sign in, answer a few questions and start your first check-up."
 tags: [pulse, user, getting-started]
 okf_version: "0.3"
 updated: "2026-12-06"

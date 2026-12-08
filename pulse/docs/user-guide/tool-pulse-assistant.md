@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "PULSE assistant"
-description: "Status: Built. The assistant proposes actions; anything that goes outward waits for your confirmation."
+description: "AI tool card for the PULSE assistant: the chat on every screen that answers questions about your account and market, and proposes actions that wait for your confirmation before anything goes outward."
 tags: [pulse, user, ai-tools]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/user-guide/tools/pulse-assistant/"
 ---
 
 # PULSE assistant
+
+The **PULSE assistant** is the chat that floats over every screen of the app.
 
 **Status:** Built. The assistant proposes actions; anything that goes outward waits for your confirmation.
 

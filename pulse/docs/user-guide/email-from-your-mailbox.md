@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Email from your own mailbox"
-description: "PULSE sends email from your own mailbox: Gmail, Microsoft 365, or any mailbox you reach by SMTP. It has no shared sender, and it reads your inbox only if you switch inbox reading on."
+description: "How PULSE sends email from your own mailbox (Gmail, Microsoft 365 or SMTP): connect it, what Send does, the name your emails are signed with and how replies are read. There is no shared sender."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

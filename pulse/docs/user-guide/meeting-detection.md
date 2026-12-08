@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Meeting detection"
-description: "PULSE can notice that a lead may have booked a meeting and ask you to confirm it. It is off until you switch on Meeting detection in Settings › Account › Weekly reviews. It never moves a lead by itself."
+description: "How Meeting detection works: PULSE can notice that a lead may have booked a meeting and ask you to confirm it, and it never moves a lead by itself. Off until you switch it on."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

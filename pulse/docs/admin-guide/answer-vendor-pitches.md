@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "Answer vendor pitches"
-description: "Answer vendor pitches lets an account's PULSE answer an unsolicited vendor pitch with that account's own counter-offer (see the user guide). It is the first thing PULSE sends to a."
+title: "Answer vendor pitches (administrator)"
+description: "Administrator page: the switches, limits and gates behind Answer vendor pitches, which lets an account's PULSE reply to an unsolicited vendor pitch with the account's own counter-offer."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,7 +12,7 @@ x-runink-order: 10
 resource: "https://docs.runink.org/pulse/docs/admin-guide/answer-vendor-pitches/"
 ---
 
-# Answer vendor pitches
+# Answer vendor pitches (administrator)
 
 **Answer vendor pitches** lets an account's PULSE answer an unsolicited vendor
 pitch with that account's own counter-offer (see the **user
@@ -46,7 +46,7 @@ pipeline for a person.
 - E-mail that arrives only in the mailbox is read only for an account that switched on **Read my inbox for vendor pitches** (default off, separate from the vendor-pitch switch), on a connected Gmail mailbox. Microsoft 365 and SMTP mailboxes cannot be listed yet: the card says "Gmail only for now". There is no unified inbox view and no measured response time for mail read this way yet.
 - Reading the inbox needs the `gmail.readonly` scope, a restricted Google scope. Google verification is needed for users outside the project; that process, and whether to start it, are decisions still open. Until they are made, leave the switch for accounts you control. Nothing reads a mailbox unless the account switched it on.
 - The reader lists at most 50 messages a page, four pages a tick, and 400 messages an account a day. After an expired position it re-lists from the last message seen minus one hour and skips what it already handled.
-- LinkedIn, WhatsApp, SMS and website chat have no answer path and are said so on the card.
+- LinkedIn, SMS and website chat have no answer path and are said so on the card.
 - Nothing is ever sent to a sender who asked to stop; the one-click link in every answer puts the sender on the same suppression list as outreach.
 
 Questions: contact@runink.org.

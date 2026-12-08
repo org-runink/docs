@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Publishing controls"
-description: "PULSE drafts a great deal on its own: daily social copy, blog posts, podcast episodes, videos. Whether any of it leaves the building is decided by two layers of switches, and nothi."
+description: "Administrator page on the two layers of switches that decide whether anything PULSE drafts (posts, blogs, podcasts, videos) leaves the system, and how a person's approval fits in."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"

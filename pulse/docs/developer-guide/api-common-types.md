@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Common types"
-description: "Shared messages and enums from commons.proto, and any declared type no method reaches."
+description: "Developer reference for the shared messages and enums defined in commons.proto, plus declared types that no single method reaches."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"

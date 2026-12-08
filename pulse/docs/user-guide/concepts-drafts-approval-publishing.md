@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Drafts, approval and publishing"
-description: "Every post PULSE prepares goes the same way, and you can follow it on its step trail"
+description: "Concept page: the five steps every post PULSE prepares goes through (planned, drafted, approved, scheduled, sent or held back), the step trail you can follow, and what happens to replies."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"

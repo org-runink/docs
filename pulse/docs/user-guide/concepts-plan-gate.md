@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "The plan gate"
-description: "The plan gate reviews before anything is kept. Before PULSE keeps a proposal, PULSE's reviewer checks it. The app calls it 'PULSE's reviewer'; these docs call it the plan gate."
+description: "Concept page: the plan gate is the reviewer that checks a proposal before PULSE keeps it; what its verdict does, where you meet it, and what an administrator should know."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"

@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Campaigns and results"
-description: "The services behind Campaigns (the board, campaign pages, plans, approvals and Autopilot) and the measured results. Package pulse.v1; the least role of each method is in its table."
+description: "Developer reference for the pulse.v1 services behind Campaigns (the board, campaign pages, plans, approvals, automations and Autopilot) and the measured results, with each method's least role."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -780,7 +780,7 @@ The rules a reader can rely on: *The assistant PROPOSES; the person APPROVES. Th
 | `DecideAutomationProposal` | `DecideAutomationProposalRequest` → `DecideAutomationProposalResponse` | editor |  |
 | `ListAutomationTasks` | `ListAutomationTasksRequest` → `ListAutomationTasksResponse` | viewer | Follow-up tasks the automations created. |
 | `CompleteAutomationTask` | `CompleteAutomationTaskRequest` → `AutomationTask` | editor |  |
-| `GetTargetAutomation` | `GetTargetAutomationRequest` → `Automation` | editor | GetTargetAutomation returns the automation of one lead or one campaign item, creating it on first use from a default flow (a lead: first email, wait, follow-up, AI call, WhatsApp/SMS task; a campaign item: create the piece, approval, publish on its channel). It is created DISARMED. |
+| `GetTargetAutomation` | `GetTargetAutomationRequest` → `Automation` | editor | GetTargetAutomation returns the automation of one lead or one campaign item, creating it on first use from a default flow (a lead: first email, wait, follow-up, AI call, SMS task; a campaign item: create the piece, approval, publish on its channel). It is created DISARMED. |
 | `GetReengagement` | `google.protobuf.Empty` → `Reengagement` | viewer | GetReengagement is the account's switch for re-engaging quiet leads (default off), its quiet period and the template automation installed for it. |
 | `SaveReengagement` | `SaveReengagementRequest` → `Reengagement` | editor | SaveReengagement sets the switch and the quiet period. Switching on installs the "Re-engage a quiet lead" template once, DISARMED: the person arms it like any automation. Every follow-up it drafts waits for the person's approval and then goes through the sequence send (hours, cap, suppression, footer, My rules). |
 | `GetMessagingConsent` | `google.protobuf.Empty` → `MessagingConsentState` | viewer | GetMessagingConsent lists the contacts PULSE may message (the comms contact list, as the Send dialog sees it) with the consent a PERSON recorded for each channel, and the closed list of bases a consent can have. |
@@ -960,7 +960,7 @@ message GetTargetAutomationRequest {
 }
 
 message MessageChannelConsent {
-  string channel = 1;                         // sms | whatsapp
+  string channel = 1;                         // sms
   bool allowed = 2;                           // the contact list allows this channel for the contact
   google.protobuf.Timestamp consented_at = 3; // unset = no consent recorded
   string source = 4;
@@ -982,7 +982,7 @@ message MessagingConsentState {
 
 message SetMessagingConsentRequest {
   string contact_id = 1;
-  string channel = 2;                         // sms | whatsapp
+  string channel = 2;                         // sms
   string source = 3;                          // one of MessagingConsentState.sources
   google.protobuf.Timestamp consented_at = 4; // the moment the contact agreed (not in the future)
   string note = 5;                            // optional, 200 characters

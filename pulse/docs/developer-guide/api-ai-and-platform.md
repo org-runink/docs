@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "AI and platform"
-description: "Model access, the agent-activity feed, sign-in, the business profile and self-healing status. Package pulse.v1; the least role of each method is in its table."
+description: "Developer reference for the pulse.v1 services on model access, the agent-activity feed, sign-in, the business profile, owner questions and self-healing status, with each method's least role."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -24,7 +24,7 @@ its table.
 - **ActivityService.** A subscriber receives only its own runs; a run no account started (a schedule, an inbound message) reaches nobody. Render nothing for an unknown non-empty `AgentStep.code`, never the raw token; an empty `code` is valid, so fall back to `thought` and `action`. See **Agent activity**.
 - **IdentityService.** `expires_in` is in seconds. Refresh and Google sign-in are plain HTTP; see **HTTP endpoints**. Sign-out is `IdentityService.Logout`, a gRPC call. Bearer is the only credential: a browser cookie session no longer exists.
 
-- **OwnerReachService.** Off by default. An agent that cannot answer from the account's own data may ask the account's owner one short question: it is always shown in the app, and it goes to the owner's own WhatsApp or SMS number only after the owner opted in and every safety check passes. A reply answers that one question.
+- **OwnerReachService.** Off by default. An agent that cannot answer from the account's own data may ask the account's owner one short question: it is always shown in the app, and it goes to the owner's own SMS number only after the owner opted in and every safety check passes. A reply answers that one question.
 
 Generated from the protos and the server's role table. Everything below this line is regenerated; edit above it only.
 
@@ -383,7 +383,7 @@ message SelfHealStatus {
 
 ## OwnerReachService
 
-AGENTS THAT REACH THE USER: when PULSE's assistant or an agent cannot answer from the account's own data (the check-up, the leads, the plan have nothing), it may ask the account's OWNER one short question. The question is always in the app (the bell and Settings › Account). It also goes to the owner's own configured WhatsApp or SMS number, but only when the owner opted in here, messaging is configured for the deployment and every safety check passes. The reply (in the app, or by message) is the answer to that one question. Default OFF.
+AGENTS THAT REACH THE USER: when PULSE's assistant or an agent cannot answer from the account's own data (the check-up, the leads, the plan have nothing), it may ask the account's OWNER one short question. The question is always in the app (the bell and Settings › Account). It also goes to the owner's own configured SMS number, but only when the owner opted in here, messaging is configured for the deployment and every safety check passes. The reply (in the app, or by message) is the answer to that one question. Default OFF.
 
 `pulse.v1.OwnerReachService`, declared in `owner_reach.proto`.
 
@@ -404,7 +404,7 @@ message OwnerReachContact {
   string id = 1;
   string display_name = 2;
   string number_masked = 3; // shown in part only
-  repeated string channels = 4; // sms | whatsapp
+  repeated string channels = 4; // sms
 }
 
 message OwnerReach {
@@ -414,7 +414,7 @@ message OwnerReach {
   // time. Only meaningful with opted_in; default false.
   bool without_asking = 2;
   string contact_id = 3;
-  string channel = 4; // sms | whatsapp
+  string channel = 4; // sms
   // Quiet hours, the person's local hours (0-23). No message goes out from
   // start up to end (the window may wrap midnight).
   int32 quiet_start_hour = 5;
@@ -453,13 +453,13 @@ message OwnerQuestion {
   // Who asked: the agent (assistant) and the persona it acted for.
   string agent = 5;
   string persona = 6;
-  // Where it went: app | sms | whatsapp.
+  // Where it went: app | sms.
   string channel = 7;
   // Why it was not sent as a message ("" when it was, or when the person was
   // never to be messaged).
   string not_sent_why = 8;
   string answer = 9;
-  // Where the answer came from: app | sms | whatsapp.
+  // Where the answer came from: app | sms.
   string answer_via = 10;
   // Why it expired ("expired", "dismissed", "opted out", ...).
   string closed_why = 11;
@@ -1326,7 +1326,7 @@ message NotSentRow {
   string id = 1;
   // post | reply | dm | auto_reply | message | email | meeting | acknowledgement | pitch_reply | call | owner_reach
   string kind = 2;
-  // The channel as the record names it (instagram, linkedin, email, whatsapp, sms, app); "" when the record has none.
+  // The channel as the record names it (instagram, linkedin, email, sms, app); "" when the record has none.
   string channel = 3;
   google.protobuf.Timestamp at = 4;
   // sent | waiting | held | withheld | failed

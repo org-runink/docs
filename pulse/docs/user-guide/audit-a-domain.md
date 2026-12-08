@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Audit a domain"
-description: "Runink PULSE: Prescriptive Unified Lead & Social Engine can fill most of its pages from one sentence. Type Audit and a web address into the assistant, and PULSE reads the site, sco."
+description: "How to run a check-up: type Audit and a web address into the assistant and PULSE reads the site, scores it and fills Brand Analysis, the plan and the lead lists, with what each part of the result means."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Voice-over studio"
-description: "The Voice-over studio turns a script into spoken audio: your own script, or a piece PULSE wrote for you (a podcast script, a short, an article). The audio is saved in your library."
+description: "How the Voice-over studio works: turn your own script or a piece PULSE wrote into spoken audio saved in your library; the two voices, the pace, the limits and when it is not available."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

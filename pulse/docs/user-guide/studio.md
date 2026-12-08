@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Studio"
-description: "Studio (/studio) makes content and keeps what was made. It has two parts: Make something new, a list of everything Studio can make (on the left on a wide screen, folded at the top."
+description: "User page on Studio: what it can make, how to make a piece, the library where what was made is kept, downloading, publishing, Instagram pictures and videos, and reports and PDFs."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

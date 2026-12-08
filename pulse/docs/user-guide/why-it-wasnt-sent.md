@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Why it wasn't sent"
-description: "One page that answers: I expected that to go out, so why didn't it? It lists the outward acts PULSE considered that have not gone out, with the reason in plain words."
+description: "How the Why it wasn't sent page works: it lists outward acts PULSE considered that have not gone out, such as a held post or an unsent email, with the reason in plain words."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

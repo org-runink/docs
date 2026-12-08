@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Operations"
-description: "GET /health always answers HTTP 200 with"
+description: "Administrator page on running PULSE: the health check, self-healing, the log lines worth watching, the production gate, TLS, rate limiting, the licence gate, and where the data is and how to back it up."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -13,6 +13,8 @@ resource: "https://docs.runink.org/pulse/docs/admin-guide/operations/"
 ---
 
 # Operations
+
+This page is for the administrator of a PULSE instance. It covers how to tell the server is alive, what the self-healing agent does, which log lines matter, and the startup checks that refuse an insecure configuration.
 
 ## Health
 

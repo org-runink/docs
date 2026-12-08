@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "AI calls to leads"
-description: "An AI call is a phone call to one lead in which an AI assistant talks to the lead for you. It follows the lead's drafted call script, works toward the goal you pick, and writes the."
+description: "How an AI call to a lead works: PULSE phones one lead, follows the lead's drafted call script toward the goal you pick, says it is an AI, and writes the outcome back to the lead."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

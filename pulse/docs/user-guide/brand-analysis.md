@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Brand Analysis"
-description: "Brand Analysis (/brand-analysis) is where PULSE opens: how your business looks online, what PULSE did for you, and what to do next. It reads your latest check-up and the accounts y."
+description: "User page on Brand Analysis, the screen PULSE opens on: how your business looks online, what PULSE did for you and what to do next, read from your latest check-up and connected accounts."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

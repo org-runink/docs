@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Google Business Profile and reviews"
-description: "With your Google Business Profile connected, PULSE reads your Google reviews and figures, drafts replies and posts for your approval, and drafts review requests. It needs Google's Business Profile API access."
+description: "How the Google Business Profile connection works: PULSE reads your Google reviews and figures, drafts replies, posts and review requests for your approval. Needs Google's Business Profile API access."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

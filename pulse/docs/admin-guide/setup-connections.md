@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Connections"
-description: "Settings › Integrations (/settings?tab=integrations) is one grid of cards, one per account or channel. Publish to holds the places PULSE can publish to; Measure & CRM holds the acc."
+description: "Administrator page for Settings › Integrations: one grid of cards for the places PULSE can publish to and the accounts it can read, with what each connection needs and what it enables."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -81,7 +81,7 @@ the public address the feed needs.
 
 ### Email deliverability, messages, journeys and consent
 
-Four further cards sit under **Publish to**: **Email deliverability**, **Messages and templates**, **Journeys** and **Consent and quiet hours**. They are built in the app but the server that runs today does not serve them yet, so each shows "Not available on this server yet". See **Channels, deliverability, consent and quiet hours**.
+Four further cards sit under **Publish to**: **Email deliverability**, **Messages and templates**, **Journeys** and **Consent and quiet hours**. They are built in the app; a server that does not serve them shows "Not available on this server yet" on each. See **Channels, deliverability, consent and quiet hours**.
 
 ### Email
 
@@ -125,7 +125,7 @@ own client.
 ### HubSpot
 
 A HubSpot Private App token. It enables **Sync Now** on Leads, pushes new
-prospects to HubSpot, and backs the WhatsApp sender allowlist (see
+prospects to HubSpot, and backs the inbound SMS sender allowlist (see
 **Telephony and messaging**).
 
 ### Website form and SAM.gov

@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Sovereign inference"
-description: "Every AI feature in PULSE runs on the Runink platform's own inference server. PULSE sends no prompt, no customer data, and no generated text to any third-party model API."
+description: "Concept page: every AI feature in PULSE runs on the Runink platform's own inference server, and PULSE sends no prompt, customer data or generated text to a third-party model service."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"

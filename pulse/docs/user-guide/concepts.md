@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "How PULSE works"
-description: "Four ideas explain almost everything you see in Runink PULSE: Prescriptive Unified Lead & Social Engine."
+description: "Four ideas that explain almost everything in PULSE (measured versus not measured, the plan gate, drafts and approval before publishing, personas), with a short note for administrators and developers."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
 updated: "2026-12-06"

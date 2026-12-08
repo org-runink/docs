@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Leads, tenders and accounts"
-description: "The services behind Leads (people and public tenders), AI calls, agency clients and Settings › Integrations. Package pulse.v1; the least role of each method is in its table. See Le."
+description: "Developer reference for the pulse.v1 services behind Leads (people and public tenders), outreach, AI calls, agency clients and Settings › Integrations, with each method's least role."
 tags: [pulse, developer, api-reference]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -58,7 +58,7 @@ Synced CRM leads — currently HubSpot contacts. ListLeads reads the local cache
 | `CheckReplies` | `CheckRepliesRequest` → `CheckRepliesResponse` | editor | CheckReplies looks now for replies to the caller's sent emails (the background tracker also does, every 15 minutes) and marks replied leads. |
 | `SkipLeadStep` | `SkipLeadStepRequest` → `Lead` | editor | SkipLeadStep puts the lead's next step off by one day (To do today's "Skip"); the step itself is unchanged. |
 | `GetLeadSearchDefaults` | `GetLeadSearchDefaultsRequest` → `LeadSearchDefaults` | viewer | GetLeadSearchDefaults is what the caller's latest audit found, for the Find new leads fields: the niche, who buys, the region when one is known and the competitors. Empty fields were not found, never guessed. |
-| `ListOutreachSends` | `ListOutreachSendsRequest` → `ListOutreachSendsResponse` | viewer | ListOutreachSends is a lead's contact history: every email send attempt (sent, withheld or failed), newest first, with what was found of a reply, and every automatic WhatsApp/SMS reply (auto_reply). A read; it spends nothing. |
+| `ListOutreachSends` | `ListOutreachSendsRequest` → `ListOutreachSendsResponse` | viewer | ListOutreachSends is a lead's contact history: every email send attempt (sent, withheld or failed), newest first, with what was found of a reply, and every automatic SMS reply (auto_reply). A read; it spends nothing. |
 
 Also uses **`StreamChunk`**, **`PaginationRequest`**, **`PaginationResponse`**, **`AssistantToolEvent`**, **`AssistantProposal`**.
 
@@ -70,7 +70,7 @@ message ListOutreachSendsRequest {
 message OutreachSendRecord {
   string id = 1;
   string lead_id = 2;
-  string channel = 3;           // "email" | "whatsapp" | "sms"
+  string channel = 3;           // "email" | "sms"
   string status = 4;            // sent | withheld | failed
   string reason = 5;            // why it was withheld or failed
   // The lead's address as it is now: a send row keeps no address.
@@ -82,7 +82,7 @@ message OutreachSendRecord {
   string reply_state = 9;
   google.protobuf.Timestamp replied_at = 10;
   string reply_snippet = 11;
-  // An automatic WhatsApp or SMS reply to the lead's inbound message
+  // An automatic SMS reply to the lead's inbound message
   // Every one is logged here, sent or not. received is what
   // the lead sent, body what PULSE replied; both stored encrypted.
   bool auto_reply = 12;
@@ -252,13 +252,13 @@ message Lead {
   google.protobuf.Timestamp replied_at = 22;
   string reply_snippet = 23;    // a short plain snippet of that reply
   // How PULSE would take next_step for the user: "email", "ai_call",
-  // "whatsapp" or "sms", chosen from what the lead record holds (an address
+  // "sms", chosen from what the lead record holds (an address
   // for email, a number for a call or a message); "" = no way to reach them.
   string next_channel = 24;
   // Where phone came from ("" = not recorded: PULSE never messages it).
   string phone_source = 25;
   // The number replied STOP to PULSE's messaging sender (and not START since):
-  // no WhatsApp or SMS is sent to it.
+  // no SMS is sent to it.
   bool messaging_opted_out = 26;
   // Why the stored address is not usable ("" = it is, or there is none): a
   // placeholder or garbled address kept from before PULSE checked them. Such

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Web reading settings"
-description: "Every page PULSE reads from the public web (search results, lead and buyer pages, trending posts, competitor channels, the site audit, the new-audit preview, tender searches) goes."
+description: "Administrator page on web reading: how PULSE reads public web pages (search results, lead pages, trending posts, competitor channels, audits), what it does when robots.txt disallows a page, and which sources are not read from the web."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
 updated: "2026-12-06"

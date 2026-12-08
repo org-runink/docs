@@ -1,7 +1,7 @@
 ---
 type: Security
 title: "PULSE — Privacy Policy"
-description: "This policy covers the PULSE app published by Runink (Android application id org.runink.pulse, and the other builds of the same app) and the PULSE backend it talks to. For the rest of the Runink platfo."
+description: "Privacy policy of the PULSE app and its backend: who can use it, what is collected, how it is used and shared, AI phone calls, digital twins, deleting your account, children, your rights and how to contact Runink."
 tags: [pulse, admin, governance-privacy]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -111,7 +111,7 @@ allow.
 
 When the assistant cannot answer from your own data, it may ask the account's
 owner one short question. The question is always shown in the app. It is also
-sent by text message or WhatsApp to the owner's own contact **only if the owner
+sent by text message to the owner's own contact **only if the owner
 opted in** (**off by default**), approved the question, and it is outside
 the owner's quiet hours. The owner can reply STOP to withdraw.
 
@@ -156,7 +156,7 @@ as described above.
 
 - Your data is used to run PULSE for you and your organisation.
 - AI in PULSE runs on Runink's own servers. No third-party AI service receives your data.
-- PULSE publishes to LinkedIn, Instagram or YouTube, sends an email from your mailbox, or sends a WhatsApp or SMS message only after you approve it, and only when your organisation has turned publishing on.
+- PULSE publishes to LinkedIn, Instagram or YouTube, sends an email from your mailbox, or sends an SMS message only after you approve it, and only when your organisation has turned publishing on.
 - Service providers act for Runink: Twilio carries calls and messages, and your own Google, Microsoft, LinkedIn, Meta and YouTube accounts receive only what you send them.
 - PULSE can report each agent run to Runink TIDDE's console for audit. **Nothing is sent today**: this stays off until it is approved and this page says so.
 - Runink does not sell your data.

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Google"
-description: "For the administrator. One Google OAuth web client serves Google sign-in, Connect with YouTube, Connect Search Console, Connect Google Business Profile and Connect Gmail. Its id an."
+description: "Administrator page for the Google connection: the one OAuth web client behind Google sign-in, YouTube, Search Console, Business Profile and Gmail, its scopes and redirect addresses."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

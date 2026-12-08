@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Website form"
-description: "Your website's contact form can send each enquiry straight to Leads. Every enquiry becomes a lead in the New column. When HubSpot is connected, the contact is also added to HubSpot."
+description: "How the website form works: turn it on, paste the snippet into your site, and each enquiry becomes a lead in the New column of Leads, with the limits that apply."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"

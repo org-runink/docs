@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Voice"
-description: "For the administrator. Everything PULSE says aloud comes from the platform's shared speech service: the voiceover on Reels and Stories PULSE makes, read-back in the app, podcast an."
+description: "Administrator page for voice: PULSE's spoken output (voice-overs, read-back, podcast audio, calls) comes from the platform's shared speech service, and what happens when it or ffmpeg is unavailable."
 tags: [pulse, admin, channel-system-setup]
 okf_version: "0.3"
 updated: "2026-12-06"

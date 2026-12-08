@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Attribution"
-description: "Where your leads came from shows, for the chosen period, which channel and which campaign brought each lead and each won deal, and how much won revenue followed. It is on the Brand."
+description: "How the Where your leads came from view shows, for a chosen period, which channel and campaign brought each lead and each won deal, and how much won revenue followed."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
 updated: "2026-12-06"
