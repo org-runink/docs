@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # MQTT
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Connection type `mqtt`. The aliases `mqtts`, `iothub`, `sensorbus` and `messagebus` resolve to the same connector, and so does the older `iot` type. In the connection form the card is **MQTT Bus**.
 
 FACE is a reader. It subscribes and listens. It never publishes, sets no Last Will, and always starts a clean session, so nothing queues for it between fetches. A fetch sees the messages that arrive in its window, plus whatever the broker has retained.
@@ -63,4 +65,4 @@ Each message is one row in FACE's sensor-reading shape (asset, device, observed 
 
 A fetch can also take a comma-separated topic filter as its query, which replaces the connection's topics for that fetch.
 
-See also **Sensor gateway** and **RFID** for fixed probes and readers, and **Network egress controls** for the address policy.
+See also [Sensor gateway](/face/admin-guide/ds-streams-sensorgateway) and **RFID** for fixed probes and readers, and **Network egress controls** for the address policy.

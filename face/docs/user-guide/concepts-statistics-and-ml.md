@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/statistics-and-ml/"
 
 # Statistics & ML
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE's classical analysis comes from Runink's own `ml` library. It's pure Go and calls
 no external model server. The statistics on this page use no neural network; the few
 packages that need a tensor backend (`ml/linear`, `ml/segment` and the camera tools) run on the CPU inside FACE. FACE exposes this analysis through
@@ -99,7 +101,7 @@ score.
 | `ml/eda` | Time-series exploration over a fetch's rows, used by the causal estimate and causal simulation code. |
 | `ml/route` | A vehicle-routing solver over positions FACE already holds. It calls no routing service and geocodes nothing. Used by the Map view's asset locations, routes and live-traffic checks. |
 | `ml/stream` | An online anomaly detector for sensor readings, with fixed memory per series. Used by the live sensor views and the fraud-indicator deriver. |
-| `ml/detect` | A local object detector for live camera frames. It names what is in a frame; it grades nothing. See **Vision & CCTV**. |
+| `ml/detect` | A local object detector for live camera frames. It names what is in a frame; it grades nothing. See [Vision & CCTV](/face/user-guide/concepts-vision). |
 
 `ml` holds no state. Everything is computed and returned, and persistence is the
 calling app's concern.

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/compliance-finance-operati
 
 # Compliance, finance, operations
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 You open the **Compliance**, **Finance** and **Operations** views from the Remediation
 links on **Actionable Twins**. Each runs its own analysis and lists what it found, with
 a remediation order for each finding. You address an order to a department, set a
@@ -95,7 +97,7 @@ orders the analysis produced.
 data. You see them on **Why**, each with its policy drawer:
 
 - `ListRules`, `AnalyzeCode` and `CheckCode` read.
-- `UpdateRulePolicy` sets only the operator-owned enforcement posture (`RulePolicy`), from the policy drawer. It can't edit the agent's findings (name, logic, proposed code or `reconciliation_status`). An operator who could overwrite a finding could make FACE agree with them. Saving a posture also re-runs the `compliance` and `twins` agents (see **Agents & oversight**).
+- `UpdateRulePolicy` sets only the operator-owned enforcement posture (`RulePolicy`), from the policy drawer. It can't edit the agent's findings (name, logic, proposed code or `reconciliation_status`). An operator who could overwrite a finding could make FACE agree with them. Saving a posture also re-runs the `compliance` and `twins` agents (see [Agents & oversight](/face/user-guide/concepts-agents-and-oversight)).
 
 ## Reading the results
 

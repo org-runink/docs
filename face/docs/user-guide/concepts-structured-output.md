@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/structured-output/"
 
 # Structured output
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Model answers reach FACE in a fixed, structured form and are turned into typed results
 before anything is shown. An answer that cannot be turned into a typed result is not
 shown as a result.
@@ -35,4 +37,4 @@ nothing says why. The answer comes first.
 ## Reading the results
 
 - **A successful parse proves shape, not truth.** It says nothing about whether the answer is right.
-- **Boundaries on content are set elsewhere:** see **Evidence documents** and **Agents & oversight**.
+- **Boundaries on content are set elsewhere:** see [Evidence documents](/face/user-guide/concepts-evidence-documents) and **Agents & oversight**.

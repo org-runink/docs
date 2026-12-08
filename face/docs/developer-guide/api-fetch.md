@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/fetch/"
 
 # Fetch & traces
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 A **fetch** is FACE's main pipeline. It reads the selected data sources on a runner, profiles and
 reconciles them, runs the posture, rules, hypothesis and twin agents on the sovereign model plane,
 and returns one analysis with decisions, action cards and their judgements. `FetchService` starts
@@ -21,7 +23,7 @@ fetches, streams their progress, lists past runs, and generates procedures.
 
 Fetches always execute on a **runner**, never on the control plane. The control plane hands the
 work to an enrolled runner or dials the managed runner
-(see **Configuration, connections & runners**). A fetch
+(see [Configuration, connections & runners](/face/developer-guide/api-connections)). A fetch
 has no usage charge and no limit of its own.
 
 ## Summary
@@ -89,7 +91,7 @@ Shared by `RunFetch` and `RunFetchStream`.
 | `job_id` | `string` | Your job id. Used as the charge reference when there is no transaction id. |
 | `language_preference` | `string` | Preferred language for the analysis. |
 | `notify_via_call` | `bool` | Phone the carrier number in the integration config once every phase of the run has ended, not when the answer returns. The message says how the run ended: finished, partly finished (naming each phase that did not finish, and why), interrupted by a server restart, or failed. A finished run's message adds the spoken summary. Sent once. Nothing is sent if no number is configured, or if the server stops before the run's phases end. |
-| `notify_via_whatsapp` | `bool` | The same message as `notify_via_call`, at the same moment, to the WhatsApp number in the integration config. Nothing is sent if no number is configured. |
+| `notify_via_whatsapp` | `bool` | Legacy. WhatsApp is no longer a FACE channel; do not set it. The field remains only for wire compatibility. |
 | `session_eda` | `bool` | Run only the fast first phase (data domains, maturity, rules reconciliation, knowledge graph) and skip the deep hypothesis and twin agents. |
 | `synapse_threshold` | `double` | Minimum absolute Pearson r for the pass to record a measured link ("synapse") between two data domains. 0 means the default, 0.5. Higher values give fewer, stronger links. |
 | `dispatched_connections` | `repeated Connection` | **Internal.** Set by the platform when it forwards work to a runner. A client value is overwritten or ignored. |
@@ -379,7 +381,7 @@ rpc GetAskLayout(GetAskLayoutRequest) returns (AskLayout);
 - **Errors:** `INVALID_ARGUMENT` with no `transaction_id`. `UNAUTHENTICATED` with no signed-in caller. `FAILED_PRECONDITION` on a runner, or on a process that records no run history. `NOT_FOUND` when the run is not in the caller's history, or stored no layout (it ran before layouts were stored, or its twins phase has not ended). `UNAVAILABLE` if the history or the layout cannot be read. `DATA_LOSS` if the stored layout cannot be decoded.
 
 One run's Ask answer as the run stored it: the blocks the model chose for the question,
-in its order, each resolved by the server from what the run measured. It is read back as stored. See **Ask**.
+in its order, each resolved by the server from what the run measured. It is read back as stored. See [Ask](/face/user-guide/ask).
 
 #### Request: GetAskLayoutRequest
 
@@ -570,7 +572,7 @@ Request: `assessment` (the same `AssessLandedCostRequest`) and `lever_id`. Respo
 and only to a verified mesh peer. The control plane's public-event listener calls them; the control
 plane never does this work itself, and the runner reports the work it did so it can be metered.
 They are not part of the integration surface. The customer-facing public-event RPCs are on
-`SchedulesService` (see **Schedules**).
+`SchedulesService` (see [Schedules](/face/developer-guide/api-metering-schedules)).
 
 ## Messages
 

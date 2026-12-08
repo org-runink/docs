@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Object store
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `objectstore`. A customer's own bucket: Amazon S3 or any S3-compatible endpoint (`s3`; `aws`, `minio`, `ceph` and `objectd` resolve to it), Google Cloud Storage (`gcs`), or Azure Blob (`azure`). `provider` decides which client is used, so these are one connector and not three.
 
 For a whole folder of mixed files, use **Files** instead. Object store addresses one object at a time.

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/analysis/"
 
 # Analysis, posture & rules
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Statistics, estate posture and business-rule reconciliation.
 
 - `AnalysisService` runs statistical methods on data you send: forecasting, lag features, clustering, causal intervention and descriptive statistics.

@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: "Overview"
+title: "FACE overview and availability"
 description: "FACE by Runink (Fulfilment Autonomous Claims Engine) takes the chasing out of logistics claims and exceptions. Today a shortage, a warm reefer or an overbilled accessorial is found."
 tags: [face, user, overview]
 okf_version: "0.3"
@@ -12,7 +12,7 @@ x-runink-order: 1
 resource: "https://docs.runink.org/face/docs/overview/"
 ---
 
-# Overview
+# FACE overview and availability
 
 **FACE** by Runink (*Fulfilment Autonomous Claims Engine*) takes the chasing out of
 logistics claims and exceptions. Today a shortage, a warm reefer or an overbilled
@@ -35,7 +35,7 @@ you host it. FACE calls no third-party AI service.
 > 
 > - **Built:** the web app (the cockpit these pages describe), the gRPC API, the data connectors and the agents.
 > - **Mobile apps:** these pages describe the web app only.
-> - **Access:** by approval only. A trial lasts 14 days, then the workspace is read-only; access is granted by Runink. See **Access and the trial**.
+> - **Access:** by approval only. A trial lasts 14 days, then the workspace is read-only; access is granted by Runink. See [Access and the trial](/face/admin-guide/access-and-trial).
 
 Runink FACE is sold separately from Runink's other products: Runink TIDDE (Trusted
 Intelligence for Developer & Data Experience), Runink PULSE (Prescriptive Unified Lead

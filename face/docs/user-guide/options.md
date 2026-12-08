@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/options/"
 
 # Options
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Options** answers "what could we do, and what is each option worth?" for the
 **selected run**. It compares the options for each
 decision the run's checks stand behind, recommends one only when it is a clear winner,

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/"
 
 # gRPC API reference
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE is a gRPC API first. The FACE app uses the same public services described here, so any
 action in the app can also be done by an integration. This section is the reference for that
 API: how to connect and authenticate, the conventions every service follows, and one page per
@@ -30,7 +32,7 @@ disagree, the page describes what the server does.
 | API version | `1.0.0` (see **Versioning**) |
 | Transports | Native gRPC over HTTP/2 with TLS; gRPC-web for browsers |
 | Authentication | `authorization: Bearer <session token>` metadata on every call except two |
-| Services | The protos define 41 services with 227 RPCs. These pages document 30 services and 115 RPCs in full. The rest are listed by name in **Not yet documented here**, and the internal ones in **Internal services**. |
+| Services | These pages document most of the services the protos define in full. The rest are listed by name in **Not yet documented here**, and the internal ones in **Internal services**. |
 
 ## Domains
 
@@ -62,7 +64,7 @@ host name your instance is published at. This reference uses the placeholder
 
 The FACE app also sends an `x-agent-trace-id` metadata header on every call. The value is a
 random id minted once per app session. `ActivityService` (defined, not served in the current build) is meant to use it to scope a subscription to
-the runs that session started (see **Lineage & activity**).
+the runs that session started (see [Lineage & activity](/face/developer-guide/api-lineage-activity)).
 Other clients may send their own id or omit the header.
 
 > **Note:** Do not build a client on server reflection. It is restricted to platform-internal callers.
@@ -117,7 +119,7 @@ Each session carries one role:
 | `ROLE_WRITER` | Every RPC except the admin-only ones. |
 | `ROLE_READER` | Only the RPCs that change nothing and dial no customer source. A reader cannot run a fetch. |
 | `ROLE_SERVICE_ACCOUNT` | Machine credential. Allowed what a writer is allowed, except the management surfaces (below). |
-| `ROLE_SUPPLIER` | An external supplier. Admitted only to the three supplier methods of `SupplierPortalService` and `Logout`, and only when its approved party and its contact link name the same party. See **Supplier portal**. |
+| `ROLE_SUPPLIER` | An external supplier. Admitted only to the three supplier methods of `SupplierPortalService` and `Logout`, and only when its approved party and its contact link name the same party. See [Supplier portal](/face/developer-guide/api-supplier-portal). |
 
 **One role table for the whole API.** Every `semantics.v1` RPC has a least role, checked before
 the handler runs. An RPC with no entry in that table is refused, so nothing ships ungated. A
@@ -404,8 +406,8 @@ handler for them in the current build. A call answers `UNIMPLEMENTED`. Do not bu
 
 | Service | Notes |
 | --- | --- |
-| `ActivityService` | `SubscribeAgentActivity`, `ListFeaturedMessages`. See **Lineage & activity**. |
-| `MaterialAnalyticsService` | `AnalyzeMaterialQuality`. See **CCTV, surveillance & documents**. |
+| `ActivityService` | `SubscribeAgentActivity`, `ListFeaturedMessages`. See [Lineage & activity](/face/developer-guide/api-lineage-activity). |
+| `MaterialAnalyticsService` | `AnalyzeMaterialQuality`. See [CCTV, surveillance & documents](/face/developer-guide/api-vision). |
 | `SensorTelemetryService` | `StreamSensorReadings`, `GetReaderStatus`. |
 | `LoopService` | `ListLoopRuns`, a read-only report of FACE's agent loops, for admins. |
 | `LearnedService` | `ListPersonas`, `ListNotes`, `CorrectNote`, `DeleteNote`, `SetConsent`, `GetConsentStatus`, `ExportOutcomes`: the learning memory behind a "What I have learned" page. |

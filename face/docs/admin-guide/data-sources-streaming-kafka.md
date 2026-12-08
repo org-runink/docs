@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/streaming-
 
 # Streaming: Kafka
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE connects to Kafka, and to Redpanda, which speaks the same protocol. It can
 list the topics a broker holds, read each topic's declared structure from a
 Confluent-compatible **Schema Registry**, and read the most recent records of
@@ -28,7 +30,7 @@ You add the connection in **Settings > Integrations > Data sources**, with the
 
 Kafka connections must use **SASL over TLS**, with a SCRAM mechanism. FACE refuses
 to save anything else, and refuses to use a stored connection that does not meet
-the rule, until you upgrade it. See **Security requirements**.
+the rule, until you upgrade it. See [Security requirements](/face/admin-guide/data-sources-connections#security-requirements).
 
 - Type spellings: `kafka`, `redpanda`, `apachekafka`.
 - Azure Event Hubs and Amazon MSK are not aliased. They need SASL mechanisms
@@ -135,5 +137,4 @@ as success.
 
 ## Listening for new records
 
-A Kafka connection can also feed briefs that run when data changes. See **Event
-listeners**.
+A Kafka connection can also feed briefs that run when data changes. See [Event listeners](/face/admin-guide/data-sources-event-listeners).

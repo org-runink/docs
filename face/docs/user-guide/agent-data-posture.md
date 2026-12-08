@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/data-posture/"
 
 # Data posture
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the posture agent (`ai_posture`), behind `PostureService`.
 
 ## What it does
@@ -23,14 +25,14 @@ describes what each domain's data is missing.
 Its jobs:
 
 - **Map the estate.** Groups tables that share keys, entities or subject into domains, and names how each domain relates to the others, including links of business meaning where no key is shared.
-- **Describe each domain.** Its reading of a domain is shown as the model's. Grades, readiness percentages and ratings it writes are not shown: only what the profiler measures is (see **Posture & maturity**).
+- **Describe each domain.** Its reading of a domain is shown as the model's. Grades, readiness percentages and ratings it writes are not shown: only what the profiler measures is (see [Posture & maturity](/face/user-guide/concepts-posture-and-maturity)).
 - **Name the incidents.** Writes up material data-maturity incidents with severity, impact, root cause, blast radius and a recommended fix.
 
 ## What it reads
 
 Table schemas, sample rows and extracted documents from the connections you
 configure. Exploring a source never samples customer rows; reading rows is a separate,
-bounded call (see **Data sources**).
+bounded call (see [Data sources](/face/admin-guide/data-sources)).
 
 ## What it produces
 

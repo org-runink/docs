@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/vision/"
 
 # CCTV, surveillance & documents
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Cameras, visual inspection and documents. A camera source is tested and described like any other
 connection, through `ConfigService` (see
 **Configuration, connections & runners**). In the FACE
@@ -93,7 +95,7 @@ Each ingest also:
 | `image_frame` | `bytes` | One encoded JPEG or PNG frame. |
 | `feed_url` | `string` | RTSP or HTTP video feed URL, or a file source. |
 | `max_frames` | `int32` | Frames to sample from `feed_url`. 0 means 1. Capped at the deployment's sweep limit. |
-| `interest_mode` | `bool` | The frame is for store-interest counting (see **Store interest**). Such a frame shows customers and is never graded: the call is refused before any model is asked, and no evidence frame is ever retained for it. |
+| `interest_mode` | `bool` | The frame is for store-interest counting (see [Store interest](/face/developer-guide/api-store-interest)). Such a frame shows customers and is never graded: the call is refused before any model is asked, and no evidence frame is ever retained for it. |
 | `source_type` | **`CameraSourceType`** | What carried the camera: fixed, handheld, or a mobile platform. A separate dimension from how the frames arrived and from what was in them: every source goes through the same grading pipeline, and the source is recorded distinctly. Unspecified behaves exactly as a fixed camera. |
 | `modality` | **`CameraModality`** | `visible` (default) or `thermal`. A separate attribute of the frames, not a source type of its own: any source type may be visible or thermal. |
 | `component_id` | `string` | For a camera carried by a mobile platform, the id of the connected component the camera is bound to. |

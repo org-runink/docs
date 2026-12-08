@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/yard-and-transpor
 
 # Yard & transport
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agents:** the twins orchestrator (`twins`), the route twin (`route_twin`) and the
 common operational picture (`cop`), with the yard, border, custody and disruption
 cards.
@@ -40,7 +42,7 @@ It can run read-only queries against the connection a run was started with.
 
 ## What it produces
 
-- Action cards on **Actionable Twins**, each with a priority and one proposed action. Route proposals also show on the **Map** view of Actionable Twins. See **Action cards & money**.
+- Action cards on **Actionable Twins**, each with a priority and one proposed action. Route proposals also show on the **Map** view of Actionable Twins. See [Action cards & money](/face/user-guide/concepts-action-cards-and-money).
 - Evidence documents such as `CHAIN_OF_CUSTODY_AUDIT` and `SERVICE_DISRUPTION`.
 - Route proposals (the stop order and the distances), and a prioritised list of current events.
 
@@ -48,7 +50,7 @@ It can run read-only queries against the connection a run was started with.
 
 - A supervisor approves every action on a card, through `TwinsService.ExecuteAction`. Rejection needs a reason.
 - The agents never dispatch a vehicle, book a carrier or send anything to a transport system on their own.
-- Every proposed action is independently reviewed before a person decides. The reviewer's verdict is shown on the card. See **Agents & oversight**.
+- Every proposed action is independently reviewed before a person decides. The reviewer's verdict is shown on the card. See [Agents & oversight](/face/user-guide/concepts-agents-and-oversight).
 
 ## Model
 

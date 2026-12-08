@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/why/"
 
 # Why
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Why** tells you what is happening and what is causing it, for the
 **selected run**. It answers the run's question first,
 then shows every check FACE ran on the rows the run read, what your records and public

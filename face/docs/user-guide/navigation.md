@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/navigation/"
 
 # Navigation
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Every page after sign-in shares one frame: the rail on the left, one title line across
 the top, and the assistant at the bottom right. The rail is the only menu.
 

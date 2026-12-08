@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/grounding/"
 
 # Grounding
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Grounding** means giving an agent evidence from the tenant's own records, so that it
 reasons over what your data says rather than only its prompt. Every grounded result
 cites the passage it came from.

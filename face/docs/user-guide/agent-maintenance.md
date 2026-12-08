@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/maintenance/"
 
 # Maintenance
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the predictive maintenance agent (`predictive_maintenance` in
 `ExecuteLoop`), with the `EQUIPMENT_LIMIT_APPROACH` evidence document and the
 `AnalyzeTelemetry` API call. Its cards wait on **Actionable Twins** under the
@@ -38,7 +40,7 @@ connection a run was started with.
 
 ## What it produces
 
-- The `EQUIPMENT_LIMIT_APPROACH` evidence document, with the readings it used, so a technician can redo the sum. The figures in it are fixed arithmetic over cited readings; no model writes them. See **Evidence documents**.
+- The `EQUIPMENT_LIMIT_APPROACH` evidence document, with the readings it used, so a technician can redo the sum. The figures in it are fixed arithmetic over cited readings; no model writes them. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
 - Action cards with a priority and a proposed intervention.
 - Draft work orders and parts requests.
 

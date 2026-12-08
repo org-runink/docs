@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/web-crm/"
 
 # Crawler, metasearch & CRM
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Web collection. `CrawlerService` scrapes and crawls public web pages. `MetasearchService` runs the
 sovereign metasearch engine and carries the RPCs used to administer the prompt guardrail's rules.
 Both run inside the FACE deployment: no third-party search or AI API is involved. There is no CRM

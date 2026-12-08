@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/action-cards-and-money/"
 
 # Action cards & money
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 An **action card** (`ActionCard`) is a recommended action waiting for a person to
 approve or reject it. You decide cards on **Actionable Twins**, where they sit in three
 lanes:
@@ -43,10 +45,10 @@ Every card is served through `TwinsService`.
 | `priority`, `impact`, `status` | `status` is `Approved` or `Rejected` once decided. Empty means pending. |
 | `transaction_value` | The card's contribution to the dollar headline (see below). |
 | Artifact fields | One typed payload per artifact family: `route_card`, `email_draft`, `calendar_invite`, `erp_update`, `claims_card`, `cold_chain_card`, `customs_clearance_card`, and others. |
-| `evidence_document` | One field for the whole evidence-document family. See **Evidence documents**. |
+| `evidence_document` | One field for the whole evidence-document family. See [Evidence documents](/face/user-guide/concepts-evidence-documents). |
 | `origin` (`ActionOrigin`) | Which stage produced the card, as the wire spells it (`reconcile`, `fetch` or `simulate`), with a `run_id` and a label. If it's absent, the stage wasn't recorded. |
-| `judgement` | The reviewer's verdict, reached before the card was accepted. See **Agents & oversight**. |
-| `authority` (`ActionAuthority`) | The approval the decision-authority policy requires: its tier, how many distinct named approvals, the rule that decided it and why. See **Auditability & lineage**. |
+| `judgement` | The reviewer's verdict, reached before the card was accepted. See [Agents & oversight](/face/user-guide/concepts-agents-and-oversight). |
+| `authority` (`ActionAuthority`) | The approval the decision-authority policy requires: its tier, how many distinct named approvals, the rule that decided it and why. See [Auditability & lineage](/face/admin-guide/sec-audit-lineage). |
 | `execution` (`ActionExecution`) | What approving will do on this instance, step by step, before anyone approves. `records_only=true` means approving records the decision and nothing else runs. |
 | `decision_option` | Set on a card that is an option sent for approval from Options (see below). |
 | `decision_trail` | Who decided the card, when, which way and why (see below). |
@@ -128,7 +130,7 @@ call.
 
 Before anyone approves, each card already says what approving will do on this instance
 (`execution`): its steps, the channel that carries each (the instance's own mailbox on
-**Settings › Integrations › Channels**, the Google connector's Gmail, SMS, WhatsApp or a
+**Settings › Integrations › Channels**, the Google connector's Gmail, SMS or a
 call to a contact), the address it reaches, and the token it will report if a step cannot
 run. A step reaches only a recipient your own data names: the email draft's address, or
 the contact-list entry for the counterparty. A contact with no verified record is never

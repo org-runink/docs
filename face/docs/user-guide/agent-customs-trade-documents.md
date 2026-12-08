@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/customs-trade-doc
 
 # Customs & trade documents
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the documentation agent (`documentation` in `ExecuteLoop`), with the
 customs cards and the `CUSTOMS_MANIFEST_EXCEPTION` evidence document.
 
@@ -37,7 +39,7 @@ queries against the connection a run was started with.
 ## What it produces
 
 - Customs cards with a priority and a proposed next action, such as "request the certificate of origin from the supplier". A customs manifest exception waits on **Actionable Twins** under the disruptions play.
-- The `CUSTOMS_MANIFEST_EXCEPTION` evidence document, with each figure cited. See **Evidence documents**.
+- The `CUSTOMS_MANIFEST_EXCEPTION` evidence document, with each figure cited. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
 - Draft document payloads (bill of lading, commercial invoice, packing list, customs declaration), an HS classification and the Incoterm, for a person to check.
 
 ## Human oversight

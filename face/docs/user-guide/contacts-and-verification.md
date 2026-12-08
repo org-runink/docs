@@ -14,18 +14,20 @@ resource: "https://docs.runink.org/face/docs/user-guide/contacts-and-verificatio
 
 # Contacts and verification
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 ## Contacts
 
 **Settings › Integrations › Contacts** lists who FACE's agents may message or call: one
 row per contact and channel, with whether that channel can reach them. Contacts can be
 imported from a connected system (CRM, ERP, TMS and others); imported contacts are
 read-only and are updated, not duplicated, when you import again. A banner names each
-channel contacts may use but nobody has set up. See **Settings**.
+channel contacts may use but nobody has set up. See [Settings](/face/user-guide/settings).
 
 ## Send an answer to contacts
 
 On **Ask**, the send button opens the same contact list. Tick one or more
-contacts, pick the channel each may receive (WhatsApp or SMS), read the exact message
+contacts, pick the channel each may receive (SMS), read the exact message
 FACE will send, then select **Send now**. Nothing goes out before that.
 
 ## Verifying counterparties

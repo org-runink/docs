@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/ask-attachments
 
 # Ask attachments
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 `AskAttachmentService` uploads a file attached on the Ask input into FACE's own per-tenant
 documents store. The Ask run then names it in `RunFetchRequest.documents` as
 `attached:<attachment_id>`. A spreadsheet is read with the Excel connection's reader (every sheet

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # RFID readers
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Connection type `rfid`. The aliases `epc`, `llrp` and `tagreader` resolve to the same connector. In the connection form the card is **RFID Reader**.
 
 FACE reads tags. It writes nothing to a reader.
@@ -60,4 +62,4 @@ One fetch runs one inventory round. A dock portal re-reads one pallet hundreds o
 
 Readers are usually on your internal network. For this connector, internal addresses are allowed by default. The address policy still refuses metadata and multicast addresses, ignores environment proxies and does not follow redirects to another host. Set the connection property `allow_internal_network` to `false` to tighten it.
 
-See also **Streams** and **Network egress controls**.
+See also [Streams](/face/admin-guide/ds-streams) and **Network egress controls**.

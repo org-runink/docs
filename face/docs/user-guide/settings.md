@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/settings/"
 
 # Settings
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Settings** is where you set up who you are, who your briefs are for, what FACE connects
 to, and your plan. Open it with **Settings** at the foot of the rail (`/settings`). It
 has five tabs: **Account**, **Personas**,
@@ -91,11 +93,11 @@ reset (**Put back the product's words**).
 
 ### Channels
 
-**Channels** holds how FACE reaches people: each channel's status (voice, SMS and
-WhatsApp), the sender numbers, the carrier's write-only secrets and the delivery trail.
+**Channels** holds how FACE reaches people: each channel's status (voice and
+SMS), the sender numbers, the carrier's write-only secrets and the delivery trail.
 Everyone with a role on the instance can read it; only an admin can change it.
 
-**KEYS & NUMBERS** holds the **WhatsApp Phone Number**, **Phone Number**, **SMS Phone
+**KEYS & NUMBERS** holds the **Phone Number**, **SMS Phone
 Number**, **Stripe API Key**, **Google Credentials (Gmail, Drive)** and **Google
 Analytics ID**. A secret shows only **Configured (hidden)** or **Not Set**. To change it,
 enter a new value: **Enter a new value to replace it. The stored value is never shown.**
@@ -135,7 +137,7 @@ runner, then test and save.** Its steps are **Source**, **Details**, **Credentia
 A connection proposed by a run opens the same wizard from **Confirm**, on the proposal's
 source card with its name filled in. You still enter every address and credential.
 
-For each connector's settings, see **Data sources**.
+For each connector's settings, see [Data sources](/face/admin-guide/data-sources).
 
 ### Contacts
 
@@ -160,7 +162,7 @@ gives its one-time setup ticket. Each runner shows its state (**active**, **pend
 **Subscription** (`/settings?tab=subscription`) shows your organisation's plan as
 Runink recorded it: the plan, its status and the seats. FACE takes no payment itself.
 During the trial the workspace is fully usable for 14 days, then read-only until a plan
-is bought; see **Access and the trial**. Plans and
+is bought; see [Access and the trial](/face/admin-guide/access-and-trial). Plans and
 prices are on [runink.org](https://runink.org/products/face/).
 
 **No subscription is on record for this account.** means the record was read and is

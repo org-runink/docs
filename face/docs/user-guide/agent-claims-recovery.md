@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/claims-recovery/"
 
 # Claims & recovery
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the claims agent (`claims` in `ExecuteLoop`), with the claims and
 recovery evidence documents.
 
@@ -38,7 +40,7 @@ sub-task with `delegate_to_claims`.
 
 ## What it produces
 
-- Evidence documents from the closed vocabulary: `OSD_REPORT`, `NOTICE_OF_INTENT_TO_CLAIM`, `STATEMENT_OF_POSITION` and `SUBROGATION_DEMAND`. Each figure cites the record it came from, and each deadline names the rule that set it. See **Evidence documents**.
+- Evidence documents from the closed vocabulary: `OSD_REPORT`, `NOTICE_OF_INTENT_TO_CLAIM`, `STATEMENT_OF_POSITION` and `SUBROGATION_DEMAND`. Each figure cites the record it came from, and each deadline names the rule that set it. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
 - Action cards on **Actionable Twins** (claims play), each with one proposed next step, such as "send this claim letter to the carrier".
 - A short recovery plan: two or three procedures, ranked by money recovered, each tied to the records behind it.
 
@@ -55,7 +57,7 @@ The deployment's general reasoning tier.
 ## Where it runs and data handling
 
 On the model plane the deployment is configured with (`INFERENCE_REMOTE_URL`). FACE ships no model of its own, and no agent calls an outside AI service. Your records reach the model as fenced,
-untrusted data. See **Facts shared by every card**.
+untrusted data. See [Facts shared by every card](/face/user-guide/agents-catalog#facts-shared-by-every-card).
 
 ## Guardrails
 

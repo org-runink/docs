@@ -14,11 +14,13 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/enterprise
 
 # Enterprise SaaS and ERP
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 These connectors call each vendor's REST, OData or GraphQL API directly. They only read:
 nothing is written back to the vendor. Add one in **Settings > Integrations > Data sources**
 with **New connection**. The cards are **SAP**, **Salesforce**, **ServiceNow**,
 **Guidewire**, **Dynamics 365** and **Shopify**. SharePoint is a document library, read
-through the **Files** card: see **Files and object storage**.
+through the **Files** card: see [Files and object storage](/face/admin-guide/data-sources-files-object-storage).
 
 ## Summary
 
@@ -34,9 +36,9 @@ through the **Files** card: see **Files and object storage**.
 SAP, Salesforce, Guidewire, ServiceNow and Dynamics 365 can also sample rows of a dataset
 that Explore found. Shopify has no catalogue to sample from. For a type with no live probe, **Test** returns
 `success: true` with `live_check_performed: false`, which means the configuration was
-saved and nothing was verified. See **Connections and credentials**.
+saved and nothing was verified. See [Connections and credentials](/face/admin-guide/data-sources-connections).
 
-On a trial, none of these types can be connected. See **Access and trial**.
+On a trial, none of these types can be connected. See [Access and trial](/face/admin-guide/access-and-trial).
 
 ## How a fetch reads these connections
 
@@ -59,7 +61,7 @@ Every address must be encrypted. `http://` is refused, and so is a bare host tha
 connector would dial as `http` (SAP's OData service URL and Guidewire's `base_url`). A
 bare ServiceNow instance name, a bare Dynamics 365 `base_url` and a Shopify store domain are
 dialled as `https`. Salesforce's `login_url` has no default: write the full
-`https://…` address. See **Connections and credentials**.
+`https://…` address. See [Connections and credentials](/face/admin-guide/data-sources-connections).
 
 All of these connectors dial through FACE's hardened HTTP client. It uses no proxy,
 applies the address policy and follows at most 5 redirects, all to the same host. A redirect

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/logistics-
 
 # Logistics systems of record
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Order, transport, warehouse, yard, inventory and related systems are read by **one REST
 connector**, parameterised by system. What differs between systems is the default resource
 and the vendor's paging and changed-since dialect. Those differences are data, not separate

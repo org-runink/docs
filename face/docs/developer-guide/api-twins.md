@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/twins/"
 
 # Twins, simulation & claims
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 The action layer.
 
 - `TwinsService` is the "actionable twin". It reasons over the fetched estate, proposes **action cards** (outreach, claims, documents, route changes), and records the human decision on each card.

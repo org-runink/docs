@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/edge-flipp
 
 # Flipper edge reader
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Two cards in **Settings > Integrations > Data sources** read a device that someone
 carries or places on site, and a third sends approved commands:
 
@@ -42,7 +44,7 @@ agent's address and a token, never the device's own login.
 
 These settings are stored as connection properties. The agent is usually on a local
 network, so internal addresses are allowed by default. Set `allow_internal_network`
-to `false` to forbid them. See **Networking and address policy**.
+to `false` to forbid them. See [Networking and address policy](/face/admin-guide/data-sources-networking).
 
 Both connectors:
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/concepts/posture-and-maturity/"
 
 # Posture & maturity
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 On **Why** you see what your data estate looks like and how ready it is: each business
 area's health, the domains and how they relate, and the readiness indicators.
 `PostureService` serves those figures and grounds the other agents.
@@ -66,7 +68,7 @@ Observed lineage is a separate record, written by the backend's lineage recorder
 
 **Some reads aren't in the log.** A camera frame ingest is recorded with a row count of
 zero, because a camera sends frames, not rows.
-See **Vision & CCTV**.
+See [Vision & CCTV](/face/user-guide/concepts-vision).
 
 ## The domain graph
 

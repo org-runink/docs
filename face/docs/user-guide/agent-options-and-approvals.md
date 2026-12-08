@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/options-and-appro
 
 # Options & approvals
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **What it is:** what you use on **Simulate › Options** to see what you could do about a
 run's findings and what each option is worth, and FACE's decision-authority policy,
 which decides who must approve each action on **Actionable Twins**.
@@ -39,7 +41,7 @@ reads an action's type, value and safety or regulatory flags.
 
 - **Option cards on Options.** Each shows the lever and the change, what it was measured to do over the run's rows with its range, and whether it was recommended. An option the data cannot score is **Not measured**, with the data it needs, and is never ranked.
 - **Scenario results on Options**: what each scenario tested and how it ended. The status counts, what went to the twins and the run step by step are in the folded **How FACE knows this**. See **Simulate** and **Simulation & twins**.
-- **A card on Actionable Twins** when you press **Send for approval**. It lands in **Waiting for you** and shows the person approving it what they are approving. See **Action cards & money**.
+- **A card on Actionable Twins** when you press **Send for approval**. It lands in **Waiting for you** and shows the person approving it what they are approving. See [Action cards & money](/face/user-guide/concepts-action-cards-and-money).
 - For each card, its approval tier and the rule that set it.
 
 ## Human oversight
@@ -47,13 +49,13 @@ reads an action's type, value and safety or regulatory flags.
 - Options executes nothing and changes nothing in your systems. Sending an option for approval is a separate act by a person, and approving it records the decision; it runs nothing by itself.
 - An option sent for approval is never automatic. It needs one named person, or two different named people, as the policy answers it.
 - Safety and regulatory actions always need a person, and a dual approval needs two different people.
-- Every decision is recorded on the decision log. See **Auditability & lineage**.
+- Every decision is recorded on the decision log. See [Auditability & lineage](/face/admin-guide/sec-audit-lineage).
 
 ## Model
 
 - Comparing options is computed from the rows the run stored.
 - Scenarios and their explanation: the general reasoning tier.
-- Causal and Bayesian analysis runs in the statistics engine, not in the language model. See **Statistics & ML**.
+- Causal and Bayesian analysis runs in the statistics engine, not in the language model. See [Statistics & ML](/face/user-guide/concepts-statistics-and-ml).
 
 ## Where it runs and data handling
 

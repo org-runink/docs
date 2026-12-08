@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/actionable-twins/"
 
 # Actionable Twins
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Actionable Twins** is where you decide. It lists every decision the twins drafted for
 the **selected run**, in three lanes: what waits for you,
 what is on its way, and what came back. You approve or reject each one, follow it up,
@@ -160,7 +162,7 @@ lights Actionable Twins. **Calls and messages that chase your work orders, claim
 deductions, on rules you approve.**
 
 - With no follow-up yet, **Start with a ready-made follow-up** offers starters, for example **When a claim's window closes in 3 days, message the carrier**. **Use this** opens one as a draft. Nothing runs until you arm it.
-- Each follow-up is built from steps: **When** (what starts it), **Reach people** (a voice call, WhatsApp or SMS, or telling the addressee), **Work orders** (mark an order **Draft** or **Sent**; approving or rejecting stays a person's decision) and **Timing and checks** (wait, or check before going on).
+- Each follow-up is built from steps: **When** (what starts it), **Reach people** (a voice call or SMS, or telling the addressee), **Work orders** (mark an order **Draft** or **Sent**; approving or rejecting stays a person's decision) and **Timing and checks** (wait, or check before going on).
 - A follow-up is **Not armed** until you arm it, and runs only as a dry run until then (**Runs only as a dry run until you arm it.**). Once **Armed**, it **Runs by itself when its trigger fires.**
 - The assistant on the page drafts changes as pending steps; a person approves them.
 - **Tasks** lists the open follow-up tasks with their due time.

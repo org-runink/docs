@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/files-obje
 
 # Files and object storage
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE reads files in your own storage. Every read is streamed and bounded, and a clipped
 read is always marked as truncated. Add a source in **Settings > Integrations > Data
 sources** with **New connection**. Three cards cover this area:
@@ -24,7 +26,7 @@ sources** with **New connection**. Three cards cover this area:
 | **Files** | `files` | Many files under a bucket, folder or library, listed and read one by one. The location is a **Provider**: Amazon S3 / S3-compatible, Google Cloud Storage, SFTP or SharePoint. |
 | **Excel workbook** | `excel` | One `.xlsx` workbook, read from an address. |
 
-See **Connections and credentials** for the wizard, the credential bundle and the security
+See [Connections and credentials](/face/admin-guide/data-sources-connections) for the wizard, the credential bundle and the security
 rules. A BIM / CAD plans connection uses the same locations as **Files**.
 
 ## Summary
@@ -45,7 +47,7 @@ which lists up to 200 objects by default and at most 5,000). An **Excel workbook
 connection is read by a fetch, as the sheet it names.
 
 On a trial, Google Cloud Storage (Object Store or Files with provider Google Cloud Storage)
-can be connected, up to 3 data sources in all. See **Access and trial**.
+can be connected, up to 3 data sources in all. See [Access and trial](/face/admin-guide/access-and-trial).
 
 ## Formats and read bounds
 

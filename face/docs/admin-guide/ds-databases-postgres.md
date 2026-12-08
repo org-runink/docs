@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # PostgreSQL
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `postgres` (the spelling `postgresql` resolves to it). FACE reads a PostgreSQL database with a login you create for it. It only reads.
 
 ## Settings and credentials
@@ -75,7 +77,7 @@ Row counts shown from the catalogue are the planner's estimate, stated as an est
 
 ## Data listener
 
-A PostgreSQL connection can also feed a data listener through a change-event ledger table. See **Event listeners**.
+A PostgreSQL connection can also feed a data listener through a change-event ledger table. See [Event listeners](/face/admin-guide/data-sources-event-listeners).
 
 ## Troubleshooting
 

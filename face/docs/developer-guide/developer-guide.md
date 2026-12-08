@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/"
 
 # Developer guide
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE is a gRPC API first. The FACE app uses the same public services described in the
 **API reference**, so anything a person does in the app an integration can do too,
 under the same roles and the same approval gate. FACE is proprietary: you build **on**
@@ -25,7 +27,7 @@ it through the API and its connectors, not by changing its code.
 | --- | --- | --- |
 | **gRPC API** | Every service and method: connections, fetches, analysis, twins and decisions, compliance, vision, identity. Reachable as gRPC or gRPC-web on the instance's address, with a bearer session. | Available |
 | **Connector model** | How a data source is described, tested, explored and read, and what to send to add one. | Available |
-| Events and briefs | Event-triggered and scheduled questions over your sources. See **Event listeners** and **Briefs**. | Available |
+| Events and briefs | Event-triggered and scheduled questions over your sources. See [Event listeners](/face/admin-guide/data-sources-event-listeners) and **Briefs**. | Available |
 | SDKs, MCP tools, plugins | None published. FACE's diagnostics MCP server is internal to the process and not reachable by customers. | Not yet available |
 
 ## The data model in one paragraph

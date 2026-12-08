@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/voice-dispatch/"
 
 # Voice dispatch
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the voice dispatcher (`voice`), behind the phone line and the
 calling screen. The FACE app's navigation has no calling page
 today: the calling screen is not one of its routes.
@@ -61,7 +63,7 @@ words are never written to the process log.
 
 ## Guardrails
 
-- The phone line is the one path a person can reach without an account, so every utterance is screened before any model is called. A refusal is spoken to the caller. See **AI safety**.
+- The phone line is the one path a person can reach without an account, so every utterance is screened before any model is called. A refusal is spoken to the caller. See [AI safety](/face/admin-guide/sec-ai-safety).
 - Distances are labelled as straight-line estimates.
 
 ## How to read its results

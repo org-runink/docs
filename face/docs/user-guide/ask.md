@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/ask/"
 
 # Ask
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Ask** is where you put a question to your own data and get the answer first: what the
 run found, how many decisions wait for you and what they add up to. Open it with **Ask**,
 the first entry under **Fetch** in the rail (`/fetch`). After sign-in the app opens on
@@ -76,7 +78,7 @@ chip says to try again in better light with the receipt flat and filling the fra
 ### Send to contacts
 
 **Send to contacts** opens the contacts configured under **Settings › Integrations ›
-Contacts**. Tick one or more, pick the message channel each may receive (WhatsApp or SMS),
+Contacts**. Tick one or more, pick the message channel each may receive (SMS),
 and check the exact message FACE will send. Nothing goes out until you confirm. With no
 contacts the dialog says **No contacts are configured yet.** (an admin adds them), and
 before a question has finished it says **Nothing to send yet**.

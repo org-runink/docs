@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/architecture/security/zero-trust/"
 
 # Defence in depth
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE layers independent checks rather than relying on any one of them. Every
 user request carries an authenticated session and passes a role check (see
 **Identity & access**). Services also authenticate each other
@@ -86,7 +88,7 @@ degraded transport.
 Tests pin this behaviour:
 
 - `TestRunnerDialDoesNotDowngradeToAPlaintextRunner` and `TestRunnerDialFailsClosedOnCASkew` dial a real plaintext-only runner and a runner holding a certificate from a different CA. It requires both to be refused. A positive control proves each refusal came from the TLS layer and not from a dead port. `TestRunnerRefusesAnAnonymousCaller` makes a real anonymous TLS dial and requires the mutual half of mTLS to reject it.
-- `TestNoInsecureTransportInAnyPackage` parses every Go source file in the repository and fails on `insecure.NewCredentials`, `grpc.WithInsecure`, ALTS credentials or `InsecureSkipVerify: true`. It also fails on `InsecureSkipVerify` set from a variable. The only places it excuses are the MQTT and Kafka connectors, which read the connection's `insecure_skip_verify` field. No stored connection can turn that field on: the connector security policy refuses any connection with it set, on write and on every read (see **Network egress controls**). Because the parse skips comments, prose that mentions these names can neither trip the check nor satisfy it.
+- `TestNoInsecureTransportInAnyPackage` parses every Go source file in the repository and fails on `insecure.NewCredentials`, `grpc.WithInsecure`, ALTS credentials or `InsecureSkipVerify: true`. It also fails on `InsecureSkipVerify` set from a variable. The only places it excuses are the MQTT and Kafka connectors, which read the connection's `insecure_skip_verify` field. No stored connection can turn that field on: the connector security policy refuses any connection with it set, on write and on every read (see [Network egress controls](/face/admin-guide/sec-network-egress)). Because the parse skips comments, prose that mentions these names can neither trip the check nor satisfy it.
 
 ### Consensus is never served without mTLS
 
@@ -126,7 +128,7 @@ chains. A certificate that was merely presented does not count.
 That identity is used in three places:
 
 - **Server reflection** (the gRPC service catalogue) is available only to a verified mTLS peer. Anyone else receives `server reflection requires a verified mTLS peer`.
-- **The internal model service.** `ModelService` answers without a session only when the caller is this process: a loopback peer that also holds a verified mesh certificate (see **Identity & access**).
+- **The internal model service.** `ModelService` answers without a session only when the caller is this process: a loopback peer that also holds a verified mesh certificate (see [Identity & access](/face/admin-guide/sec-identity-access)).
 - **The policy subject.** When a verified certificate is present, its common name is attached to the policy subject as the attribute `mtls_client_cn`.
 
 ## Typed request identity

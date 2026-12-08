@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/voice-and-calls/"
 
 # Voice and calls
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE can contact the people responsible for an item on your boards (work orders, claims
 and deductions). It does so only through **follow-ups**, flows you build and arm on
 **Actionable Twins › Follow-ups**.
@@ -44,7 +46,7 @@ speaking.
 ## What is kept
 
 Voice-call transcripts are stored on the server. Call audio is transcribed as it
-arrives and then discarded, so nothing can be played back. SMS and WhatsApp messages
+arrives and then discarded, so nothing can be played back. SMS messages
 are not recorded as threads.
 
 **Status:** built; it needs a voice line configured for your organisation.

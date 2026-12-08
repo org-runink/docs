@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/identity/"
 
 # Identity, licences & landing
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Sign-in, sessions, two-factor enrolment, service-account keys, licence validation and the
 landing dashboard. `IdentityService` is where every client starts: `Login` is one of only two
 RPCs on the whole API that take no bearer token (the other is
@@ -43,6 +45,8 @@ Full name `semantics.v1.IdentityService`.
 This service handles authentication and account management for one FACE deployment. Membership
 and roles of an instance are managed through the platform's shared Admin page, not through this
 service: it has no RPC that adds or deletes another user. A person deletes only their own account, with **DeleteAccount**.
+
+> **Rewrite note.** In the Rust rewrite of this service, **CreateInstance** and **DeleteAccount** answer `UNIMPLEMENTED` on purpose and do nothing (CreateInstance never provisioned anything; erasure spans services not yet rewritten). Do not build on either call.
 
 ### Login
 
@@ -559,7 +563,7 @@ Reserved: value 1 (`AUTH_METHOD_LICENSE_KEY`).
 | `ROLE_WRITER` | Editor. |
 | `ROLE_READER` | Viewer. |
 | `ROLE_SERVICE_ACCOUNT` | Machine credential from `GenerateServiceAccountKey`. |
-| `ROLE_SUPPLIER` | An external supplier. See **Supplier portal**. |
+| `ROLE_SUPPLIER` | An external supplier. See [Supplier portal](/face/developer-guide/api-supplier-portal). |
 
 ### SubscriptionTier
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Inventory management (IMS)
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `ims` (`inventory` and `inventorymanagement` also resolve to the same connector). FACE reads inventory from your inventory system's REST API with the shared logistics connector. IMS shares its configuration with the **Inventory** type; they are separate types only because consumers dispatch on them separately.
 
 ## Settings and credentials

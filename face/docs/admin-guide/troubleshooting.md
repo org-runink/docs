@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting FACE messages"
 description: "FACE tells two situations apart. It could not look: the request failed, so nothing is known. Or it looked and found nothing: the answer came back and was empty. The messages below."
 tags: [face, admin, troubleshooting]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 80
 resource: "https://docs.runink.org/face/docs/user-guide/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting FACE messages
+
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
 
 FACE tells two situations apart. It could not look: the request failed, so nothing is
 known. Or it looked and found nothing: the answer came back and was empty. The messages
@@ -27,7 +29,7 @@ you act on it.
 | **The server did not accept these credentials.** | The email or password was rejected. | Check both and try again. |
 | **Invalid two-factor code** | The code from your authenticator was wrong or out of date. | Wait for the next code and enter it. |
 | **MFA session expired — please sign in again** | The second-factor challenge timed out. | Sign in again from the start. |
-| **This account is not authorized for this instance** | Your account is valid but has no access to this instance. | Access is granted by Runink: ask your Runink contact or your FACE administrator. See **Access and the trial**. |
+| **This account is not authorized for this instance** | Your account is valid but has no access to this instance. | Access is granted by Runink: ask your Runink contact or your FACE administrator. See [Access and the trial](/face/admin-guide/access-and-trial). |
 | **Session expired — please sign in again** | Your session ended. | Sign in again. |
 
 ## No data yet
@@ -74,17 +76,17 @@ These messages come from the server and are shown as they are.
 
 | Message | What it means | What to do |
 | --- | --- | --- |
-| **this connection is not secured: … ; open it in Settings › Integrations and upgrade its security** | The connection allows cleartext, or lacks a login or a setting its connector needs. The sentences after the colon name each setting. The connection is refused for every read and kept unchanged. | Open **Settings › Integrations › Data sources**, edit the connection and fix each named setting. See **Streams** for what each stream connector needs. |
+| **this connection is not secured: … ; open it in Settings › Integrations and upgrade its security** | The connection allows cleartext, or lacks a login or a setting its connector needs. The sentences after the colon name each setting. The connection is refused for every read and kept unchanged. | Open **Settings › Integrations › Data sources**, edit the connection and fix each named setting. See [Streams](/face/admin-guide/ds-streams) for what each stream connector needs. |
 | **no topics configured for broker …** (MQTT) | An MQTT connection with no topic filters. FACE never subscribes to everything by default. | Add topic filters, or pass them with the fetch. |
 | **no Kafka partition was readable: …** | The broker was reached but nothing could be read from the selected topics. The text after the colon says why. | Read the reason after the colon. Check the topic prefix filter on the connection. |
-| **sensor gateway declares no channels** | A sensor gateway has no channels, so there is no register to read. | Add at least one channel. See **Sensor gateway**. |
+| **sensor gateway declares no channels** | A sensor gateway has no channels, so there is no register to read. | Add at least one channel. See [Sensor gateway](/face/admin-guide/ds-streams-sensorgateway). |
 
 ## Automated analysis
 
 | Message | What it means | What to do |
 | --- | --- | --- |
 | **Automated analysis is starting up…** | The analysis models are loading. Everything else works now. | Wait, then select **Check again**. |
-| **Automated analysis is not ready — features that need it are unavailable.** | The analysis service cannot answer. | Select **Check again**. If it persists, see **Deployment**. |
+| **Automated analysis is not ready — features that need it are unavailable.** | The analysis service cannot answer. | Select **Check again**. If it persists, see [Deployment](/face/admin-guide/deployment). |
 
 ## Voice
 
@@ -94,4 +96,4 @@ These messages come from the server and are shown as they are.
 
 ## Still stuck
 
-For problems on the deployment side, see **Deployment**.
+For problems on the deployment side, see [Deployment](/face/admin-guide/deployment).

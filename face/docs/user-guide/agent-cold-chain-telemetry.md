@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/agents/cold-chain-teleme
 
 # Cold chain & telemetry
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Agent:** the telemetry agent (`telemetry` in `ExecuteLoop`), with the
 `TEMPERATURE_EXCURSION` and `CHAIN_OF_CUSTODY_AUDIT` evidence documents.
 
@@ -39,9 +41,9 @@ connection a run was started with.
 
 ## What it produces
 
-- Excursion and custody evidence documents, each figure cited. The figures in them are fixed arithmetic over the cited readings, not model output. See **Evidence documents**.
+- Excursion and custody evidence documents, each figure cited. The figures in them are fixed arithmetic over the cited readings, not model output. See [Evidence documents](/face/user-guide/concepts-evidence-documents).
 - Action cards with a priority and one proposed step, such as "hold the load and probe the core before release". They wait on **Actionable Twins** under the cold chain play, and each reefer with readings out of band is pinned on its **Map** view.
-- On **Options**, the what-if options for a cold-chain decision, each scored on the share of temperature readings past a limit their own row states. See **Action cards & money**.
+- On **Options**, the what-if options for a cold-chain decision, each scored on the share of temperature readings past a limit their own row states. See [Action cards & money](/face/user-guide/concepts-action-cards-and-money).
 - Safety notices for a supervisor, ranked by urgency.
 
 ## Human oversight

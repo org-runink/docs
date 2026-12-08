@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Apache Kafka, live estate
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Type `kafka` (`redpanda` and `apachekafka` resolve to it). FACE reads a Kafka cluster that is still receiving events, so you can see what is happening now instead of a recording. It is a read-only client: it never produces, joins no consumer group and commits no offset, so it has no lag and leaves no cursor.
 
 Azure Event Hubs and Amazon MSK are not aliased on purpose. Both require a SASL mechanism or mutual TLS that this connector does not speak, and a refusal would read as a broker fault.
@@ -86,7 +88,7 @@ Not supported, and reported by name rather than skipped in silence: compression 
 
 ### Following it live: the data listener
 
-A **data listener** on a Kafka connection reads every partition of the connection's topics from the **latest** offsets (no consumer group, nothing to install) and counts what is produced while it runs, not the topic's history. It resumes from the position it last reported. If a partition's offset falls out of range it realigns and says so. It is switched on from a brief that runs when data changes, and it reads only each record's coordinates. See **Event listeners**.
+A **data listener** on a Kafka connection reads every partition of the connection's topics from the **latest** offsets (no consumer group, nothing to install) and counts what is produced while it runs, not the topic's history. It resumes from the position it last reported. If a partition's offset falls out of range it realigns and says so. It is switched on from a brief that runs when data changes, and it reads only each record's coordinates. See [Event listeners](/face/admin-guide/data-sources-event-listeners).
 
 ## What the test proves
 

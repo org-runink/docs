@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/calling-support
 
 # Calling & support
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Voice calls with the FACE agent, and the support log that keeps their transcripts.
 `CallingService` carries WebRTC signalling (the SDP offer and answer exchange) over the
 authenticated API. `SupportService` stores call transcripts and events on the server, so a

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/developer-guide/api/metering-schedu
 
 # Schedules (and the deprecated metering service)
 
+*This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 `SchedulesService` keeps
 the recurring fetches that the FACE app shows as **Briefs** (Fetch section). In the protos a
 brief is a `Schedule`. `MeteringService` is deprecated: FACE does not charge by usage,
@@ -309,7 +311,7 @@ Channels, and by email from the mailbox connected there.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `whatsapp` | `bool` | Send a WhatsApp message. |
+| `whatsapp` | `bool` | Legacy. WhatsApp is no longer a FACE channel and the app no longer offers it; the field remains on the wire only so older saved briefs still load. Do not set it. |
 | `call` | `bool` | Place a call. |
 | `email` | `bool` | Email the notice from the instance's own mailbox to that mailbox's address. |
 | `condition` | `string` | When to tell: `always` (the default), `decisions` (the run drafted at least one Twins decision), `approval` (at least one decision needs a person's approval), or `at_stake` (a decision states at least `min_at_stake` dollars at stake; a decision stating none never counts). |
@@ -330,7 +332,7 @@ What the last run flagged and what its notice did.
 | `needs_approval` | `int32` | Of those, how many need a person's approval. |
 | `at_stake_stated` | `bool` | `false` means no decision stated an amount at stake. |
 | `max_at_stake` | `double` | The largest amount at stake a decision stated. |
-| `channels` | `repeated ScheduleNotifyChannel` | One entry per channel: `channel` (`whatsapp`, `call` or `email`), `sent` (the carrier or mail provider accepted it; not proof of delivery) and `detail`. |
+| `channels` | `repeated ScheduleNotifyChannel` | One entry per channel: `channel` (`call` or `email`; a legacy `whatsapp` value can appear on briefs saved before the channel was removed), `sent` (the carrier or mail provider accepted it; not proof of delivery) and `detail`. |
 
 ### ScheduleTrigger
 

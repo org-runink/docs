@@ -1,6 +1,6 @@
 ---
 type: Quickstart
-title: "Files"
+title: "Files connector (type files)"
 description: "Connect a folder of files (type files): S3-compatible storage, GCS, SFTP or SharePoint; settings, credentials, the Console steps, which formats are read as tables or as text, and the limits"
 tags: [face, admin, connector-quickstarts]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 40
 resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/files/files/"
 ---
 
-# Files
+# Files connector (type files)
+
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
 
 Type `files` (`file` and `sftp` resolve to it). One connection reads many files under a bucket and prefix, or under an SFTP directory or a SharePoint folder. It asks where the files are first, because where decides the credentials. What the files are is read from the files.
 

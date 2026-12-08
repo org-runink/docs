@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/fleet-and-control/"
 
 # Routes, fleet and the twin map
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 FACE places each asset where your fetched data says it is and proposes route changes
 for a person to approve. Supplier contacts can see and answer their own orders in a
 supplier portal.
@@ -36,6 +38,6 @@ changes your data by itself.
 
 An admin links a contact to a supplier party; the link alone grants no sign-in. The
 platform must also have approved that address as a supplier of the same party. There
-is no self-sign-up and no guest link. See **Access and the trial**.
+is no self-sign-up and no guest link. See [Access and the trial](/face/admin-guide/access-and-trial).
 
 **Status:** built; supplier sign-in needs Runink to approve each supplier contact.

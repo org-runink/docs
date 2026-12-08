@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstart
 
 # Sensor gateway
 
+*This page is in the FACE admin guide, for the people in your organisation who connect data sources, set policies and decide who uses FACE. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 Connection type `sensorgateway`. The aliases `sensor`, `modbus`, `temperature`, `infrared`, `thermal` and `probe` resolve to the same connector. In the connection form the card is **Sensor Gateway**.
 
 It reads fixed probes: the temperature stems in a cold room, an infrared spot sensor over a dock door, humidity, shock, door and battery channels on the same gateway. It only reads. No Modbus write function is implemented or reachable.
@@ -72,4 +74,4 @@ Modbus function codes 0x01 to 0x04 are read, one request per channel per pass, s
 
 Gateways are usually internal. For this connector internal addresses are allowed by default, and the address policy still applies. Set `allow_internal_network` to `false` on the connection to tighten it.
 
-See also **Streams**, **MQTT** and **Network egress controls**.
+See also [Streams](/face/admin-guide/ds-streams), **MQTT** and **Network egress controls**.

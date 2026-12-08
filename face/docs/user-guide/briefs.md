@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/face/docs/user-guide/briefs/"
 
 # Briefs
 
+*This page is in the FACE user guide, for the people who work in the app every day. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
+
 **Briefs** asks your questions for you, on a schedule, and tells the right people what
 needs a decision. Each persona can hold briefs, and you can schedule any question of
 your own. Open it with **Briefs**, under **Fetch** in the rail (`/active_schedules`).
@@ -30,7 +32,7 @@ and any your instance added. Each row shows the question its brief asks and the 
 plays, and holds every brief that persona has, each as its own card (or **No brief yet.**).
 Your own persona, set under **Settings › Account**, is listed first and marked **Yours**.
 
-- **Add brief** opens **Add a brief for {persona}**. Choose the persona's own question (**Its own question, every Monday at 07:00 on WhatsApp.**) or **Write your own**, which opens the brief editor with that persona and question filled in. A persona can hold several briefs; one that is already added shows **Added · next run {next}** (or **PAUSED**) and cannot be chosen twice.
+- **Add brief** opens **Add a brief for {persona}**. Choose the persona's own question (**Its own question, every Monday at 07:00 by email.**) or **Write your own**, which opens the brief editor with that persona and question filled in. A persona can hold several briefs; one that is already added shows **Added · next run {next}** (or **PAUSED**) and cannot be chosen twice.
 - **Edit** opens the persona editor, the same one as **Settings › Personas**: **Name**, **The question their brief asks**, **Reads first** (**Owed** or **At risk**) and **Line order**. **Save for everyone**, **Delete for everyone** and **Put back the product's words** apply to the whole instance. **Add persona** adds a new one.
 - **Ask FACE as {name}** opens the assistant for that persona, with its question first.
 
@@ -73,7 +75,7 @@ for one person, and who hears the answer.**
 1. **Who it's for.** Pick the persona, or **Generalist view**. Their question fills in below.
 2. **What to ask.** Type the question in plain words, or pick one under **Start from a common question**. The question is also the brief's name.
 3. **Where to look.** Tick the connections each run reads. With all ticked, it reads every connection, including ones added later. A brief that reads nothing cannot be saved.
-4. **Who hears about it.** Pick **WhatsApp**, **Phone call** or **Email**, and when to **Tell them**: **After every run**, **When it drafts a Twins decision**, **When a decision needs approval**, or **When $ at stake reaches a threshold** with a **Minimum $ at stake**. Only decisions that state a dollar figure count toward the threshold. When a run finishes, FACE tells the numbers in **Settings › Integrations › Channels** what needs a decision: the new decisions, the top ones with the money at stake and the deadline when stated, and a link to Actionable Twins.
+4. **Who hears about it.** Pick **Call** or **Email** (no channel is preselected on a new brief), and when to **Tell them**: **After every run**, **When it drafts a Twins decision**, **When a decision needs approval**, or **When $ at stake reaches a threshold** with a **Minimum $ at stake**. Only decisions that state a dollar figure count toward the threshold. When a run finishes, FACE tells the numbers in **Settings › Integrations › Channels** what needs a decision: the new decisions, the top ones with the money at stake and the deadline when stated, and a link to Actionable Twins.
 5. **When.** **At a set time** runs **Every day**, **Every week** or **Every month**, at the time of day you save it. **When data changes** and **When a relevant public event happens** run on events (see below). Times are on this device's clock.
 6. **Save brief.** **Next run** shows when it will run first. **Cost** reads **Not estimated**: FACE does not forecast what a brief that has never run will use. **Brief saved.** confirms it; **Could not save the brief. Nothing was changed.** means nothing was stored.
 
