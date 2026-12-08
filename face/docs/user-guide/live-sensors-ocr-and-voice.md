@@ -238,7 +238,7 @@ and exported. RPCs: `OCRService.ExtractStructured`, `SaveStructuredCorrections` 
 |---|---|
 | `document_type` + evidence | The model's guess: bill of lading, packing list, invoice, delivery note, inspection/checklist form, or generic table, with the words on the page that show it. An unrecognised word stays *Not determined*. |
 | `fields` | Label → value pairs (`Shipper`, `Date`, `SSCC`, `Total cartons`…), each with a page, a box, an agreement score and its provenance. |
-| `tables` | Header rows and body rows of cells (text, row/col, row/col span, box). The column types (number, date, quantity+unit, identifier, text) are inferred **in Go** from the body cells, not asked of the model. |
+| `tables` | Header rows and body rows of cells (text, row/col, row/col span, box). The column types (number, date, quantity+unit, identifier, text) are inferred by deterministic code from the body cells, not asked of the model. |
 | `checkboxes` | Label + checked / unchecked / **unclear**. An ambiguous mark stays unclear. |
 | `raw_text` | The local engine's (Tesseract) plain transcription: what `ExtractText` returns. It is kept beside the structure and shown on the *Plain text* tab of the reading. |
 | `warnings` | Every problem found, with the ids of the fields/cells it concerns (those are highlighted on screen). |
@@ -266,7 +266,7 @@ A box outside 0–1000 is dropped and reported (`box_out_of_range`), never clamp
 3. On a **schema failure**, the model is asked **once** more, with the
    validation error quoted. On a second failure, the result falls back to the
    plain transcription (`RAW_TEXT_ONLY`, warning `schema_fallback`).
-4. **Deterministic checks** in Go run over the result.
+4. **Deterministic checks** run over the result.
 5. The local engine reads the same photo **independently**. Its words are the
    basis of each value's agreement score.
 

@@ -47,7 +47,7 @@ For each new enquiry from the website form: the feature is on; the sender name,
 postal address and https address are present; the enquiry arrived after the
 feature was switched on; the address is a business address, not suppressed, not
 the account's own, not a customer's, not already contacted; the acknowledgement is
-composed from a Go template (no model call); a draft is stored (loop
+composed from a template (no model call); a draft is stored (loop
 `first-response`, `Allow("save first response draft")`).
 
 An automatic send additionally passes, in the one function `deliver`: the account's

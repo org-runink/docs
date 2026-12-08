@@ -24,8 +24,8 @@ after consent for that channel, the kill switch and the caps all agree.
 > **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The
 > email deliverability and the SMS channel service
 > (`pulse.crm.v1.ChannelsService`) and the journeys service are on `main`, and
-> so are the four cards. The Go server does not serve package
-> `pulse.crm.v1`, so a card shows **Not available on this server yet, or the
+> so are the four cards. A server that does not serve package
+> `pulse.crm.v1` leaves a card showing **Not available on this server yet, or the
 > server cannot be reached right now.** The carrier and mail adapters that
 > would actually deliver these messages are not wired in yet, and the server
 > side of **Consent and quiet hours** is still in review. Describe none of this

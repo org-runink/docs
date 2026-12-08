@@ -97,9 +97,9 @@ The planner calls the console's one inference client, labelled `forge-planner`. 
 
 **Documented is never observed.** Edges from an ingested document are stored under their own key beside the observed lineage, carry `provenance: "documented"`, `observed: false` and `verified: false`, and `GET /api/data-lineage` does not read them. A row the extractor cannot read with certainty is listed in `unreadable[]` with its place and reason and is not an edge. A document whose edges do not fit the budget is refused whole (`forge_documents.go`). The audit trail records identifiers and counts only.
 
-### The project routes (Rust console)
+### The project routes
 
-The three `/api/forge/projects/` routes are implemented in the Rust console (`rust/crates/tidde-console/src/s14a_forge_canvas`, `s14c_forge_intake`), read through the console's GitHub App, and need no Go twin. `<project>` is a repository name in the App installation's organization, `^[a-z][a-z0-9-]{1,38}$`; anything else is `400`.
+The three `/api/forge/projects/` routes are implemented in the console (`rust/crates/tidde-console/src/s14a_forge_canvas`, `s14c_forge_intake`), read through the console's GitHub App. `<project>` is a repository name in the App installation's organization, `^[a-z][a-z0-9-]{1,38}$`; anything else is `400`.
 
 - `contracts` reads `contracts/<name>.v<N>.yaml` files, checked against the lanes in the repo's `forge.yaml`. Each row carries `name`, `version`, `producer_lane`, `consumer_lane`, `owner`, `refresh`, `path` and `columns` (`name`, `type`). Limits: a file over 64 KiB, more than 100 contracts, or an unknown key makes the whole answer `502` naming the file, never a silently skipped one (`rust/crates/tidde-forge/src/contract.rs`).
 - `activity` returns `items` (`kind`, `title`, `ref`, `state`, `url`, `at`, and `lane` when the files touch a lane's folder), newest first, at most 30 (`rust/crates/tidde-forge/src/activity.rs`). An item touching no lane folder carries no lane rather than a guessed one.

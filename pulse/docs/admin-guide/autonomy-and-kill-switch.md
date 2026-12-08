@@ -23,7 +23,7 @@ guardrails, consent, the daily caps, and an audit record.
 
 > **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The
 > Autonomy tab and the service behind it (`pulse.crm.v1.AutonomyService`) are on
-> `main`, but the Go server does not serve package `pulse.crm.v1`; PULSE's Rust server does.
+> `main`, but not every server serves package `pulse.crm.v1`.
 > On a server that does not serve it, the tab shows **Autonomy is not available
 > on this server yet. Nothing here is changed or approved until it is.** Nothing
 > on this page is in force on a deployment that shows that message. Your

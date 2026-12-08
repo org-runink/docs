@@ -18,7 +18,7 @@ This page is for developers who store application data in BARN, the application 
 
 For the words used here (tenant, version, tombstone, put-if-absent) read [BARN concepts](../../user-guide/concepts/) first.
 
-**What runs today.** The Go package `appfs` is still what several apps import; the Rust crate is a byte-compatible port, so a tree written by one opens in the other (`rust/README.md`, section "Cut-over"). The group commit API below exists in the Rust crate only (`rust/appfs/src/group.rs`). Items marked **next release** are in open changes, not on the main branch.
+**What runs today.** The group commit API below is in the `runink-appfs` crate (`rust/appfs/src/group.rs`). Items marked **next release** are in open changes, not on the main branch.
 
 ## The shape of a root
 
@@ -106,13 +106,13 @@ let view = g.snapshot(&ctx, done.seq)?;             // one consistent cut
 
 - **It is one-way.** There is no un-adopt.
 - **It needs `writers_upgraded = true`.** Without it the call fails with `BARN-MT-017` and nothing is adopted. The flag is your statement that every writer of these tables knows about groups.
-- **Stop old writers first.** A writer that does not know about groups, such as an older build or a Go process, is not refused by the store. It can still append to the table's log. The group then keeps its own view, the per-table log keeps the foreign entry, and the two diverge: a reader of the plain log does not see the group's rows. The table forks, silently. Stop every old or Go writer of these tables before you adopt, and keep them stopped.
+- **Stop old writers first.** A writer that does not know about groups, such as an older build or another process, is not refused by the store. It can still append to the table's log. The group then keeps its own view, the per-table log keeps the foreign entry, and the two diverge: a reader of the plain log does not see the group's rows. The table forks, silently. Stop every old writer of these tables before you adopt, and keep them stopped.
 - **A table has one group.** Adopting a table that belongs to another group fails with `BARN-MT-016`.
 - **Adopting again is safe.** A table already in this group is a no-op and no row changes.
 - **After adopt, write through the group.** A direct `write_file` or `Table::put` on a member fails with `BARN-MT-004`. Read members through the group (`latest`, `snapshot`), not through `Fs::table`: that handle cannot see the group's records.
-- **Existing history stays readable.** Rows written before the adopt, including history written by Go, read identically through the group, and time travel to a cut before a group commit still shows the old rows.
+- **Existing history stays readable.** Rows written before the adopt, read identically through the group, and time travel to a cut before a group commit still shows the old rows.
 
-The Go-written-history behaviour above is pinned by the adopt tests of the open change "adopt over Go-written history" (`rust/appfs/tests/adopt_go.rs`, **next release**). The one-way rule and the `BARN-MT-017` check are in the main branch (`rust/appfs/src/group.rs`, `rust/vendor/runi-barn/MULTITABLE.md`).
+The one-way rule and the `BARN-MT-017` check are in the main branch (`rust/appfs/src/group.rs`, `rust/vendor/runi-barn/MULTITABLE.md`).
 
 A fork is detected, not prevented: it is reported as `BARN-MT-006`, and `maintain` lists the table in `faulted_tables` instead of failing. Other tables keep rolling forward (`MULTITABLE.md`).
 

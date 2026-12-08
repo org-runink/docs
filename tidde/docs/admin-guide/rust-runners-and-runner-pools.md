@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "CI runner pools and cloud runners"
-description: "The Rust stack behind the GitHub Actions runner pools: how the pool controller decides replica counts, the slot loop, just-in-time runners on cloud platforms, and what is and is not live."
+description: "How the GitHub Actions runner pools work: how the pool controller decides replica counts, the slot loop, just-in-time runners on cloud platforms, and what is and is not live."
 tags: [tidde, admin, administration, runners, ci]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -18,17 +18,17 @@ This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Dev
 
 These are the **CI runners**: the processes that run GitHub Actions jobs. They are not the data-access runners of **Integrations › Runners**, which reach a data source for the console; that page is **Runners**. The CI runner pools are listed on **DevEx › Agent runs › CI runners** (`/api/ci-runners`).
 
-> **Status:** the pieces below are Rust ports of Go programs, checked against the Go output. Several are libraries without their last wiring. Each section says what runs and what does not. Where a Go binary is named as "the live path", it still is (`rust/crates/*/src/lib.rs`).
+> **Status:** several pieces below are libraries without their last wiring. Each section says what runs and what does not.
 
 ## The stack
 
 | Piece | Crate | What it does | State |
 | --- | --- | --- | --- |
-| Pool controller | `tidde-runnerpools` | decides how many runner pods each pool should have and applies it | decision core and controller loop ported; not wired to a cluster or to GitHub yet |
-| Slot loop | `runner-pool` (binary `runner-pool-rs`) | starts one runner container or VM per slot on a host | `pools`, `plan`, `s6`, `s6-mint` ported; `run`, `mint` and `vm-base` are not, so the Go `runner-pool` is the live path |
-| Dispatcher | `runnerdispatch` (binary `runner-dispatcher`) | launches a just-in-time runner on a cloud platform for each queued job | ported; built, not deployed |
-| Pod entrypoint | `runner-entrypoint` | PID 1 of a runner pod, in on-premises or just-in-time mode | ported; the Go binary was deleted |
-| Enrolment ticket | `tidde-runnersapi` | encodes and checks the `crt1.` ticket of a data-access runner | ticket ported; the rest of the runner link is not |
+| Pool controller | `tidde-runnerpools` | decides how many runner pods each pool should have and applies it | decision core and controller loop built; not wired to a cluster or to GitHub yet |
+| Slot loop | `runner-pool` (binary `runner-pool-rs`) | starts one runner container or VM per slot on a host | `pools`, `plan`, `s6` and `s6-mint` are available; `run`, `mint` and `vm-base` are not |
+| Dispatcher | `runnerdispatch` (binary `runner-dispatcher`) | launches a just-in-time runner on a cloud platform for each queued job | built, not deployed |
+| Pod entrypoint | `runner-entrypoint` | PID 1 of a runner pod, in on-premises or just-in-time mode | built |
+| Enrolment ticket | `tidde-runnersapi` | encodes and checks the `crt1.` ticket of a data-access runner | the ticket only; the rest of the runner link is not available |
 
 ## The pool controller
 
@@ -49,7 +49,7 @@ A pool is a set of runner pods that share labels. Each cycle (a "tick") the cont
 
 Pool definitions come from defaults, then an optional ConfigMap in the runner namespace, then environment switches.
 
-**Not wired.** The Kubernetes and GitHub clients, the YAML reader, the leader lease and the interval are not in the crate: the controller runs against two traits and is proven against recorded Go behaviour (1200 decision cases and multi-tick scenarios).
+**Not wired.** The Kubernetes and GitHub clients, the YAML reader, the leader lease and the interval are not in the crate: the controller runs against two traits and is proven against recorded decision cases and multi-tick scenarios.
 
 ## The slot loop
 
@@ -66,7 +66,7 @@ runner-pool-rs s6-mint <scandir> <bin> <instance>...
 - `pools` lists the known pools.
 - `plan` prints the exact container command (or, for a public VM slot, the VM command) for one slot, one argument per line, or NUL separated with `-0`.
 - `s6` and `s6-mint` write the service directories that keep the slot loop and the registration-token minter running. The minter serves public slots only.
-- `run`, `mint` and `vm-base` answer "not ported; the Go runner-pool is the live path" and exit 3 (`rust/crates/runner-pool/src/cli.rs`). No registration token is ever handled by the Rust code.
+- `run`, `mint` and `vm-base` are not available in this command: they print a "not available" message and exit 3 (`rust/crates/runner-pool/src/cli.rs`). This command never handles a registration token.
 
 ## Just-in-time runners on cloud platforms
 
@@ -120,7 +120,7 @@ The GitHub App key stays in the entrypoint process: children get an environment 
 
 ## The enrolment ticket
 
-`tidde-runnersapi` writes and reads the ticket that enrols a self-hosted **data-access** runner (**Runners**, "Add a self-hosted runner"). A ticket is `crt1.` followed by the unpadded base64url of a small binary message. It must hold version 1, a 32-byte token, the lowercase SHA-256 of the runner CA, a runner id and name, and an expiry. A ticket the runner would refuse is refused at encoding time. The crate is byte-compatible with the Go encoder. The rest of the runner link (the proof, the exporter binding and the CA pin) is not ported yet.
+`tidde-runnersapi` writes and reads the ticket that enrols a self-hosted **data-access** runner (**Runners**, "Add a self-hosted runner"). A ticket is `crt1.` followed by the unpadded base64url of a small binary message. It must hold version 1, a 32-byte token, the lowercase SHA-256 of the runner CA, a runner id and name, and an expiry. A ticket the runner would refuse is refused at encoding time. The rest of the runner link (the proof, the exporter binding and the CA pin) is not available yet.
 
 ## Related
 

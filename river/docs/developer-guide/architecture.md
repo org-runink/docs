@@ -48,9 +48,9 @@ The package set is an allow-list: a manifest curated package by package, never b
 4. **Services.** The project's own services include `runink-fw` (loads the default-deny firewall), `zfs-mount` (mounts the pool's remaining datasets such as `/home`), `river-perms` (re-asserts secret-file modes), `river-acl`, `NetworkManager`, `sshd` (still blocked by the firewall until you open port 22), `plymouth-quit` and `greetd`. Network and SSH services depend on the firewall, so they never run before it.
 5. **Login.** greetd shows the login screen and opens the session through PAM with elogind (the standalone login and seat manager). Per-user PipeWire and WirePlumber run as that user's s6 services.
 
-## What is Rust and what is not
+## Components written in Rust
 
-Several image components have Rust implementations: the installer's backend and first-boot logic, the hardware probe and planner, the Secure Boot tool (see [Secure Boot](../admin-guide/secure-boot.md)), the on-device assistant, the install-guide agent, the network tools and `river-acl`. Some earlier tooling in the source tree is still written in Go. Which implementation a given ISO carries depends on its build; do not assume either.
+Image components written in Rust include the installer's backend and first-boot logic, the hardware probe and planner, the Secure Boot tool (see [Secure Boot](../admin-guide/secure-boot.md)), the on-device assistant, the install-guide agent, the network tools and `river-acl`.
 
 ## Not available today
 

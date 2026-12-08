@@ -46,7 +46,7 @@ This service handles authentication and account management for one FACE deployme
 and roles of an instance are managed through the platform's shared Admin page, not through this
 service: it has no RPC that adds or deletes another user. A person deletes only their own account, with **DeleteAccount**.
 
-> **Rewrite note.** In the Rust rewrite of this service, **CreateInstance** and **DeleteAccount** answer `UNIMPLEMENTED` on purpose and do nothing (CreateInstance never provisioned anything; erasure spans services not yet rewritten). Do not build on either call.
+> **Note.** If **CreateInstance** or **DeleteAccount** answers `UNIMPLEMENTED`, this deployment does not serve that call and it does nothing. Do not build on either call.
 
 ### Login
 

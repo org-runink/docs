@@ -23,9 +23,7 @@ This guide is for developers building on **Runink PULSE: Prescriptive Unified Le
 ## Architecture in one paragraph
 
 A gRPC backend and a Flutter app (Android is the current
-release) talk over gRPC on one port. The backend that is deployed today is the
-Go server, which is frozen; a Rust server with the same contract is replacing
-it. The backend keeps all its data (every table, account, session and media
+release) talk over gRPC on one port. The backend keeps all its data (every table, account, session and media
 file) in a sealed store on the platform's object store; there is no database,
 and one writer, so one instance. All AI is the platform's own, with no third-party model.
 Runink's TIDDE platform deploys and runs the instance. See
@@ -36,7 +34,7 @@ Runink's TIDDE platform deploys and runs the instance. See
 | Extension point | What it is | Where |
 | --- | --- | --- |
 | The gRPC API | Every service the app uses, with each method's least role. Native gRPC, or gRPC-Web from an allowed origin. | **Calling the API**, **API reference** |
-| CRM and marketing services | Pipeline and the weekly touch list, inbound triage, channels and deliverability, journeys, autonomy and the kill switch, spend, attribution, experiments and presence, in package `pulse.crm.v1`. Served only by the Rust server: on the Go backend a client sees `Unimplemented` or `Unavailable`. | **CRM services**, **Marketing services** |
+| CRM and marketing services | Pipeline and the weekly touch list, inbound triage, channels and deliverability, journeys, autonomy and the kill switch, spend, attribution, experiments and presence, in package `pulse.crm.v1`. A deployment that does not serve a service answers `Unimplemented` or `Unavailable`. | **CRM services**, **Marketing services** |
 | Agent-to-agent (A2A) | Another agent calls PULSE's skills over the platform's agent protocol. | **A2A** |
 | Website form endpoint | Your site posts contact-form enquiries straight to Leads. | **Website form**, **HTTP endpoints** |
 | Website chat widget | One script tag on your site; a public, origin-pinned site key. | **Website chat** |

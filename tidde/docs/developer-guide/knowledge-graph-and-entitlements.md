@@ -18,7 +18,7 @@ This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Dev
 
 This page has two parts: the knowledge graph TIDDE builds from what it already stores, and the entitlements file through which TIDDE tells each app what an account may do.
 
-Both live in the TIDDE console. The console's backend is the Go console, which is what runs today. The Rust console lists the knowledge graph (`S15 kgraph-core`, `S16 kgraph-views`) and entitlements and Play (`S07 billing-entitlements-play`) as slices still to port (`rust/crates/tidde-console/src/slices.rs`).
+Both live in the TIDDE console.
 
 ---
 

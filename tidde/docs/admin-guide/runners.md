@@ -91,7 +91,7 @@ On **Add runner**, "Where does it run?" lists the targets this console can deplo
 - Credentials are referenced, never typed. An SSH key or a workload-identity-federation configuration is a secret id under `TIDDE_DEPLOY_SECRETS_DIR`. Service-account JSON keys are refused.
 - A deployed runner can be **decommissioned**: TIDDE revokes the runner first, then removes what the deploy created.
 
-Connecting and deploying runners are done by the Go console today; the Rust console port does not carry them yet (`rust/crates/tidde-console/src/s13_runners/mod.rs`).
+Connecting and deploying runners are not carried by every console build (`rust/crates/tidde-console/src/s13_runners/mod.rs`).
 
 ## What a runner never does
 

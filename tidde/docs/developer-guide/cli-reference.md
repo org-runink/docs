@@ -18,7 +18,7 @@ This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Dev
 
 The `tidde` binary is the single control surface for the platform. Everything on this page was taken from the command tree and its help text (`grpc/internal/cli`, recorded in `rust/crates/tidde-cli/tests/golden/commands.json`). Run `tidde <command> --help` for the authoritative text on your build.
 
-The CLI is moving from Go to Rust. Command names, flags and help text are the same in both. In the Rust binary the commands `lint shell-ratchet`, `dns sync`, `images list|mirror|preflight` and `completion` are implemented; any other command still answers `--help` and otherwise stops with exit code 2 naming the command (`rust/crates/tidde-cli/src/cmds/mod.rs`, `docs/migrations/cli-rust-slicing-2026-11-29.md`).
+Command names, flags and help text are stable. A command that your build does not implement answers `--help` and otherwise stops with exit code 2 naming the command (`rust/crates/tidde-cli/src/cmds/mod.rs`).
 
 ## Configuration
 
@@ -175,7 +175,7 @@ Run `tidde <command> --help` for each command's subcommands and flags.
 | `tidde snapshot sync/verify` | Re-sync one committed sibling snapshot from a checkout, or fail if one contains anything named `.git` |
 | `tidde lint shell-ratchet` | Every tracked shell script is listed in `scripts/shell-ratchet.txt`, and the list only shrinks |
 | `tidde sim refute` | Report review findings of pull requests as refuted into the self-improvement memory |
-| `tidde rename` | The one cut-over to the TIDDE object names: copy, stop, swap, apply, verify, retire. A dry run unless `--apply`; `--step` selects one step |
+| `tidde rename` | The one-time change to the TIDDE object names: copy, stop, swap, apply, verify, retire. A dry run unless `--apply`; `--step` selects one step |
 | `tidde migrate-namespace` | Move FACE from its legacy namespace to `face-system`, one step at a time. A dry run unless `--apply`; `--step` runs preflight, namespace, copy, verify-data, stop-old, start-new, edge, verify, rollback or retire |
 | `tidde bench audit` | Time the console audits end to end: p50 and p95 per phase. `--runs` (default 5), `--audit all/platform/model-agent/data`, `--gate` (default 3m; exit non-zero if any run's total exceeds it), `--json`; `--judge` times the judge agent instead |
 

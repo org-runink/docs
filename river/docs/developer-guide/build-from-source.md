@@ -63,4 +63,4 @@ Two scripts under `build/` boot the ISO in QEMU with OVMF firmware: `qemu-gui-te
 
 ## Implementation languages
 
-New components are written in Rust and several image tools already have Rust implementations (see [Architecture](architecture.md)); parts of the build tooling and earlier installer code are still Go and shell. Check what your checkout contains rather than assuming.
+Native components are written in Rust (see [Architecture](architecture.md)); parts of the build tooling are Go and shell. Check what your checkout contains rather than assuming.

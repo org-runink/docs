@@ -33,7 +33,7 @@ Terms used on this page:
 ## The shape of the system
 
 LUNA is a **gRPC** backend and one **Flutter** app that builds Android and iOS
-(and a test-only web build). The Rust server is the one that serves new work; the first, Go implementation is frozen as a reference until the cut-over, and the API is the same. See [LUNA architecture](/luna/developer-guide/luna-architecture).
+(and a test-only web build). See [LUNA architecture](/luna/developer-guide/luna-architecture).
 
 ## API concepts
 

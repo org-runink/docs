@@ -58,8 +58,8 @@ The console lists every ConfigMap carrying the label across the cluster, decodes
 
 - `GET /api/connectors/status` **never dials**. It lists the published connectors and returns the cached result of the last probe; a connector never probed is **not measured**, which is not the same as down.
 - `POST /api/connectors/status/refresh` probes every enabled connector once. It is a privileged write: it needs a connection admin (`TIDDE_CONNECTION_ADMINS`) and is audited.
-- Probes that speak HTTP (Databricks, Snowflake, the REST systems of record, a sensor gateway or RFID reader given as an http(s) URL) run in the Rust console. The probes that need a raw TCP or TLS socket (MQTT, LLRP, Modbus-TCP, the Postgres and MySQL handshakes) are withheld there and reported as not measured with a stated reason, never as up.
-- The Go console also exports `connector.up{connector,type}` through OpenTelemetry (`grpc/operators/tidde/internal/console/connectors.go`); not verified in the Rust console.
+- Probes that speak HTTP (Databricks, Snowflake, the REST systems of record, a sensor gateway or RFID reader given as an http(s) URL) run in the console. The probes that need a raw TCP or TLS socket (MQTT, LLRP, Modbus-TCP, the Postgres and MySQL handshakes) are not run and are reported as not measured with a stated reason, never as up.
+- The console also exports `connector.up{connector,type}` through OpenTelemetry (`grpc/operators/tidde/internal/console/connectors.go`).
 
 TIDDE publishes **its own** connectors too (`POST /api/providers`), so it is a first-class publisher.
 
