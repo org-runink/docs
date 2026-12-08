@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "CRM services: pipeline, triage and spend"
-description: "Developer reference for the pulse.crm.v1 CRM services: the deal pipeline and weekly touch list, inbound triage and vendor pitches, spend control and spend import, attribution and lead scoring. Served only by the Rust server."
+description: "Developer reference for the pulse.crm.v1 CRM services: the deal pipeline and weekly touch list, inbound triage and vendor pitches, spend control and spend import, attribution and lead scoring. Not every deployment serves it."
 tags: [pulse, developer, api-reference, crm]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -16,9 +16,9 @@ resource: "https://docs.runink.org/pulse/docs/api-reference/crm/"
 
 The CRM services of PULSE: the deal pipeline and the weekly list of people who need a touch, inbound triage (including vendor pitches), spend control, multi-touch attribution and learned lead scoring. Package **`pulse.crm.v1`**, a separate package from `pulse.v1`. The least role of each method is in its table.
 
-## Read this first: served only by the Rust server
+## Read this first: not every deployment serves these services
 
-- **These services are served only by PULSE's Rust server.** The Go backend does not implement `pulse.crm.v1`. The Rust server is replacing the Go backend, and only part of them is wired to storage there. A call to a service that is not served answers `Unimplemented` or `Unavailable`; the app turns either into the line "Not available on this server yet, or the server cannot be reached right now."
+- **A deployment may not serve these services.** Some are served only where their storage is wired. A call to a service that is not served answers `Unimplemented` or `Unavailable`; the app turns either into the line "Not available on this server yet, or the server cannot be reached right now."
 - **The screens exist.** The Leads board has a **Pipeline** page (Stages, Deals, Next steps, Due now, Held back) and a **Classified inbound** section; Settings has **Autonomy and approvals**. On a server that does not serve the API they show the line above, not data. A figure that cannot be read says "Not measured", never zero.
 - **Not documented here.** The contracts for consent records and for the contact timeline, duplicate proposals and company grouping are in review and are not on the main branch; this page does not describe them.
 

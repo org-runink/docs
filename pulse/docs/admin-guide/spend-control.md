@@ -21,8 +21,8 @@ without a cap for the account and the channel and an autonomy level that allows
 it. A proposal spends nothing until a person approves it.**
 
 > **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The card
-> and the service behind it (`pulse.crm.v1.SpendService`) are in the source. The
-> Go server does not serve that package, so on it the card shows **This is not
+> and the service behind it (`pulse.crm.v1.SpendService`) are in the source. A
+> server that does not serve that package leaves the card showing **This is not
 > available on this server yet.** Also, applying an approved proposal to an ads
 > platform needs an ads connection, and none is connected: until one is, that
 > call answers "unavailable" and the app says **Ad platform: not connected**.

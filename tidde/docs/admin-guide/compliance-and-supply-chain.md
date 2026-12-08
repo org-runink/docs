@@ -73,7 +73,7 @@ The platform's technical controls, by area. It covers TIDDE and the apps that sh
 
 #### The per-pull-request control gate
 
-`.github/workflows/tidde-compliance-gate.yml` builds and runs the checker (`rust/crates/compliance`, a Rust port of the Go gate) on every pull request. The workflow has no `paths:` filter and no job-level `if:`, so it always reports. It makes **no model call and no network call**: the crate depends only on `regex`, `serde` and `serde_json`. It decides source at one commit; it does not decide runtime behaviour, and its report never asserts compliance.
+`.github/workflows/tidde-compliance-gate.yml` builds and runs the checker (`rust/crates/compliance`) on every pull request. The workflow has no `paths:` filter and no job-level `if:`, so it always reports. It makes **no model call and no network call**: the crate depends only on `regex`, `serde` and `serde_json`. It decides source at one commit; it does not decide runtime behaviour, and its report never asserts compliance.
 
 | Id | Check | Family it evidences | What it decides |
 |---|---|---|---|
@@ -179,7 +179,7 @@ No workflow signs an image and no cosign step exists. No admission policy in the
 
 ### Release evidence: `runink.release-evidence/1`
 
-This section is for the **producer** side: the harnesses that test River and distribution artifacts and write one evidence document per run. It describes exactly what TIDDE accepts. The rules are enforced by `rust/crates/tidde-evidence` (ported from the in-repo module `grpc/operators/evidence`), shared by the `tidde` CLI and the console. Check a document offline:
+This section is for the **producer** side: the harnesses that test River and distribution artifacts and write one evidence document per run. It describes exactly what TIDDE accepts. The rules are enforced by `rust/crates/tidde-evidence`, shared by the `tidde` CLI and the console. Check a document offline:
 
 ```sh
 tidde evidence validate  run.json                          # accept / refuse / quarantine, with every reason

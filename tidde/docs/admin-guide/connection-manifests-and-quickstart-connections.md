@@ -18,7 +18,7 @@ This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Dev
 
 A **connection record** says which external system a tenant's apps talk to, where it lives, and which credential reference unlocks it. A **manifest** is a committed, reviewable TOML description of such records. You apply it with the `tidde` command line or let the console reconcile it from a ConfigMap (`connections/README.md`).
 
-> **Go, being ported to Rust.** The CLI and the console's manifest reconcile are Go today. The Rust console mounts `/api/connection-manifests` but answers 503 until a TOML decoder is available in the Rust tree, and the reconcile loop does not run there (`rust/crates/tidde-console/src/s02_connections_store/manifests.rs`). Records that already exist are served and managed through `/api/connections` as usual.
+> **Note:** a console without a TOML decoder mounts `/api/connection-manifests` but answers 503, and its reconcile loop does not run (`rust/crates/tidde-console/src/s02_connections_store/manifests.rs`). Records that already exist are served and managed through `/api/connections` as usual.
 
 ## What a manifest is, and is not
 

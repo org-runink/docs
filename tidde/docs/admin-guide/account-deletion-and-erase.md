@@ -18,7 +18,7 @@ This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Dev
 
 A person can delete **their own** account from inside the console. This is the in-app deletion that Google Play requires of an app where a Google sign-in creates an account. This page says what the deletion does, who it refuses, what it keeps, and what "erase" means for stored data (`grpc/operators/tidde/internal/console/account_delete.go`).
 
-> **Note:** **Go, being ported to Rust.** Today the Go console serves `POST /api/account/delete`. The Rust console has the route mounted but withheld: it answers 503 until every per-person store has a deleter there (`rust/crates/tidde-console/src/s05_audit_sessions/mod.rs`). See [Console migration to Rust](/tidde/developer-guide/console-rust-migration).
+> **Note:** `POST /api/account/delete` answers 503 unless every per-person store has a deleter (`rust/crates/tidde-console/src/s05_audit_sessions/mod.rs`).
 
 ## What the person does
 

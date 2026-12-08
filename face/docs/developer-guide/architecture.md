@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/face/docs/architecture/"
 
 *This page is in the FACE developer guide, for people who call FACE's gRPC API or build on its connector model. FACE is Runink's operational-intelligence product for logistics: it reads the systems an operation already runs, finds claims and exceptions, and drafts the evidence and the decision for a named person to approve. [What FACE is](/face/user-guide/overview-what-is-face).*
 
-FACE is a **Go gRPC backend** (being rewritten in Rust, service by service; this guide documents the server as it ships today) and a **Flutter web cockpit** that runs on the Runink
+FACE is a **Go gRPC backend** and a **Flutter web cockpit** that runs on the Runink
 platform layer. The platform layer
 supplies the shared services FACE relies on: the TLS edge, the inference plane, the
 service mesh's certificate authority, the key that encrypts FACE's data at rest, and the

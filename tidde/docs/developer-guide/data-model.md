@@ -202,6 +202,6 @@ The read-only SQL gateway keeps one table of its own, `audit` in tenant `barnsql
 
 ## What is not here
 
-- Account deletion lists 18 further stores that the Rust console does not open. Their writers and columns are not verified in code.
+- Account deletion lists 18 further stores that the console does not open. Their writers and columns are not verified in code.
 - Per-field shapes of each app-metadata `value` and the document keys marked "not documented yet" are defined by the owning seed file or slice.
 - The earlier design note describes a secret-shaped-value refusal on publish; the code has none (`BARN-META-012` is the publish conflict).

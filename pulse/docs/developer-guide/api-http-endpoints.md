@@ -18,10 +18,6 @@ Besides gRPC and gRPC-Web, the backend answers a short, fixed list of plain
 HTTP routes on the same port. **None of them is a data API.** Campaigns,
 content, leads, and everything else are gRPC only.
 
-This page describes the Go backend. The Rust server that
-is replacing it serves `GET /health`, `GET /auth/config` and `POST /auth/refresh`;
-the other routes are not ported yet, and `POST /auth/google` answers 501 there.
-
 | Route | Auth | Purpose |
 | --- | --- | --- |
 | `GET /health` | None | Always 200. Body: `{"status":"ok","model_ready":<bool>,"port":<int>}` plus status blocks for `erase`, `call_guard`, `video`, `image_generation`, `speech` and `meta_webhook`. |

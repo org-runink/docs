@@ -87,7 +87,7 @@ The Server ISO carries every file in `river-payload/models.lock` exactly as it i
 
 - Router: in river-rs, `cargo test -p modelrouter` (routing, no-fallback tiers, admission, metering, adapters).
 - Image service: in river-rs, `cargo test -p imagegend`.
-- The model lock and the fallback converter: `go test ./internal/models/` in `grpc` (the Go CLI is frozen but still builds the `tidde` command).
+- The model lock and the fallback converter: `go test ./internal/models/` in `grpc`.
 
 ## Model Placement Strategy
 
@@ -162,7 +162,7 @@ Anything else is refused and logged. A candidate in `candidates.lock` is served 
 
 ## ImageGend Serving Runbook
 
-`imagegend` is TIDDE's shared still-image service: a text prompt in, one PNG out, synthetic and marked as such (`grpc/cmd/imagegend/README.md`). It wraps a stable-diffusion.cpp `sd-cli` child process that is never exposed. The Go front is in `grpc/cmd/imagegend`; the same routes are served by the Rust crate `imagegend` in river-rs.
+`imagegend` is TIDDE's shared still-image service: a text prompt in, one PNG out, synthetic and marked as such (`grpc/cmd/imagegend/README.md`). It wraps a stable-diffusion.cpp `sd-cli` child process that is never exposed. The service is `grpc/cmd/imagegend`.
 
 | Host | Target | How it runs | Door |
 |---|---|---|---|

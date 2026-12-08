@@ -18,8 +18,6 @@ This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Dev
 
 The public edge is the one place the internet reaches the apps: it terminates TLS, decides who may pass, and routes each host name to its app. It is built from five small parts (`docs/design/edge-haproxy-2026-11-30.md`).
 
-> **Warning:** **Cut-over is in progress.** The Go `devgateway` still serves the public hosts and still builds until traffic has moved, host by host, to HAProxy. The Rust parts below are built and tested; the move is made by the platform owner, one host at a time, with the old edge kept running for rollback (`grpc/infrastructure/apps/_shared/edge/README.md`). Whether a given installation has moved is not something this page can tell you.
-
 ## The parts
 
 | Part | Crate | Job |

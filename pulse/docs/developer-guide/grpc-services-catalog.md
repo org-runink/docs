@@ -19,7 +19,7 @@ related:
 Method-by-method reference of the gRPC services in the two PULSE packages, listed from the `.proto` files:
 
 - **`pulse.v1`**: the services the app uses today. See the **API reference** pages by area.
-- **`pulse.crm.v1`**: the CRM and marketing services, served only by the Rust server (the Go backend answers `Unimplemented`). See **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**.
+- **`pulse.crm.v1`**: the CRM and marketing services, a deployment that does not serve them answers `Unimplemented`. See **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**.
 
 The shared `runink.ui.*` services are listed on **Shared components**. For each method's least role, request and notes, see the **API reference**.
 

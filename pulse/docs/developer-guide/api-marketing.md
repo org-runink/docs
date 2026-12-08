@@ -1,7 +1,7 @@
 ---
 type: API Reference
 title: "Marketing services: channels, journeys, autonomy, experiments and presence"
-description: "Developer reference for the pulse.crm.v1 marketing services: email deliverability and the SMS channel, journeys, autonomy with the kill switch, the weekly owner report and recap, the month calendar, experiments and presence. Served only by the Rust server."
+description: "Developer reference for the pulse.crm.v1 marketing services: email deliverability and the SMS channel, journeys, autonomy with the kill switch, the weekly owner report and recap, the month calendar, experiments and presence. Not every deployment serves it."
 tags: [pulse, developer, api-reference, marketing]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -16,9 +16,9 @@ resource: "https://docs.runink.org/pulse/docs/api-reference/marketing/"
 
 The marketing-automation services of PULSE: email deliverability and the SMS channel, journeys, autonomy levels with the kill switch and the weekly owner report, experiments and creative learning, and presence (landing forms, reviews, competitor watch, search and answer visibility). Package **`pulse.crm.v1`**. The least role of each method is in its table.
 
-## Read this first: served only by the Rust server
+## Read this first: not every deployment serves these services
 
-- **These services are served only by PULSE's Rust server.** The Go backend does not implement `pulse.crm.v1`. The Rust server is replacing the Go backend. There, autonomy, experiments and creative learning are mounted only when the server has its sealed app root; channels and journeys answer `Unavailable` until their storage and carriers are wired, and presence needs the sealed app root too. A call to a service that is not served answers `Unimplemented` or `Unavailable`, and the app shows "Not available on this server yet, or the server cannot be reached right now."
+- **A deployment may not serve these services.** Autonomy, experiments and creative learning are mounted only when the server has its sealed app root; channels and journeys answer `Unavailable` until their storage and carriers are wired, and presence needs the sealed app root too. A call to a service that is not served answers `Unimplemented` or `Unavailable`, and the app shows "Not available on this server yet, or the server cannot be reached right now."
 - **The screens exist.** Settings has **Autonomy and approvals** (levels, the kill switch, the guardrails and audit, and the weekly owner report). The app has screens titled **Email deliverability**, **Messages and templates**, **Journeys**, **Consent and quiet hours** and **Source to revenue**. On a server that does not serve the API they show the line above, not data.
 - **Consent records** are not documented here: that contract is in review and is not on the main branch.
 
@@ -44,7 +44,7 @@ Nothing here sends on its own: a message is prepared by PULSE's agents, held
 for a person when the autonomy level says so, and sent only after consent for
 that channel, the kill switch and the caps all agree. A measure that cannot be
 read says so (measured = false); it is never shown as zero.
-Package pulse.crm.v1: served only by PULSE's Rust server, not by the Go backend.
+Package pulse.crm.v1: not every deployment serves it.
 ```
 
 | Method | Request → Response | Least role | Notes |

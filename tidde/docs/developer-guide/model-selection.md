@@ -71,7 +71,7 @@ The `tidde models` command works on the lock (`grpc/internal/cli/models.go`):
 | `tidde models pin-gated` | fills a gated repository's pending rows from an authenticated Hugging Face read |
 | `tidde models convert` | one-shot: converts official safetensors to a mistral.rs UQFF, run once on a large machine; the documented fallback, not part of install |
 
-The pure logic (the lock formats, the per-tier checksum lists and the fetch plan) is the Rust crate `rust/crates/models`; the download loop, `convert` and `pin-gated` stay in Go (`rust/crates/models/src/lib.rs`).
+The pure logic (the lock formats, the per-tier checksum lists and the fetch plan) is the Rust crate `rust/crates/models`; the download loop, `convert` and `pin-gated` are separate (`rust/crates/models/src/lib.rs`).
 
 ## Per-tier checksums
 

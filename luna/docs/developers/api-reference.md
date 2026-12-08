@@ -183,7 +183,7 @@ Each exercise in a plan has a `LoadSource` that says where its load came from: n
 
 ## MetaService
 
-Read-only, and served by the Rust server only (the first, Go server answers "unimplemented"). It carries product text, never a person's data, and it is the way the app reads the labels it draws.
+Read-only. A deployment that does not serve it answers "unimplemented". It carries product text, never a person's data, and it is the way the app reads the labels it draws.
 
 | Call | Notes |
 | --- | --- |

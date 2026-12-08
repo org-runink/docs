@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/release-evidence/"
 
 This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
-A release harness (a package, installer or image test) writes **one evidence document per run**. TIDDE reads it under a strict rule: **a run that did not happen must never look like a pass.** This page is the consumer's contract, `runink.release-evidence/1`. The rules are enforced by the shared evidence module (`grpc/operators/evidence`, ported in `rust/crates/tidde-evidence`) and used by both the `tidde` CLI and the console. For where it appears in the console, see [DevEx › Audit chain](/tidde/user-guide/devex-audit-chain) and **Agent runs**.
+A release harness (a package, installer or image test) writes **one evidence document per run**. TIDDE reads it under a strict rule: **a run that did not happen must never look like a pass.** This page is the consumer's contract, `runink.release-evidence/1`. The rules are enforced by the shared evidence module (`rust/crates/tidde-evidence`) and used by both the `tidde` CLI and the console. For where it appears in the console, see [DevEx › Audit chain](/tidde/user-guide/devex-audit-chain) and **Agent runs**.
 
 Nothing in TIDDE publishes evidence on every run. Publication is explicit, by an admin, and goes through the install wizard's configuration.
 
@@ -127,4 +127,4 @@ Append-only and sealed, on the console's object store:
 
 An admin previews the exact bytes, then publishes. TIDDE sends a `repository_dispatch` event `runink-evidence` to the publication repository configured in the on-premises install wizard; without that configuration the call is refused. A run is published once, and a quarantined or refused run never. The payload carries `schema` (`runink.evidence-dispatch/1`), `scope`, `harness`, `run_id`, the recomputed `verdict`, the `sha256` and `path` of the view, and the view itself as base64. The receiving workflow must check the schema, decode, refuse unless the digest matches, refuse a path that is not `evidence/<one segment>/<ULID>.json`, and commit the bytes unchanged without re-serialising. A view over 32 KiB is refused rather than truncated.
 
-The Rust ports are `rust/crates/tidde-evidence` (the pipeline: read, decode, validate, lint, admit, public view) and `rust/crates/tidde-evidenceapi` (the wire messages); the Go module is what the console calls today. The source is `docs/evidence/README.md`.
+The pipeline lives in `rust/crates/tidde-evidence` (read, decode, validate, lint, admit, public view) and the wire messages in `rust/crates/tidde-evidenceapi`. The source is `docs/evidence/README.md`.

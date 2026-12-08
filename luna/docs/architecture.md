@@ -63,7 +63,7 @@ crisis lines. See the [On-device model card](/luna/user-guide/on-device-model-ca
 ## The backend
 
 The backend is a gRPC service (package `luna.v1`; gRPC-Web for the test web
-build). It holds no model itself. The Rust server is the one that serves new work, including app text (see below). The first, Go implementation is frozen as a reference and does not serve app text; the API contract is the same. For every request it:
+build). It holds no model itself. It serves app text (see below). For every request it:
 
 1. checks that the session belongs to an approved account (the gate runs before any handler);
 2. checks what the account's plan allows;
@@ -101,9 +101,9 @@ How it is built:
 4. **Safety floors stay in code**: fixed safety text, such as the supportive crisis reply, stays baked in the code on purpose. It never depends on a table or a connection.
 5. **Hardcode ratchet**: a check counts the user-facing text still baked into the app and fails if the count rises, so it can only go down.
 
-Status, as of 2026-12-08: the seeds, the inventory of text, the ratchet check and the Dart client are merged, and so are the Rust loader, the read service and the screen swap. The loader and the metadata read live in the Rust server (`luna_data::appmeta`), and the read service, `MetaService`, has two calls: list the rows of the areas you ask for in one language, and read only their version. Screens read their text through it. The Go server does not serve it (it answers "unimplemented"), so the Go server leaves the app on its bundled text.
+The seeds, the inventory of text, the ratchet check and the Dart client are in place, and so are the loader, the read service and the screen swap. The loader and the metadata read live in the server (`luna_data::appmeta`), and the read service, `MetaService`, has two calls: list the rows of the areas you ask for in one language, and read only their version. Screens read their text through it. If `MetaService` answers "unimplemented", this deployment does not serve it and the app stays on its bundled text.
 
-The app's own data is stored on BARN as well. The Rust server keeps ten record families (chat turns, habit events, avatars, plans, body, training log, pets, judgements, server turns and conscience traces) in a BARN data group named `luna`, and the app text above in a separate metadata group named `luna-appmeta`. Storage, reset, erase and a one-shot migration tool are merged. See the [LUNA data model](/luna/developer-guide/luna-data-model) for what each family holds.
+The app's own data is stored on BARN as well. The server keeps ten record families (chat turns, habit events, avatars, plans, body, training log, pets, judgements, server turns and conscience traces) in a BARN data group named `luna`, and the app text above in a separate metadata group named `luna-appmeta`. Storage, reset, erase and a one-shot migration tool are in place. See the [LUNA data model](/luna/developer-guide/luna-data-model) for what each family holds.
 
 ## Inference
 

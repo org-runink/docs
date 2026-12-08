@@ -62,7 +62,7 @@ The body is capped at 256 KiB (`CONNECTION_BODY_LIMIT`). The write body carries 
 
 ## Register connections from a manifest
 
-`tidde connection register <manifest>` applies a committed TOML manifest through the console's own `/api/connections`. The command is Go today (`grpc/internal/cli/connection.go`); it is being ported to Rust with the rest of the CLI, so check `tidde connection register --help` on your build.
+`tidde connection register <manifest>` applies a committed TOML manifest through the console's own `/api/connections` (`grpc/internal/cli/connection.go`). Check `tidde connection register --help` on your build.
 
 ```sh
 export TIDDE_CONSOLE_URL=https://<your-console>
@@ -135,7 +135,7 @@ key = "pg-reader"
 
 Put the manifest in a ConfigMap in the console's namespace labelled `tidde.runink.org/connection-manifest: "true"`, one manifest per data key, each key ending in `.toml`. Only namespaces listed in `TIDDE_CREDENTIAL_SECRET_NAMESPACES` (default `data-systems`) may be referenced; `tidde-system`, `kube-system`, `kube-public` and `kube-node-lease` are refused even when listed. The record stores the reference, never the value. A drifted record is adopted by an admin from the console (`POST /api/connection-manifests`), not by a flag (`connections/README.md`).
 
-> **Go, being ported to Rust:** the Go console applies these ConfigMap manifests at startup and every three minutes. The Rust console does not yet: both methods of `/api/connection-manifests` pass the session and admin gates and then answer 503, because no TOML decoder is vendored in the Rust tree (`rust/crates/tidde-console/src/s02_connections_store/manifests.rs`).
+> **Note:** where the console has a TOML decoder, it applies these ConfigMap manifests at startup and every three minutes. A console without one passes both methods of `/api/connection-manifests` through the session and admin gates and then answers 503 (`rust/crates/tidde-console/src/s02_connections_store/manifests.rs`).
 
 ### Keeping secrets out of the manifest
 
@@ -169,4 +169,4 @@ Two columns are deliberately not answers:
 
 The platform's own connectors are configured under `POST /api/providers` and are not registry records, so Test cannot reach them. `GET /api/connectors/status` returns the last cached probe and does not dial. Only `POST /api/connectors/status/refresh` dials, and it is restricted to the connection-admin allowlist (`rust/crates/tidde-console/src/s02_connections_store/mod.rs`). Probe types: `databricks`, `snowflake`, `mqtt`, `rfid`, `sensorgateway`, `gps`, `postgres`, `mysql` and the REST systems `oms`, `tms`, `wms`, `yms`, `ims` and `whs`; any other type has no probe.
 
-In the Rust console the Databricks, Snowflake and REST probes run; the raw-socket probes (MQTT, RFID over LLRP, sensor gateway over Modbus, PostgreSQL, MySQL) are withheld and are reported as not measured, since the console has no socket-dial port yet (`rust/crates/tidde-console/src/s02_connections_store/connectors.rs`). RFID and sensor-gateway probe an http(s) endpoint when the host is a URL.
+The Databricks, Snowflake and REST probes run; the raw-socket probes (MQTT, RFID over LLRP, sensor gateway over Modbus, PostgreSQL, MySQL) are reported as not measured, since the console has no socket-dial port (`rust/crates/tidde-console/src/s02_connections_store/connectors.rs`). RFID and sensor-gateway probe an http(s) endpoint when the host is a URL.

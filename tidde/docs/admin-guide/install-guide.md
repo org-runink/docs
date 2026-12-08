@@ -17,8 +17,6 @@ x-runink-order: 6
 
 This guide continues where the River install ends: it brings the Runink TIDDE platform up on the node that the River installer just wrote. TIDDE is the orchestrator (the `tidde` CLI, the operators, the devgateway edge and the shared inference plane); FACE and PULSE are the app instances it deploys.
 
-> **Go, being ported to Rust:** the `tidde` commands in this guide (`wizard`, `deploy`, `marketplace admin-credentials`, `images preflight`) are the Go CLI today. The Rust CLI (`rust/crates/tidde-cli`) reproduces the command tree and help text and has ported only some handlers so far; a command whose handler is not ported answers `--help` and otherwise stops. Check `tidde <command> --help` on your build.
-
 ### What the River image already carries
 
 The installed image carries the TIDDE core tree (the `tidde` CLI, `kustomize` and the `infrastructure/` overlay tree) under `/usr/local/share/runink/core`, plus the k0s binary (`river-payload/deploy`, `river-payload/firstboot.d/50-wizard-launcher`). No secret, no model and no app image is on the public install medium; secrets arrive at first-boot enrollment, and on the private stick the models, images and app sources are encrypted payloads that the wizard unlocks.

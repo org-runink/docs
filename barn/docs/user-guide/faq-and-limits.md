@@ -39,10 +39,6 @@ Every limit below is stated in the code or its docs. Where a number is not measu
 
 - **App migrations on BARN** (a forward-only step runner using a group commit, error family `BARN-APPMIG-*`) are in the next release. See the developer guide page on migrations.
 
-## What runs today
-
-The Rust implementation reads and writes the same on-disk layout as the earlier Go implementation, so a tree written by one opens in the other. Consumers of the Go packages are still moving across: the cut-over table in `store/rust/README.md` lists, per package, who still imports Go. Check it before assuming an app already runs on the Rust engine.
-
 ## Related
 
 - [What is BARN](../what-is-barn/)

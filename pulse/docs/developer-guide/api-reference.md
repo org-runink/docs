@@ -15,9 +15,9 @@ resource: "https://docs.runink.org/pulse/docs/api-reference/"
 
 # API reference
 
-The API of **Runink PULSE: Prescriptive Unified Lead & Social Engine** is **gRPC**. It has two packages: `pulse.v1`, which both the Go backend and the Rust server serve, and `pulse.crm.v1`, the CRM and marketing services, which only the Rust server serves (see **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**). The contracts are PULSE's `.proto` files. gRPC-Web is available on the same port from an allowed origin. The few plain HTTP routes are listed under **HTTP endpoints**. To call the API, see **Calling the API**.
+The API of **Runink PULSE: Prescriptive Unified Lead & Social Engine** is **gRPC**. It has two packages: `pulse.v1`, and `pulse.crm.v1`, the CRM and marketing services, which not every deployment serves (see **CRM services: pipeline, triage and spend** and **Marketing services: channels, journeys, autonomy, experiments and presence**). The contracts are PULSE's `.proto` files. gRPC-Web is available on the same port from an allowed origin. The few plain HTTP routes are listed under **HTTP endpoints**. To call the API, see **Calling the API**.
 
-The `pulse.v1` service pages are generated from the protos and from the server's role table, and a check fails when they fall behind, so every method listed is one the server has. The two `pulse.crm.v1` pages are generated from the protos and from the Rust server's role table in the same way.
+The `pulse.v1` service pages are generated from the protos and from the server's role table, and a check fails when they fall behind, so every method listed is one the server has. The two `pulse.crm.v1` pages are generated from the protos and from the server's role table in the same way.
 
 - **HTTP endpoints**
 - **Brand analysis and audits**: Audit pipeline, diagnosis, research, Search Console, website repository

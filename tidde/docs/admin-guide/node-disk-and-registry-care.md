@@ -20,7 +20,7 @@ A full disk takes a node out: the kubelet evicts pods, builds fail and the clust
 
 ## The disk steward (`zfs-janitor`)
 
-`zfs-janitor run` is one pass. The CronJob runs it **every 5 minutes** (`rust/crates/zfs-janitor`, logic in `rust/crates/zfsjanitor`; the Go command it replaced is superseded). A pass has five steps:
+`zfs-janitor run` is one pass. The CronJob runs it **every 5 minutes** (`rust/crates/zfs-janitor`, logic in `rust/crates/zfsjanitor`). A pass has five steps:
 
 1. **Gate.** Read the loop's kill switch; if it cannot be read, the loop counts as paused. Check the allowlist, the denylist and the daily caps.
 2. **Observe.** The pool, every snapshot, the registry and container-runtime stores, the runtime's images and the node's conditions.
@@ -108,4 +108,4 @@ Dry run is not the default on purpose: an agent whose dry run defaulted on repor
 
 ## Where things run
 
-The retention and disk-check jobs still run the Go `tidde registry-keeper` command from the runner image. The Rust crate `rust/crates/regkeeper` holds the pure logic (reference extraction, the retention plan, the record encoding, the `REGKEEPER_*` parser and the disk trigger), proven against recorded Go output; the parts that need the cluster and registry clients are not ported. The disk steward is already the Rust `zfs-janitor` binary. Both loops write records that the console and the doctor read.
+The retention and disk-check jobs run the `tidde registry-keeper` command from the runner image. The Rust crate `rust/crates/regkeeper` holds the pure logic (reference extraction, the retention plan, the record encoding, the `REGKEEPER_*` parser and the disk trigger). The disk steward is the Rust `zfs-janitor` binary. Both loops write records that the console and the doctor read.
