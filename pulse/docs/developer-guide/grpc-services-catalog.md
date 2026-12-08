@@ -858,6 +858,23 @@ Source contract: `pulse/v1/weekly_loops.proto`
 
 ## Package `pulse.crm.v1`
 
+### Appmeta
+
+Source contract: `pulse/crm/v1/appmeta.proto`
+
+#### `pulse.crm.v1.AppMetaService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `GetStrings` | `GetAppStringsRequest` | `GetAppStringsResponse` |
+| `ListAreas` | `ListAppAreasRequest` | `ListAppAreasResponse` |
+
+#### `pulse.crm.v1.PublicAppMetaService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `GetPublicStrings` | `GetPublicStringsRequest` | `GetPublicStringsResponse` |
+
 ### Calendar
 
 Source contract: `pulse/crm/v1/calendar.proto`
@@ -886,6 +903,54 @@ Source contract: `pulse/crm/v1/channels.proto`
 | `ListMessages` | `ListMessagesRequest` | `ListMessagesResponse` |
 | `ApproveMessage` | `MessageRef` | `OutboundMessage` |
 | `RejectMessage` | `MessageRef` | `OutboundMessage` |
+
+### Consent
+
+Source contract: `pulse/crm/v1/consent.proto`
+
+#### `pulse.crm.v1.ConsentService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `CheckConsent` | `CheckConsentRequest` | `CheckConsentResponse` |
+| `RecordConsent` | `RecordConsentRequest` | `ContactConsentRecord` |
+| `LiftRestriction` | `LiftRestrictionRequest` | `ContactConsentRecord` |
+| `ListConsent` | `ListConsentRequest` | `ListConsentResponse` |
+| `RecordInboundReply` | `RecordInboundReplyRequest` | `RecordInboundReplyResponse` |
+| `GetConsentSettings` | `GetConsentSettingsRequest` | `ConsentSettings` |
+| `SaveConsentSettings` | `ConsentSettings` | `ConsentSettings` |
+| `ExportContactConsent` | `ExportContactConsentRequest` | `ExportContactConsentResponse` |
+| `EraseContactConsent` | `EraseContactConsentRequest` | `EraseContactConsentResponse` |
+
+#### `pulse.crm.v1.SourceRevenueService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `RecordTouch` | `RecordTouchRequest` | `SourceTouch` |
+| `GetContactSources` | `GetContactSourcesRequest` | `ContactSources` |
+| `GetSourceRevenue` | `GetSourceRevenueRequest` | `SourceRevenueReport` |
+| `GetShopperInterest` | `GetShopperInterestRequest` | `ShopperInterestReport` |
+
+### Crm Timeline
+
+Source contract: `pulse/crm/v1/crm_timeline.proto`
+
+#### `pulse.crm.v1.CRMTimelineService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `GetContactTimeline` | `GetContactTimelineRequest` | `ContactTimeline` |
+| `AddCRMNote` | `AddCRMNoteRequest` | `CRMNote` |
+| `DeleteCRMNote` | `DeleteCRMNoteRequest` | `DeleteCRMNoteResponse` |
+| `UpdateCRMNote` | `UpdateCRMNoteRequest` | `CRMNote` |
+| `ListCRMNoteVersions` | `ListCRMNoteVersionsRequest` | `ListCRMNoteVersionsResponse` |
+| `DetectDuplicates` | `DetectDuplicatesRequest` | `DetectDuplicatesResponse` |
+| `ListMergeProposals` | `ListMergeProposalsRequest` | `ListMergeProposalsResponse` |
+| `DecideMergeProposal` | `DecideMergeProposalRequest` | `MergeProposal` |
+| `UndoMerge` | `UndoMergeRequest` | `MergeProposal` |
+| `ListMergeAudit` | `ListMergeAuditRequest` | `ListMergeAuditResponse` |
+| `ListCompanies` | `ListCompaniesRequest` | `ListCompaniesResponse` |
+| `SetContactCompany` | `SetContactCompanyRequest` | `SetContactCompanyResponse` |
 
 ### Experiments
 
@@ -918,6 +983,16 @@ Source contract: `pulse/crm/v1/experiments.proto`
 | `RecordCreativeObservation` | `RecordCreativeObservationRequest` | `RecordCreativeObservationResponse` |
 | `GetCreativeHints` | `GetCreativeHintsRequest` | `CreativeHints` |
 
+### Geo
+
+Source contract: `pulse/crm/v1/geo.proto`
+
+#### `pulse.crm.v1.GeoReadinessService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `ListGeoTrend` | `ListGeoTrendRequest` | `GeoTrend` |
+
 ### Journeys
 
 Source contract: `pulse/crm/v1/journeys.proto`
@@ -932,6 +1007,18 @@ Source contract: `pulse/crm/v1/journeys.proto`
 | `ListPendingJourneySends` | `ListPendingJourneySendsRequest` | `ListPendingJourneySendsResponse` |
 | `DecideJourneySend` | `DecideJourneySendRequest` | `JourneyPreparedSend` |
 | `EraseContactJourneys` | `EraseContactJourneysRequest` | `EraseContactJourneysResponse` |
+
+### Locale
+
+Source contract: `pulse/crm/v1/locale.proto`
+
+#### `pulse.crm.v1.LocaleService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `ListLocales` | `ListLocalesRequest` | `ListLocalesResponse` |
+| `CheckLocaleOutput` | `CheckLocaleOutputRequest` | `LocaleVerdict` |
+| `GenerateLocalized` | `GenerateLocalizedRequest` | `GenerateLocalizedResponse` |
 
 ### Mkt Autonomy
 
@@ -953,6 +1040,32 @@ Source contract: `pulse/crm/v1/mkt_autonomy.proto`
 | `DecideWeeklyOwnerReport` | `DecideWeeklyOwnerReportRequest` | `WeeklyOwnerReport` |
 | `GetWeeklyRecap` | `GetWeeklyRecapRequest` | `WeeklyRecap` |
 
+### Outbound
+
+Source contract: `pulse/crm/v1/outbound.proto`
+
+#### `pulse.crm.v1.SlackService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `SlackStatus` | `SlackStatusRequest` | `SlackStatusResponse` |
+| `ConnectSlack` | `ConnectSlackRequest` | `SlackStatusResponse` |
+| `DisconnectSlack` | `DisconnectSlackRequest` | `SlackStatusResponse` |
+| `SetSlackNotifications` | `SetSlackNotificationsRequest` | `SlackStatusResponse` |
+| `SendSlackNotification` | `SendSlackNotificationRequest` | `SendSlackNotificationResponse` |
+
+#### `pulse.crm.v1.WordPressService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `WordPressStatus` | `WordPressStatusRequest` | `WordPressStatusResponse` |
+| `ConnectWordPress` | `ConnectWordPressRequest` | `WordPressStatusResponse` |
+| `DisconnectWordPress` | `DisconnectWordPressRequest` | `WordPressStatusResponse` |
+| `SetWordPressPublishMode` | `SetWordPressPublishModeRequest` | `WordPressStatusResponse` |
+| `QueueWordPressPost` | `QueueWordPressPostRequest` | `WordPressPost` |
+| `ApproveWordPressPost` | `ApproveWordPressPostRequest` | `WordPressPost` |
+| `ListWordPressPosts` | `ListWordPressPostsRequest` | `ListWordPressPostsResponse` |
+
 ### Pipeline
 
 Source contract: `pulse/crm/v1/pipeline.proto`
@@ -969,6 +1082,8 @@ Source contract: `pulse/crm/v1/pipeline.proto`
 | `MoveDeal` | `MoveDealRequest` | `Deal` |
 | `RecordTouch` | `RecordDealTouchRequest` | `Deal` |
 | `SetDealValue` | `SetDealValueRequest` | `Deal` |
+| `UpdateDeal` | `UpdateDealRequest` | `Deal` |
+| `ListDealOwners` | `ListDealOwnersRequest` | `ListDealOwnersResponse` |
 | `CreateTask` | `CreateDealTaskRequest` | `DealTask` |
 | `ListTasks` | `ListDealTasksRequest` | `ListDealTasksResponse` |
 | `UpdateTask` | `UpdateDealTaskRequest` | `DealTask` |
@@ -1007,6 +1122,31 @@ Source contract: `pulse/crm/v1/presence.proto`
 | `RunAnswerProbes` | `RunAnswerProbesRequest` | `AnswerVisibility` |
 | `GetAnswerVisibility` | `GetAnswerVisibilityRequest` | `AnswerVisibility` |
 
+### Reasoning
+
+Source contract: `pulse/crm/v1/reasoning.proto`
+
+#### `pulse.crm.v1.ReasoningTraceService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `ListGateVerdicts` | `ListGateVerdictsRequest` | `ListGateVerdictsResponse` |
+| `ListAgentRuns` | `ListAgentRunsRequest` | `ListAgentRunsResponse` |
+| `ListActionPages` | `ListActionPagesRequest` | `ListActionPagesResponse` |
+
+### Shopify
+
+Source contract: `pulse/crm/v1/shopify.proto`
+
+#### `pulse.crm.v1.ShopifyService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `ShopifyStatus` | `ShopifyStatusRequest` | `ShopifyStatusResponse` |
+| `StartShopifyConnect` | `StartShopifyConnectRequest` | `StartShopifyConnectResponse` |
+| `DisconnectShopify` | `DisconnectShopifyRequest` | `ShopifyStatusResponse` |
+| `SetShopifyCartJourney` | `SetShopifyCartJourneyRequest` | `ShopifyStatusResponse` |
+
 ### Spend
 
 Source contract: `pulse/crm/v1/spend.proto`
@@ -1029,6 +1169,13 @@ Source contract: `pulse/crm/v1/spend.proto`
 | `GetSpendReport` | `GetSpendReportRequest` | `SpendReport` |
 | `ProposeCampaignMoves` | `ProposeCampaignMovesRequest` | `ProposeCampaignMovesResponse` |
 | `AdsConnectionStatus` | `AdsConnectionStatusRequest` | `AdsConnectionStatusResponse` |
+| `StartMetaAdsConnect` | `StartMetaAdsConnectRequest` | `StartMetaAdsConnectResponse` |
+| `DisconnectMetaAds` | `DisconnectMetaAdsRequest` | `AdsConnectionStatusResponse` |
+| `ListMetaAdAccounts` | `ListMetaAdAccountsRequest` | `ListMetaAdAccountsResponse` |
+| `SelectMetaAdAccount` | `SelectMetaAdAccountRequest` | `AdsConnectionStatusResponse` |
+| `SyncMetaAds` | `SyncMetaAdsRequest` | `SyncMetaAdsResponse` |
+| `ListMetaCampaigns` | `ListMetaCampaignsRequest` | `ListMetaCampaignsResponse` |
+| `ListMetaAdsLedger` | `ListMetaAdsLedgerRequest` | `ListMetaAdsLedgerResponse` |
 
 #### `pulse.crm.v1.AttributionCompareService`
 
@@ -1061,3 +1208,25 @@ Source contract: `pulse/crm/v1/triage.proto`
 | `ListTriageVendors` | `ListTriageVendorsRequest` | `ListTriageVendorsResponse` |
 | `SetVendorSuppression` | `SetVendorSuppressionRequest` | `TriageVendor` |
 
+### Viral
+
+Source contract: `pulse/crm/v1/viral.proto`
+
+#### `pulse.crm.v1.ViralHunterService`
+
+| RPC Method | Request Message | Response Message |
+|---|---|---|
+| `ConnectTrendSource` | `ConnectTrendSourceRequest` | `TrendSource` |
+| `ListTrendSources` | `ListTrendSourcesRequest` | `ListTrendSourcesResponse` |
+| `DisconnectTrendSource` | `DisconnectTrendSourceRequest` | `DisconnectTrendSourceResponse` |
+| `ImportTrendSignals` | `ImportTrendSignalsRequest` | `ImportTrendSignalsResponse` |
+| `ImportTrendCsv` | `ImportTrendCsvRequest` | `ImportTrendSignalsResponse` |
+| `SyncTrendSource` | `SyncTrendSourceRequest` | `ImportTrendSignalsResponse` |
+| `ListTrends` | `ListTrendsRequest` | `ListTrendsResponse` |
+| `SaveVideo` | `SaveVideoRequest` | `ViralVideo` |
+| `GetVideo` | `GetVideoRequest` | `ViralVideo` |
+| `ListVideos` | `ListVideosRequest` | `ListVideosResponse` |
+| `DeleteVideo` | `DeleteVideoRequest` | `DeleteVideoResponse` |
+| `ScoreVideo` | `ScoreVideoRequest` | `VideoScore` |
+| `RecordVideoResult` | `RecordVideoResultRequest` | `VideoResult` |
+| `GetCalibration` | `GetCalibrationRequest` | `CalibrationReport` |

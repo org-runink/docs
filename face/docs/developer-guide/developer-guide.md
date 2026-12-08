@@ -43,8 +43,8 @@ Approving or rejecting a card is a separate call, checked against the card's app
 ## Newer services
 
 These services are served and have their own reference pages: `AskAttachmentService`
-(**Ask attachments**), `StoreInterestService` (**Store interest**) and `SupplierPortalService`
-(**Supplier portal**). `ThermalVideoService` is covered under **CCTV, surveillance & documents**.
+(**Ask attachments**), `StoreInterestService` (**Store interest**), `SupplierPortalService`
+(**Supplier portal**), `BimService` and `FaceMetadataService` (**Factory model and application metadata**). `ThermalVideoService` is covered under **CCTV, surveillance & documents**.
 
 `LoopService` (a read-only report of FACE's agent loops, for admins) and `LearnedService` are defined
 in the protos, but the server registers no handler for them in the current build. See **Defined but
