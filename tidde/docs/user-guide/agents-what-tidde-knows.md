@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/what-tidde-knows
 
 # What TIDDE knows
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › What TIDDE knows** (`?tab=selfKnowledge`) shows what TIDDE knows about itself, and it is consulted before each new goal is planned.
 
 | Section | What it holds |

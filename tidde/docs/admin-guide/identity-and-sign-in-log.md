@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/identity-and-sign-in-l
 
 # Identity and the sign-in log
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 This page is the administrator's view of sign-in. **Sign in** in the User Guide covers what a person sees. Here: which providers the console offers, how a person is recorded without an e-mail address, what the sign-in log holds, and how FACE, PULSE and LUNA report into it.
 
 ## Sign-in providers
@@ -51,7 +53,7 @@ The sign-in log never stores an e-mail address. A person is recorded by a **per-
 - **Stable:** the same person always gets the same key, so their attempts can be followed.
 - **Non-reversible:** the key cannot be turned back into an address without guessing the address and having the install's key.
 - **Per app:** each app derives its own key from its own label, so the same person has a different key in the console, FACE, PULSE and LUNA. The apps cannot be joined on it (`rust/crates/tidde-signinlog/src/lib.rs`, `subject_key`).
-- **Needs the key:** with no `TIDDE_ENVELOPE_KEK` set there is no key, and the console cannot compute the key it needs to delete a person's rows (see **Account deletion and erase**).
+- **Needs the key:** with no `TIDDE_ENVELOPE_KEK` set there is no key, and the console cannot compute the key it needs to delete a person's rows (see [Account deletion and erase](/tidde/admin-guide/account-deletion-and-erase)).
 
 ## The sign-in event
 

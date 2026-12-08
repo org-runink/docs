@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/improvements/"
 
 # Improvements
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › Improvements** (`?tab=improvements`) is where TIDDE tells you what it changed about
 itself, and lets you ask for it to be undone. Until TIDDE has acted on its own the timeline is empty and says so.
 
@@ -27,6 +29,6 @@ itself, and lets you ask for it to be undone. Until TIDDE has acted on its own t
 ## What you can do
 
 - **Request a revert** of an action (agent admins). TIDDE records the request; the part that made the change carries it out.
-- **Save** how you are told: the instance whose contact list holds you, and the digest hour (UTC). Notices are always shown in the console; WhatsApp is used when the carrier is configured, and an unsent notice says so (`internal/console/selfimprove_inform.go`).
+- **Save** how you are told: the instance whose contact list holds you, and the digest hour (UTC). Notices are always shown in the console; a phone message is used when a carrier is configured, and an unsent notice says so (`internal/console/selfimprove_inform.go`).
 
-Self-improvement is on by default and has agent-admin kill switches (on, dry, off) for adoption and for the consolidation pass; the console API is `/api/sim/adoption`. See **Conscience, memory and swarm reports**.
+Self-improvement is on by default and has agent-admin kill switches (on, dry, off) for adoption and for the consolidation pass; the console API is `/api/sim/adoption`. See [Conscience, memory and swarm reports](/tidde/user-guide/conscience-and-memory).

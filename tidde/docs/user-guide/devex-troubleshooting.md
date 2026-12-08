@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting DevEx and the tidde CLI"
 description: "CLI and DevEx page errors for tidde dev, tidde session, the agents and the console, each quoted from the code that emits it, with cause and fix."
 tags: [tidde, user, devex]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 30
 resource: "https://docs.runink.org/tidde/docs/user-guide/devex/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting DevEx and the tidde CLI
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 Each entry quotes the message as the code emits it (`%s`, `%v` and `%d` are filled in at run time), then gives the cause and the fix.
 
@@ -56,7 +58,7 @@ Each entry quotes the message as the code emits it (`%s`, `%v` and `%d` are fill
 
 ### inference endpoint %s not reachable: %v
 
-**Fix:** check the URL you passed. The session expects an OpenAI-compatible endpoint.
+**Fix:** check the URL you passed. The session expects an chat-completions-compatible endpoint.
 
 ### --repo must be owner/name, got %q / one of --issue or --prompt is required
 
@@ -165,7 +167,7 @@ Triage and self-heal post ``the local fleet model was unreachable at `<url>`: <e
 
 ### A PR keeps its review:findings-open label
 
-The label clears only on a clean review. Check for a pending draft from `fixer/*` or `tidde-resolve/*`, since the resolver does not re-attempt a PR with one. The resolver has no schedule: push to the PR to start a new review, or re-run the resolver by hand with the repository and PR number. See **Reviews**.
+The label clears only on a clean review. Check for a pending draft from `fixer/*` or `tidde-resolve/*`, since the resolver does not re-attempt a PR with one. The resolver has no schedule: push to the PR to start a new review, or re-run the resolver by hand with the repository and PR number. See [Reviews](/tidde/user-guide/devex-reviews).
 
 ### A dispatched review never finishes; core/review stays pending
 

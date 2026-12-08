@@ -1,7 +1,7 @@
 ---
 type: Concepts
-title: "TIDDE Studio"
-description: "The TIDDE Studio planner, and the tidde-studio that builds what it plans. See also TIDDE Studio."
+title: "TIDDE Studio planner and forger"
+description: "The TIDDE Studio planner plans an app or pipeline from an approved chat, and the forger builds what it plans as a draft pull request."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,9 +12,9 @@ x-runink-order: 40
 resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/forge/"
 ---
 
-# TIDDE Studio
+# TIDDE Studio planner and forger
 
-The TIDDE Studio planner, and the forger that builds what it plans. See also **TIDDE Studio**, shown in the console as **Build › Canvas**.
+**TIDDE Studio** (shown in the console as **Build › Canvas**) is the part of the TIDDE console, the platform console under the Runink apps, that builds web apps and pipelines from an approved chat: a planner plans, and the forger builds what it plans.
 
 > **Note:** The forger is disarmed by default.
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/trust/"
 
 # Harness findings
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The **harness findings** on DataEx › Harness (`?tab=harness`) are what TIDDE found about the platform
 and what it can do about each finding.
 

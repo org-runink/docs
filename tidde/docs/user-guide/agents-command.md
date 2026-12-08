@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/command/"
 
 # Command
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › Command** (`?tab=plans`) is where you tell TIDDE what to do and follow the work. The
 **What should TIDDE do?** box on the Overview page sends its goal here.
 

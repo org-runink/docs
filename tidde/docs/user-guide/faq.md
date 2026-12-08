@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/faq/"
 
 # FAQ
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Questions that cut across the sections. Each answer links to the page with the detail.
 
 ## General
@@ -21,7 +23,7 @@ Questions that cut across the sections. Each answer links to the page with the d
 **Is Runink TIDDE the same as Kubernetes?**
 No. TIDDE runs on **k0s** and deploys with kustomize; Helm is not used. It adds its own operators, the
 `ClientInstance` tenant API, the security services, the agent fleet and the console
-(`CLAUDE.md`, "What this is"; `grpc/internal/cli/deploy.go`). See **Architecture**.
+(`grpc/internal/cli/deploy.go`). See [Architecture](/tidde/developer-guide/architecture).
 
 **Do the apps depend on TIDDE?**
 No. FACE, PULSE and LUNA do not import TIDDE; each carries a test that fails if it does. Code more
@@ -29,11 +31,11 @@ than one of them runs lives in shared libraries.
 
 **How do I get access, and how do I sign in?**
 Sign-in is for approved accounts only. Creating an account on the sign-in page does not give access: your address must be on the approved list, and an empty list refuses everyone. An approved address signs in with Google at your installation's
-console URL. See **Sign in** and
+console URL. See [Sign in](/tidde/user-guide/sign-in) and
 **Access and roles**.
 
 **Which models does TIDDE use? Does it call a hosted AI service?**
-It calls no third-party AI. Inference is Runink's own model plane, served on Runink's inference servers or on your cluster (`CLAUDE.md`, "What this is"). See
+It calls no third-party AI. Inference is Runink's own model plane, served on Runink's inference servers or on your cluster. See
 **Models and inference**.
 
 **Does TIDDE send my data anywhere?**
@@ -53,7 +55,7 @@ The console builds as an Android app (application id `org.runink.tidde`), and Go
 ## AGENTS
 
 **Can TIDDE act on its own?**
-Unattended execution runs only inside an **armed** policy, with budgets, and with a stop. Autonomy has three levels: Off, Dry run and Armed. For harness findings, unattended execution is not armed by default, is bounded to 3 actions a tick and 20 a day, and never acts on a finding that needs a human. See **Autonomy**,
+Unattended execution runs only inside an **armed** policy, with budgets, and with a stop. Autonomy has three levels: Off, Dry run and Armed. For harness findings, unattended execution is not armed by default, is bounded to 3 actions a tick and 20 a day, and never acts on a finding that needs a human. See [Autonomy](/tidde/user-guide/agents-autonomy),
 **Harness findings** and **Goals, plans and autonomy**.
 
 **Does TIDDE change its own code or models?**
@@ -63,7 +65,7 @@ Its self-improvement loop is built: harness edits, training rounds and memory co
 **Why does the judge report "unable to judge"?**
 Its docket is filled by an external assessment platform that an admin has given an ingest
 credential (`TIDDE_JUDGEMENT_INGEST_TOKEN`). Until then nothing arrives and the judge says so rather than guessing.
-Unable-to-judge is never shown as agreement. See **Judge**.
+Unable-to-judge is never shown as agreement. See [Judge](/tidde/user-guide/agents-judge).
 
 ## DEVEX
 
@@ -73,7 +75,7 @@ Budget in decode time. The help text puts a 40-turn session at roughly an hour o
 
 **Where did Argo CD go?**
 It was removed. Delivery is a workflow in Runink's own CI, and DEVEX › Clusters compares what it
-delivered with what is running (`grpc/infrastructure/gitops/README.md`). See **Clusters**.
+delivered with what is running (`grpc/infrastructure/gitops/README.md`). See [Clusters](/tidde/user-guide/devex-cluster).
 
 **Why are reviews slow and one at a time?**
 The coder tier serves one request at a time, and the model router admits the agents' requests in turn, so reviews queue at the model rather than at GitHub (`.github/workflows/tidde-agent-resolver.yml`, `tidde-code-review.yml`). See
@@ -94,10 +96,10 @@ on a finding an **external** platform submitted: concur, dissent, unable to judg
 ## TIDDE Studio
 
 **Is TIDDE Studio a separate site?**
-No. TIDDE Studio is a section of the TIDDE console under TIDDE's sign-in. It has no domain, login, namespace or image of its own (`CLAUDE.md`, "What this is"). See
+No. TIDDE Studio is a section of the TIDDE console under TIDDE's sign-in. It has no domain, login, namespace or image of its own. See
 **TIDDE Studio**.
 
-> **In the next release** the Studio canvas is **Build › Canvas**, marked with a "Studio" badge (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`).
+> **Regrouped rail:** the Studio canvas is **Build › Canvas**, marked with a "Studio" badge.
 
 **Who runs CI for a forged repository?**
 TIDDE does, centrally. Forged repositories carry no CI of their own and no App credentials. TIDDE

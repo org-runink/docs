@@ -18,6 +18,8 @@ related:
 
 # GitHub Marketplace configuration
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 TIDDE's GitHub App connects your repositories to your own TIDDE installation. It lets engineering agents read repository state, post reviews, open correction pull requests, and report their work in the console.
 
 **Installing the App does not deploy TIDDE or start a hosted AI service.** You need a working TIDDE console, sovereign inference, and the workflows and runners for the capabilities you want to use.
@@ -97,7 +99,7 @@ The console reads these settings (`rust/crates/tidde-console/src/s00b_auth_tenan
 
 The first spelling wins when both are set. Use your release's supported wizard or secret provisioning mechanism; these names describe the service configuration, not values to paste into documentation or a repository.
 
-The GitHub **organization** and default repository the agents work in are set on **Admin › Platform settings** (GitHub configuration). Saving needs an agent admin; see **Access and roles**.
+The GitHub **organization** and default repository the agents work in are set on **Admin › Platform settings** (GitHub configuration). Saving needs an agent admin; see [Access and roles](/tidde/admin-guide/access-and-roles).
 
 **Keep private keys out of source control, pull requests, issue comments, chat, screenshots, and diagnostic output.** Where the installer reads a key file, it is read by path from a file with mode `0600`, never embedded in an answers file or typed inline. Customers installing Runink's App should not create a lookalike App or request Runink's private key to work around missing setup: ask the deployment administrator to provision the supported connection.
 
@@ -171,7 +173,7 @@ This is a publication checklist, not a claim that the listing has been approved 
 
 - The App must be **public** before it can be listed; the manifest creates it private. Making it public is a GitHub-UI change by the App owner.
 - Keep the display name **Runink TIDDE**. Renaming the live App can change its slug and installation links; it is not a documentation-only change.
-- GitHub requires three URLs that resolve: **Terms of Service**, **Privacy Policy** and **Support**. See the [TIDDE privacy policy](/tidde/admin-guide/privacy-policy).
+- GitHub requires three URLs that resolve: **Terms of Service**, **Privacy Policy** and **Support**. Use the privacy policy and terms pages your organisation publishes for the app.
 - Billing is handled outside GitHub (seats are bought from Runink); a Marketplace listing can be free with billing elsewhere. This guide does not create a GitHub billing integration or subscription entitlements.
 - Keep the App description and Marketplace copy aligned, and link setup instructions to this guide. Explain clearly that users need their own configured TIDDE deployment; installation alone starts no hosted backend.
 - Test installation, repository selection, console connection, a real workflow, support links, and removal before requesting publication review.

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/agent-runs/"
 
 # Agent runs
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **DevEx › Agent runs** (`?tab=runs`) is one history of every autonomous agent run, whatever started
 it. The agents themselves (what each does, its model, its schedule and arming) are on
 **AGENTS › Fleet**; the tab strip links there (`flutter/lib/features/agents/runs/agent_runs_history_screen.dart`).
@@ -21,16 +23,16 @@ it. The agents themselves (what each does, its model, its schedule and arming) a
 | Sub-tab | `?tab=` | What it shows |
 | --- | --- | --- |
 | Runs | `runs` | every run: tiles (Runs, Failed, Delivered, Commit shipped), filters, the timeline, **Load log**; a run's panel carries its audit-chain records and the chain verdict |
-| Coding sessions | none | the coding-session queue and reports; see **Coding sessions** |
+| Coding sessions | none | the coding-session queue and reports; see [Coding sessions](/tidde/user-guide/devex-coding-sessions) |
 | Doctor | `doctor` | the ops doctor's diagnoses; **Approve repair** (agent admins) deletes only the crash-looping runner pods it lists |
 | CI runners | none | the CI runner pools and queues, read-only |
-| Reviews | `reviews` | what the review agents found, per review; see **Reviews** |
-| Deploy lineage | `deployLineage` | *did my commit ship?*, read-only; see **Audit chain and lineage** |
+| Reviews | `reviews` | what the review agents found, per review; see [Reviews](/tidde/user-guide/devex-reviews) |
+| Deploy lineage | `deployLineage` | *did my commit ship?*, read-only; see [Audit chain and lineage](/tidde/user-guide/devex-audit-chain) |
 | Evidence | `evidence` | **Run harness**, then **Publish…** with a preview of exactly what will be published, and a confirm step |
 
 The sign-ins and the session-admin list (who may read the audit chain) are on the **All audit events** page that a run's panel opens.
 
-> **In the next release** these tabs also get rail rows: **Fleet › Runs**, **Fleet › Runners** (CI runners), **Improve › Doctor**, **Build › Repos & reviews** and **Build › Deploy lineage**. Coding sessions and Evidence have no rail row of their own there (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`).
+> **Regrouped rail:** these tabs also get rail rows: **Fleet › Runs**, **Fleet › Runners** (CI runners), **Improve › Doctor**, **Build › Repos & reviews** and **Build › Deploy lineage**. Coding sessions and Evidence have no rail row of their own there.
 
 ## Runs
 
@@ -51,7 +53,7 @@ A reload of this page costs no GitHub call: the run store is read without a refr
 ## Coding sessions
 
 The queue of commands for `tidde session` runs: you hand a command to a machine running
-`tidde session serve`, and its runs appear on Runs. See **Coding sessions**.
+`tidde session serve`, and its runs appear on Runs. See [Coding sessions](/tidde/user-guide/devex-coding-sessions).
 
 ## Doctor
 

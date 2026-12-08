@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/access-and-roles/"
 
 # Access and roles
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 TIDDE admits **approved accounts only**. Creating an account on the sign-in page does not give access. This page
 describes who decides access, the roles, the Admin page, the console's write lists, and how an instance's
 member list reaches each Runink application.
@@ -37,17 +39,17 @@ A member of an instance has one role (`grpc/operators/tidde/api/v1alpha1/clienti
 
 A grant can carry an **expiry date**; after it the operator stops passing the address on and the grant lapses by itself. A grant with no expiry never lapses. A role word the console does not recognise is shown as "Role not recognised" and never counts as any role, above all not admin.
 
-During a trial every account has the same trial; see **Trial and subscription**.
+During a trial every account has the same trial; see [Trial and subscription](/tidde/admin-guide/trial-and-subscription).
 
 ## The Admin page
 
-**Admin** (`?tab=admin`) sits at the top of the rail footer, above Settings. The rail draws it only when the server says you administer the **instance in focus** (drilled into from the Overview's instances); every access request re-checks the role. Without an instance in focus the page asks you to choose one first.
+**Admin** (`?tab=admin`) sits at the top of the rail footer, above the account row (avatar, e-mail, Settings gear, sign-out). The rail draws it only when the server says you administer the **instance in focus** (drilled into from the Overview's instances); every access request re-checks the role. Without an instance in focus the page asks you to choose one first.
 
 | Section | What it does |
 | --- | --- |
 | **Members** | who may use the instance, and with which role; invite, change a role, remove |
 | **Seats** | the seats the instance counts through billing. An invite or a removal takes or hands back a seat. When the installation has no payment provider the section says billing is not connected |
-| **Carrier: WhatsApp, SMS and calls** | the contacts an audit may be sent to, and the carrier this instance sends through. Only a contact on this list can be reached |
+| **Carrier: phone messages and calls** | the contacts an audit may be sent to, and the carrier this instance sends through. Only a contact on this list can be reached |
 | **Platform settings** | the GitHub organisation and the repositories the agents work in, which agent features are switched on, and the cloud providers. Platform console only. Saving is refused unless the console lists you as an admin of that setting |
 
 A member change is made against the version of the instance you read, so a raced change is refused rather than silently undone. A change shows as **pending** until the application has picked up the new list. Nobody changes their own role or removes themselves, and the last admin cannot be removed or demoted (`ui/access` contract: "never your own; never the last admin").
@@ -73,7 +75,7 @@ Each list is an optional setting of the console. **Not set means every identity 
 
 ## How an instance's members reach the apps
 
-TIDDE is the writer of an instance's member list, the `spec.users` of its `ClientInstance`. The operator projects it into the application's pod (for example `AUTH_ALLOWED_EMAILS`), so a changed list rolls the Deployment. An application instance may edit the members of its **own** instance and nothing else: a guard policy refuses any other change by the instance's own service account (`grpc/operators/tidde/CLAUDE.md`, "An app instance may edit the members of its OWN ClientInstance"). Each application maps the role to its own role names.
+TIDDE is the writer of an instance's member list, the `spec.users` of its `ClientInstance`. The operator projects it into the application's pod (for example `AUTH_ALLOWED_EMAILS`), so a changed list rolls the Deployment. An application instance may edit the members of its **own** instance and nothing else: a guard policy refuses any other change by the instance's own service account. Each application maps the role to its own role names.
 
 ## Relationship-based access
 

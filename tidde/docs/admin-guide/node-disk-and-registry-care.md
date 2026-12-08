@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/node-disk-and-registry
 
 # Node disk and registry care
 
-A full disk takes a node out: the kubelet evicts pods, builds fail and the cluster stops being able to repair itself. Two small loops in `tidde-system` prevent that. The **disk steward** (`zfs-janitor`) watches the node's ZFS pool, and the **registry keeper** keeps the node-local container registry from growing without bound. Both run as Kubernetes CronJobs rather than CI workflows, so they work when CI is what is broken. The manifests are in `grpc/infrastructure/apps/_shared/registry/keeper/`. For the doctor that reports on them, see **Autonomous doctor**.
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+A full disk takes a node out: the kubelet evicts pods, builds fail and the cluster stops being able to repair itself. Two small loops in `tidde-system` prevent that. The **disk steward** (`zfs-janitor`) watches the node's ZFS pool, and the **registry keeper** keeps the node-local container registry from growing without bound. Both run as Kubernetes CronJobs rather than CI workflows, so they work when CI is what is broken. The manifests are in `grpc/infrastructure/apps/_shared/registry/keeper/`. For the doctor that reports on them, see [Autonomous doctor](/tidde/user-guide/agent-autonomous-doctor).
 
 ## The disk steward (`zfs-janitor`)
 

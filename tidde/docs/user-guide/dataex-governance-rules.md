@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/governance-rules
 
 # Data governance
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The **datagov** agent assesses the tenant's registered data sources. It is **deterministic and calls no model**: a model-authored governance score would be a fabrication wearing a number. It holds no credential, dials no source, and reads no row or cell value (`rust/crates/agent-datagov`).
 
 ## When it runs
@@ -30,7 +32,7 @@ Arm or disarm it on its page in AGENTS › Fleet. The trigger list is `.github/w
 1. **The connection snapshot**: a copy of the connection table that the console publishes after every write. This covers the governance and risk-compliance axes.
 2. **What Explore recorded on Intelligence overview**, read from the console (`GET /api/data-governance-estate`) with the agent's own app token. It holds structure and counts only: names, declared types, nullability and primary keys, row and null counts with their basis, the source's PII flag and mask, and access counts. This covers the data-quality and PII-exposure axes.
 
-The agent reads it from the console on purpose, rather than from a published copy: a description is the tenant's schema, so it stays sealed at rest in the console (`grpc/agents/CLAUDE.md`, datagov entry).
+The agent reads it from the console on purpose, rather than from a published copy: a description is the tenant's schema, so it stays sealed at rest in the console.
 
 ## Verdicts
 
@@ -55,7 +57,7 @@ the reason:
 
 A source nobody has explored gets **one unable-to-assess per axis**, saying "not explored yet — run Explore in Intelligence › Resolve" (the page is named **Intelligence overview** today; its Estate tab is where Explore runs). To fill the two data axes, Explore the source there.
 
-> **In the next release** that page is the **Estate** row of the Intelligence group (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`); the agent's message text is unchanged.
+> **Regrouped rail:** that page is the **Estate** row of the Intelligence group; the agent's message text is unchanged.
 
 The personal-data findings are a starting point for review, not a guarantee that every sensitive
 column was found.

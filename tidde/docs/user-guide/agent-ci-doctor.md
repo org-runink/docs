@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "CI Doctor"
-description: "Roster names: self-heal and opsdoctor. See also the AGENTS › Fleet."
+description: "The CI Doctor posts a root-cause comment with a proposed fix when a build fails, and reports and bounded-repairs the build machines when they stop working."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/ci-doctor/"
 
 # CI Doctor
 
-Roster names: `self-heal` and `opsdoctor`. See also **Swarm › Agents**.
+The **CI Doctor** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster names: `self-heal` and `opsdoctor`.
 
 ## What it does
 

@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting DataEx and the harness"
 description: "Error messages from sign-in, connections, the connection manifest command, runners and judgements, each quoted from the source that emits it, with cause and fix."
 tags: [tidde, user, dataex]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 35
 resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting DataEx and the harness
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 Every message below is quoted from the code that emits it. Placeholders in angle brackets stand for values the console fills in.
 

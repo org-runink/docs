@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/concepts/goals-plans-autonomy/"
 
 # Goals, plans and autonomy
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 ## Goals and plans
 
 A **goal** is what you want done, in your words, typed on the Overview's **What should TIDDE do?**
@@ -31,7 +33,7 @@ Every kind of action TIDDE can take has a level: **off**, **human in the loop** 
 everything starts at human in the loop. Unattended execution has three modes: **Off**, **Dry run**
 (record what would be done, do nothing) and **Armed** (available only after a dry run; at most 3 actions a tick and 20 a day). An installation can cap the mode.
 
-Each agent loop also has a level, from **L0 · Draft** to **L3 · Unattended**. A person can lower or pause a loop at any time, and can only lower it, never raise it. See **Loops**.
+Each agent loop also has a level, from **L0 · Draft** to **L3 · Unattended**. A person can lower or pause a loop at any time, and can only lower it, never raise it. See [Loops](/tidde/user-guide/agents-loops).
 
 ## Guardrails
 

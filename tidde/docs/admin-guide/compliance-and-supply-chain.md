@@ -15,6 +15,8 @@ related:
 
 # Compliance Gate, Image Supply Chain, Secure Boot & Privacy
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Audit TIDDE's technical controls, the automated compliance gate, the container image supply chain, kernel lockdown, release evidence packs, and privacy commitments.
 
 > **Nothing here is a certification.** SOC 2 and ISO/IEC 27001 are organisational certifications that need an accredited auditor and an observation window. The tooling described here checks technical controls and says what each check does **not** decide. Verify a row against the cited file before you assert it in an audit.
@@ -39,7 +41,7 @@ The platform's technical controls, by area. It covers TIDDE and the apps that sh
 |---|---|
 | Console sign-in | A Google ID token, verified by the console; the address must be verified by Google. The platform's JWT verifier checks signatures against the issuer's published keys, validates `iss`/`aud`/`exp`/`nbf`, and refuses `HS*`, `none` and unknown algorithms (`.github/security-snapshot/oidc/oidc.go`). A signed session cookie follows, with a 12 hour lifetime (`rust/crates/tidde-console/src/s00b_auth_tenancy/authcfg.rs`). |
 | Fail-closed sign-in | With neither `CONSOLE_ALLOWED_EMAILS` nor `CONSOLE_ALLOWED_HD` set, nobody may sign in (`authcfg.rs`, `email_allowed`). |
-| Privileged writes | Every privileged console write goes through one predicate, is checked against a write list and is recorded in the audit chain whether it succeeds, fails or is refused. See **Access and roles**. |
+| Privileged writes | Every privileged console write goes through one predicate, is checked against a write list and is recorded in the audit chain whether it succeeds, fails or is refused. See [Access and roles](/tidde/admin-guide/access-and-roles). |
 | Per-tenant isolation | Tenant instances carry identity labels and scheduling isolation (`rust/crates/tidde-placement`), a per-instance NetworkPolicy (`grpc/operators/tidde/internal/controller/instance_frontdoor.go`), and tenant governance policies, quota and limit range (`grpc/infrastructure/gitops/components/tenant-governance/`). |
 | Members of an instance | An app instance can edit only its own instance's `spec.users`; an admission policy refuses anything else (`grpc/infrastructure/apps/tidde/kustomize/admission/clientinstance-member-writes.yaml`). |
 
@@ -48,7 +50,7 @@ The platform's technical controls, by area. It covers TIDDE and the apps that sh
 | Control | Implementation |
 |---|---|
 | In transit | mTLS between services; TLS at the public edge. |
-| At rest | AES-256-GCM envelope encryption. The object store and the connection store refuse to start without a usable `TIDDE_ENVELOPE_KEK` rather than fall back to plaintext (`CLAUDE.md`, "Anything that opens `store/objectstore` or `store/connections` needs `TIDDE_ENVELOPE_KEK`"). |
+| At rest | AES-256-GCM envelope encryption. The object store and the connection store refuse to start without a usable `TIDDE_ENVELOPE_KEK` rather than fall back to plaintext. |
 | Secrets | Backends under `security/secrets`; Kubernetes Secrets; no secrets in the client apps. |
 
 ### 4. Network security
@@ -91,15 +93,15 @@ The checks parse Go syntax rather than grep it, so a comment that mentions an in
 
 | Control | Implementation |
 |---|---|
-| Sovereign inference | The platform's code never calls a third-party AI service: inference is the platform's own model router and engines (`CLAUDE.md`, section 1). Language tiers run on mistral.rs, speech on ONNX Runtime and images on stable-diffusion.cpp. The model files the Server serves are pinned by repository, revision, size and SHA-256 in `river-payload/models.lock`; the current set is Qwen3.8-27B for the general, coder and vision tiers, Qwen3Guard-Gen-0.6B as the guard tier, Qwen3-Reranker-0.6B, Qwen3-Embedding-0.6B, Voxtral for speech-to-text, and the text-to-speech and image models listed in `docs/inference/placement.md`. |
+| Sovereign inference | The platform's code never calls a third-party AI service: inference is the platform's own model router and engines. Language tiers run on mistral.rs, speech on ONNX Runtime and images on stable-diffusion.cpp. The model files the Server serves are pinned by repository, revision, size and SHA-256 in `river-payload/models.lock`; the current set is Qwen3.8-27B for the general, coder and vision tiers, Qwen3Guard-Gen-0.6B as the guard tier, Qwen3-Reranker-0.6B, Qwen3-Embedding-0.6B, Voxtral for speech-to-text, and the text-to-speech and image models listed in `docs/inference/placement.md`. |
 | Guardrails | OpenBias: a rule book of markdown files parsed at load (`rust/crates/openbias`, copied from the `security` library). A fired rule refuses whatever its severity; a rule book that cannot be loaded refuses everything. **Scope limit:** these are phrase and pattern rules over text, not an evaluation of any model. |
-| Agent enforcement | The reviewer, fixer, doctor, triage, deployer, judge, curator and hunter agents enforce the OpenBias rules (`grpc/agents/CLAUDE.md`). The guard model screens instructions and fenced content; a human-review verdict, or content the guard could not assess, withholds a writing agent's write and annotates an advisory agent's comment. The curator runs the output rules only. The compliance and risk agents do not enforce OpenBias. **Not measured:** the guard model's accuracy and false-positive rate. |
+| Agent enforcement | The reviewer, fixer, doctor, triage, deployer, judge, curator and hunter agents enforce the OpenBias rules. The guard model screens instructions and fenced content; a human-review verdict, or content the guard could not assess, withholds a writing agent's write and annotates an advisory agent's comment. The curator runs the output rules only. The compliance and risk agents do not enforce OpenBias. **Not measured:** the guard model's accuracy and false-positive rate. |
 | Bias and fairness evaluation | **Gap.** No tier has been assessed. `grpc/operators/tidde/internal/console/biasassessment.json` records `not-assessed` per tier, with what an assessment would measure, and the console refuses an `assessed` status without a committed report. |
 | Human oversight | Agent autonomy defaults to human-in-the-loop. Every action class defaults to `hitl`; `auto` is recorded but not executed by this build. Hard guardrails keep secrets, keys and the certificate authority human (`secrets-and-kek`), and agents never merge (`agents-never-merge`) (`grpc/operators/tidde/internal/console/guardrails.go`). |
 
 ### 7. Agent-to-agent (A2A) security
 
-The A2A library (a copy is `.github/mesh-snapshot/a2a`) is the inter-agent channel. Partner agents at a customer's data platform are reachable only when an administrator configured that data source on the console, every task needs a person's approval (a denial or no answer within 15 minutes is a refusal), and no credential leaves the connection store (`grpc/operators/tidde/CLAUDE.md`, "Partner agents over A2A"). There is no console screen for it yet; the surface is the API.
+The A2A library (a copy is `.github/mesh-snapshot/a2a`) is the inter-agent channel. Partner agents at a customer's data platform are reachable only when an administrator configured that data source on the console, every task needs a person's approval (a denial or no answer within 15 minutes is a refusal), and no credential leaves the connection store. There is no console screen for it yet; the surface is the API.
 
 ### 8. Client (Android) constraints
 

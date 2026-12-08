@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/forge/getting-started/"
 
 # Chats and projects
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 TIDDE Studio is the last category of the Runink TIDDE console rail (labelled FORGE). It has exactly one tab, **Studio** (`forgeStudio`). Under the section label the rail has one row, **New chat**; the Studio's header carries a **Chats** button that opens the **chat history**.
 
 ## Before you start
@@ -77,6 +79,6 @@ The studio files a brief as a `forge`-labelled issue in the forged repository. T
 - The session verifies at the `build` tier. It rises to `test` only when the runner's sandbox is available, and the comment says which tier ran.
 - The forger never merges, deploys or touches `main`, and handles one issue per run.
 
-> **Warning:** **The forger is disarmed by default.** To arm it, set the Actions variable `TIDDE_FORGE_ENABLED=true`, or set `{"name":"forger","enabled":true}` in the console's agent controls. The variable wins over the console, and with neither the default is disarmed. A disarmed run reads nothing and writes nothing, and its step summary says "Forger is DISARMED". See **Agent fleet**.
+> **Warning:** **The forger is disarmed by default.** To arm it, set the Actions variable `TIDDE_FORGE_ENABLED=true`, or set `{"name":"forger","enabled":true}` in the console's agent controls. The variable wins over the console, and with neither the default is disarmed. A disarmed run reads nothing and writes nothing, and its step summary says "Forger is DISARMED". See [Agent fleet](/tidde/user-guide/agents-fleet).
 
-Every push to a forged repository is then verified centrally. See **Central verification**.
+Every push to a forged repository is then verified centrally. See [Central verification](/tidde/user-guide/studio-deployment-guide).

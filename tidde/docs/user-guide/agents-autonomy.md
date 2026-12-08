@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/autonomy/"
 
 # Autonomy
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › Autonomy** (`?tab=guardrails`) decides what TIDDE may do without a person.
 
 | Section | What it holds |
@@ -38,7 +40,7 @@ has a level: **Off** (refused), **Human in the loop** (a person clicks) or **Aut
 - **Dry run** walks the findings an Auto level would act on, logs each one and acts on nothing.
 - **Armed** is available only after a dry run (the console refuses to arm straight from Off). Armed executes Auto actions as the system actor, through the same guardrails, audit-before-act and idempotency as a click, at most **3 actions a tick and 20 a day**, never on *Acknowledge — needs a human* and never on an action shown unavailable (`harness_auto.go`).
 - The installation can cap the mode with `TIDDE_HARNESS_AUTO` (`off` or `dry`); the page then says "This installation caps it at …" and a higher choice is refused.
-- Armed also lets approved plans and developer goals run within policy (see **Command**).
+- Armed also lets approved plans and developer goals run within policy (see [Command](/tidde/user-guide/agents-command)).
 
 ## Hard guardrails
 

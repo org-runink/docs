@@ -14,9 +14,11 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/reviews/"
 
 # Reviews
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **DevEx › Agent runs › Reviews** (`?tab=reviews`) shows the findings per review type. Every pull request in the org is reviewed on the platform's own model, and **no review finding is left as a bare comment** (`.github/workflows/tidde-agent-resolver.yml`, header).
 
-> **In the next release** this tab opens from **Build › Repos & reviews** (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`).
+> **Regrouped rail:** this tab opens from **Build › Repos & reviews**.
 
 ## How a review runs
 
@@ -27,7 +29,7 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/reviews/"
 Merging a draft onto the pull request branch re-triggers the review, and a clean review clears the
 label. "Resolved" therefore means the reviewer agrees, not that an agent said so. The resolver has no schedule: a new push re-reviews the PR and starts the ladder again, or someone re-runs it by hand.
 
-A repository does not need its own review workflow. An hourly sweep dispatches a review for every open, non-draft pull request across the organisation that was updated in the last seven days and has no review on its head commit yet, and marks it pending with the commit status `core/review` at once so the next sweep does not repeat it (`.github/workflows/tidde-review-sweep.yml`). The CI counterpart for TIDDE Studio and forged repos is central verification, which reports the commit status `core/ci`. See **Central verification**.
+A repository does not need its own review workflow. An hourly sweep dispatches a review for every open, non-draft pull request across the organisation that was updated in the last seven days and has no review on its head commit yet, and marks it pending with the commit status `core/review` at once so the next sweep does not repeat it (`.github/workflows/tidde-review-sweep.yml`). The CI counterpart for TIDDE Studio and forged repos is central verification, which reports the commit status `core/ci`. See [Central verification](/tidde/user-guide/studio-deployment-guide).
 
 ## Comment tags
 

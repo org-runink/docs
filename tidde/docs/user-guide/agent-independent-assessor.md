@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Independent Assessor"
-description: "Roster name: judge. Its docket is the Judgements section of its page on AGENTS › Fleet."
+description: "The Independent Assessor reads the evidence behind a finding from another assessment platform itself and says whether it agrees, disagrees or could not judge."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/independent-a
 
 # Independent Assessor
 
-Roster name: `judge`. Its docket is the Judgements section of its page on **Swarm › Agents**; the verdicts are listed under **Improve › Verdicts**.
+The **Independent Assessor** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `judge`. Its docket is the Judgements section of its page on **Swarm › Agents**; the verdicts are listed under **Improve › Verdicts**.
 
 ## What it does
 
@@ -55,7 +55,7 @@ On your TIDDE deployment's own inference plane. Findings and evidence go to that
 
 - It judges the evidence submitted, without fetching more.
 - Subjects TIDDE has no standing over are marked out of scope by the console, not judged.
-- The docket fills once a submitting platform is configured: the intake endpoint refuses everything until its token is set (`grpc/agents/CLAUDE.md`).
+- The docket fills once a submitting platform is configured: the intake endpoint refuses everything until its token is set.
 
 ## Illustrative example
 

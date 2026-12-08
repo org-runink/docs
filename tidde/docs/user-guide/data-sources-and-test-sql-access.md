@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/data-sources-and-test-s
 
 # Data sources and Test SQL access
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 A data source is a connection TIDDE holds to a system of yours: a database, a warehouse, an API, a file store. This page covers the one question people ask after adding a SQL database: **can I look at it with a SQL client, and is that safe?** The answer is the **SQL gateway**, and the check that proves it is the **Test SQL access** button.
 
 The button is available to platform administrators; it is not shown for other roles (`rust/crates/tidde-console/src/s32_barn/mod.rs`).
@@ -61,7 +63,7 @@ Every value shows as `[masked]` unless the token was minted with unmask, and unm
 
 Read-only is enforced twice. The gateway admits one statement, starting with `SELECT`, `WITH`, `SHOW`, `EXPLAIN`, `VALUES` or `TABLE`, and refuses write keywords, `SELECT … INTO`, locking clauses, `EXPLAIN ANALYZE` and functions that write, read files or change the session (`rust/crates/tidde-barnsql/src/source/guard.rs`). Each statement also runs in a read-only transaction on the source and is rolled back. Limits per statement: 100,000 rows, 64 MiB and 30 seconds; a limit is an error, never a silent cut (`BARN-GW-006`).
 
-## In the next release: the SQL reader
+## The SQL reader
 
 Under **Intelligence › Sources**, every configured database gets a **SQL** action that opens a reader in the console: type one read-only statement, see the rows, with no client to install. It runs through the same gateway and the same guard, with a credential that lasts 5 minutes and is never unmasked.
 
@@ -69,4 +71,3 @@ Under **Intelligence › Sources**, every configured database gets a **SQL** act
 - The answer is capped on rows, total bytes and bytes per cell, and says `truncated` when it was cut. The shipped limits are 500 rows (ceiling 1,000), 4 MiB, 64 KiB per cell, a 15 second timeout and 16,384 characters per statement. They are stored as application metadata, so an administrator can change them, but never above the ceiling.
 - Every run is audited as `barn.source.query` with the connection, a hash of the statement, the number of rows and the time. The statement text and the values are not recorded.
 
-This is on a branch for the next release; the **Test SQL access** button above is what main has today.

@@ -1,27 +1,29 @@
 ---
 type: Guide
 title: "TIDDE data model"
-description: "Every table TIDDE keeps on BARN: name, key, columns, who writes and reads it, what is sealed, and how the app-metadata tables are seeded, published and read."
+description: "Every table TIDDE keeps on Barn: name, key, columns, who writes and reads it, what is sealed, and how the app-metadata tables are seeded, published and read."
 tags: [tidde, developer, barn]
 okf_version: "0.3"
 updated: "2026-12-06"
 x-runink-product: tidde
 x-runink-guide: developer-guide
-x-runink-group: "BARN & Data Access"
+x-runink-group: "Barn & Data Access"
 x-runink-order: 25
 resource: "https://docs.runink.org/tidde/docs/developer-guide/data-model/"
 ---
 
 # TIDDE data model
 
-TIDDE has no database of its own. Its application data lives on BARN, the platform's application metastore, as tables in two sealed application roots: the console's root and the Build studio's root. This page lists those tables, then explains the part that stores the console's own text and settings (application metadata). For the publish and read API of application metadata, see [Application metadata in BARN](../application-metadata-appmeta/).
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+TIDDE has no database of its own. Its application data lives on Barn, the platform's application metastore, as tables in two sealed application roots: the console's root and the Build studio's root. This page lists those tables, then explains the part that stores the console's own text and settings (application metadata). For the publish and read API of application metadata, see [Application metadata in Barn](../application-metadata-appmeta/).
 
 **Status (verified against `main`, 2026-12-06):**
 
 | Part | State |
 | --- | --- |
 | Tables, console routes, seed files, `tidde-appmeta` library and CLI, hardcode ratchet | merged |
-| Dart read (`AppMeta`) and the screens of the agents and session, core REST, data exchange and audits, and developer-experience areas reading their wording from BARN | merged |
+| Dart read (`AppMeta`) and the screens of the agents and session, core REST, data exchange and audits, and developer-experience areas reading their wording from Barn | merged |
 | Remaining screens still carrying literals | not switched yet; the ratchet baseline counts them |
 | Ordered migration steps (a `Migrator` with a marker table) for TIDDE's own tables | **not written yet**. TIDDE pins a store revision that has no migrator, and no TIDDE code defines a step |
 
@@ -32,7 +34,7 @@ TIDDE has no database of its own. Its application data lives on BARN, the platfo
 - Everything is sealed at rest, file by file, under a key derived from TIDDE's own secret. There is no per-column sealing and no unencrypted mode: inside a sealed file the rows are plain JSON. So in every table below, "sealed" means all of it and "clear" means none of it.
 - The Build studio has a second root with its own key (`rust/crates/tidde-forge-store/src/store.rs`).
 - Several tables change together through a **table group**: one commit covers every table of the group or none.
-- A BARN row is a key and a payload with a version. A reader sees `key`, `op`, `ts`, `ver`, `ord` and the payload.
+- A Barn row is a key and a payload with a version. A reader sees `key`, `op`, `ts`, `ver`, `ord` and the payload.
 
 ## Table of tables
 
@@ -73,7 +75,7 @@ Application metadata is the text, catalogs and settings the console shows, store
 
 **Retention.** Nothing in `tidde-appmeta` or the console runs maintenance or vacuum on the group; whether the platform runs it is not verified in code.
 
-### The 40 tables
+### The tables
 
 Counted from `appmeta/seed/*.toml`: 18 files, 657 rows. The files are named by area, so two areas can share a file.
 
@@ -116,11 +118,11 @@ tidde-appmeta export <dir>                    # live rows back to seed files
 
 ### Publish through the group
 
-One publish is one group transaction across every table it touches. If another publisher changed one of those tables in the meantime, the publish is retried a few times and then refused with `BARN-META-012`, with nothing applied. The mechanics and the route body are in [Application metadata in BARN](../application-metadata-appmeta/).
+One publish is one group transaction across every table it touches. If another publisher changed one of those tables in the meantime, the publish is retried a few times and then refused with `BARN-META-012`, with nothing applied. The mechanics and the route body are in [Application metadata in Barn](../application-metadata-appmeta/).
 
 ### Read from Dart
 
-Flutter never talks to BARN. It calls the console through one client (`flutter/lib/core/appmeta/app_meta.dart`):
+Flutter never talks to Barn. It calls the console through one client (`flutter/lib/core/appmeta/app_meta.dart`):
 
 ```dart
 final plans = await AppMeta.of(context)
@@ -146,7 +148,7 @@ Group `forge` in the studio root. Sealed: all. Clear: none.
 
 A document table holds immutable revision rows `rev/<random>` of `{parent, data (string map), at, origin}`. The first row is accepted; a later row only if its `parent` is the current head, so a lost race is ignored. When a table has more than 16 revision rows, all but the head are deleted, at most every 30 seconds per table (`rust/crates/tidde-console/src/s01_docstore_agents_core/metadoc.rs`). Sealed: all. Writers: the console slice that owns the table.
 
-Tables marked "also a ConfigMap" are republished to a Kubernetes ConfigMap after every change because agents read it; BARN is the truth and the ConfigMap the copy.
+Tables marked "also a ConfigMap" are republished to a Kubernetes ConfigMap after every change because agents read it; Barn is the truth and the ConfigMap the copy.
 
 | Tables | Notes |
 | --- | --- |

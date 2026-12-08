@@ -12,6 +12,8 @@ x-runink-order: 95
 ---
 # Connectors, Console Voice & Control Plane Deployment
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 ## Connector sync: the shared publication contract
 
 Every application (TIDDE, FACE, PULSE) and any new tool publishes its data-platform connectors (Databricks, Snowflake, sensor gateways and others) the same way, and TIDDE lists and probes all of them. The contract lives in the shared **store** library, `connections/connectorsync`, so nothing is reimplemented per app and **no app depends on TIDDE** to publish.
@@ -128,7 +130,7 @@ In-cluster URLs take the form `http://<service>.<namespace>.svc.cluster.local:<p
 
 The console, with its API and gRPC services, is served by the **tidde-operator** Deployment in `tidde-system` (`grpc/infrastructure/apps/tidde/kustomize/operator/`); there is no separate control-plane binary. The console image is built by `tidde-images-build.yml` and the platform is applied with `tidde deploy` (`platform`, `face`, `pulse` or `all`; `--mode onhost` for the node's single-node k0s, `--mode local` for a development cluster).
 
-> **Alignment is not certification.** The manifests below implement controls; none of the compliance frameworks is satisfied by manifests alone. Do not represent a deployment as certified or compliant. See **Compliance Gate, Image Supply Chain, Secure Boot & Privacy**.
+> **Alignment is not certification.** The manifests below implement controls; none of the compliance frameworks is satisfied by manifests alone. Do not represent a deployment as certified or compliant. See [Compliance Gate, Image Supply Chain, Secure Boot & Privacy](/tidde/admin-guide/compliance-and-supply-chain) Privacy](/tidde/admin-guide/compliance-and-supply-chain).
 
 ### What is deployed
 
@@ -139,7 +141,7 @@ The console, with its API and gRPC services, is served by the **tidde-operator**
 | `NetworkPolicy` | `default-deny-ingress` and `allow-same-namespace` for the namespace, plus `allow-ingress-to-console`, which admits external clients arriving through the edge to the console pod: the console is both the public edge's backend and the orchestrator in one pod |
 | `ResourceQuota`, `LimitRange`, `PodDisruptionBudget` | resource governance for `tidde-system` (`governance/`) |
 | `ClientInstance` CRD, admission policy | the tenant-instance resource the operator reconciles, and the policy that limits what an app instance may change in it |
-| Evidence registry | the optional `tidde-evidence-harnesses` ConfigMap and dispatch Secret (see **Compliance Gate, Image Supply Chain, Secure Boot & Privacy**) |
+| Evidence registry | the optional `tidde-evidence-harnesses` ConfigMap and dispatch Secret (see [Compliance Gate, Image Supply Chain, Secure Boot & Privacy](/tidde/admin-guide/compliance-and-supply-chain) Privacy](/tidde/admin-guide/compliance-and-supply-chain)) |
 
 Settings the console needs but the manifest cannot hold (the GitHub App key, sign-in keys and the optional write lists) are keys of Secrets referenced `optional: true`, so the pod starts before they are provisioned.
 
@@ -147,7 +149,7 @@ Settings the console needs but the manifest cannot hold (the GitHub App key, sig
 
 | Control | Mechanism |
 |---|---|
-| Authentication | a signed session from Google sign-in (or the optional password administrator); with no sign-in method configured the console refuses every privileged write. See **Access and roles** |
+| Authentication | a signed session from Google sign-in (or the optional password administrator); with no sign-in method configured the console refuses every privileged write. See [Access and roles](/tidde/admin-guide/access-and-roles) |
 | Authorization | each privileged write names a write list; every attempt is audited, whether allowed, failed or refused |
 | Tenancy | every REST pattern and gRPC method is classified platform, instance, self or public; a subscriber reaches only the short list their class allows, and a lapsed subscription is read-only (`TestEveryConsoleRouteHasATenancyClass`) |
 | Audit | a hash-chained audit trail (`rust/crates/tidde-audit`) |

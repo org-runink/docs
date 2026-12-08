@@ -1,6 +1,6 @@
 ---
 type: API Reference
-title: "API Reference"
+title: "DataEx API reference"
 description: "The console's HTTP routes and in-process gRPC-web services, with the auth class of each. Every route is registered in registerRoutes and served on the same origin as the Flutter console."
 tags: [tidde, developer, apis-cli-mcp]
 okf_version: "0.3"
@@ -12,14 +12,16 @@ x-runink-order: 15
 resource: "https://docs.runink.org/tidde/docs/developer-guide/dataex-api/"
 ---
 
-# API Reference
+# DataEx API reference
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 Every route below is registered in `registerRoutes` (`grpc/operators/tidde/internal/console/console.go`) and served by the console on the same origin as the Flutter app. The auth class of each was read from its handler. This page covers the platform, agent, connection, runner and trust routes; the knowledge graph, estate, modelling and machine-learning routes are on **Intelligence API**.
 
 **Auth classes**
 
 - **session**: a console session cookie (`requireSession`). Without one the answer is `401 {"error":"unauthorized"}`.
-- **admin (list)**: a session plus `adminRefusal` against the named allowlist. The answer is 403 with the refusal sentence. An unset list admits every identity the console admits, except `CONSOLE_SESSION_ADMINS`, where unset means nobody. With no sign-in configured, an admin write is refused outright (`grpc/operators/tidde/internal/console/auth.go`). See **Access and roles**. The lists: `CONSOLE_AGENT_ADMINS` (agents, schedules, guardrails, harness), `TIDDE_CONNECTION_ADMINS` (connections, providers, connectors), `TIDDE_RUNNER_ADMINS` (runners), `TIDDE_INTELLIGENCE_ADMINS` (dialling a source, discovery, model stages), `CONSOLE_SESSION_ADMINS` (the audit trail, ending others' sessions).
+- **admin (list)**: a session plus `adminRefusal` against the named allowlist. The answer is 403 with the refusal sentence. An unset list admits every identity the console admits, except `CONSOLE_SESSION_ADMINS`, where unset means nobody. With no sign-in configured, an admin write is refused outright (`grpc/operators/tidde/internal/console/auth.go`). See [Access and roles](/tidde/admin-guide/access-and-roles). The lists: `CONSOLE_AGENT_ADMINS` (agents, schedules, guardrails, harness), `TIDDE_CONNECTION_ADMINS` (connections, providers, connectors), `TIDDE_RUNNER_ADMINS` (runners), `TIDDE_INTELLIGENCE_ADMINS` (dialling a source, discovery, model stages), `CONSOLE_SESSION_ADMINS` (the audit trail, ending others' sessions).
 - **App token**: a bearer GitHub App token carrying the App's rights for the console's org (`authorizeReporter`). A missing bearer is `401 {"error":"missing bearer token"}`.
 - **ingest token**: a shared machine secret (`TIDDE_HEALTH_INGEST_TOKEN`). Unset means the door refuses everything.
 - **tenant-agent token**, **host-reporter token** (`TIDDE_HOST_REPORTER_TOKEN`): credentials minted for one tenant agent or one managed host.
@@ -170,7 +172,7 @@ All of these are GET and session-gated: `/api/dashboard`, `/api/control-planes`,
 | `/api/checkout` | POST | session (self) | a quote and, when configured, a Stripe checkout |
 | `/api/billing/seats` | GET, POST, DELETE | session (self) | who holds the seats on the caller's subscription |
 | `/api/billing/currency` | POST | session, audited admin change | a subscription's country and currency |
-| `/api/stripe/webhook`, `/comms/twilio/status` | POST | public; the provider's signature is the authentication | payment events; carrier delivery status |
+| `/api/stripe/webhook`, `/comms/…/status` | POST | public; the provider's signature is the authentication | payment events; carrier delivery status |
 | `/api/marketplace/` | | session (self) | marketplace checkout, entitlements and redemption; answers 503 naming the variable when no offerings file is configured |
 | `/api/account/delete` | POST | session (self) | delete the caller's own account |
 

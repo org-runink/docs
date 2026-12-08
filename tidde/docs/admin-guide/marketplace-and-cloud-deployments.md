@@ -16,6 +16,8 @@ related:
 
 # Cloud Marketplace, GCP Images, Databricks, Snowflake & Mesh CA
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Deploy TIDDE as a Google Cloud VM image, as a Snowflake Native App, or connect Databricks to a TIDDE you already run, and understand the mesh CA that secures workload-to-workload traffic.
 
 For repository access, engineering agents and GitHub App installation, use the separate [GitHub Marketplace configuration guide](/tidde/admin-guide/github-marketplace-configuration). Installing the GitHub App is not a cloud deployment or a hosted TIDDE service.

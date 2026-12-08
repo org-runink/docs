@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/mqtt-device-broker/"
 
 # MQTT device broker
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 > **Next Server release.** The broker ships in the next Runink Server release; it is not in the images released before it (`river-payload/docs/MQTT-BROKER.md`).
 
 The Runink Server runs an MQTT broker (Eclipse Mosquitto, built from source) as a workload in its cluster. Devices and gateways connect to it over **mutual TLS**, and each device may use only its own topics. This page is about issuing device certificates and watching the broker. It is the TIDDE side; the broker's internals are in `river-payload/docs/MQTT-BROKER.md`.

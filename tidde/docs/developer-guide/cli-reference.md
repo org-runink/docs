@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/developer-guide/cli-reference/"
 
 # CLI reference
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The `tidde` binary is the single control surface for the platform. Everything on this page was taken from the command tree and its help text (`grpc/internal/cli`, recorded in `rust/crates/tidde-cli/tests/golden/commands.json`). Run `tidde <command> --help` for the authoritative text on your build.
 
 The CLI is moving from Go to Rust. Command names, flags and help text are the same in both. In the Rust binary the commands `lint shell-ratchet`, `dns sync`, `images list|mirror|preflight` and `completion` are implemented; any other command still answers `--help` and otherwise stops with exit code 2 naming the command (`rust/crates/tidde-cli/src/cmds/mod.rs`, `docs/migrations/cli-rust-slicing-2026-11-29.md`).
@@ -76,7 +78,7 @@ Settings resolve as: flag, then `TIDDE_*` environment variable (a `.` in a key b
 | `tidde smoke` | Security-surface smoke test (mesh CA and rotating-mTLS ambassador) |
 | `tidde dns sync` | Point endpoint hostnames at the edge IP via Namecheap (get, merge, set). `--domain` (default `runink.org`), `--host` (repeatable), `--ip`, `--ttl` (default 300, minimum 60), `--dry-run` |
 
-> **Warning:** `tidde build app` builds local podman images (`localhost/…`). The images the cluster runs are built in the cluster. See **CI workflows**.
+> **Warning:** `tidde build app` builds local podman images (`localhost/…`). The images the cluster runs are built in the cluster. See [CI workflows](/tidde/developer-guide/ci-workflows).
 
 `tidde dns sync` reads `NAMECHEAP_API_USER`, `NAMECHEAP_API_KEY` and `NAMECHEAP_CLIENT_IP` from the environment and publishes public DNS. It merges with the existing records, so MX, TXT and apex records are never destroyed. Review `--dry-run` first:
 

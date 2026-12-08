@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/loops/"
 
 # Loops
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › Loops** (`?tab=loops`) shows each agent loop and how independent it is allowed to be.
 
 | Level | Meaning |

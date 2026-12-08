@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/data-runners/"
 
 # Data runners
 
-A **data runner** is where the last hop of a data action runs: the connection to a tenant's database, file store or service. It is **not** a CI runner (see **CI runner pools and cloud runners**). The step-by-step enrolment of a self-hosted runner, with the page and its buttons, is on **Runners**. This page explains how the model works, so you can decide where a connection should run (`docs/design/tidde-data-runners.md`, `docs/runners/self-hosted-data-runner.md`).
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+A **data runner** is where the last hop of a data action runs: the connection to a tenant's database, file store or service. It is **not** a CI runner (see [CI runner pools and cloud runners](/tidde/admin-guide/rust-runners-and-runner-pools)). The step-by-step enrolment of a self-hosted runner, with the page and its buttons, is on **Runners**. This page explains how the model works, so you can decide where a connection should run (`docs/design/tidde-data-runners.md`, `docs/runners/self-hosted-data-runner.md`).
 
 > **Status.** The registry, the runner certificate authority, the dial-out link with its enrolment, mutual TLS, live health, renewal, revocation, the `tidde-runner` program and the per-action runner choice are built. **Dispatch is not.** A self-hosted runner that is connected still refuses work: an action routed to it is answered `runner_offline` with the detail "connected; dispatch arrives in rollout step 6". Run estate actions on the Runink managed runner (`console`) until then (`grpc/operators/tidde/internal/console/estate_engine.go`).
 

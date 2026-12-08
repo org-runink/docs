@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Autonomous Doctor"
-description: "It normalises every security and supply-chain scan into one finding schema, opens a pull request only for a known-safe fix class, and files an approval card for everything else."
+description: "The Autonomous Doctor turns every security and supply-chain scan into one finding format, opens a pull request only for a known-safe fix class, and files an approval card for everything else."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/autonomous-do
 
 # Autonomous Doctor
 
-Roster name: `doctor`. It is the doctor plane of the same binary as the **CI Doctor**'s `self-heal` and `opsdoctor` planes, and keeps its own schedule, switches and console identity. See also **Improve › Doctor**.
+The **Autonomous Doctor** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `doctor`. It is the doctor plane of the same binary as the **CI Doctor**'s `self-heal` and `opsdoctor` planes, and keeps its own schedule, switches and console identity.
 
 ## What it does
 

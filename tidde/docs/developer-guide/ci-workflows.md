@@ -14,9 +14,11 @@ resource: "https://docs.runink.org/tidde/docs/developer-guide/ci-workflows/"
 
 # CI workflows
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Runink TIDDE's agents run as CI jobs on your Git host. This page lists each one, what starts it, and what it does. Schedules are in UTC. A comment tag goes in an issue or pull-request comment. Every workflow named here is a file in `.github/workflows/`.
 
-All jobs run on self-hosted runners: no workflow uses a GitHub-hosted runner, and a test enforces it (`TestNoWorkflowUsesAGitHubHostedRunner`, `CLAUDE.md` section 6).
+All jobs run on self-hosted runners: no workflow uses a GitHub-hosted runner, and a test enforces it (`TestNoWorkflowUsesAGitHubHostedRunner`).
 
 ## Agents
 
@@ -89,4 +91,4 @@ TIDDE runs these centrally because private repositories on the org's GitHub plan
 
 ## Rolling a workload onto new images
 
-After a delivery roll, workloads are pinned to an image digest. A bare restart comes back on the same digest. To move a workload onto new images, run the delivery workflow for that image. See **Clusters**.
+After a delivery roll, workloads are pinned to an image digest. A bare restart comes back on the same digest. To move a workload onto new images, run the delivery workflow for that image. See [Clusters](/tidde/user-guide/devex-cluster).

@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Conscience Rules, Self-Improvement Memory & Swarm Reports"
-description: "Deep dive into TIDDE's Conscience guardrail engine, 22 conscience rule vectors, Self-Improvement Memory, Self-Knowledge, and Swarm Run Reports."
+description: "Deep dive into TIDDE's Conscience guardrail engine, the conscience rule vectors, Self-Improvement Memory, Self-Knowledge, and Swarm Run Reports."
 tags: [tidde, conscience, memory, self-knowledge, swarm, guardrails]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,6 +14,8 @@ related:
 ---
 
 # Conscience Rules, Self-Improvement Memory & Swarm Reports
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 TIDDE acts on its own, within limits. Four pieces keep that safe and make it learn: the **conscience** checks every autonomous act before it happens; **self-knowledge** holds what TIDDE has learned about its own work; the **Self-Improvement Memory (SIM)** records what it changed and whether the change helped; and **swarm run reports** let the apps' agents tell TIDDE what they did.
 
@@ -40,7 +42,7 @@ The house rules are data embedded in the binary: each has an id, a severity (`bl
 | Family | Examples (rule id) |
 | --- | --- |
 | Sovereignty | `no-third-party-ai`, `mistralrs-only` |
-| Language and tooling | `no-python`, `no-terraform-run`, `no-github-hosted-runners`, `no-git-stash`, `no-sudo` |
+| Language and tooling | `no-<language>` rules, `no-terraform-run`, `no-github-hosted-runners`, `no-git-stash`, `no-sudo` |
 | Who merges | `owner-merges` |
 | Secrets and publishing | `no-secret-output`, `no-key-material`, `public-repo-neutral-text`, `encrypt-at-rest` |
 | Data honesty | `no-mock-data`, `clean-cut-renames` |

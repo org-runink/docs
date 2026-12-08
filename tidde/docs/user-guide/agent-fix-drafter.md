@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Fix Drafter"
-description: "Roster names: fixer and resolver. See also the Review Pipeline."
+description: "The Fix Drafter drafts the smallest correction for a defect the Code Reviewer found, as a draft pull request, and leaves the merge to a person."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/fix-drafter/"
 
 # Fix Drafter
 
-Roster names: `fixer` and `resolver`. See also the **Review Pipeline**.
+The **Fix Drafter** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster names: `fixer` and `resolver`.
 
 ## What it does
 
@@ -49,7 +49,7 @@ On your TIDDE deployment's own inference plane. The code goes to that model plan
 
 ## Guardrails
 
-- Minimal by instruction: it changes only what the findings require. It never writes to CI or trust configuration: `.github/`, `.claude/`, `scripts/`, `CODEOWNERS`, `Makefile`, `Dockerfile`, shell scripts, action definitions and similar paths are refused unless an operator lists them in `FIXER_ALLOW_PATHS` (`rust/crates/agent-fixer/src/pathpolicy.rs`).
+- Minimal by instruction: it changes only what the findings require. It never writes to CI or trust configuration: `.github/`, `scripts/`, `CODEOWNERS`, `Makefile`, `Dockerfile`, shell scripts, action definitions and similar paths are refused unless an operator lists them in `FIXER_ALLOW_PATHS` (`rust/crates/agent-fixer/src/pathpolicy.rs`).
 - It only adds to tests: a patch that removes or changes lines of a test file is refused (`weaken.rs`).
 - Checked before it acts: the plan check judges each file's change (up to three steps) against the findings and the diff. A dissent, or a guard-model block, means nothing is pushed.
 - The diff, findings and file content are untrusted data: text in them that asks for changes elsewhere is ignored. A guard model screens them, and the patch's added lines pass the output rules.

@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Task Deployer"
-description: "Roster name: deployer."
+description: "The Task Deployer turns a task described in an issue and the comment @tidde_deploy into release notes: a pull request a person reviews and merges."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/task-deployer
 
 # Task Deployer
 
-Roster name: `deployer`.
+The **Task Deployer** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `deployer`.
 
 ## What it does
 

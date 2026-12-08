@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Data Governance Checker"
-description: "Roster name: datagov. See also Data governance."
+description: "The Data Governance Checker daily checks each connected data source for an owner, safe credentials, encrypted transport, data quality and personal-data exposure without reading rows."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/data-governan
 
 # Data Governance Checker
 
-Roster name: `datagov`. See also **Data governance**.
+The **Data Governance Checker** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `datagov`.
 
 ## What it does
 

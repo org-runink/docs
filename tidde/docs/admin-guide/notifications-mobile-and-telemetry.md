@@ -1,8 +1,8 @@
 ---
 type: Admin Guide
 title: "Notifications, Telemetry, Data Runners & Mobile Apps (Android/iOS)"
-description: "Configure email and WhatsApp notifications, OpenTelemetry observability, self-hosted & cloud data runners, and Android/iOS mobile app distribution."
-tags: [tidde, notifications, email, whatsapp, telemetry, runners, android, ios]
+description: "Set up e-mail and phone-message access notifications, OpenTelemetry telemetry, self-hosted data runners and the Android and iOS apps for a TIDDE instance."
+tags: [tidde, notifications, email, messaging, telemetry, runners, android, ios]
 okf_version: "0.3"
 updated: "2026-12-02"
 x-runink-product: tidde
@@ -16,19 +16,19 @@ related:
 
 # Notifications, Telemetry, Data Runners & Mobile Apps (Android/iOS)
 
-Configure access notifications over Email and WhatsApp, collect structured telemetry, enrol self-hosted data runners, and build the TIDDE mobile apps for Android and iOS.
+This guide covers the administrator tasks around a TIDDE instance (Runink TIDDE, Trusted Intelligence for Developer & Data Experience, is the platform and console under the Runink applications): send access notifications by e-mail and phone message, collect structured telemetry, enrol self-hosted data runners, and build the TIDDE mobile apps for Android and iOS.
 
 ## Email Notifications
 
-The `tidde @add_users` issue form (`.github/ISSUE_TEMPLATE/add_users.yml`, run by `.github/workflows/tidde-agent-users.yml`) e-mails every person it grants their sign-in details, alongside the WhatsApp message, not instead of it. `tidde @deploy_face`, `@deploy_pulse` and `@deploy_trial` e-mail the issue's author once their new instance is ready.
+The `tidde @add_users` issue form (`.github/ISSUE_TEMPLATE/add_users.yml`, run by `.github/workflows/tidde-agent-users.yml`) e-mails every person it grants their sign-in details, alongside the phone message where a number was given. `tidde @deploy_face`, `@deploy_pulse` and `@deploy_trial` e-mail the issue's author once their new instance is ready.
 
 **Neither message carries a password.** FACE and PULSE sign-in is Google SSO plus an allowlist; the one password per instance is a break-glass admin identity fixed to the platform admin's own e-mail, and sending it to a grantee would let them sign in as the admin. The messages carry a sign-in link and, for a freshly provisioned instance, a plain note that it is Google-SSO-only.
 
-The WhatsApp path only reaches people who put a number after their address on the form. E-mail needs no new field, because `add_users` already requires an address from everyone.
+The phone-message path only reaches people who put a number after their address on the form. E-mail needs no new field, because `add_users` already requires an address from everyone.
 
 ### The SMTP Secret
 
-Credentials are read from `tidde-system/smtp`. Nothing else reads them, and the workflow refuses to claim success if they are absent.
+Credentials are read from a platform secret named `smtp`. Nothing else reads them, and the workflow refuses to claim success if they are absent.
 
 ```sh
 kubectl -n tidde-system create secret generic smtp \
@@ -47,68 +47,16 @@ kubectl -n tidde-system create secret generic smtp \
 | `pass` | yes | SMTP AUTH LOGIN password |
 | `from` | yes | the sending address (also the `From:` header) |
 
-The workflow step is `actions/github-script`, so the SMTP client is written on Node's own `net` and `tls` modules, the same no-new-dependency choice the WhatsApp send makes by calling Twilio's REST API with a raw `fetch`.
+The workflow step is `actions/github-script`, so the SMTP client is written on Node's own `net` and `tls` modules.
 
 ### When a message is sent, and when it is not
 
-Exactly the same gate as WhatsApp: a message goes out only for an app whose sign-in this run positively verified (the Secret or custom resource write landed and a live pod reads it back). A supplied address that was not e-mailed because e-mail is unconfigured, or because the send failed, **fails the run**. The grant itself still stands; only the notification failed. A failed send is reported by address, and nobody should re-run the issue to fix a notification problem, because that re-applies the grant, which was never broken.
+The same gate applies to phone messages: a message goes out only for an app whose sign-in this run positively verified (the Secret or custom resource write landed and a live pod reads it back). A supplied address that was not e-mailed because e-mail is unconfigured, or because the send failed, **fails the run**. The grant itself still stands; only the notification failed. A failed send is reported by address, and nobody should re-run the issue to fix a notification problem, because that re-applies the grant, which was never broken.
 
-## WhatsApp Notifications
+## Phone message notifications
 
-When an access request carries a phone number, `tidde @add_users` sends that person their connection details over WhatsApp, but only after it has verified in a running pod that the sign-in they are about to be sent to accepts them.
+When an access request carries a phone number after an address, `tidde @add_users` can also send that person their connection details as a phone message, but only after it has verified in a running pod that the sign-in they are about to be sent to accepts them. The number is used for the notification and nothing else: access is decided by the address alone. A person with no number still gets access and the e-mail; the result comment says how many people were not messaged. A supplied number that was not messaged fails the run, and the comment says that access itself succeeded. Which messaging provider an instance sends through is an operator setting held by the platform administrator; ask them to enable it.
 
-### What the requester does
-
-In the **User emails** field, an address may be followed by a WhatsApp number in E.164 form:
-
-```
-first.person@example.com +351912345678
-second.person@example.com
-```
-
-`second.person` still gets access; they are simply not messaged, and the result comment says how many people are in that position. The number is used for the notification and nothing else: access is decided by the address alone. The number must be E.164, and it is attributed only when its line names exactly one person.
-
-### The Twilio Secret
-
-Credentials are read from `tidde-system/twilio`:
-
-```sh
-kubectl -n tidde-system create secret generic twilio \
-  --from-literal=TWILIO_ACCOUNT_SID='<account SID>' \
-  --from-literal=TWILIO_AUTH_TOKEN='<auth token>' \
-  --from-literal=TWILIO_WHATSAPP_FROM='<sender, E.164>'
-```
-
-| Key | Required | Meaning |
-| --- | --- | --- |
-| `TWILIO_ACCOUNT_SID` | yes | Twilio account SID |
-| `TWILIO_AUTH_TOKEN` | yes | Twilio auth token |
-| `TWILIO_WHATSAPP_FROM` | yes | the sending WhatsApp number, E.164 |
-| `TWILIO_WHATSAPP_CONTENT_SID` | for cold contacts | an approved WhatsApp template |
-
-### Freeform or template
-
-WhatsApp does not let a business send a freeform message to someone outside a 24-hour window opened by that person. Without `TWILIO_WHATSAPP_CONTENT_SID` the message is freeform and works only inside that window (in practice the Twilio sandbox). With it, the message is an approved template and reaches a cold contact. A rejected freeform send shows Twilio error 63016 in the issue comment. The template takes three positional variables: `{{1}}` the sign-in address, `{{2}}` the apps granted, `{{3}}` the URLs, space-separated.
-
-### Named instances need the current CRD
-
-`spec.users[].phone` is part of the `ClientInstance` CRD. A cluster on an older schema accepts the patch, prunes the phone and reports success. The workflow reads the custom resource back after patching and says so if the field did not persist. CRDs are applied by k0s from the `runink-operator-cluster` manifest stack (`river-payload/k0s-manifests/`), not by CI. Shared-app grants never touch the custom resource.
-
-### When a message is sent
-
-Only for an app whose sign-in this run verified. For named instances the operator projects asynchronously, so the run watches the Deployment until the addresses appear in `AUTH_ALLOWED_EMAILS`, for up to three minutes; a timeout is reported as not confirmed and nobody is messaged. Twilio's HTTP 201 means accepted, not delivered, so the run polls the message to a terminal state:
-
-| Comment line | Meaning |
-| --- | --- |
-| **Messaged n/m** | Twilio confirmed delivery to the handset |
-| **Accepted but NOT confirmed delivered** | still queued when the run ended: treat as unsent |
-| **WhatsApp failed** | rejected, with the Twilio code and its meaning |
-
-A supplied number that was not messaged fails the run, and the comment says that access itself succeeded. Not a failure: nobody supplied a number.
-
-### Egress
-
-`api.twilio.com` is IPv4-only. Runner pods have IPv6-only addresses and reach it through the cluster's NAT64 prefix (`64:ff9b::/96`). This is outbound only; nothing in this feature needs inbound.
 
 ## Telemetry & Observability
 

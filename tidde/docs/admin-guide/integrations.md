@@ -15,6 +15,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/integrations/"
 
 # Integrations › Connections
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 A **connection** is a record in Runink TIDDE's console registry. It says which external system a tenant's data lives in, where it is, and which credential bundle unlocks it. The registry is the `store/connections` package, opened by the console (`rust/crates/tidde-console/src/s02_connections_store/mod.rs`).
 
 > **Note:** **TIDDE's records are TIDDE's own.** TIDDE and the apps share the `store/connections` *package*, but each holds *separate records*. Nothing syncs, mirrors or reconciles TIDDE's registry with an app's (`grpc/internal/cli/connection.go`).
@@ -25,10 +27,10 @@ A **connection** is a record in Runink TIDDE's console registry. It says which e
 
 1. Pick a source card. Cards map to types in the connector catalog.
 2. Fill the settings the type reads. Enter credentials in their own step. **Credentials are write-only**: a credential goes in and never comes back out; no response type has a field that can carry one.
-3. Choose the runner that will reach the source. A self-hosted runner is stored by name. See **Data-access runners**.
+3. Choose the runner that will reach the source. A self-hosted runner is stored by name. See [Data-access runners](/tidde/admin-guide/runners).
 4. Save, then **Test**. Test dials the source from the console, on the connection's bound runner.
 
-Changing, deleting or testing a connection is checked against the console's allowlists: `TIDDE_CONNECTION_ADMINS` restricts who may create, change or delete a connection (unset: any signed-in console identity), and `TIDDE_INTELLIGENCE_ADMINS` covers Test and Verify, because those dial the source. A console with no sign-in configured refuses connection changes, because they would be unattributable. Every attempt is written to the audit chain. See **Access and roles**.
+Changing, deleting or testing a connection is checked against the console's allowlists: `TIDDE_CONNECTION_ADMINS` restricts who may create, change or delete a connection (unset: any signed-in console identity), and `TIDDE_INTELLIGENCE_ADMINS` covers Test and Verify, because those dial the source. A console with no sign-in configured refuses connection changes, because they would be unattributable. Every attempt is written to the audit chain. See [Access and roles](/tidde/admin-guide/access-and-roles).
 
 Resolve's **Add credentials** and the onboarding wizard's **Add source** open this same wizard.
 

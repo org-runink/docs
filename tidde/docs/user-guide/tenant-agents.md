@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/tenant-agents/"
 
 # Tenant agents
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 A **tenant agent** is a TIDDE agent that runs where a customer instance runs, against that instance's own estate, with a credential minted for that instance alone. The roster of agents the console shows (see **Agents**) is one list; a tenant agent is an entry in it whose delivery is the instance (`docs/design/tenant-agents.md`). The reason it exists: a customer's data never arrives on Runink's machines, so an assessment of their estate must not run on Runink's CI.
 
 ## What runs today
@@ -25,7 +27,7 @@ Two agents can be put on an instance in this release (`grpc/operators/tidde/inte
 | `datagov` | the data governance checker, over the connections bound to that instance; deterministic, calls no model | `11 7 * * *` |
 | `judge` | judges findings on that instance's own docket; one narrow model call | `29 8 * * *` |
 
-The compliance and risk agents and the doctor's read-only cards per instance are designed, not built. The doctor and the delivery-family agents (reviewer, fixer, triage and the rest) stay on Runink's own development and are never tenant agents. For what each agent does, see **Agent cards**.
+The compliance and risk agents and the doctor's read-only cards per instance are designed, not built. The doctor and the delivery-family agents (reviewer, fixer, triage and the rest) stay on Runink's own development and are never tenant agents. For what each agent does, see [Agent cards](/tidde/user-guide/agent-cards).
 
 ## Which data an instance's agent sees
 

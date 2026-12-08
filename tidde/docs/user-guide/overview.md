@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "Runink TIDDE Documentation"
-description: "Runink TIDDE documentation: overview, concepts, architecture, and the User, Admin and Developer guides."
+title: "Runink TIDDE: start here"
+description: "Start here: what Runink TIDDE is, and where to find its concepts, architecture and the User, Admin and Developer guides."
 tags: [tidde, user, overview]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -12,11 +12,7 @@ x-runink-order: 1
 resource: "https://docs.runink.org/tidde/"
 ---
 
-# Runink TIDDE Documentation
-
-*Runink TIDDE documentation: overview, concepts, architecture, and the User, Admin and Developer guides.*
-
-The Runink TIDDE documentation home page.
+# Runink TIDDE: start here
 
 **Runink TIDDE** (Trusted Intelligence for Developer & Data Experience) is the console and platform under the Runink applications: clusters and servers, data sources and runners, the agents that review, fix, audit and plan, and TIDDE Studio, the studio that builds apps and pipelines from an approved chat.
 

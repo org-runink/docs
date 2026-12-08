@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/audits-lin
 
 # Data audit & lineage
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Three views answer "what happened" questions:
 
 - **Audit verdicts** on the Overview assess the platform and the agents' models.
@@ -38,7 +40,7 @@ The lineage page reads `GET /api/data-lineage` (session-gated, GET only). It com
 Observations come from two origins, and the page never mixes them. Every edge and publisher carries `origin: "app"` or `origin: "resolve"`:
 
 - **App edges** carry movements and rows. Graph links are drawn from app edges only.
-- **Resolve edges** carry structure. They come from the estate service when an Explore, access read or map commits (see **Estate**). `DECLARED_VIEW_DEPENDENCY` edges record which datasets a view reads.
+- **Resolve edges** carry structure. They come from the estate service when an Explore, access read or map commits (see [Estate](/tidde/user-guide/intelligence-estate)). `DECLARED_VIEW_DEPENDENCY` edges record which datasets a view reads.
 
 The structural half can be observed by TIDDE itself. The movement half needs an app to publish. With no app publishing, the gap is named in `unmeasured[]` as `app flow lineage`.
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/overview-page/"
 
 # The Overview page
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **Overview** is the first page of the TIDDE console and the first row of its rail. It answers one question: *is anything wrong, and where do I go next?* It is a summary: each line links to the page that owns the subject.
 
 ## What the Overview page shows
@@ -34,7 +36,7 @@ From top to bottom (`flutter/lib/features/dashboard/views/dashboard_view.dart`).
 | **Outcomes for the apps and the data estate** | Per application and for the data estate, from runs and findings |
 | **Not measured** | What the page could not measure, and the page that fixes it |
 | **Domains** | One card per domain (Overview, Recall, Intelligence, Data Platform, Forge, Blueprints, Registry, Fleet, Network, Observe, Swarm, Improve, DevSecOps, Govern, FinOps, Settings): its promise, how it is proven, and a reading **only where the console already has a source**. Otherwise the card says **Not measured** (with why), **Not built yet** (a gap, not a zero) or **Could not be read**. A card opens the domain's page where one exists |
-| **Audit verdicts** | The Platform audit and the Agents & models tile. **Details** opens the full panel (see **Data audit & lineage**) |
+| **Audit verdicts** | The Platform audit and the Agents & models tile. **Details** opens the full panel (see [Data audit & lineage](/tidde/user-guide/intelligence-audits-lineage) lineage](/tidde/user-guide/intelligence-audits-lineage)) |
 | **Recent agent runs** | The newest runs from DEVEX › Agent runs, each opening its steps |
 | **KPI strip** | Client instances ready, and platform workloads ready of those required |
 | **Platform** | One line each for workloads, instances, data sources and model tiers, each linking to its page |
@@ -43,7 +45,7 @@ The page refreshes itself while it is on screen, and reloads at once when you co
 
 A **subscriber** (someone who uses an instance but does not run the platform) sees a shorter console: their own home with the bird's-eye of their instances, and Admin when they administer one.
 
-> **In the next release** the Overview becomes an executive summary with one KPI card per domain, in a regrouped rail. This page describes the console as it is today.
+> **Regrouped rail:** the Overview becomes an executive summary with one KPI card per domain, in a regrouped rail. This page describes the console as it is today.
 
 ## Ask TIDDE
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/"
 
 # User guide
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 The User guide follows the TIDDE console in the order you meet it: one page or section per rail row.
 
 1. **Sign in** with an approved account.

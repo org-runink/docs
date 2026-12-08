@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/admin-guide/trial-and-subscription
 
 # Trial and subscription
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 This page covers what an admin needs to know about the trial, the licence and the Billing page. **Prices and
 plans are not in this guide**: they are on the
 [Runink TIDDE product page](https://runink.org/products/tidde/). TIDDE is sold separately from FACE,

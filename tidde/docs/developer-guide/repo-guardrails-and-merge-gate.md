@@ -14,7 +14,9 @@ resource: "https://docs.runink.org/tidde/docs/developer-guide/repo-guardrails-an
 
 # Repo guardrails and the merge gate
 
-Two small Rust tools keep a change honest between your editor and `main`: **`tidde-guardrails`** checks the files you changed, and **`mergegate`** merges a pull request only when CI says it is green. Both fail closed: when a tool cannot decide, it refuses. For the workflows that run around them see **CI workflows**; for the control checks that map to SOC 2 and ISO families see **Compliance and supply chain**.
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
+Two small Rust tools keep a change honest between your editor and `main`: **`tidde-guardrails`** checks the files you changed, and **`mergegate`** merges a pull request only when CI says it is green. Both fail closed: when a tool cannot decide, it refuses. For the workflows that run around them see [CI workflows](/tidde/developer-guide/ci-workflows); for the control checks that map to SOC 2 and ISO families see [Compliance and supply chain](/tidde/admin-guide/compliance-and-supply-chain).
 
 ## `tidde-guardrails`
 
@@ -40,7 +42,7 @@ They run in this fixed order, each line of output prefixed with the check's name
 
 | Check | What it enforces |
 | --- | --- |
-| `python` | no Python in the tree |
+| `python` | a language-policy check on the tree |
 | `secrets` | a gitleaks scan of the changes, with the repository's gitleaks configuration |
 | `spdx` | an SPDX licence header on new `.rs` and `.dart` files |
 | `members` | every crate under `rust/crates/*` is a workspace member, and no member is missing |
@@ -97,7 +99,7 @@ For each pull request the gate takes the first rule that applies:
 
 On a refusal the gate leaves **one comment per kind and head commit** (a hidden marker prevents repeats) and, for a red or conflicting pull request, dispatches the resolver workflow so a coding session opens on the pull request's own branch. After a merge it comments who armed it and at which head, then deletes the branch (a failure to delete is recorded, not fatal).
 
-The gate is the only thing that merges; agents label, and a person with write access arms it. See **Doctor and the dev loop** for the resolver.
+The gate is the only thing that merges; agents label, and a person with write access arms it. See [Doctor and the dev loop](/tidde/developer-guide/doctor-and-dev-loop) for the resolver.
 
 ## Related
 

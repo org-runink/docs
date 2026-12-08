@@ -1,7 +1,7 @@
 ---
 type: Concepts
 title: "Issue Triager"
-description: "Each new issue gets a one-line summary, a category, a priority and labels, and the labels go on only when an independent check agrees."
+description: "The Issue Triager gives each new issue a one-line summary, category, priority and labels, and applies labels only when an independent check agrees."
 tags: [tidde, user, agent-model-cards]
 okf_version: "0.3"
 updated: "2026-12-06"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/issue-triager
 
 # Issue Triager
 
-Roster name: `triage`.
+The **Issue Triager** is an agent of Runink TIDDE, the platform console under the Runink apps; an agent is a TIDDE process that does one bounded job and leaves decisions to a person. Roster name: `triage`.
 
 ## What it does
 

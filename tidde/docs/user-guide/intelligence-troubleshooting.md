@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting Intelligence and Estate"
 description: "Console messages for Intelligence, Estate, Ask, plan runs and lineage ingest: the exact text, the cause and the fix."
 tags: [tidde, user, intelligence]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 55
 resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting Intelligence and Estate
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 Each entry below quotes a message as the console returns it, then gives the cause and the fix. The pages draw these messages verbatim, so what you see on screen is the text you can search for here. `…` marks a value filled in at runtime.
 

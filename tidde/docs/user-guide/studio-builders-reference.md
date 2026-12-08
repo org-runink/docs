@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/forge/builders-referenc
 
 # Verification profiles
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Verification chooses one **profile** per target. It derives the profile from the repository's own topics, never from the request (`.github/workflows/tidde-verify.yml`).
 
 | Profile | Chosen when |
@@ -23,7 +25,7 @@ Verification chooses one **profile** per target. It derives the profile from the
 
 There is no longer a profile for the FORGE repository itself: it folded into TIDDE and its code is verified by TIDDE's own CI.
 
-When a `web` or `pipeline` repository carries `forge.yaml` at its root, its profile is skipped and each lane is verified by its own kind. See **Project manifest**. A symlinked `forge.yaml` counts as present, so `forgecheck` refuses it as invalid and the profile does not quietly run instead.
+When a `web` or `pipeline` repository carries `forge.yaml` at its root, its profile is skipped and each lane is verified by its own kind. See [Project manifest](/tidde/user-guide/studio-pipeline-syntax). A symlinked `forge.yaml` counts as present, so `forgecheck` refuses it as invalid and the profile does not quietly run instead.
 
 Go 1.26 comes from `actions/setup-go` with caching off. Node is whatever is on the runner's `PATH`, else the runner's bundled Node at `$HOME/externals/node24/bin`. A missing toolchain is an `error`, never a green build. The job's timeout is 45 minutes.
 

@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/developer-guide/http-api/"
 
 # HTTP route reference
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 Every HTTP route the Runink TIDDE console registers (`grpc/operators/tidde/internal/console/console.go`). All routes are served by the TIDDE operator process on the console's own origin. There is no separate API host and no bearer-token API for browsers: the web app authenticates with the session cookie.
 
 The per-category references give the request and response detail and the exact authorisation of each route:
@@ -34,9 +36,9 @@ The per-category references give the request and response detail and the exact a
 | **Agent report** | a GitHub App token carrying the App's rights for the console's org (`authorizeReporter`; a user-to-server token or an installation token) | `POST /api/session-runs`, `POST /api/data-governance-findings`, `POST /api/judgements`, `POST /api/playbook-runs/step-report` |
 | **Tenant agent** | a token issued to one instance's tenant agent; it reaches only that instance's own scope | `/api/tenant-agent/*` |
 
-The allowlist variables are `CONSOLE_AGENT_ADMINS`, `TIDDE_CONNECTION_ADMINS`, `CONSOLE_INSTANCE_ADMINS`, `TIDDE_INTELLIGENCE_ADMINS`, `TIDDE_RUNNER_ADMINS` and `TIDDE_SKILL_ADMINS`. An allowlist that is unset means "every identity this console admits". That is not a wildcard, because sign-in itself fails closed. With no sign-in configured, a privileged write is refused: nobody can hold a session, so a write would have no actor to name in the audit trail (`auth.go`). The session-admin list is held in the console's metastore, and a metastore that cannot be read names nobody. `GET /api/access` lists the allowlists. See **Agents › Access**.
+The allowlist variables are `CONSOLE_AGENT_ADMINS`, `TIDDE_CONNECTION_ADMINS`, `CONSOLE_INSTANCE_ADMINS`, `TIDDE_INTELLIGENCE_ADMINS`, `TIDDE_RUNNER_ADMINS` and `TIDDE_SKILL_ADMINS`. An allowlist that is unset means "every identity this console admits". That is not a wildcard, because sign-in itself fails closed. With no sign-in configured, a privileged write is refused: nobody can hold a session, so a write would have no actor to name in the audit trail (`auth.go`). The session-admin list is held in the console's metastore, and a metastore that cannot be read names nobody. `GET /api/access` lists the allowlists. See [Agents › Access](/tidde/user-guide/agents-fleet).
 
-Reads that could not reach their source still answer 200, with `source: "unavailable"` and `complete: false` in the body. See **Status and provenance**.
+Reads that could not reach their source still answer 200, with `source: "unavailable"` and `complete: false` in the body. See [Status and provenance](/tidde/user-guide/concepts-status-and-provenance).
 
 ## Sign-in and sessions
 
@@ -140,7 +142,7 @@ Reading the audit trail requires a session admin.
 |---|---|---|
 | `/api/goals`, `/api/goals/{id}/plan`, `/dismiss` | GET, POST | goals (writes need an agent admin); compile a plan, or dismiss |
 | `/api/goal-plans`, `/api/goal-plans/{id}` | GET, POST; GET | plans; `POST /{id}/approve`, `/reject`, `/run`, `/cancel` (agent admin) |
-| `/api/devloop`, `/api/devloop/{id}/answer`, `/approve`, `/stop`, `/report` | GET, POST | the developer loop; see **Doctor and developer loop** |
+| `/api/devloop`, `/api/devloop/{id}/answer`, `/approve`, `/stop`, `/report` | GET, POST | the developer loop; see [Doctor and developer loop](/tidde/developer-guide/doctor-and-dev-loop) |
 | `/api/playbook-runs/step-report` | POST | a dispatched agent reports its step of a goal plan (agent report) |
 | `/api/playbook-runs/approval` | POST | a person decides a goal plan's approval step (session) |
 | `/api/catalogue` | GET | everything the platform can do: the list a planner chooses from |
@@ -203,7 +205,7 @@ The Connections and Runners pages use the shared gRPC-web services. The `/api/co
 | `/api/knowledge/ingest` | GET, POST | store a document connection's text in an instance's corpus (connection admins and instance admins) |
 | `/api/knowledge/counts` | GET | documents per tenant the caller may read |
 | `/api/knowledge/document` | GET | `?instance=&doc=[&offset=&limit=]`: one document's numbered lines |
-| `/api/kgraph/…`, `/api/kgraph/steward-claims` | GET, POST | the knowledge graph: overview, domains, glossary, ontology, metrics and steward claims. See **MCP tools** and **Knowledge graph and entitlements** |
+| `/api/kgraph/…`, `/api/kgraph/steward-claims` | GET, POST | the knowledge graph: overview, domains, glossary, ontology, metrics and steward claims. See the Studio MCP tool list in [TIDDE Studio API reference](/tidde/developer-guide/studio-api) and **Knowledge graph and entitlements** |
 
 ## Trust
 
@@ -246,7 +248,7 @@ The Connections and Runners pages use the shared gRPC-web services. The `/api/co
 | `/api/forge-studio` | GET | what the studio can do for the caller: GitHub writes (which fail closed unless the caller is named by the studio write setting), the GitHub App, the planner |
 | `/api/forge-delete` | GET, POST | GET: what deleting a studio app removes; POST: delete it after the typed-name confirmation |
 | `/api/forge-documents` | GET, POST, DELETE | the studio's documents |
-| `/api/forge-mcp` | POST | the studio's tools as MCP JSON-RPC 2.0. See **MCP tools** |
+| `/api/forge-mcp` | POST | the studio's tools as MCP JSON-RPC 2.0. See the Studio MCP tool list in [TIDDE Studio API reference](/tidde/developer-guide/studio-api) |
 
 ## Billing and marketplace
 
@@ -258,7 +260,7 @@ The Connections and Runners pages use the shared gRPC-web services. The `/api/co
 | `/api/billing/currency` | POST | the audited admin change of a subscription's country and currency |
 | `/api/stripe/webhook` | POST | Stripe events into the subscription store |
 | `/api/marketplace/` | per rail | the marketplace payment rails (`internal/marketplace`) |
-| `/comms/twilio/status` | POST | delivery status for the audit pages' sends; the carrier signature is its authentication |
+| `/comms/…/status` | POST | delivery status for the audit pages' sends; the carrier signature is its authentication |
 
 ## gRPC-web on /
 

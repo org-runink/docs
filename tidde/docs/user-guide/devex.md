@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/"
 
 # DevEx
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **DevEx** is the console section for the people who build and run the platform: what runs, whether the
 cluster runs what was delivered, what the agents did, and whether the record of every action, delivery
 and finding is intact. The `tidde` CLI and TIDDE's coding agent are covered here too.
@@ -30,12 +32,12 @@ Other pages are sections of these two, and their `?tab=` links still land on the
 `evidence` and `sessionAdmins` open tabs of Agent runs (`flutter/lib/core/widgets/nav.dart`,
 `navLinkOnlyTabs`).
 
-> **In the next release** the rail is regrouped into Fleet, Intelligence, Swarm, Improve, Build, Govern
+> **Regrouped rail:** the rail is regrouped into Fleet, Intelligence, Swarm, Improve, Build, Govern
 > and Observe, and the DevEx heading goes away. The rows that open the Agent runs page become
 > **Fleet › Runs**, **Fleet › Runners** (the CI runners tab), **Improve › Doctor**,
 > **Build › Repos & reviews** and **Build › Deploy lineage**. The Clusters page gains a **Fleet ›
 > Clusters** row, and its PKI and capacity sections open from **Govern › Secrets** and
-> **Swarm › Models** (`appmeta/seed/nav.toml`, branch `feat/console-ia-shell`).
+> **Swarm › Models**.
 
 ## The CLI and the coding agent
 
@@ -43,5 +45,5 @@ Other pages are sections of these two, and their `?tab=` links still land on the
 - **CLI reference**: every tidde command.
 - **Coding sessions**: `tidde session`, TIDDE's own coding agent.
 - **CI workflows**: what starts each agent, and when.
-- **Agent tools & MCP**: the tools the agents and Ask TIDDE may call.
+- The tools the agents and Ask TIDDE may call are listed in [TIDDE Studio API reference](/tidde/developer-guide/studio-api).
 - **Troubleshooting**: CLI and DevEx page errors.

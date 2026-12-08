@@ -15,11 +15,13 @@ related:
 
 # CRISP-DM / DAMA Intelligence, ML Registry & Tenant Agents
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 How TIDDE reads the estate against CRISP-DM (analytical delivery) and DAMA-DMBOK (data management), how it tracks models, and how specialist agents run for one customer instance.
 
 ## CRISP-DM and DAMA-DMBOK on the Intelligence layer
 
-Both live on **Intelligence overview** (next release: **Intelligence › Lineage (CRISP-DM)** and **DMBOK coverage**), drawn by `flutter/lib/features/intelligence/views/crisp_dm_dama_view.dart`. They create no new data: both read what the console already stores, through a capability table (`grpc/operators/tidde/internal/console/intel_capabilities.go`). A capability answers one of three things: a **count** of stored objects (a never-written store is a measured zero), a measured **property**, or **unmeasured** with the reason it could not look. Nothing is inferred.
+Both live on **Intelligence overview** (in the regrouped rail: **Intelligence › Lineage (CRISP-DM)** and **DMBOK coverage**), drawn by `flutter/lib/features/intelligence/views/crisp_dm_dama_view.dart`. They create no new data: both read what the console already stores, through a capability table (`grpc/operators/tidde/internal/console/intel_capabilities.go`). A capability answers one of three things: a **count** of stored objects (a never-written store is a measured zero), a measured **property**, or **unmeasured** with the reason it could not look. Nothing is inferred.
 
 ### CRISP-DM
 

@@ -12,6 +12,8 @@ x-runink-order: 95
 ---
 # Knowledge Graph & App Entitlements Architecture
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 <!-- SPDX-FileCopyrightText: 2026 Runink -->
 
 This page has two parts: the knowledge graph TIDDE builds from what it already stores, and the entitlements file through which TIDDE tells each app what an account may do.
@@ -33,7 +35,7 @@ The graph is a Go library, `store/kgraph`, shared by the apps, plus TIDDE's use 
 | Ingestors (one scope each) | `kgraph_ingest.go` |
 | Routes, access policy, embeddings, Context Core keys | `kgraph.go` (`/api/kgraph/*`) |
 | Schedule | `kgraph_schedule.go` |
-| MCP tools | `kgraph_mcp.go`, served at `POST /api/forge-mcp` (see Agent tools & MCP) |
+| MCP tools | `kgraph_mcp.go`, served at `POST /api/forge-mcp` (see [TIDDE Studio API reference](/tidde/developer-guide/studio-api)) |
 | Ask and Ask TIDDE | `kgraph_ask.go`: the grounded Ask's `knowledge_graph` tool (`ask_tools.go`) and Ask TIDDE's `knowledge_graph` lookup (`chat_loop.go`) |
 | Page | `flutter/lib/features/dataex/knowledge/kgraph_view.dart` (Intelligence › Knowledge › Graph) |
 

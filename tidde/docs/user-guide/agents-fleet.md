@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/fleet/"
 
 # Fleet
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › Fleet** (`?tab=agents`) lists every agent TIDDE knows. It has three sub-tabs:
 **Agents**, **Skills** and **Catalogue**.
 

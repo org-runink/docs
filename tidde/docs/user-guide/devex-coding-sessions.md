@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/devex/coding-sessions/"
 
 # Coding sessions
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 `tidde session` is **Runink TIDDE's own agentic coding agent**. It clones a repository the org's GitHub App can reach, drives the platform's sovereign coder model turn by turn through a small tool set, and lands the result as a branch plus a draft pull request.
 
 It is a background worker, not an interactive assistant. The defaults (`--timeout 2h`, `--turn-timeout 15m`, `--max-turns 40`) are sized for a CPU coder tier; the help text puts 40 turns at roughly an hour (`grpc/internal/cli/session.go`).
@@ -40,7 +42,7 @@ It is a background worker, not an interactive assistant. The defaults (`--timeou
 | `--branch` | `tidde-session/<id>` | branch name |
 | `--ready` | `false` | open the pull request ready for review instead of as a draft. The reviewer runs on it and a person merges it; the session never merges |
 | `--model` | `coder` | inference model tier |
-| `--inference-url` | auto-discovered | OpenAI-compatible endpoint (or `TIDDE_SESSION_INFERENCE_URL`) |
+| `--inference-url` | auto-discovered | chat-completions-compatible endpoint (or `TIDDE_SESSION_INFERENCE_URL`) |
 | `--max-turns` | `40` | hard cap on model turns before ending as partial |
 | `--timeout` | `2h0m0s` | wall-clock cap on the whole run |
 | `--turn-timeout` | `15m0s` | cap on a single generation; a runaway turn ends the run as partial |
@@ -137,5 +139,5 @@ The rules:
 
 ## Where sessions run unattended
 
-- The resolver runs `tidde session start --base <PR head>` (see **Reviews**).
+- The resolver runs `tidde session start --base <PR head>` (see [Reviews](/tidde/user-guide/devex-reviews)).
 - The forger (the Build agent, workflow `tidde-forge-run.yml`) runs a session against the oldest open `forge` brief. It is disarmed until the Actions variable `TIDDE_FORGE_ENABLED=true` is set or the console's agent controls arm the `forger` agent.

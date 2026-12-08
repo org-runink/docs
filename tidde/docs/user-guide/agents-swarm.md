@@ -14,6 +14,8 @@ resource: "https://docs.runink.org/tidde/docs/user-guide/agents/swarm/"
 
 # Swarm
 
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
+
 **AGENTS › Swarm** (`?tab=swarm`) shows the agents of every Runink application working as one
 fleet: how TIDDE covers each app's personas, and what each run reported. It is read-only, with an
 app filter. Where the reports come from is in **Conscience, memory and swarm reports**.

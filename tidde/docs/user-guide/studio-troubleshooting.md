@@ -1,6 +1,6 @@
 ---
 type: Troubleshooting
-title: "Troubleshooting"
+title: "Troubleshooting TIDDE Studio"
 description: "Capability notices and core/ci descriptions, quoted as the console and TIDDE show them, with cause and fix."
 tags: [tidde, user, tidde-studio]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 50
 resource: "https://docs.runink.org/tidde/docs/user-guide/forge/troubleshooting/"
 ---
 
-# Troubleshooting
+# Troubleshooting TIDDE Studio
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 Every message below is quoted as the studio and TIDDE show it.
 

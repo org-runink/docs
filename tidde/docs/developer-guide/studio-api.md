@@ -1,6 +1,6 @@
 ---
 type: API Reference
-title: "API Reference"
+title: "TIDDE Studio API reference"
 description: "The TIDDE-side contracts with TIDDE Studio: the capabilities endpoint, the Studio link parameters, the Studio gRPC-web services and the HTTP routes the canvas uses. Studio runs inside the TIDDE console."
 tags: [tidde, developer, apis-cli-mcp]
 okf_version: "0.3"
@@ -12,7 +12,9 @@ x-runink-order: 15
 resource: "https://docs.runink.org/tidde/docs/developer-guide/forge-api/"
 ---
 
-# API Reference
+# TIDDE Studio API reference
+
+This page is part of the Runink TIDDE guide. TIDDE (Trusted Intelligence for Developer & Data Experience) is the platform and console under the Runink applications: it runs on your own cluster, serves its own AI models, and holds the agents, data connections and trust checks described here.
 
 These are the TIDDE-side contracts with TIDDE Studio (Build › Canvas). Studio's services (`forge.v1`) run inside the TIDDE console and are served on the console's own same-origin gRPC-web endpoint, on the console session, like every other console service. There is no separate Studio service, no `forge-system` namespace and no proxy in front of it (`grpc/operators/tidde/internal/console/forge_studio.go`).
 
@@ -83,7 +85,7 @@ The planner calls the console's one inference client, labelled `forge-planner`. 
 | Route | Purpose | Gate |
 | --- | --- | --- |
 | `GET /api/forge-studio` | capabilities (above) | session, platform |
-| `POST /api/forge-mcp` | the knowledge-graph tools, see **Agent tools & MCP** | session, same-origin |
+| `POST /api/forge-mcp` | the knowledge-graph tools, see [TIDDE Studio API reference](/tidde/developer-guide/studio-api) | session, same-origin |
 | `GET /api/forge-delete?chat=<id>[&owner=<email>]` | what deleting an application would remove; changes nothing | session |
 | `POST /api/forge-delete` | `{chat, owner?, confirm, runId?}`: delete the application after the typed name is confirmed exactly; progress follows `GET /api/audit-runs?audit=forge-delete&run=<id>`; each step is audited as `forge.delete.<step>` | session; only an administrator may delete another person's application; repository deletion needs the write gate (`forge_delete.go`) |
 | `GET /api/forge-documents` | the documents ingested and their documented mapping edges, plus what could not be read | session |
