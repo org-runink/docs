@@ -56,3 +56,7 @@ because a barn table's data and log files *are* Avro files. Everywhere else, a p
 referring to another — `drift` discussing `season` residuals, `sustain` discussing
 `rate` — does so in its documentation only, not in an import block. So taking `stats`
 or `bm25` or `toon` on its own takes nothing with it; taking `barn` takes `avro` too.
+
+## Using Runi from Rust
+
+The same libraries are published for Rust on crates.io as `runi-<topic>` crates (for example `cargo add runi-bm25`), under Apache-2.0. See [Runi for Rust on crates.io](rust-crates.md) for the list, and for the three similarly named crates that are not ours.
