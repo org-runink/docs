@@ -7,7 +7,7 @@
     "dev": "npm run stage && vite dev",
     "stage": "sh scripts/stage-content.sh",
     "check-links": "vitest run src/test/internal-links.test.ts",
-    "build": "npm run stage && npm run check-links && vite build",
+    "build": "npm run stage && npm run check-links && vite build && sh scripts/scan-third-party.sh",
     "build:dev": "npm run stage && vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

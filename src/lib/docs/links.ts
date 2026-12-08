@@ -14,6 +14,7 @@
 //
 // The manifest is written by scripts/stage-content.sh: product, guide, slug, source path.
 import manifestRaw from "@/content/docs/_manifest.tsv?raw";
+import assetsRaw from "@/content/docs/_assets.tsv?raw";
 
 interface Row {
   id: string;
@@ -30,6 +31,14 @@ const rows: Row[] = manifestRaw
 
 const idBySource = new Map(rows.map((r) => [r.source.replace(/\.md$/, ""), r.id]));
 const sourceById = new Map(rows.map((r) => [r.id, r.source]));
+
+// Images staged from <product>/_brand: repository path -> public path (no base; see withBase).
+const publicBySource = new Map(
+  assetsRaw
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => line.split("\t") as [string, string]),
+);
 
 export type LinkTarget =
   | { kind: "external" }
@@ -99,4 +108,25 @@ export function extractLinkTargets(body: string): string[] {
     out.push(m[2]);
   }
   return out;
+}
+
+/** Every image target in a page body, code excluded. */
+export function extractImageTargets(body: string): string[] {
+  const text = body.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+  const out: string[] = [];
+  for (const m of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) if (m[1]) out.push(m[1]);
+  return out;
+}
+
+/**
+ * The public path (no base) of an image written in a page, or undefined when its file was not
+ * staged. Remote images are not allowed: a page must not make a reader's browser call another host.
+ * Relative targets resolve against the SOURCE file, so `../_brand/x.png` in barn/docs/index.md is
+ * barn/_brand/x.png.
+ */
+export function resolveImage(src: string, fromId: string): string | undefined {
+  if (/^(https?:|\/\/|data:)/i.test(src)) return undefined;
+  const from = sourceById.get(fromId);
+  const fromDir = from ? from.replace(/[^/]*$/, "") : "";
+  return publicBySource.get(normalize(src.startsWith("/") ? src : `${fromDir}${src}`));
 }
