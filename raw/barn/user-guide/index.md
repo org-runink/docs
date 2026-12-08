@@ -1,0 +1,45 @@
+---
+type: Guide
+title: "Runink BARN Documentation"
+description: "Runink BARN documentation: the application metastore engine, with the User and Developer guides."
+tags: [barn, overview]
+okf_version: "0.3"
+updated: "2026-12-06"
+x-runink-product: barn
+x-runink-guide: user-guide
+x-runink-group: "Overview"
+x-runink-order: 1
+resource: "https://docs.runink.org/barn/"
+---
+
+![BARN: a puppy on a stack of three servers](../_brand/runink_BARN.png)
+
+# Runink BARN Documentation
+
+*Runink BARN documentation: the application metastore engine, with the User and Developer guides.*
+
+The Runink BARN documentation home page.
+
+**Runink BARN** is the application metastore engine of the Runink platform: apps keep their data in sealed, versioned BARN tables on an object server, no app owns a database. TIDDE is built on it; its console pages are in the [TIDDE documentation](../../tidde/docs/user-guide/overview/).
+
+- **User guide**: What BARN is, its concepts and the limits.
+- **Developer guide**: Tables and groups, and migrations.
+
+---
+
+*BARN is proprietary software. © 2026 Runink. All rights reserved.*
+
+---
+
+## Documentation
+
+### User guide
+
+1. **[What is BARN](user-guide/what-is-barn/)**: the engine in plain words, who it is for, the two layers.
+2. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
+3. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
+
+### Developer guide
+
+1. **[Tables and groups API](developer-guide/tables-and-groups-api/)**
+2. **[Migrations on BARN](developer-guide/migrations-on-barn/)**

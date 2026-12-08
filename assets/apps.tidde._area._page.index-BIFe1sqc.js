@@ -1,0 +1,1 @@
+import{t as e}from"./TiddeRouteError-BiX13GEL.js";var t=e;export{t as errorComponent};

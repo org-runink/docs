@@ -1,0 +1,48 @@
+# Runink River Documentation
+
+> Boot-from-USB Linux desktop built on s6 init (never systemd), linux-runink zen kernel, encrypted ZFS boot environments, default-deny nftables, and river-sandbox.
+
+Product hub: https://docs.runink.org/river
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [Runink River overview](https://docs.runink.org/raw/river/user-guide/overview.md): Runink River is a Linux desktop operating system that boots from a USB stick, installs onto an encrypted disk, and uses its own kernel, package repository and s6 service manager.
+- [Getting started with Runink River](https://docs.runink.org/raw/river/user-guide/getting-started.md): The five steps from download to a working desktop, plus the minimum computer you need: UEFI firmware, an x86-64-v3 CPU, 2 cores, 8 GB of RAM and a 64 GiB disk.
+- [Download and verify the Runink River image](https://docs.runink.org/raw/river/user-guide/download-and-verify.md): How to get the Runink River ISO and check it: the one-line install.sh script and its flags, unsigned development builds, and the gpg and sha256sum checks by hand.
+- [Write the Runink River image to a USB stick](https://docs.runink.org/raw/river/user-guide/write-a-usb-stick.md): Write the checked ISO to a whole USB device with install.sh or dd on Linux, or any raw-image tool on Windows and macOS, then verify the stick and boot it in UEFI mode.
+- [Install Runink River from the live USB stick](https://docs.runink.org/raw/river/user-guide/install.md): Boot the stick, try the live desktop, then install with the graphical or text installer: how the installer measures your machine, confirms disks by serial, asks for your disk passphrase and what it sets up.
+- [First boot of an installed Runink River machine](https://docs.runink.org/raw/river/user-guide/first-boot.md): What happens when an installed Runink River machine starts for the first time: the boot menu, unlocking the encrypted disk with your passphrase, signing in, and the commands that confirm the system came up.
+- [The Runink River desktop (DEsk)](https://docs.runink.org/raw/river/user-guide/desktop.md): The Runink River desktop is DEsk, a Wayland desktop in Runink colours: how you sign in, the programs on the image, everyday tasks, and what the desktop does not have yet.
+- [The offline install guide assistant](https://docs.runink.org/raw/river/user-guide/install-guide-assistant.md): What the guide assistant on the Runink River live medium does: grounded answers with citations, the steps it may and may not run, the switches that turn it off, and what happens when the guide model cannot start.
+- [Hardware support and the installer's disk plan](https://docs.runink.org/raw/river/user-guide/hardware-support.md): The minimum machine Runink River accepts, how the installer plans disks (single, mirror, RAID-Z), which disks it refuses, and the graphics, firmware and codecs on the image.
+- [Runink River frequently asked questions](https://docs.runink.org/raw/river/user-guide/faq.md): Short answers about what Runink River is, whether you can download it yet, which hardware it needs, how its disk encryption and s6 init behave, and what to do after an install.
+- [Troubleshooting Runink River](https://docs.runink.org/raw/river/user-guide/troubleshooting.md): Error messages from the USB stick, installer, passphrase prompt, desktop login, kernel updates, firewall and sandbox, what each means and how to fix it, plus a rescue procedure from the live medium.
+- [Runink River releases and versions](https://docs.runink.org/raw/river/user-guide/releases-and-versions.md): How Runink River releases are named, what a release contains, the checks a release must pass before it is published, which versions are supported, and why no signed release exists yet.
+
+## Developer Guide
+
+- [Runink River image architecture and boot chain](https://docs.runink.org/raw/river/developer-guide/architecture.md): How a Runink River machine is put together: the two image layers, how an installed machine boots from GRUB to the login screen, and the s6 services involved.
+- [Runink River design principles](https://docs.runink.org/raw/river/developer-guide/design-principles.md): The invariants every change to Runink River must keep, what each means on your machine, and how it is checked.
+- [Build the Runink River ISO from source](https://docs.runink.org/raw/river/developer-guide/build-from-source.md): Prerequisites, the local build with one root step, the make targets, VM tests and what is reproducible when building the Runink River installer ISO.
+- [Contributing to Runink River](https://docs.runink.org/raw/river/developer-guide/contributing.md): How to propose a change to Runink River: the rules every change keeps, the Developer Certificate of Origin sign-off on every commit, licence headers on new files, the checks to run and the test expected with each behaviour change.
+- [Reporting bugs and requesting features](https://docs.runink.org/raw/river/developer-guide/reporting-issues.md): How to report a Runink River bug that can be acted on, what to collect for each kind of problem, how to propose a feature, and which requests are declined because they break an invariant.
+- [How Runink River is governed](https://docs.runink.org/raw/river/developer-guide/governance.md): Who decides what in the Runink River project: the roles, how decisions are made by lazy consensus and votes, how to become a maintainer, the neutrality rules and how conduct reports are handled.
+- [Runink River licensing](https://docs.runink.org/raw/river/developer-guide/licensing.md): Which licence covers which part of Runink River: MIT for the operating system tooling and documentation, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserved marks.
+
+## Admin Guide
+
+- [Boot environments and rollback](https://docs.runink.org/raw/river/admin-guide/boot-environments.md): Snapshot the system's ZFS boot environment before a risky change, roll back from the live USB stick, or boot a clone, using zfs and GRUB directly.
+- [Keyboard layout and system language](https://docs.runink.org/raw/river/admin-guide/keyboard-and-language.md): Where Runink River stores the language and keyboard settings the installer applied, and how to change the console, login screen, desktop layout and language afterwards.
+- [Networking with NetworkManager](https://docs.runink.org/raw/river/admin-guide/networking.md): Connect a Runink River machine with NetworkManager: wired and Wi-Fi from the command line, static addresses, IPv6-only networks, and the network-first step of the installer.
+- [Services and the s6 init system](https://docs.runink.org/raw/river/admin-guide/services-s6.md): How Runink River boots and runs services with s6, s6-rc and s6-linux-init: list, start and stop services, read a service directory, change what starts at boot and add your own.
+- [Updating the system with pacman](https://docs.runink.org/raw/river/admin-guide/updates.md): Update Runink River with pacman -Syu from its own signed repositories: snapshot first, install software, and handle kernel and ZFS updates together.
+- [The runink-* package repositories](https://docs.runink.org/raw/river/admin-guide/package-repository.md): The signed pacman repositories a Runink River machine uses, what each carries, the signature policy and the release key that pacman trusts.
+- [Host firewall (runink-fw)](https://docs.runink.org/raw/river/admin-guide/firewall.md): Runink River's default-deny nftables firewall: what it lets in, how to open a port or SSH, forwarding for virtual machines and containers, and where dropped packets are logged.
+- [Running untrusted code with river-sandbox](https://docs.runink.org/raw/river/admin-guide/sandbox.md): river-sandbox runs a command confined by bubblewrap: no network unless asked, no capabilities, an empty home, and the machine's secrets never reachable.
+- [ZFS root and disk encryption](https://docs.runink.org/raw/river/admin-guide/zfs-encryption.md): How Runink River encrypts the whole disk with ZFS native encryption: the layout, the disk passphrase and the text installer's recovery key, changing the passphrase, memory limits, encrypted backups and file permissions.
+- [The linux-runink kernel](https://docs.runink.org/raw/river/admin-guide/kernel.md): Runink River runs one kernel, linux-runink: the zen kernel on a stable series built from signature-verified sources, with OpenZFS as a separate module package. This page shows its boot parameters.
+- [Secure Boot with this machine's own keys](https://docs.runink.org/raw/river/admin-guide/secure-boot.md): Turn on Secure Boot on a Runink River machine using keys generated on that machine: setup steps, what is signed, recovery commands and current limits.
+- [How Runink River releases are signed](https://docs.runink.org/raw/river/admin-guide/release-signing.md): The release-signing key (fingerprint, algorithm, where it is published), what it signs, who holds it, and the current provenance level of a Runink River release.
+- [Verify a Runink River download](https://docs.runink.org/raw/river/admin-guide/verify-a-release.md): Check a Runink River ISO before writing it: the install script, the OpenPGP signature on SHA256SUMS, the checksum, and the evidence a release carries.
+- [Report a Runink River security problem](https://docs.runink.org/raw/river/admin-guide/reporting-vulnerabilities.md): How to report a vulnerability in Runink River privately, what to include, and the response targets for acknowledgement, assessment and fixes.

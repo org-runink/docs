@@ -1,0 +1,40 @@
+# Runi Go Packages Documentation
+
+> Open-source Go library collection covering TOON encoding, BM25 search, drift detection, ARIMAX forecasting, Avro, rate/throttle control, and statistics with zero external dependencies.
+
+Product hub: https://docs.runink.org/runi
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [What runi is](https://docs.runink.org/raw/runi/user-guide/overview.md): Runi is a library of small Go packages with no dependencies, for the data and AI work inside a running service. It is Apache-2.0 licensed.
+- [Quickstart](https://docs.runink.org/raw/runi/user-guide/quickstart.md): Install runi with go get and run two short programs: one recovers JSON from a language model's reply, the other caches a lookup so it runs once.
+- [Choosing a package](https://docs.runink.org/raw/runi/user-guide/choosing.md): Find the runi package for the job you are doing: statistics, forecasting, change detection, language-model output, storage, configuration and caching.
+- [Installing](https://docs.runink.org/raw/runi/user-guide/install.md): Install runi with one go get command, import only the packages you use, and learn what it adds to your build: one module, no dependencies.
+- [Where it runs](https://docs.runink.org/raw/runi/user-guide/where-it-runs.md): Why runi is designed for long-lived Go processes (services, Kubernetes pods, agent harnesses beside a local model server), and which packages help in each setting.
+- [Compatibility](https://docs.runink.org/raw/runi/user-guide/compatibility.md): Runi follows semantic versioning: within a major version, code that compiles against an earlier minor release compiles against a later one. Go 1.24 is the minimum.
+- [Runi for Rust on crates.io](https://docs.runink.org/raw/runi/user-guide/rust-crates.md): The Runi libraries published for Rust on crates.io: the seventeen crates, how to add one to a project, their Apache-2.0 licence, and the three similarly named crates that are not ours.
+
+## Developer Guide
+
+- [Contributing to runi](https://docs.runink.org/raw/runi/developer-guide/developer-guide.md): Build and test runi, the rules every change keeps (standard library only, coverage floors, independent packages) and how to add or change a package. Apache-2.0 licensed.
+- [API reference](https://docs.runink.org/raw/runi/developer-guide/api-reference.md): One page for each runi package, listing its exported types and functions with a one-line summary. Pages are generated from the Go doc comments in the source.
+- [runi/arimax](https://docs.runink.org/raw/runi/developer-guide/pkg-arimax.md): Reference for the runi/arimax Go package, which fits and forecasts ARIMAX models — ARIMA with exogenous regressors — using only the Go standard library.
+- [runi/avro](https://docs.runink.org/raw/runi/developer-guide/pkg-avro.md): Reference for the runi/avro Go package, which is a dependency-free (standard-library-only) implementation of the Apache Avro binary encoding and the Avro Object Container File (OCF) format — enough of the spec to persist typed records to object storage in a self-describing, splittable, compressed container.
+- [runi/barn](https://docs.runink.org/raw/runi/developer-guide/pkg-barn.md): Reference for the runi/barn Go package, which is an append-only, versioned key/value table kept entirely on the object store — the Delta/Iceberg table pattern, scaled down to application metadata. No database process: immutable Avro data files plus a JSON transaction log, coordinated only by the object store's atomic create.
+- [runi/bm25](https://docs.runink.org/raw/runi/developer-guide/pkg-bm25.md): Reference for the runi/bm25 Go package, which ranks documents against a query by the words they share.
+- [runi/budget](https://docs.runink.org/raw/runi/developer-guide/pkg-budget.md): Reference for the runi/budget Go package, which splits one deadline between the phases of a piece of work, and keeps an honest record of how each phase spent its share.
+- [runi/chain](https://docs.runink.org/raw/runi/developer-guide/pkg-chain.md): Reference for the runi/chain Go package, which makes a sequence of records tamper-evident: each record is sealed with a hash that covers the record before it, so changing, moving or swapping one breaks the chain at that point, and Verify says where and how.
+- [runi/drift](https://docs.runink.org/raw/runi/developer-guide/pkg-drift.md): Reference for the runi/drift Go package, which tells you when a stream of measurements has changed regime.
+- [runi/ingress](https://docs.runink.org/raw/runi/developer-guide/pkg-ingress.md): Reference for the runi/ingress Go package, which records defensible evidence about who connected, for a service behind a TLS-terminating proxy: it believes the proxy's headers only from the proxy, says why when it does not, and keeps the records in a hash chain.
+- [runi/lazy](https://docs.runink.org/raw/runi/developer-guide/pkg-lazy.md): Reference for the runi/lazy Go package, which provides deferred values that can be started early.
+- [runi/memo](https://docs.runink.org/raw/runi/developer-guide/pkg-memo.md): Reference for the runi/memo Go package, which is an in-process memoization cache with single-flight coalescing, TTL expiry and LRU eviction, using only the standard library.
+- [runi/rate](https://docs.runink.org/raw/runi/developer-guide/pkg-rate.md): Reference for the runi/rate Go package, which turns cumulative counters into per-interval rates, and keeps bounded-memory summaries of those rates.
+- [runi/salvage](https://docs.runink.org/raw/runi/developer-guide/pkg-salvage.md): Reference for the runi/salvage Go package, which gets JSON out of text that was supposed to be JSON and is not quite: a language model's reply.
+- [runi/season](https://docs.runink.org/raw/runi/developer-guide/pkg-season.md): Reference for the runi/season Go package, which finds the repeating pattern in a series and the points where its trend breaks, and splits the series into trend, season and residual.
+- [runi/stats](https://docs.runink.org/raw/runi/developer-guide/pkg-stats.md): Reference for the runi/stats Go package, which is the first ten minutes of a data problem: look at the numbers, split them, scale them, and check whether two columns move together.
+- [runi/sustain](https://docs.runink.org/raw/runi/developer-guide/pkg-sustain.md): Reference for the runi/sustain Go package, which keeps a decision made on a noisy series from flapping around its threshold.
+- [runi/throttle](https://docs.runink.org/raw/runi/developer-guide/pkg-throttle.md): Reference for the runi/throttle Go package, which caps how often something may act: per interval, per target, and after failures.
+- [runi/toml](https://docs.runink.org/raw/runi/developer-guide/pkg-toml.md): Reference for the runi/toml Go package, which reads TOML v1.0.0, the configuration format of model sampling files, tool manifests and frontmatter, into Go values.
+- [runi/toon](https://docs.runink.org/raw/runi/developer-guide/pkg-toon.md): Reference for the runi/toon Go package, which reads and writes TOON, a token-oriented object notation that models emit instead of JSON when the point is to spend fewer tokens.
+- [runi/tree](https://docs.runink.org/raw/runi/developer-guide/pkg-tree.md): Reference for the runi/tree Go package, which attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.

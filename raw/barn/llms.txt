@@ -1,0 +1,18 @@
+# Runink BARN Documentation
+
+> Where an application keeps its own data: settings, catalogs, business content, logs and state, held as tables on an object server and read through the SQL gateway.
+
+Product hub: https://docs.runink.org/barn
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [Runink BARN Documentation](https://docs.runink.org/raw/barn/user-guide/index.md): Runink BARN documentation: the application metastore engine, with the User and Developer guides.
+- [What is BARN](https://docs.runink.org/raw/barn/user-guide/what-is-barn.md): BARN is the application metastore engine: apps keep their data in sealed BARN tables, no app owns a database.
+- [BARN concepts](https://docs.runink.org/raw/barn/user-guide/concepts.md): The words used in every BARN page: tables, tenants, groups, sealing, tombstones, versions, put-if-absent, retention and vacuum, and the naming rule.
+- [BARN FAQ and limits](https://docs.runink.org/raw/barn/user-guide/faq-and-limits.md): What BARN does not do, from the code: no joins, no cross-app transactions, history that vacuum removes, and more.
+
+## Developer Guide
+
+- [Tables and groups API (Fs, Table, TableGroup)](https://docs.runink.org/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
+- [Migrations on BARN](https://docs.runink.org/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
