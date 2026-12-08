@@ -59,15 +59,15 @@ An open model, run on Runink-operated servers.
 ## Where it runs and data handling
 
 On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
-answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
+answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone instead, with
 shorter replies. No third-party AI service is called. On the phone apps, spoken replies are read aloud by the phone's own
-speech engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
+speech engine. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
 - Original work only: no song lyrics or substantial copyrighted passages. Pastiche is fine when it's named as such.
 - It won't write content that mocks or degrades a group.
-- The [Safety model card](/luna/user-guide/safety-model-card) rules apply to every chat turn.
+- The [Safety model card](/luna/user-guide/concepts-models-safety) rules apply to every chat turn.
 
 ## Scope
 

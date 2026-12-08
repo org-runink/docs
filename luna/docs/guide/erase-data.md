@@ -20,7 +20,7 @@ LUNA is Runink's personal companion app for habits, training and meals, and **Lu
 
 **⋯ → Profile & connections → Erase my data.** The entry appears only when the server can
 carry out an erase. If you do not see it, ask Runink to erase your data, as the privacy policy
-describes (see [Privacy and data](/luna/user-guide/privacy-and-data)).
+describes (see [Privacy and data](/luna/user-guide/guide-privacy)).
 
 ## What it erases
 
@@ -42,4 +42,4 @@ The result tells you exactly what is left ("Still stored: N items"), or that it 
 check. Some records stay by design: commit records that hold only file paths, row counts and
 sizes, and LUNA's own audit and usage counts. They hold none of what you wrote.
 
-To forget only what Luna has learned about you, use [What Luna remembers](/luna/user-guide/what-luna-remembers) instead.
+To forget only what Luna has learned about you, use [What Luna remembers](/luna/user-guide/guide-knowledge) instead.

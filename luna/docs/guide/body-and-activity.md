@@ -27,7 +27,7 @@ Terms used on this page:
 Everything Luna knows about your body comes through the profile page
 (**⋯ → Profile & connections**) and a handful of profile records. It
 is all health data. Only the trainer and nutritionist aspects may have it put
-into their prompts (see [The companion](/luna/user-guide/the-companion)).
+into their prompts (see [The companion](/luna/user-guide/guide-companion)).
 
 ## Your profile
 
@@ -51,12 +51,12 @@ values with messages like "*N* cm is not a plausible height".
 
 | Connection | Source | Platform |
 | --- | --- | --- |
-| Steps | Health Connect (Android), Google Fit (web test build) | Android and the web test build. See [Habits and streaks](/luna/user-guide/habits-and-streaks). |
+| Steps | Health Connect (Android), Google Fit (web test build) | Android and the web test build. See [Habits and streaks](/luna/user-guide/guide-habits-and-streaks). |
 | Body composition | Health Connect | Android |
 | Sleep and heart rate | Health Connect ("Last night from your ring") | Android |
-| Local weather | Open-Meteo, fetched by the app, opt-in | Phone app and the web test build. See [The companion](/luna/user-guide/the-companion). |
-| Check products on the web | Optional web check of a nutrition label you confirmed, off by default | Phone app. See [Nutrition and pantry](/luna/user-guide/nutrition-and-pantry). |
-| Gentle reminders | Local notifications, off by default | Phone app. See [Reminders, tone and languages](/luna/user-guide/reminders-tone-and-languages). |
+| Local weather | Open-Meteo, fetched by the app, opt-in | Phone app and the web test build. See [The companion](/luna/user-guide/guide-companion). |
+| Check products on the web | Optional web check of a nutrition label you confirmed, off by default | Phone app. See [Nutrition and pantry](/luna/user-guide/guide-meals). |
+| Gentle reminders | Local notifications, off by default | Phone app. See [Reminders, tone and languages](/luna/user-guide/guide-preferences). |
 
 Luna only **reads** from Health Connect. It requests no write permission.
 
@@ -158,4 +158,4 @@ keeps a hard evening session out of a week you have flagged as bad.
 - It is not a diagnosis, score or trend. There is no severity and no history.
 - It changes *what Luna suggests*, not what Luna talks about. The prompt tells Luna never to quote it back or raise it unprompted.
 - Only counsel, trainer and nutritionist may read it. It has its own scope, separate from the health journal.
-- To clear it, save it empty (an empty message). Each update replaces the whole record, and from then on nothing reads the old text. Earlier versions may remain until they are deleted on request (see [Privacy and data](/luna/user-guide/privacy-and-data)).
+- To clear it, save it empty (an empty message). Each update replaces the whole record, and from then on nothing reads the old text. Earlier versions may remain until they are deleted on request (see [Privacy and data](/luna/user-guide/guide-privacy)).

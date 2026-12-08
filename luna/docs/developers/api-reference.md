@@ -28,7 +28,7 @@ Terms used on this page:
 - **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
 
 The LUNA API is gRPC, package `luna.v1`. The LUNA app
-is its only client today (see the [Developer guide](/luna/developer-guide/developer-guide)). This page describes the
+is its only client today (see the [Developer guide](/luna/developer-guide/developers-index)). This page describes the
 shape of the client-facing API at the level a client developer needs. Totals are not repeated here, so they cannot go stale: the contract is `luna.proto` in the LUNA source, and counting its `service` and `rpc` entries gives the services and calls (that file also declares internal services this page does not document).
 
 ## Rules every call follows
@@ -214,4 +214,4 @@ A client should ask `WhoAmI` for the plan rather than assume it. If the plan can
 | `Unavailable` | The model service is busy or unreachable, or storage could not be read. Retry later. |
 | `DeadlineExceeded` | The model took longer than Luna waits |
 
-The app shows a refusal's sentence as written. See [Troubleshooting](/luna/user-guide/troubleshooting).
+The app shows a refusal's sentence as written. See [Troubleshooting](/luna/user-guide/guide-troubleshooting).

@@ -63,11 +63,11 @@ slight change of pitch and pace.
 
 While a reply is spoken, the companion's mouth moves with it, sentence by
 sentence and, where the phone reports them, word by word. See
-**Luna moves and talks** in [The companion](/luna/user-guide/the-companion).
+**Luna moves and talks** in [The companion](/luna/user-guide/guide-companion).
 
 Spoken replies are checked by the crisis reviewer too. Each sentence is checked
 before it is spoken. If it stops a reply, Luna stops speaking and the text chat
-shows a fixed supportive message instead. See [Safety model card](/luna/user-guide/safety-model-card).
+shows a fixed supportive message instead. See [Safety model card](/luna/user-guide/concepts-models-safety).
 
 > **Warning:** **The phone's engines are third parties.** The phone's text-to-speech engine
 > receives the text of Luna's replies, and the phone's recogniser (when used)

@@ -31,7 +31,7 @@ Terms used on this page:
 
 ## Before you start
 
-- **Your Google account must be approved.** LUNA has no sign-up form. Runink approves accounts (see the [Admin guide](/luna/admin-guide/admin-guide)).
+- **Your Google account must be approved.** LUNA has no sign-up form. Runink approves accounts (see the [Admin guide](/luna/admin-guide/admin)).
 - **Google Sign-In is the only way in.**
 
 ## 1. Sign in
@@ -61,7 +61,7 @@ Mockingbird), type a name in **Name Luna**, and tap **Bind *companion*** to choo
 - **or upload a custom video loop** uses a video you pick as Luna's idle loop instead of a drawn companion.
 
 Every companion is the same Luna, with the same memory and the same coaching. You can change
-it later (see [The companion](/luna/user-guide/the-companion)).
+it later (see [The companion](/luna/user-guide/guide-companion)).
 
 ## 3. The one screen
 
@@ -69,15 +69,15 @@ LUNA has no tabs. The whole app is Luna on the meadow backdrop, with the daily c
 There is no chat button: **double-tap Luna** to talk.
 
 - **Luna**, animated, reacting to listening, thinking and speaking, and to touch.
-- **The daily cards**: Training, Meals and Steps, where you check in (see [Habits and streaks](/luna/user-guide/habits-and-streaks)). The Meals card opens the meal-plan screen.
-- **The level ring** ("Lv" and a number): Luna's level and progress toward the next one (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)).
+- **The daily cards**: Training, Meals and Steps, where you check in (see [Habits and streaks](/luna/user-guide/guide-habits-and-streaks)). The Meals card opens the meal-plan screen.
+- **The level ring** ("Lv" and a number): Luna's level and progress toward the next one (see [Levels, traits and skills](/luna/user-guide/guide-level-economy)).
 - **The chat card**, opened by double-tapping Luna. Close it with the **X**, by tapping outside it, or by swiping the header down. It has the composer ("Say anything…"), a **mic** (tap to dictate, press and hold to talk with Luna), a **camera** button ("Take a photo"), an **attach** button ("Show Luna something"), a **speaker** toggle, the six aspects (Auto by default), and your stats, collapsed until you tap them. On the paid plan, a small line tells you when one deeper conversation is left today or when they are used up.
 
 The small **⋯** menu at the top left (hidden while the chat card is open) leads to everything else:
 
 | Menu item | What it opens |
 | --- | --- |
-| Profile & connections | Your profile, body measurements, data connections (steps, body, sleep and heart rate, weather, web check of products), gentle reminders, pets, how Luna sounds, the guide to the aspects, [What Luna remembers](/luna/user-guide/what-luna-remembers), [Erase my data](/luna/user-guide/erase-my-data) (when offered), Luna Plus (Android, when offered) and the open-source licences |
+| Profile & connections | Your profile, body measurements, data connections (steps, body, sleep and heart rate, weather, web check of products), gentle reminders, pets, how Luna sounds, the guide to the aspects, [What Luna remembers](/luna/user-guide/guide-knowledge), [Erase my data](/luna/user-guide/guide-erase-data) (when offered), Luna Plus (Android, when offered) and the open-source licences |
 | Training plan | The plan console: Overview, Training and Meals views of the week, and the pantry |
 | Session history | Past conversations |
 | Track an activity | A GPS-tracked walk, run or ride |
@@ -95,4 +95,4 @@ strip appears at the top while Luna's host cannot be reached.
 4. **Just talk.** Luna picks the aspect that fits, and the colour of the glow tells you which one is answering.
 
 For the first days, a small daily tip introduces one aspect at a time; you can dismiss it. On
-the free tier some features need the paid plan; see [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus).
+the free tier some features need the paid plan; see [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).

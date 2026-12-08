@@ -36,7 +36,7 @@ Every approved account starts on the free tier.
 - **Chat runs on the phone, with no conversation cap.** Free chat uses the on-device model. If the model is not installed, Luna asks you to install it; the server does not run chat for a free account.
 - **Features that need the server model are not included.** That covers photo readings (meals, workout form, nutrition labels, tape measure, scale and ring screens, exercise videos, documents, animals and plants), the web check of a product, server speech recognition, building and revising training plans, building a training plan from photos, and meal-plan drafting. Spoken replies still work: they use the phone's own voice.
 - **Luna does not evolve.** Your streaks, points and traits are recorded, but levels, forms and skills do not advance. Tapping the level ring says so.
-- **Read-only after 14 days.** Fourteen days after LUNA first sees the account, everything you logged stays readable and nothing new is recorded. The message gives the day it ended. Signing in, reading, [What Luna remembers](/luna/user-guide/what-luna-remembers) and the **Why** panel keep working.
+- **Read-only after 14 days.** Fourteen days after LUNA first sees the account, everything you logged stays readable and nothing new is recorded. The message gives the day it ended. Signing in, reading, [What Luna remembers](/luna/user-guide/guide-knowledge) and the **Why** panel keep working.
 - **Habit logging, plans you already have and your records work as usual** until the read-only day.
 
 ## Luna Plus
@@ -63,4 +63,4 @@ answered from the phone in that state; Luna asks you to talk to a professional.
 
 ## Admins
 
-Admins named by Runink are not limited by the free tier. See the [Admin guide](/luna/admin-guide/admin-guide).
+Admins named by Runink are not limited by the free tier. See the [Admin guide](/luna/admin-guide/admin).

@@ -41,7 +41,7 @@ Dates and numbers are kept exactly as you type them. Luna does not convert or
 compare them, and the screen draws no chart or trend. You can keep up to 30
 pets, and remove a pet or any single weight or vet entry. Removing takes it out
 of view. As with everything LUNA keeps, nothing is erased from the account's
-log by removing it; see [Privacy and data](/luna/user-guide/privacy-and-data) for erasing your data.
+log by removing it; see [Privacy and data](/luna/user-guide/guide-privacy) for erasing your data.
 
 ## The vet sheet
 

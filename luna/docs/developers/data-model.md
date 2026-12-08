@@ -37,7 +37,7 @@ supersedes the old one, and a deletion is a marker that hides it.
 LUNA keeps its records in **BARN**, Runink's storage engine, in two separate groups of tables (a BARN *group* is a set of tables that is committed together):
 
 - **`luna`** holds a person's data, in ten record families, one table each: `chat_turns`, `habit_events`, `avatars`, `plans`, `body`, `training_log`, `pets`, `judgements`, `server_turns` and `conscience_trace`.
-- **`luna-appmeta`** holds only product text (labels, strings, menus and value sentences, per area and language). No person's data is ever in it. See [LUNA architecture](/luna/developer-guide/luna-architecture).
+- **`luna-appmeta`** holds only product text (labels, strings, menus and value sentences, per area and language). No person's data is ever in it. See [LUNA architecture](/luna/developer-guide/architecture).
 
 Within a person's family tables:
 

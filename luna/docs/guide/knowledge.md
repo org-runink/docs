@@ -61,7 +61,7 @@ forgetting stay available on a free account that has become read-only.
 ## What the facts are used for
 
 Luna checks the training plans and meal targets it proposes against your limits (see
-[How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal)). In chat, your facts are given to the model as background data
+[How Luna checks a proposal](/luna/user-guide/concepts-conscience)). In chat, your facts are given to the model as background data
 for that turn, never as instructions.
 
-See also [Privacy and data](/luna/user-guide/privacy-and-data) and [Erase my data](/luna/user-guide/erase-my-data).
+See also [Privacy and data](/luna/user-guide/guide-privacy) and [Erase my data](/luna/user-guide/guide-erase-data).

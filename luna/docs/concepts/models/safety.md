@@ -90,7 +90,7 @@ hurt my training?", "what is creatine for?", "how much should I feed my dog?".
 
 The checks run on Runink-operated servers and on the phone. No
 third-party AI service is called. See
-[Privacy and data](/luna/user-guide/privacy-and-data).
+[Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Scope
 

@@ -32,7 +32,7 @@ paid plan (Luna Plus, not on sale yet).
 ## What is checked
 
 1. **Your own limits.** Every movement and target is checked against what you told Luna (an injury or pain, an allergy, a rest day), and against your body mass and your age. A movement that conflicts with a stated limit is left out, and the reply says so. Targets that conflict are not offered.
-2. **The safety review.** The proposal goes through the same safety review as the rest of Luna. See [Safety model card](/luna/user-guide/safety-model-card).
+2. **The safety review.** The proposal goes through the same safety review as the rest of Luna. See [Safety model card](/luna/user-guide/concepts-models-safety).
 3. **The six aspects agree.** Counsel, trainer, nutritionist, keeper, muse and naturalist each review the proposal and vote. Which aspects have a say depends on what is proposed, never on a model's guess: the trainer reviews workouts, the nutritionist reviews targets and meals, and the keeper and counsel review everything. The muse and the naturalist have no stake in fitness proposals.
   - **Any aspect that holds back stops it.** A single "no" is enough.
   - **A split goes to you.** If some aspects agree and others don't, Luna does not decide on its own.
@@ -76,5 +76,5 @@ replies.
 
 ## Related
 
-- [What Luna remembers](/luna/user-guide/what-luna-remembers): where the facts Luna holds are listed, and where you can change or forget them.
-- The [Safety model card](/luna/user-guide/safety-model-card), one of the [Model cards](/luna/user-guide/model-cards): the crisis and no-diagnosis layers that also apply to chat replies.
+- [What Luna remembers](/luna/user-guide/guide-knowledge): where the facts Luna holds are listed, and where you can change or forget them.
+- The [Safety model card](/luna/user-guide/concepts-models-safety), one of the [Model cards](/luna/user-guide/concepts-models-index): the crisis and no-diagnosis layers that also apply to chat replies.

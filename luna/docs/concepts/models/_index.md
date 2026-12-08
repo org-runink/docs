@@ -33,21 +33,21 @@ on-device model, and one for safety.
 
 | Card | What it covers |
 | --- | --- |
-| [Trainer model card](/luna/user-guide/trainer-model-card) | Training, workouts, form and recovery, from what you logged |
-| [Nutritionist model card](/luna/user-guide/nutritionist-model-card) | Meals, macros, hydration and plan adherence, around your targets |
-| [Keeper model card](/luna/user-guide/keeper-model-card) | Day planning around fixed appointments and your streaks. Advises; never books |
-| [Counsel model card](/luna/user-guide/counsel-model-card) | Decisions and brainstorming, and plain-words reads of a photographed document. The default aspect |
-| [Muse model card](/luna/user-guide/muse-model-card) | Creative directions, naming and honest critique. Original work only |
-| [Naturalist model card](/luna/user-guide/naturalist-model-card) | Animals and plants: species, behaviour and care, and animal or plant photo reads. Vet first when it matters |
-| [Plan drafting model card](/luna/user-guide/plan-drafting-model-card) | Revisions to training plans, the foods in a meal plan, and the check before you see them. Nothing is live until you save |
-| [On-device model card](/luna/user-guide/on-device-model-card) | The small model on your phone: free-tier chat, and answers when you are offline or the day's server conversations are used |
-| [Safety model card](/luna/user-guide/safety-model-card) | What Luna refuses and who it points you to instead: refusals and referrals, the crisis reviewer, and the screening of messages |
+| [Trainer model card](/luna/user-guide/concepts-models-trainer) | Training, workouts, form and recovery, from what you logged |
+| [Nutritionist model card](/luna/user-guide/concepts-models-nutritionist) | Meals, macros, hydration and plan adherence, around your targets |
+| [Keeper model card](/luna/user-guide/concepts-models-keeper) | Day planning around fixed appointments and your streaks. Advises; never books |
+| [Counsel model card](/luna/user-guide/concepts-models-counsel) | Decisions and brainstorming, and plain-words reads of a photographed document. The default aspect |
+| [Muse model card](/luna/user-guide/concepts-models-muse) | Creative directions, naming and honest critique. Original work only |
+| [Naturalist model card](/luna/user-guide/concepts-models-naturalist) | Animals and plants: species, behaviour and care, and animal or plant photo reads. Vet first when it matters |
+| [Plan drafting model card](/luna/user-guide/concepts-models-plan-drafting) | Revisions to training plans, the foods in a meal plan, and the check before you see them. Nothing is live until you save |
+| [On-device model card](/luna/user-guide/concepts-models-on-device) | The small model on your phone: free-tier chat, and answers when you are offline or the day's server conversations are used |
+| [Safety model card](/luna/user-guide/concepts-models-safety) | What Luna refuses and who it points you to instead: refusals and referrals, the crisis reviewer, and the screening of messages |
 
 ## What every card has in common
 
 **One Luna.** The six aspects are not six separate models: one model answers,
 with the aspect that fits in front (see
-[The companion](/luna/user-guide/the-companion)).
+[The companion](/luna/user-guide/guide-companion)).
 Each card describes how Luna behaves when that aspect is in front. Each aspect
 has its own colour and icon on the reply, and sounds slightly different when
 read aloud. Luna picks the aspect from what you say. You can also choose one in
@@ -57,13 +57,13 @@ the chat; the choice stays until you change it or go back to automatic.
 model.
 
 **Where it runs.** On the free tier, chat runs on the
-[on-device model](/luna/user-guide/on-device-model-card) on your phone. On Luna Plus (the paid plan, not on sale yet), chat, plans, photo features and speech-to-text run on
+[on-device model](/luna/user-guide/concepts-models-on-device) on your phone. On Luna Plus (the paid plan, not on sale yet), chat, plans, photo features and speech-to-text run on
 Runink-operated servers. The paid plan has a daily allowance of deeper server
 conversations; when it is used up, Luna keeps answering from the phone and
 never stops. No third-party AI service is ever called. The apps do
 still contact a few outside services, such as Google Sign-In and, on the phone
 apps, the phone's own speech engine, which reads Luna's replies aloud. The
-full list is on [Privacy and data](/luna/user-guide/privacy-and-data).
+full list is on [Privacy and data](/luna/user-guide/guide-privacy).
 
 **Least data.** Each aspect is given only the data it needs. Before a reply is
 written, Luna decides from your message what it may read. The creative, animal
@@ -85,4 +85,4 @@ you say yes to Luna's offer to remember it.
 
 **Checked before you read it.** Training drafts and meal targets are checked
 against the limits you stated, and each aspect reviews them. If something is
-held back, Luna says so. See [Plan drafting model card](/luna/user-guide/plan-drafting-model-card) and [Safety model card](/luna/user-guide/safety-model-card).
+held back, Luna says so. See [Plan drafting model card](/luna/user-guide/concepts-models-plan-drafting) and [Safety model card](/luna/user-guide/concepts-models-safety).

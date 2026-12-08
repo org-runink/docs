@@ -42,7 +42,7 @@ fixed rule for what counts as a kept day.
 Checking in is meant to be a single gesture. The Training and Meals cards
 work against the plan you built with Luna. If there is no plan yet, the
 Training card tells you to ask for one in chat first. Finishing a session in
-the session runner (see [Training plans](/luna/user-guide/training-plans)) also logs the workout.
+the session runner (see [Training plans](/luna/user-guide/guide-training)) also logs the workout.
 
 ## What counts as a kept day
 
@@ -76,7 +76,7 @@ say) go through **Log an activity**. You type the number, and it is journaled
 as extra steps and **added** to the day's synced maximum. Luna never
 estimates steps from a duration. The same dialog has a **Counts as a training
 day** checkbox, which logs a separate workout event. Typed steps never count
-toward the walking bonus described under the daily budget of deeper conversations in [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus).
+toward the walking bonus described under the daily budget of deeper conversations in [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).
 
 If a step read produces nothing, the app says why:
 
@@ -110,7 +110,7 @@ answer "how are my streaks doing?". The companion's one-line answer when you
 tap it is built from the same streaks and your plan, on the phone.
 
 Streaks also earn points toward levels. See
-[Levels, traits and skills](/luna/user-guide/levels-traits-and-skills).
+[Levels, traits and skills](/luna/user-guide/guide-level-economy).
 
 ## Home-screen widget (Android, optional)
 

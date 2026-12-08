@@ -49,7 +49,7 @@ no levels or evolution, and read-only 14 days after LUNA first sees the account.
 Read-only means everything already logged can still be read, and nothing new
 is recorded. The paid tier, Luna Plus, is not on sale yet. The app shows a purchase entry only
 when buying is available. Plan and trial state are not set in the app. For
-details, see [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus).
+details, see [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).
 
 ## What Runink does on request
 
@@ -62,14 +62,14 @@ details, see [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus)
 
 ## Data requests
 
-A person can erase their own data from the app: the [Erase my data](/luna/user-guide/erase-my-data) entry
+A person can erase their own data from the app: the [Erase my data](/luna/user-guide/guide-erase-data) entry
 appears when the server can perform it. It shows what would be erased, asks
 for a typed phrase, signs the person out, and then asks Runink's storage to
 erase the companion, plans, meals, journal, pets and settings. It may not
 remove everything; some bookkeeping records stay by design, and the app says
 how many items are left. A person can also ask Runink, as the
 [privacy policy](https://runink.org/luna-privacy/) describes. See
-[Privacy and data](/luna/user-guide/privacy-and-data).
+[Privacy and data](/luna/user-guide/guide-privacy).
 
 A person can also see everything Luna remembers about them, edit a fact, forget
 one, or forget everything, from the memory screen.

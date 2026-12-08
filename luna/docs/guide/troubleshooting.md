@@ -52,7 +52,7 @@ where a translation exists.
 | `Luna's own inference server could not be reached. …` | The model service is down or not reachable. It is not a queue. Try again later. |
 | `We've talked a lot this hour and the thinking plane is shared — give me about N minutes and ask again. …` | The shared service is protecting itself from overload. This is not a usage allowance: logging habits and your plans still work instantly. |
 | `The free plan chats with the model on this phone, and it cannot answer right now.` | The on-device model is not installed or cannot run on this device. A reason follows when known. |
-| `Free accounts chat with the model on this device only, …` | A server feature was asked for on the free tier. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus). |
+| `Free accounts chat with the model on this device only, …` | A server feature was asked for on the free tier. See [Free tier and Luna Plus](/luna/user-guide/guide-free-tier). |
 | `On the free plan I answer from this phone, and I don't answer health questions from it. Please ask a professional.` | Health questions are not answered by the on-device model. |
 | `I'm offline, and I don't answer health questions without a connection. …` | Ask again when you are back online. |
 | `For the rest of today I answer from this phone, and I don't answer health questions from it. …` | A paid account's daily server allowance is used. Luna keeps answering on the phone, and the allowance renews the next local day. |
@@ -95,4 +95,4 @@ where a translation exists.
 | `I could not reach the server. Nothing was changed.` | A network problem during erase or when editing what Luna remembers. Try again. |
 | `Still stored: N items.` / `I could not check what is left.` | The erase finished but some records remain by design, or the check could not run. Ask Runink if you need more. |
 
-For step-sync messages, see [Habits and streaks](/luna/user-guide/habits-and-streaks).
+For step-sync messages, see [Habits and streaks](/luna/user-guide/guide-habits-and-streaks).
