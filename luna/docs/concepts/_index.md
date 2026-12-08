@@ -38,20 +38,20 @@ Luna answers as one of six aspects: counsel, trainer, nutritionist, keeper, muse
 naturalist. It is still one Luna with one memory. The aspect only says which expertise is in
 front, and the glow colour, name and icon show which one is speaking. Each aspect may read
 only the data it needs: a creative or animal question never has your health journal in its
-prompt. See [The companion](/luna/user-guide/the-companion).
+prompt. See [The companion](/luna/user-guide/guide-companion).
 
 ## Companions
 
 Luna's look is a choice, not a different being. There are eleven illustrated cartoon
 **companions**, each moving and talking while you hear Luna, and each wearing more as Luna's
-level rises. Every companion has the same memory and the same coaching. See [The companion](/luna/user-guide/the-companion).
+level rises. Every companion has the same memory and the same coaching. See [The companion](/luna/user-guide/guide-companion).
 
 ## Luna checks what it proposes
 
 Before Luna offers a training plan or meal targets, it checks them against the limits you told
 it about, and its six aspects each review the proposal. Any aspect that holds back stops it;
 nothing is averaged. You can open **Why** under the reply to see what was checked. See
-[How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal).
+[How Luna checks a proposal](/luna/user-guide/concepts-conscience).
 
 ## Real numbers
 
@@ -71,7 +71,7 @@ confirm it.
 
 ## You can see and change what Luna keeps
 
-The [What Luna remembers](/luna/user-guide/what-luna-remembers) screen lists every fact Luna holds about you, says whether you
+The [What Luna remembers](/luna/user-guide/guide-knowledge) screen lists every fact Luna holds about you, says whether you
 said it or Luna noticed it, and lets you change or forget each one, or all of them.
 
 ## Honest about what it knows
@@ -86,8 +86,8 @@ checked against what Luna actually has; one it cannot find is left out and Luna 
 Luna is a coach, not a clinician. It does not name a condition as something you have, and it
 does not tell you to take a medicine or supplement; it sends such questions to a doctor or
 pharmacist. A message that signals a crisis gets a fixed supportive reply and a pointer to a
-crisis line. These checks are a first layer, not a safety guarantee. See the [Safety model card](/luna/user-guide/safety-model-card), part of the
-[Model cards](/luna/user-guide/model-cards).
+crisis line. These checks are a first layer, not a safety guarantee. See the [Safety model card](/luna/user-guide/concepts-models-safety), part of the
+[Model cards](/luna/user-guide/concepts-models-index).
 
 ## The free tier and the paid plan
 
@@ -100,13 +100,13 @@ crisis line. These checks are a first layer, not a safety guarantee. See the [Sa
 
 Read-only means everything you logged stays readable and nothing new is recorded. Plans are
 described on the product page at [runink.org](https://runink.org/), not here. Admins named by Runink are
-not limited by the free tier. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus).
+not limited by the free tier. See [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).
 
 ## Approved accounts only
 
 There is no open sign-up. Google Sign-In is the only way in, and only accounts Runink has
-approved can sign in. See the [Admin guide](/luna/admin-guide/admin-guide).
+approved can sign in. See the [Admin guide](/luna/admin-guide/admin).
 
 ## Model cards
 
-The [Model cards](/luna/user-guide/model-cards) say, one card at a time, what each aspect, plan drafting, the on-device model and safety read, produce and refuse.
+The [Model cards](/luna/user-guide/concepts-models-index) say, one card at a time, what each aspect, plan drafting, the on-device model and safety read, produce and refuse.

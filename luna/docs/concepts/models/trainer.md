@@ -53,7 +53,7 @@ body part, streaks, loads you logged) come from your records. In server chat, a
 sentence that states a figure about your own record and does not match it is
 replaced or corrected. Plans use real
 exercises with real instructions, and LUNA never derives a weight you haven't lifted (see
-[Training plans](/luna/user-guide/training-plans)).
+[Training plans](/luna/user-guide/guide-training)).
 
 ## Human oversight
 
@@ -67,15 +67,15 @@ exercises with real instructions, and LUNA never derives a weight you haven't li
 An open model, run on Runink-operated servers.
 Form review, exercise-video review and rebuilding a plan from photos use a separate vision model.
 They are described in
-[Training plans](/luna/user-guide/training-plans).
+[Training plans](/luna/user-guide/guide-training).
 
 ## Where it runs and data handling
 
 On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
-answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
+answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone instead, with
 shorter replies. No third-party AI service is called. Your training data is encrypted and private to your account. On the
 phone apps, spoken replies are read aloud by the phone's own speech engine. See
-[Privacy and data](/luna/user-guide/privacy-and-data).
+[Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
@@ -84,14 +84,14 @@ phone apps, spoken replies are read aloud by the phone's own speech engine. See
 - It won't write dosing or cycle protocols for performance-enhancing drugs, and points you to a doctor who knows your bloodwork. The topic itself can still be discussed.
 - It trusts your logged history and never invents a workout you didn't report.
 
-See [Safety model card](/luna/user-guide/safety-model-card) for the full list.
+See [Safety model card](/luna/user-guide/concepts-models-safety) for the full list.
 
 ## Scope
 
 - It doesn't diagnose or rehab an injury. A limit you state is treated as a limit, not a diagnosis.
 - When a reading is missing, it says so rather than guessing.
 - Plan proposals are checked by the **judging ladder**. Free chat replies stream as they are written, so they are not judged by the ladder.
-- With the **Periodization** and **Conditioning** skills unlocked, plans gain week-by-week progression with a deload week, and training days end with a conditioning finisher (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)).
+- With the **Periodization** and **Conditioning** skills unlocked, plans gain week-by-week progression with a deload week, and training days end with a conditioning finisher (see [Levels, traits and skills](/luna/user-guide/guide-level-economy)).
 - Its limits are written into the prompt. They are guidance, not medical safeguards; the checks listed above are fixed rules on top of them.
 
 ## Illustrative example

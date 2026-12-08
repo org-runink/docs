@@ -34,7 +34,7 @@ Everything Luna keeps about you is **encrypted and private to your account**, on
 storage:
 
 - Chat turns (text and voice transcripts), habit events, avatars, training and meal plans, body records and logged sets.
-- Long-term memory of earlier conversations, and the facts listed on [What Luna remembers](/luna/user-guide/what-luna-remembers).
+- Long-term memory of earlier conversations, and the facts listed on [What Luna remembers](/luna/user-guide/guide-knowledge).
 - Pets, wearable days (sleep and heart rate you connected) and your profile and tone settings.
 - Your sessions, which last 12 hours.
 - Avatar video loops (custom avatars only).
@@ -77,7 +77,7 @@ The reminders and the home-screen widget stay on the phone. The widget shows two
 
 ## Seeing, forgetting and erasing
 
-- [What Luna remembers](/luna/user-guide/what-luna-remembers) (profile page) lists the facts Luna keeps and lets you change or forget them, one by one or all at once. It does not touch your plans, meals or chat history.
-- [Erase my data](/luna/user-guide/erase-my-data) (profile page, when the server offers it) asks Runink's storage to erase what LUNA keeps for your account.
+- [What Luna remembers](/luna/user-guide/guide-knowledge) (profile page) lists the facts Luna keeps and lets you change or forget them, one by one or all at once. It does not touch your plans, meals or chat history.
+- [Erase my data](/luna/user-guide/guide-erase-data) (profile page, when the server offers it) asks Runink's storage to erase what LUNA keeps for your account.
 - Records are otherwise kept until they are erased; there is no automatic retention window. Changing or removing a record, such as a pantry item or your inner context, may leave earlier versions in place until the data is erased.
 - Removing an account's approval revokes all of its sessions immediately; its data stays in place until it is erased.

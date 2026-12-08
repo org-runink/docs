@@ -58,7 +58,7 @@ also uses it when the connection is lost, and for a paid account whose daily
 server allowance is used up. Health questions asked of the on-device model are
 declined with a pointer to a professional, and a message that suggests you may
 be in danger gets a fixed supportive reply and a pointer to emergency and
-crisis lines. See the [On-device model card](/luna/user-guide/on-device-model-card).
+crisis lines. See the [On-device model card](/luna/user-guide/concepts-models-on-device).
 
 ## The backend
 
@@ -103,7 +103,7 @@ How it is built:
 
 The seeds, the inventory of text, the ratchet check and the Dart client are in place, and so are the loader, the read service and the screen swap. The loader and the metadata read live in the server (`luna_data::appmeta`), and the read service, `MetaService`, has two calls: list the rows of the areas you ask for in one language, and read only their version. Screens read their text through it. If `MetaService` answers "unimplemented", this deployment does not serve it and the app stays on its bundled text.
 
-The app's own data is stored on BARN as well. The server keeps ten record families (chat turns, habit events, avatars, plans, body, training log, pets, judgements, server turns and conscience traces) in a BARN data group named `luna`, and the app text above in a separate metadata group named `luna-appmeta`. Storage, reset, erase and a one-shot migration tool are in place. See the [LUNA data model](/luna/developer-guide/luna-data-model) for what each family holds.
+The app's own data is stored on BARN as well. The server keeps ten record families (chat turns, habit events, avatars, plans, body, training log, pets, judgements, server turns and conscience traces) in a BARN data group named `luna`, and the app text above in a separate metadata group named `luna-appmeta`. Storage, reset, erase and a one-shot migration tool are in place. See the [LUNA data model](/luna/developer-guide/developers-data-model) for what each family holds.
 
 ## Inference
 
@@ -116,7 +116,7 @@ the **model cards**).
 Your data is encrypted, private to your account, and kept on Runink's own BARN
 storage. Nothing is shared between accounts. Memory of earlier conversations
 is kept with it and recalled by keyword match, not by embeddings. See the
-[LUNA data model](/luna/developer-guide/luna-data-model).
+[LUNA data model](/luna/developer-guide/developers-data-model).
 
 ## What never happens
 

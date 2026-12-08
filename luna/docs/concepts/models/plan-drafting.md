@@ -77,14 +77,14 @@ An open model, for revisions, food choices and the check.
 On Runink-operated servers (Luna Plus, the paid plan, not on sale yet); plan revisions, meal foods and
 photo plans are not available on the free tier. No third-party AI service is
 called. Saved plans are encrypted and private to your account. See
-[Privacy and data](/luna/user-guide/privacy-and-data).
+[Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
 - Only real exercises; nothing invented.
 - LUNA never derives a weight from your body mass, experience or goal. A load shows as a dash until you lift.
 - A figure or date in the model's explanation that the request did not contain is removed. If most of the text goes, the explanation is withheld and the plan or meal stands without it.
-- It won't plan training through pain, or meals at a dangerously low level. See [Safety model card](/luna/user-guide/safety-model-card).
+- It won't plan training through pain, or meals at a dangerously low level. See [Safety model card](/luna/user-guide/concepts-models-safety).
 - Extras from unlocked skills (such as a deload week or a conditioning finisher) appear only once you have unlocked them.
 
 ## Scope

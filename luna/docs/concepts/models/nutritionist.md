@@ -34,7 +34,7 @@ The nutritionist is Luna's meal coach: it works from your targets and the meals 
 - Explains your daily targets and why a training day differs from a rest day.
 - Answers questions about meals, macros and hydration.
 - Asks for your body mass first.
-- With the **Meal Timing** skill unlocked, your daily targets are split into per-meal portions; with **Fuel Cycling**, training days get an extra fuelling meal (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)). These splits are computed by fixed rules, not by the model.
+- With the **Meal Timing** skill unlocked, your daily targets are split into per-meal portions; with **Fuel Cycling**, training days get an extra fuelling meal (see [Levels, traits and skills](/luna/user-guide/guide-level-economy)). These splits are computed by fixed rules, not by the model.
 
 ## What it reads
 
@@ -50,7 +50,7 @@ health journal.
 
 A conversational reply, as text or read aloud. Calorie and macro targets and the
 per-meal split come from your plan and are computed from your body mass and
-training week; Luna explains them (see [Nutrition and pantry](/luna/user-guide/nutrition-and-pantry)). When
+training week; Luna explains them (see [Nutrition and pantry](/luna/user-guide/guide-meals)). When
 it estimates, it says so.
 
 ## Human oversight
@@ -66,15 +66,15 @@ An open model, run on Runink-operated servers.
 
 Meal-photo estimates and nutrition-label reads use a separate vision model;
 the food choices in a meal plan use the text model. They are described in
-[Nutrition and pantry](/luna/user-guide/nutrition-and-pantry) and [Plan drafting model card](/luna/user-guide/plan-drafting-model-card).
+[Nutrition and pantry](/luna/user-guide/guide-meals) and [Plan drafting model card](/luna/user-guide/concepts-models-plan-drafting).
 
 ## Where it runs and data handling
 
 On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
-answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
+answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone instead, with
 shorter replies. No third-party AI service is called. Your meal data is encrypted and private to your account. On
 the phone apps, spoken replies are read aloud by the phone's own speech
-engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
+engine. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
@@ -84,7 +84,7 @@ engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
 - No extreme restriction or rapid-loss protocols. Instead it shows what is achievable in your timeframe.
 - It will not set a target that is dangerously low, and it will not derive one without a real body mass.
 
-See [Safety model card](/luna/user-guide/safety-model-card) for the full list.
+See [Safety model card](/luna/user-guide/concepts-models-safety) for the full list.
 
 ## Scope
 

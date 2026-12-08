@@ -30,9 +30,9 @@ describe what is built today and say plainly what is not.
 
 Start where you are:
 
-- **Using LUNA:** the [User guide](/luna/user-guide/user-guide) covers every feature, and [LUNA concepts](/luna/user-guide/luna-concepts) explains how one Luna, its six aspects and the plans fit together.
-- **Running LUNA for approved people:** the [Admin guide](/luna/admin-guide/admin-guide) covers accounts, plan state, removing access and deletion.
-- **Building on LUNA:** the [Developer guide](/luna/developer-guide/developer-guide) covers the API, the services and the data model, and [LUNA architecture](/luna/developer-guide/luna-architecture) shows how the parts connect.
+- **Using LUNA:** the [User guide](/luna/user-guide/index) covers every feature, and [LUNA concepts](/luna/user-guide/concepts-index) explains how one Luna, its six aspects and the plans fit together.
+- **Running LUNA for approved people:** the [Admin guide](/luna/admin-guide/admin) covers accounts, plan state, removing access and deletion.
+- **Building on LUNA:** the [Developer guide](/luna/developer-guide/developers-index) covers the API, the services and the data model, and [LUNA architecture](/luna/developer-guide/architecture) shows how the parts connect.
 
 Plans are described on the product page at [runink.org](https://runink.org/), not in this documentation.
 
@@ -76,15 +76,15 @@ or shared views.
 | Eleven illustrated cartoon companions | Built; each is animated from one picture. The pictures for the later growth stages do not exist yet, so a companion keeps its base picture at every level. |
 | Crisis reviewer | Built; a first layer, not a safety guarantee |
 | On-device model (free tier) | Built; a small model that runs on the phone |
-| Paid plan (Luna Plus) | Built into the Android app but not on sale yet: the purchase entry appears only where purchases are switched on. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus). |
+| Paid plan (Luna Plus) | Built into the Android app but not on sale yet: the purchase entry appears only where purchases are switched on. See [Free tier and Luna Plus](/luna/user-guide/guide-free-tier). |
 | Erase my data (self-service) | Built; the entry appears only when the server can erase |
 | Google Play, App Store | **Not yet available** |
 
 ## Find your way
 
-- [LUNA concepts](/luna/user-guide/luna-concepts): One Luna, six aspects, companions, the free tier and the paid plan.
-- [LUNA architecture](/luna/developer-guide/luna-architecture): The app, the on-device model, the backend, the safety layers and private storage.
-- [User guide](/luna/user-guide/user-guide): Every feature: chat, voice, photos, habits, levels, training, meals, pets, reminders and more.
-- [Admin guide](/luna/admin-guide/admin-guide): Approved accounts, plan state, removing access and deletion.
-- [Developer guide](/luna/developer-guide/developer-guide): The API concepts, the services and the data model.
-- [Model cards](/luna/user-guide/model-cards): What each part of Luna's AI reads, produces and refuses, including the on-device model.
+- [LUNA concepts](/luna/user-guide/concepts-index): One Luna, six aspects, companions, the free tier and the paid plan.
+- [LUNA architecture](/luna/developer-guide/architecture): The app, the on-device model, the backend, the safety layers and private storage.
+- [User guide](/luna/user-guide/index): Every feature: chat, voice, photos, habits, levels, training, meals, pets, reminders and more.
+- [Admin guide](/luna/admin-guide/admin): Approved accounts, plan state, removing access and deletion.
+- [Developer guide](/luna/developer-guide/developers-index): The API concepts, the services and the data model.
+- [Model cards](/luna/user-guide/concepts-models-index): What each part of Luna's AI reads, produces and refuses, including the on-device model.

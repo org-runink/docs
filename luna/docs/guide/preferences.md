@@ -74,4 +74,4 @@ app.
 
 On Android you can add a small Luna widget showing your longest current streak and your level.
 It is off until you add it, and it shows no text, meals or health readings. See
-[Habits and streaks](/luna/user-guide/habits-and-streaks).
+[Habits and streaks](/luna/user-guide/guide-habits-and-streaks).

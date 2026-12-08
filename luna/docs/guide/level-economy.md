@@ -73,7 +73,7 @@ better hardware are not part of the free plan."
 
 Your streaks, points and traits are recorded exactly as you earned them, so on the paid plan
 Luna picks up from what is already there. Fourteen days after LUNA first sees your account, a
-free account becomes read-only. See [Free tier and Luna Plus](/luna/user-guide/free-tier-and-luna-plus).
+free account becomes read-only. See [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).
 
 ## Traits: what the walking earns
 

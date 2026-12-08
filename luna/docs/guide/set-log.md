@@ -33,7 +33,7 @@ Training → Start session**). You work through it one set at a time:
 - **Set type.** Tap the label at the left of a set to cycle **working**, **warm-up**, **drop** or **timed** (a hold, where the result is seconds). The type is stored with the set.
 - **Rest timer.** Rest starts when you tick a set, using the rest time the plan prescribes for that movement (90 seconds when it gives none). A warm-up does not start the timer.
 - **Last time.** Each movement shows what you logged last time, with the day.
-- **Finish session.** The button reads "Log a set to finish" until you have logged at least one set. Finishing records the day as a workout, so it counts toward the training streak (see [Habits and streaks](/luna/user-guide/habits-and-streaks)).
+- **Finish session.** The button reads "Log a set to finish" until you have logged at least one set. Finishing records the day as a workout, so it counts toward the training streak (see [Habits and streaks](/luna/user-guide/guide-habits-and-streaks)).
 
 A logged set holds the movement, its position in the session, the reps, the
 load in kg (0 is a valid bodyweight set), and the type. A set can also carry an

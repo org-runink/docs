@@ -33,11 +33,11 @@ Terms used on this page:
 ## The shape of the system
 
 LUNA is a **gRPC** backend and one **Flutter** app that builds Android and iOS
-(and a test-only web build). See [LUNA architecture](/luna/developer-guide/luna-architecture).
+(and a test-only web build). See [LUNA architecture](/luna/developer-guide/architecture).
 
 ## API concepts
 
-- **gRPC, package `luna.v1`.** Native clients use HTTP/2 gRPC; the test web build uses gRPC-Web. There is no REST API. The services and their calls are listed in [LUNA API services](/luna/developer-guide/luna-api-services); the totals are not repeated here, so they cannot go stale.
+- **gRPC, package `luna.v1`.** Native clients use HTTP/2 gRPC; the test web build uses gRPC-Web. There is no REST API. The services and their calls are listed in [LUNA API services](/luna/developer-guide/developers-api-reference); the totals are not repeated here, so they cannot go stale.
 - **Sessions.** A client signs in with a Google ID token and gets a session token that lasts 12 hours. Every other call carries it as a bearer token. Signing out, or losing approval, ends the session. There are no passwords.
 - **Per account, always.** Every read and write is scoped to the session's account. No call can name another person.
 - **The plan.** `WhoAmI` tells the app whether the account is on the free tier or the paid plan. A call the plan does not include is refused with a plain reason. A free account is read-only 14 days after the account is first seen by LUNA, and a read-only account can still read everything, forget what Luna remembers, and erase its data.
@@ -50,9 +50,9 @@ LUNA is a **gRPC** backend and one **Flutter** app that builds Android and iOS
 
 ## Where to go next
 
-- [LUNA API services](/luna/developer-guide/luna-api-services): the luna.v1 services, their calls, the plan gates and the errors.
-- [LUNA data model](/luna/developer-guide/luna-data-model): the per-account records and the rules that keep them honest.
-- [LUNA architecture](/luna/developer-guide/luna-architecture): the app, the on-device model, the backend and the safety layers.
+- [LUNA API services](/luna/developer-guide/developers-api-reference): the luna.v1 services, their calls, the plan gates and the errors.
+- [LUNA data model](/luna/developer-guide/developers-data-model): the per-account records and the rules that keep them honest.
+- [LUNA architecture](/luna/developer-guide/architecture): the app, the on-device model, the backend and the safety layers.
 
 ## Licence
 

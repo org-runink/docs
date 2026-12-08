@@ -58,9 +58,9 @@ the platform's own models; PULSE calls no outside AI service.
 
 | Who | What they do | Guide |
 | --- | --- | --- |
-| Owners and marketers | Run check-ups, approve posts and emails, work leads | [User guide](/pulse/docs/user-guide/) |
-| Your PULSE administrator | Manages access and roles, connections and the switches that let PULSE publish, send or call | [Admin guide](/pulse/docs/admin-guide/) |
-| Developers | Call the API, connect a website form or chat, build on PULSE | [Developer guide](/pulse/docs/developer-guide/) |
+| Owners and marketers | Run check-ups, approve posts and emails, work leads | [User guide](/pulse/user-guide/quickstart) |
+| Your PULSE administrator | Manages access and roles, connections and the switches that let PULSE publish, send or call | [Admin guide](/pulse/admin-guide/users-and-access) |
+| Developers | Call the API, connect a website form or chat, build on PULSE | [Developer guide](/pulse/developer-guide/developer-guide) |
 
 ## Availability
 
@@ -96,19 +96,19 @@ PULSE's logo is its persona: the puppy running over a heartbeat line, shown in
 the corner of these pages and on the app's sign-in screen. Runink is the
 company that makes PULSE, so the app and these pages say **PULSE by Runink**.
 
-- [Concepts](/pulse/docs/concepts/): Measured and not measured, the plan gate, approval and publishing, personas.
-- [Architecture](/pulse/docs/architecture/): The parts of PULSE and how they fit.
-- [User guide](/pulse/docs/user-guide/): Every feature, one page each, with its status.
-- [Admin guide](/pulse/docs/admin-guide/): Access and roles, settings, connections, switches.
-- [Developer guide](/pulse/docs/developer-guide/): The API, extension points, and building PULSE.
-- [API reference](/pulse/docs/api-reference/): Every gRPC service and method, generated from the protos.
-- [Troubleshooting](/pulse/docs/troubleshooting/): Real messages and what to do about each one.
+- [Concepts](/pulse/user-guide/concepts): Measured and not measured, the plan gate, approval and publishing, personas.
+- [Architecture](/pulse/developer-guide/architecture): The parts of PULSE and how they fit.
+- [User guide](/pulse/user-guide/quickstart): Every feature, one page each, with its status.
+- [Admin guide](/pulse/admin-guide/users-and-access): Access and roles, settings, connections, switches.
+- [Developer guide](/pulse/developer-guide/developer-guide): The API, extension points, and building PULSE.
+- [API reference](/pulse/developer-guide/api-reference): Every gRPC service and method, generated from the protos.
+- [Troubleshooting](/pulse/admin-guide/troubleshooting): Real messages and what to do about each one.
 
 ## Quick reference
 
 | I want to... | Go to... |
 | --- | --- |
-| Sign in and run my first check-up | [Getting started](/pulse/docs/user-guide/getting-started/) |
+| Sign in and run my first check-up | [Getting started](/pulse/user-guide/quickstart) |
 | Read my check-up results | [Brand Analysis](/pulse/docs/user-guide/brand-analysis/) |
 | Follow my plan week by week | [The 90-day plan](/pulse/docs/user-guide/ninety-day-plan/) |
 | Find, contact and follow up leads | [Leads](/pulse/docs/user-guide/leads/), [Outreach sequences](/pulse/docs/user-guide/outreach-sequences/) |
@@ -118,5 +118,5 @@ company that makes PULSE, so the app and these pages say **PULSE by Runink**.
 | See results and make a PDF report | [Results and reports](/pulse/docs/user-guide/results-and-reports/) |
 | Connect Instagram, YouTube, LinkedIn, Google or my website | [Connect your accounts](/pulse/docs/user-guide/integrations/) |
 | Decide what PULSE may publish, send or call | [Switches and arming order](/pulse/docs/admin-guide/switches-and-arming-order/) |
-| Call the API | [Calling the API](/pulse/docs/developer-guide/calling-the-api/) |
-| Understand an error message | [Troubleshooting](/pulse/docs/troubleshooting/) |
+| Call the API | [Calling the API](/pulse/developer-guide/developer-guide-calling-the-api) |
+| Understand an error message | [Troubleshooting](/pulse/admin-guide/troubleshooting) |

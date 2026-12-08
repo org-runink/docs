@@ -34,7 +34,7 @@ eye on your streaks, and says plainly that it hasn't booked anything.
 - Fits flexible tasks around fixed appointments, with some slack.
 - Tells you how your training, meal-plan and step streaks stand, and which one is at risk because today isn't logged yet.
 - Keeps in mind what you've told it before, such as a regular late shift.
-- With the **Day Shape** skill unlocked, it gives a concrete day plan rather than a list (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)).
+- With the **Day Shape** skill unlocked, it gives a concrete day plan rather than a list (see [Levels, traits and skills](/luna/user-guide/guide-level-economy)).
 
 ## What it reads
 
@@ -62,15 +62,15 @@ An open model, run on Runink-operated servers.
 ## Where it runs and data handling
 
 On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
-answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
+answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone instead, with
 shorter replies. No third-party AI service is called. On the phone apps, spoken replies are read aloud by the phone's own
-speech engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
+speech engine. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
 - Advises only; it cannot act.
 - Reasons only from what you say, what it remembers and your streak counts. With no streak data, it says so rather than guess.
-- The [Safety model card](/luna/user-guide/safety-model-card) rules apply to every chat turn.
+- The [Safety model card](/luna/user-guide/concepts-models-safety) rules apply to every chat turn.
 
 ## Illustrative example
 

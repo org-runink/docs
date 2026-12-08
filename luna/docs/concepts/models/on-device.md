@@ -66,4 +66,4 @@ available in the web test build.
 ## Scope
 
 - It is a smaller model than the server model: expect shorter and simpler answers, and less memory of the conversation.
-- Like every part of Luna, it is not a medical, mental-health or emergency service. See [Safety model card](/luna/user-guide/safety-model-card).
+- Like every part of Luna, it is not a medical, mental-health or emergency service. See [Safety model card](/luna/user-guide/concepts-models-safety).

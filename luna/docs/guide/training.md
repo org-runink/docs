@@ -50,7 +50,7 @@ Each plan also shows:
 
 Luna checks a plan against the limits you have told it (an injury, for
 instance) before proposing it. A movement that conflicts is left out, and the
-reply says so. A **Why** link opens what was checked. See [How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal).
+reply says so. A **Why** link opens what was checked. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience).
 
 ## Four ways to get a plan
 
@@ -83,9 +83,9 @@ source attribution is shown with the results.
 
 **⋯ → Training plan** has three tabs:
 
-- **Overview**: weekly volume, your weight trend and last night's sleep. See [Body, activity and weather](/luna/user-guide/body-activity-and-weather).
-- **Training**: the next session and why, suggested next targets, records, the muscle map and the plan's days. See [Set log, records and export](/luna/user-guide/set-log-records-and-export).
-- **Meals**: your meal targets and the pantry. See [Nutrition and pantry](/luna/user-guide/nutrition-and-pantry).
+- **Overview**: weekly volume, your weight trend and last night's sleep. See [Body, activity and weather](/luna/user-guide/guide-body-and-activity).
+- **Training**: the next session and why, suggested next targets, records, the muscle map and the plan's days. See [Set log, records and export](/luna/user-guide/guide-set-log).
+- **Meals**: your meal targets and the pantry. See [Nutrition and pantry](/luna/user-guide/guide-meals).
 
 ## Loads: a dash until you lift
 
@@ -107,14 +107,14 @@ The **session runner** in the plan console is the only way a load enters the
 system. You work through the session one set at a time, and each set is saved
 to the server **the moment you mark it done**. It isn't buffered
 until the end, so a phone that kills the app mid-workout loses nothing. See
-[Set log, records and export](/luna/user-guide/set-log-records-and-export) for what a logged set holds and what is
+[Set log, records and export](/luna/user-guide/guide-set-log) for what a logged set holds and what is
 worked out from it.
 
 ## Unlocked trainer skills
 
 With **Periodization** unlocked, plans gain week-by-week progression and a
 deload week. With **Conditioning** unlocked, training days end with a finisher. A locked skill produces exactly the plan you'd get without
-the feature. See [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills).
+the feature. See [Levels, traits and skills](/luna/user-guide/guide-level-economy).
 
 ## Form review
 

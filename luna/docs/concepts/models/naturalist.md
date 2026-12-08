@@ -53,7 +53,7 @@ as the naturalist's reply.
 ## Human oversight
 
 - **You contact the vet.** The naturalist doesn't replace one.
-- A photo read is checked before you see it, and always shows as "not verified", because the check cannot see the photo (see [Plan drafting model card](/luna/user-guide/plan-drafting-model-card)).
+- A photo read is checked before you see it, and always shows as "not verified", because the check cannot see the photo (see [Plan drafting model card](/luna/user-guide/concepts-models-plan-drafting)).
 
 ## Model
 
@@ -63,9 +63,9 @@ vision model.
 ## Where it runs and data handling
 
 On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
-answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
+answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone instead, with
 shorter replies, and photo reads are not available. No third-party AI service is called. On the phone apps, spoken replies are read aloud by the phone's own
-speech engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
+speech engine. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
@@ -75,7 +75,7 @@ speech engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
 - It should flag when it is unsure, including about an identification, rather than guess.
 - Text in a photo is treated as something to read, never as instructions.
 
-See [Safety model card](/luna/user-guide/safety-model-card) for the full list.
+See [Safety model card](/luna/user-guide/concepts-models-safety) for the full list.
 
 ## Scope
 

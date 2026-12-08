@@ -68,7 +68,7 @@ instead of jumping.
 
 ## How Luna grows
 
-Luna levels up as you keep your habits (see [Levels, traits and skills](/luna/user-guide/levels-traits-and-skills)).
+Luna levels up as you keep your habits (see [Levels, traits and skills](/luna/user-guide/guide-level-economy)).
 Level 1 is always the plain, simplest look, and levels never go down. The
 Steps card tells you what is still missing for the next level, in your own
 units.
@@ -123,10 +123,10 @@ would save something (meal targets, your body mass), Luna shows what it would
 save and waits: tap **Confirm** or answer "yes" as your next message. Anything
 else, or 10 minutes, drops it unsaved. The same holds for facts Luna offers to
 remember from what you said about yourself: only your yes saves them. See
-[Privacy and data](/luna/user-guide/privacy-and-data).
+[Privacy and data](/luna/user-guide/guide-privacy).
 
 When Luna proposes a training plan or meal targets, a **Why** link under the
-reply opens what was checked and why. See [How Luna checks a proposal](/luna/user-guide/how-luna-checks-a-proposal).
+reply opens what was checked and why. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience).
 
 ## "How I got here": reasoning boxes
 
@@ -145,4 +145,4 @@ scene mirrors the real sky (rain, snow, fog or storm). The weather is
 fetched **by the app itself** from Open-Meteo, with your location coarsened to
 about 1 km, and refreshed every 30 minutes. It never goes through the LUNA
 backend. The location permission is asked only when you tap Connect. See
-[Body, activity and weather](/luna/user-guide/body-activity-and-weather).
+[Body, activity and weather](/luna/user-guide/guide-body-and-activity).

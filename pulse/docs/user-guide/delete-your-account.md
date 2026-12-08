@@ -55,4 +55,4 @@ If you no longer have the app, email **contact@runink.org** (subject "Delete my
 PULSE account") from the address
 of your PULSE account and ask for your account to be deleted. Name the
 organisation whose PULSE you use. PULSE's privacy policy is at
-[docs.runink.org/pulse/privacy](/pulse/privacy/).
+[docs.runink.org/pulse/privacy](/pulse/admin-guide/privacy-policy).

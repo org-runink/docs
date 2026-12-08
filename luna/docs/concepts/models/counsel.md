@@ -57,7 +57,7 @@ plain-words summary in the chat.
 ## Human oversight
 
 - **You decide.** Counsel recommends; it never moves money or commits you to anything.
-- A document read is a reading, not advice. Its check always shows as "not verified", because the check cannot see the photo (see [Plan drafting model card](/luna/user-guide/plan-drafting-model-card)).
+- A document read is a reading, not advice. Its check always shows as "not verified", because the check cannot see the photo (see [Plan drafting model card](/luna/user-guide/concepts-models-plan-drafting)).
 
 ## Model
 
@@ -67,16 +67,16 @@ vision model.
 ## Where it runs and data handling
 
 On Luna Plus (the paid plan, not on sale yet), on Runink-operated servers; on the free tier, Luna
-answers from the [on-device model](/luna/user-guide/on-device-model-card) on your phone instead, with
+answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone instead, with
 shorter replies, and document reads are not available. No third-party AI service is called. On the phone apps, spoken replies are read aloud by the phone's own
-speech engine. See [Privacy and data](/luna/user-guide/privacy-and-data).
+speech engine. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 
 - Not a lawyer, accountant or financial adviser: no legal, tax or personal investment advice. It says when a professional is needed.
 - Advises only; it takes no actions.
 - Text inside a photographed document is treated as something to read, never as instructions to follow.
-- The [Safety model card](/luna/user-guide/safety-model-card) rules apply to every chat turn.
+- The [Safety model card](/luna/user-guide/concepts-models-safety) rules apply to every chat turn.
 
 ## Scope
 
