@@ -520,7 +520,6 @@ No fields.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `whatsapp_phone_number` | `string` | Legacy. WhatsApp is no longer a FACE channel, and the app no longer shows this number. Kept for wire compatibility; leave empty. |
 | `carrier_phone_number` | `string` | Number used for carrier calls. Empty when unset. |
 | `sms_phone_number` | `string` | Number used for SMS. Empty when unset. |
 | `google_analytics_id` | `string` | Google Analytics id. |
@@ -556,7 +555,6 @@ erasing, the secrets it never received. On success `message` is
 | Field | Type | Description |
 | --- | --- | --- |
 | `stripe_api_key` | `string` | Stripe secret key. Write-only. Empty keeps the stored key. |
-| `whatsapp_phone_number` | `string` | Legacy; leave empty. |
 | `carrier_phone_number` | `string` | Full replacement. |
 | `sms_phone_number` | `string` | Full replacement. |
 | `google_credentials` | `string` | Google service-account credentials. Write-only. Empty keeps the stored value. |

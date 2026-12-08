@@ -91,7 +91,6 @@ Shared by `RunFetch` and `RunFetchStream`.
 | `job_id` | `string` | Your job id. Used as the charge reference when there is no transaction id. |
 | `language_preference` | `string` | Preferred language for the analysis. |
 | `notify_via_call` | `bool` | Phone the carrier number in the integration config once every phase of the run has ended, not when the answer returns. The message says how the run ended: finished, partly finished (naming each phase that did not finish, and why), interrupted by a server restart, or failed. A finished run's message adds the spoken summary. Sent once. Nothing is sent if no number is configured, or if the server stops before the run's phases end. |
-| `notify_via_whatsapp` | `bool` | Legacy. WhatsApp is no longer a FACE channel; do not set it. The field remains only for wire compatibility. |
 | `session_eda` | `bool` | Run only the fast first phase (data domains, maturity, rules reconciliation, knowledge graph) and skip the deep hypothesis and twin agents. |
 | `synapse_threshold` | `double` | Minimum absolute Pearson r for the pass to record a measured link ("synapse") between two data domains. 0 means the default, 0.5. Higher values give fewer, stronger links. |
 | `dispatched_connections` | `repeated Connection` | **Internal.** Set by the platform when it forwards work to a runner. A client value is overwritten or ignored. |

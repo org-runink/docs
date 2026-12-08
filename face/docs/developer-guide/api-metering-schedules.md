@@ -311,7 +311,6 @@ Channels, and by email from the mailbox connected there.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `whatsapp` | `bool` | Legacy. WhatsApp is no longer a FACE channel and the app no longer offers it; the field remains on the wire only so older saved briefs still load. Do not set it. |
 | `call` | `bool` | Place a call. |
 | `email` | `bool` | Email the notice from the instance's own mailbox to that mailbox's address. |
 | `condition` | `string` | When to tell: `always` (the default), `decisions` (the run drafted at least one Twins decision), `approval` (at least one decision needs a person's approval), or `at_stake` (a decision states at least `min_at_stake` dollars at stake; a decision stating none never counts). |
@@ -332,7 +331,7 @@ What the last run flagged and what its notice did.
 | `needs_approval` | `int32` | Of those, how many need a person's approval. |
 | `at_stake_stated` | `bool` | `false` means no decision stated an amount at stake. |
 | `max_at_stake` | `double` | The largest amount at stake a decision stated. |
-| `channels` | `repeated ScheduleNotifyChannel` | One entry per channel: `channel` (`call` or `email`; a legacy `whatsapp` value can appear on briefs saved before the channel was removed), `sent` (the carrier or mail provider accepted it; not proof of delivery) and `detail`. |
+| `channels` | `repeated ScheduleNotifyChannel` | One entry per channel: `channel` (`call` or `email`), `sent` (the carrier or mail provider accepted it; not proof of delivery) and `detail`. |
 
 ### ScheduleTrigger
 
