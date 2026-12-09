@@ -1,1 +1,0 @@
-var e=e=>`/docs/${e.replace(/^\//,``)}`,t=e,n={version:1,url:`/brand/runink-tidde-logo.png`};export{t as n,e as r,n as t};
