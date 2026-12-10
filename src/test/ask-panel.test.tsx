@@ -137,12 +137,37 @@ describe("the documentation assistant panel", () => {
     it("shows a rate limit in plain words", async () => {
       stubFetch(
         vi.fn().mockResolvedValue(
-          new Response(JSON.stringify({ error: "Too many questions. Try again in a minute." }), { status: 429 }),
+          new Response(JSON.stringify({ message: "Too many questions. Try again in a minute." }), { status: 429 }),
         ),
       );
       await renderPanel();
       ask("q");
       expect(await screen.findByRole("alert")).toHaveTextContent("Too many questions. Try again in a minute.");
+    });
+
+    it("turns the relay's rate_limited code into a sentence with the wait", async () => {
+      stubFetch(
+        vi.fn().mockResolvedValue(
+          new Response(JSON.stringify({ error: "rate_limited", retry_after: 30 }), {
+            status: 429,
+            headers: { "Retry-After": "30" },
+          }),
+        ),
+      );
+      await renderPanel();
+      ask("q");
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent("Wait 30 seconds and try again.");
+      expect(alert).not.toHaveTextContent("rate_limited");
+    });
+
+    it("never shows the relay's bad_request or origin codes", async () => {
+      stubFetch(vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: "bad_request" }), { status: 400 })));
+      await renderPanel();
+      ask("q");
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent("The assistant could not answer that question.");
+      expect(alert).not.toHaveTextContent("bad_request");
     });
 
     it("names the status when the server fails and does not repeat its body", async () => {

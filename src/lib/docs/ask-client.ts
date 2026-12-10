@@ -115,24 +115,63 @@ export function parseSseFrames(buffer: string): { frames: AskFrame[]; rest: stri
   return { frames, rest };
 }
 
+/** The JSON body of a non-stream failure, as docsagent or the PULSE relay sends it. Every field is untrusted. */
+export interface AskFailureBody {
+  error?: unknown;
+  message?: unknown;
+  retry_after?: unknown;
+}
+
+/**
+ * A server message is shown only when it is a short sentence meant for readers: plain text, at most 200
+ * characters, no markup, no JSON, no control characters, and not a bare machine code such as `rate_limited`.
+ */
+export function readableMessage(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (!text || text.length > 200) return null;
+  if (/[<>{}[\]\u0000-\u001f\u007f]/.test(text)) return null;
+  if (/^[a-z][a-z0-9_.-]*$/.test(text)) return null;
+  return text;
+}
+
+/** Whole seconds to wait, from the body's retry_after or the Retry-After header; 1 to 600, or null. */
+export function waitSeconds(bodyValue: unknown, header?: string | null): number | null {
+  for (const raw of [bodyValue, header]) {
+    const n = typeof raw === "number" ? raw : typeof raw === "string" && /^\d{1,6}$/.test(raw.trim()) ? Number(raw) : NaN;
+    if (Number.isFinite(n) && n >= 1) return Math.min(Math.ceil(n), 600);
+  }
+  return null;
+}
+
 /**
  * What to tell the reader when the server answered with an error status instead of a stream.
- * docsagent's own message is used where it is written for readers (a bad question, a rate limit);
- * for a server fault the status is named and nothing from the body is repeated.
+ * A readable `message` from the server is used for a rate limit or a bad question. The relay's machine
+ * codes (`rate_limited`, `bad_request`, `origin`, `method`, `unavailable`) are turned into our own
+ * sentences, and a raw code, a status body or JSON is never shown. For a server fault the status is
+ * named and nothing from the body is repeated.
  */
-export function describeAskFailure(status: number, serverMessage?: string): string {
-  const said = serverMessage?.trim();
-  if (status === 429) {
-    return said || "Too many questions in a short time. Wait a minute and try again.";
+export function describeAskFailure(status: number, body?: AskFailureBody | null, retryAfterHeader?: string | null): string {
+  const code = typeof body?.error === "string" ? body.error : "";
+  const said = readableMessage(body?.message);
+  if (status === 429 || code === "rate_limited") {
+    if (said) return said;
+    const wait = waitSeconds(body?.retry_after, retryAfterHeader);
+    return wait
+      ? `Too many questions in a short time. Wait ${wait} ${wait === 1 ? "second" : "seconds"} and try again.`
+      : "Too many questions in a short time. Wait a minute and try again.";
   }
-  if (status === 401 || status === 403) {
+  if (status === 401 || status === 403 || code === "origin") {
     return "This site is not allowed to use the documentation assistant.";
   }
-  if (status === 400 || status === 404 || status === 422) {
-    return said || "The assistant could not answer that question.";
+  if (code === "unavailable" && status >= 500) {
+    return "The documentation assistant is not available right now. Please try again later.";
   }
   if (status >= 500) {
     return `The documentation assistant had a problem (status ${status}). Please try again later.`;
+  }
+  if (status === 400 || status === 404 || status === 405 || status === 413 || status === 415 || status === 422) {
+    return said || "The assistant could not answer that question.";
   }
   return said || `The documentation assistant answered with status ${status}.`;
 }
