@@ -3,7 +3,7 @@
 //
 // The build, composed from the plugins themselves.
 //
-// This replaces @lovable.dev/vite-tanstack-config, which bundled these plugins and defaulted the
+// This replaces the generated build preset, which bundled these plugins and defaulted the
 // output to a Cloudflare Worker. We publish static files, so the preset it chose was the one
 // thing we could not keep -- and a build config we cannot read is a poor place for that decision
 // to live. Everything it did is below, in the open.

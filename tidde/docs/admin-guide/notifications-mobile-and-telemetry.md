@@ -110,7 +110,7 @@ In Prometheus the dots become underscores (`core_workloads_total`).
 
 ### What consumes them
 
-`grpc/infrastructure/apps/_shared/otel/monitoring/`: `gmp-podmonitoring.yaml` (Google Managed Prometheus scrape of the collector's `:8889`), `gmp-rules.yaml` (alerts `CoreTelemetryAbsent`, `CoreWorkloadsDegraded`, `ConnectorDown`, `CoreFinOpsBudgetBurn`), `dashboard-tidde-platform.yaml` (a Grafana dashboard ConfigMap), and the Prometheus-Operator equivalents `servicemonitor.yaml` and `alerts-prometheusrule.yaml` for clusters without Google Managed Prometheus.
+`grpc/infrastructure/apps/_shared/otel/monitoring/`: `gmp-podmonitoring.yaml` (Google Managed Prometheus scrape of the collector's `:8889`), `gmp-rules.yaml` (alerts `CoreTelemetryAbsent`, `CoreWorkloadsDegraded`, `ConnectorDown`, `CoreFinOpsBudgetBurn`), `dashboard-tidde-platform.yaml` (a dashboard ConfigMap), and the Prometheus-Operator equivalents `servicemonitor.yaml` and `alerts-prometheusrule.yaml` for clusters without Google Managed Prometheus.
 
 ### DevEx metrics and run history
 

@@ -1024,7 +1024,7 @@ message FreelanceBoard {
 
 ## InfluencerService
 
-SERVICE 15: InfluencerService (Favikon-style CRM)
+SERVICE 15: InfluencerService (Influencer CRM)
 
 `pulse.v1.InfluencerService`, declared in `pulse.proto`.
 

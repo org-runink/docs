@@ -58,7 +58,7 @@ Each entry quotes the message as the code emits it (`%s`, `%v` and `%d` are fill
 
 ### inference endpoint %s not reachable: %v
 
-**Fix:** check the URL you passed. The session expects an chat-completions-compatible endpoint.
+**Fix:** check the URL you passed. The session expects a chat-completions-compatible endpoint.
 
 ### --repo must be owner/name, got %q / one of --issue or --prompt is required
 
