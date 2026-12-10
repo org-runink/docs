@@ -171,7 +171,7 @@
 
 ### Developer Guide
 - [Architecture](/raw/pulse/developer-guide/architecture.md): For administrators and developers: the parts of PULSE and how they fit.
-- [PULSE gRPC Services Catalog (Full RPC Reference)](/raw/pulse/developer-guide/grpc-services-catalog.md): Complete auto-verified reference of all 52 gRPC services and 311 RPC methods in Runink PULSE (pulse.v1).
+- [PULSE gRPC Services Catalog (Full RPC Reference)](/raw/pulse/developer-guide/grpc-services-catalog.md): Method-by-method reference of the gRPC services in Runink PULSE: package pulse.v1 declares 61 services and 366 RPC methods, and pulse.crm.v1 declares 28 services and 200 RPC methods (counted from the .proto files).
 - [Calling the API](/raw/pulse/developer-guide/developer-guide-calling-the-api.md): PULSE's API is gRPC, package pulse.v1, plus the shared runink.ui..v1 services. There is no REST or JSON API for business data.
 - [Developer guide](/raw/pulse/developer-guide/developer-guide.md): This guide is for developers building on Runink PULSE: Prescriptive Unified Lead & Social Engine: its API and its extension points.
 - [API reference](/raw/pulse/developer-guide/api-reference.md): The API of Runink PULSE: Prescriptive Unified Lead & Social Engine is gRPC, package pulse.v1. The contracts are PULSE's .proto files. Browsers use gRPC-Web on the same port. The fe.

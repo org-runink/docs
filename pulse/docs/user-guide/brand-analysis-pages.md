@@ -29,7 +29,7 @@ this check-up**, and **could not be read** right now.
 **Your plan: fixes for your site and posts** (`?section=plan`).
 
 - **Fixes for your site**: what the site score found, highest impact first.
-- **Your 30-day plan**: the follow-up cycle the check-up made from its plan: the week you are in, **Tasks, week by week**, a **Calendar by channel**, and **Where you started and where you are**, which is measured only from your weekly check-ins (you add them on **Leads**).
+- **Your 90-day plan**: the weekly actions that come from this check-up are on **The 90-day plan** (`/plan`), and the weekly check-in is its **Weekly review**. The old 30-day cycle is retired (see **Old names and addresses**).
 
 The open tasks are what **Needs you now** counts as "things to do".
 
