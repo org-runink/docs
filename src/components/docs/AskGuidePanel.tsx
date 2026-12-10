@@ -21,6 +21,7 @@ import { MarkdownRenderer } from "@/components/docs/MarkdownRenderer";
 import { type CitedSource, validateGuideQuestion } from "@/lib/docs/ask-context";
 import {
   describeAskFailure,
+  type AskFailureBody,
   INTERRUPTED_MESSAGE,
   parseSseFrames,
   loadAskConfig,
@@ -176,8 +177,8 @@ export function AskGuidePanel({
       });
 
       if (!response.ok || !response.body) {
-        const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-        setError(describeAskFailure(response.status, payload?.error));
+        const payload = (await response.json().catch(() => null)) as AskFailureBody | null;
+        setError(describeAskFailure(response.status, payload, response.headers.get("Retry-After")));
         return;
       }
 

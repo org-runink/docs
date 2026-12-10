@@ -119,9 +119,11 @@ describe("parseSseFrames", () => {
 });
 
 describe("describeAskFailure", () => {
-  it("passes on docsagent's own reader-facing message for a rate limit or a bad question", () => {
-    expect(describeAskFailure(429, "Slow down: 20 questions a minute.")).toBe("Slow down: 20 questions a minute.");
-    expect(describeAskFailure(400, "Keep your question under 1000 characters.")).toBe(
+  it("passes on a readable server message for a rate limit or a bad question (docsagent's own shape)", () => {
+    expect(describeAskFailure(429, { message: "Slow down: 20 questions a minute." })).toBe(
+      "Slow down: 20 questions a minute.",
+    );
+    expect(describeAskFailure(400, { message: "Keep your question under 1000 characters." })).toBe(
       "Keep your question under 1000 characters.",
     );
   });
@@ -129,19 +131,98 @@ describe("describeAskFailure", () => {
   it("has plain wording when the server gave none", () => {
     expect(describeAskFailure(429)).toMatch(/Too many questions/);
     expect(describeAskFailure(404)).toMatch(/could not answer/);
+    expect(describeAskFailure(429, null)).toBe("Too many questions in a short time. Wait a minute and try again.");
   });
 
-  it("says the site is not allowed for 401 and 403, and does not echo the body", () => {
-    expect(describeAskFailure(403, "secret internal detail")).toBe(
+  it("says the site is not allowed for 401, 403 and the origin code, and does not echo the body", () => {
+    expect(describeAskFailure(403, { message: "secret internal detail" })).toBe(
       "This site is not allowed to use the documentation assistant.",
     );
+    expect(describeAskFailure(403, { error: "origin" })).toBe(
+      "This site is not allowed to use the documentation assistant.",
+    );
+    expect(describeAskFailure(403, { message: "not allowed" })).toMatch(/not allowed to use/);
     expect(describeAskFailure(401)).toMatch(/not allowed/);
   });
 
   it("names the status for a server fault and does not repeat its body", () => {
-    const msg = describeAskFailure(503, "stack trace at /srv/docsagent");
+    const msg = describeAskFailure(503, { message: "stack trace at /srv/docsagent" });
     expect(msg).toMatch(/status 503/);
     expect(msg).not.toMatch(/stack trace/);
+    expect(describeAskFailure(500, { error: "boom_internal" })).toMatch(/status 500/);
+  });
+
+  describe("the PULSE relay's machine codes", () => {
+    it("rate_limited: waits N seconds from retry_after, then from the Retry-After header", () => {
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: 30 })).toBe(
+        "Too many questions in a short time. Wait 30 seconds and try again.",
+      );
+      expect(describeAskFailure(429, { error: "rate_limited" }, "45")).toBe(
+        "Too many questions in a short time. Wait 45 seconds and try again.",
+      );
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: "7" })).toMatch(/Wait 7 seconds/);
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: 1 })).toMatch(/Wait 1 second and/);
+    });
+
+    it("rate_limited: caps the wait at 600 and ignores nonsense", () => {
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: 99999 })).toMatch(/Wait 600 seconds/);
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: -5 }, "abc")).toBe(
+        "Too many questions in a short time. Wait a minute and try again.",
+      );
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: 0 }, "Wed, 21 Oct 2026 07:28:00 GMT")).toMatch(
+        /Wait a minute/,
+      );
+    });
+
+    it("rate_limited: a readable message from the relay wins, a bare code never shows", () => {
+      expect(describeAskFailure(429, { error: "rate_limited", retry_after: 30, message: "Please wait a moment." })).toBe(
+        "Please wait a moment.",
+      );
+      const msg = describeAskFailure(429, { error: "rate_limited", message: "rate_limited" });
+      expect(msg).not.toMatch(/rate_limited/);
+      expect(msg).toMatch(/Too many questions/);
+    });
+
+    it("bad_request, method, 413 and 415 become one plain sentence and never show the code", () => {
+      for (const status of [400, 405, 413, 415]) {
+        const code = status === 405 ? "method" : "bad_request";
+        const msg = describeAskFailure(status, { error: code });
+        expect(msg).toBe("The assistant could not answer that question.");
+        expect(msg).not.toMatch(/bad_request|method/);
+      }
+    });
+
+    it("unavailable (503) says so in our words", () => {
+      expect(describeAskFailure(503, { error: "unavailable" })).toBe(
+        "The documentation assistant is not available right now. Please try again later.",
+      );
+    });
+
+    it("an unknown code falls to the generic status sentence, never the code", () => {
+      const msg = describeAskFailure(418, { error: "teapot_error" });
+      expect(msg).toBe("The documentation assistant answered with status 418.");
+      expect(msg).not.toMatch(/teapot/);
+    });
+  });
+
+  describe("a server message that is not safe to show", () => {
+    it("is dropped when it is HTML, JSON, over 200 characters, has control characters, or is not a string", () => {
+      const generic400 = "The assistant could not answer that question.";
+      expect(describeAskFailure(400, { message: "<b>bad</b> request" })).toBe(generic400);
+      expect(describeAskFailure(400, { message: '{"error":"bad_request"}' })).toBe(generic400);
+      expect(describeAskFailure(400, { message: "[object Object]" })).toBe(generic400);
+      expect(describeAskFailure(400, { message: "x".repeat(201) })).toBe(generic400);
+      expect(describeAskFailure(400, { message: "line one\nline two" })).toBe(generic400);
+      expect(describeAskFailure(400, { message: "ok\u0007" })).toBe(generic400);
+      expect(describeAskFailure(400, { message: 42 })).toBe(generic400);
+      expect(describeAskFailure(400, { message: "   " })).toBe(generic400);
+    });
+
+    it("keeps a message of exactly 200 characters", () => {
+      const text = `${"a".repeat(100)} ${"b".repeat(99)}`;
+      expect(text).toHaveLength(200);
+      expect(describeAskFailure(400, { message: text })).toBe(text);
+    });
   });
 });
 
