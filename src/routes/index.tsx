@@ -197,8 +197,8 @@ function Index() {
                 Read here or share directly with your AI tools
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Every guide is also published in clean, structured Markdown (OKF) so Claude, Cursor,
-                Codex, and your Runink agents can read the exact same documentation you do.
+                Every guide is also published in clean, structured Markdown (OKF) so your AI assistants, coding tools
+                and your Runink agents can all read the exact same documentation you do.
               </p>
             </div>
 

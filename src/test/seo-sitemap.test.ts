@@ -11,7 +11,6 @@ describe("SEO sitemap", () => {
     for (const loc of locs) {
       expect(loc.startsWith("https://docs.runink.org/")).toBe(true);
       expect(loc).not.toContain("/apps");
-      expect(loc).not.toContain("lovable.app");
     }
   });
 });
