@@ -1,3 +1,4 @@
+import runinkLogo from "@/assets/runink-logo.png.asset.json";
 import faceLogo from "@/assets/runink-face-logo.png.asset.json";
 import lunaLogo from "@/assets/runink-luna-logo.png.asset.json";
 import pulseLogo from "@/assets/runink-pulse-logo.png.asset.json";
@@ -99,6 +100,36 @@ export const PRODUCTS: ProductMeta[] = [
     logoUrl: brand("/brand/runink-barn-logo.png"),
     defaultPath: { product: "barn", guide: "user-guide", slug: "index" },
   },
+];
+
+/**
+ * The assistants the home page chat picker offers. This is deliberately NOT PRODUCTS: the general
+ * Runink assistant has no guide of its own, and a product entry would leak into the navigation and
+ * need a documentation page. A "product" entry opens that product's guide assistant; "runink"
+ * opens the general assistant that also answers on runink.org.
+ */
+export type ChatAssistant =
+  | { kind: "runink"; id: "runink"; name: string; tagline: string; logoUrl: string }
+  | { kind: "product"; id: ProductId; name: string; tagline: string; logoUrl?: string; product: ProductMeta };
+
+export const CHAT_ASSISTANTS: ChatAssistant[] = [
+  {
+    kind: "runink",
+    id: "runink",
+    name: "RUNINK",
+    tagline: "General questions about Runink",
+    logoUrl: brand(runinkLogo.url),
+  },
+  ...PRODUCTS.map(
+    (product): ChatAssistant => ({
+      kind: "product",
+      id: product.id,
+      name: product.name,
+      tagline: "Open assistant",
+      ...(product.logoUrl ? { logoUrl: product.logoUrl } : {}),
+      product,
+    }),
+  ),
 ];
 
 export const GUIDES: GuideMeta[] = [

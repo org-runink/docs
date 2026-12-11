@@ -1,10 +1,11 @@
 import { MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { getDoc, PRODUCTS } from "@/lib/docs/registry";
+import { CHAT_ASSISTANTS, getDoc } from "@/lib/docs/registry";
 import type { DocPage } from "@/lib/docs/types";
 import { AskGuidePanel } from "./AskGuidePanel";
 import { AssistantWindow } from "./AssistantWindow";
+import { RuninkAskPanel } from "./RuninkAskPanel";
 
 /**
  * The assistant on the home page, where no guide is open yet.
@@ -15,8 +16,13 @@ import { AssistantWindow } from "./AssistantWindow";
  */
 export function HomeChatMenu() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState<{ doc: DocPage; name: string } | null>(null);
+  const [active, setActive] = useState<{ kind: "guide"; doc: DocPage; name: string } | { kind: "runink" } | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const closeWindow = () => {
+    setActive(null);
+    buttonRef.current?.focus();
+  };
 
   // Escape closes the panel and hands focus back to the button.
   useEffect(() => {
@@ -34,16 +40,17 @@ export function HomeChatMenu() {
     <>
       {active ? (
         <AssistantWindow>
-          <AskGuidePanel
-            doc={active.doc}
-            productName={active.name}
-            open
-            variant="window"
-            onClose={() => {
-              setActive(null);
-              buttonRef.current?.focus();
-            }}
-          />
+          {active.kind === "runink" ? (
+            <RuninkAskPanel onClose={closeWindow} />
+          ) : (
+            <AskGuidePanel
+              doc={active.doc}
+              productName={active.name}
+              open
+              variant="window"
+              onClose={closeWindow}
+            />
+          )}
         </AssistantWindow>
       ) : null}
 
@@ -72,35 +79,40 @@ export function HomeChatMenu() {
             <div className="px-1 pb-3">
               <h2 className="text-sm font-semibold">Documentation chatbots</h2>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Choose a product assistant. Nothing you type is stored in this browser.
+                Choose an assistant: the general Runink one, or one for a product. Nothing you type is stored in this browser.
               </p>
             </div>
             <div className="grid gap-1.5 sm:grid-cols-2">
-              {PRODUCTS.map((product) => (
+              {CHAT_ASSISTANTS.map((assistant) => (
                 <button
-                  key={product.id}
+                  key={assistant.id}
                   type="button"
                   className="flex items-center gap-2.5 rounded-lg border border-border bg-background p-2.5 text-left transition-colors hover:border-primary/50 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => {
+                    setMenuOpen(false);
+                    if (assistant.kind === "runink") {
+                      setActive({ kind: "runink" });
+                      return;
+                    }
+                    const { product } = assistant;
                     const doc = getDoc(
                       product.defaultPath.product,
                       product.defaultPath.guide,
                       product.defaultPath.slug,
                     );
                     if (!doc) return;
-                    setMenuOpen(false);
-                    setActive({ doc, name: product.name });
+                    setActive({ kind: "guide", doc, name: product.name });
                   }}
                 >
-                  {product.logoUrl ? (
-                    <img src={product.logoUrl} alt="" className="h-9 w-9 shrink-0 object-contain" />
+                  {assistant.logoUrl ? (
+                    <img src={assistant.logoUrl} alt="" className="h-9 w-9 shrink-0 object-contain" />
                   ) : (
                     <MessageCircle className="h-5 w-5 shrink-0 text-primary" />
                   )}
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium">{product.name}</span>
-                    <span className="block truncate text-[11px] text-muted-foreground">
-                      Open assistant
+                    <span className="block truncate text-sm font-medium">{assistant.name}</span>
+                    <span className="block text-[11px] leading-tight text-muted-foreground">
+                      {assistant.tagline}
                     </span>
                   </span>
                 </button>

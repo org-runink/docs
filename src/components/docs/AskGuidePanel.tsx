@@ -18,6 +18,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Loader2, Send, Sparkles, Square, X } from "lucide-react";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { MarkdownRenderer } from "@/components/docs/MarkdownRenderer";
+import { useFollowBottom } from "@/components/docs/use-follow-bottom";
 import { type CitedSource, validateGuideQuestion } from "@/lib/docs/ask-context";
 import {
   describeAskFailure,
@@ -70,6 +71,9 @@ export function AskGuidePanel({
   // undefined while assistant.json is being read, null when there is nowhere to send questions.
   const [config, setConfig] = useState<AskConfig | null | undefined>(undefined);
   const configRequested = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  // While an answer streams in, stay at its bottom, but only for a reader who is already there.
+  const followReset = useFollowBottom(sectionRef, answer.length + reasoning.length, open);
 
   useEffect(() => {
     abortRef.current?.abort();
@@ -138,6 +142,7 @@ export function AskGuidePanel({
 
     const controller = new AbortController();
     abortRef.current = controller;
+    followReset();
     setError(null);
     setAnswer("");
     setReasoning("");
@@ -220,6 +225,7 @@ export function AskGuidePanel({
 
   return (
     <section
+      ref={sectionRef}
       aria-label={`Ask about ${doc.frontmatter.title}`}
       className={
         variant === "window"
