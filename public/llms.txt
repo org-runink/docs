@@ -1,6 +1,6 @@
 # Runink Documentation (docs.runink.org)
 
-> Complete OKF v0.3 documentation corpus (446 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
+> Complete OKF v0.3 documentation corpus (458 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
 
 ## AI Endpoints
 - Full corpus bundle: /llms-full.txt
@@ -102,7 +102,7 @@
 - [Runink TIDDE — Privacy Policy](/raw/tidde/admin-guide/privacy-policy.md): The TIDDE privacy policy. Counsel reviews it before it is linked from a store listing.
 - [Remote Host Install & Agent Connection Inference Audit](/raw/tidde/admin-guide/remote-host-and-inference-audit.md): Design and operational audit for remote host installation, agent connections, and sovereign inference routing across TIDDE.
 
-## Runink PULSE — Prescriptive Unified Lead & Social Engine (105 pages)
+## Runink PULSE — Prescriptive Unified Lead & Social Engine (106 pages)
 
 ### User Guide
 - [PULSE Documentation](/raw/pulse/user-guide/overview.md): Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and.
@@ -147,6 +147,7 @@
 - [The 90-day plan](/raw/pulse/user-guide/ninety-day-plan.md): The 90-day plan is first in the rail, under Plan. It is one thread from your check-up to qualified leads: fix, then publish, then convert. Every action comes from something your ch.
 - [The Brand Analysis pages](/raw/pulse/user-guide/brand-analysis-pages.md): Each card on Brand Analysis opens its own page (/brand-analysis?section=…). Every page names the check-up it reads and its date, with a way to pick another check-up, and lists ever.
 - [The site-score report](/raw/pulse/user-guide/site-score-report.md): The site score on Brand Analysis comes from fixed, rule-based checks on your live site, not from the model. Its full report, Site Relevance Audit, is at /site-audit/report: every a.
+- [The web console](/raw/pulse/user-guide/web-console.md): PULSE in your browser at pulse.runink.org/console: how to sign in with Google or with a username and password, how long the session lasts, how to sign out, and what works the same as the app and what does not yet.
 - [Voice-over studio](/raw/pulse/user-guide/voice-over-studio.md): The Voice-over studio turns a script into spoken audio: your own script, or a piece PULSE wrote for you (a podcast script, a short, an article). The audio is saved in your library.
 - [Voice-overs in your own voice](/raw/pulse/user-guide/voice-over-own-voice.md): By default a voice-over is spoken by one of the platform's built-in voices. Voice-overs in your own voice is a separate option that is switched off until you, your administrator an.
 - [Website chat](/raw/pulse/user-guide/website-chat.md): The website chat puts a PULSE assistant on your own website, for your visitors, to answer questions about your business.
@@ -457,7 +458,7 @@
 - [Networking](/raw/river/admin-guide/configuration-networking.md): Getting online should be easy. Click the network icon in the panel, or use a terminal if you prefer.
 - [Security tools on the live stick (BlackArch)](/raw/river/admin-guide/configuration-blackarch.md): The Runink River live stick has the BlackArch repository configured and signed, so you can try a security tool in the live session. The image installs no tool, and installed system.
 - [Services (s6)](/raw/river/admin-guide/configuration-services.md): Inspect, start and stop services on Runink River, read how a service is defined, and add one of your own, with s6-rc and the s6 front end.
-- [The runink-* package repositories](/raw/river/admin-guide/configuration-package-repository.md): The signed runink-base, runink-core, runink-desktop and runink-cluster pacman repositories: what they carry, the pacman.conf stanzas and mirror lists the image installs, the releas.
+- [The runink-* package repositories](/raw/river/admin-guide/package-repository.md): The signed pacman repositories a Runink River machine uses, what each carries, the signature policy and the release key that pacman trusts.
 - [Updates](/raw/river/admin-guide/configuration-updates.md): Updates come from one signed place, runink, with one familiar command, pacman -Syu.
 - [Release signing](/raw/river/admin-guide/security-release-signing.md): Runink River releases are signed with a dedicated release-signing key. It is published and pinned in KEYS.
 - [Report a vulnerability](/raw/river/admin-guide/security-reporting.md): Thank you for looking out for Runink River and the people who use it.
@@ -466,7 +467,7 @@
 - [Verify a release](/raw/river/admin-guide/security-verify.md): Check a Runink River ISO before you write it: the OpenPGP signature on SHA256SUMS, the checksum, the build provenance, the Sigstore bundle and the evidence the release gate attache.
 - [Troubleshooting](/raw/river/admin-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.
 
-## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (26 pages)
+## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (27 pages)
 
 ### User Guide
 - [Runi](/raw/runi/user-guide/overview.md): BSD-3-Clause · zero dependencies
@@ -475,6 +476,7 @@
 - [Compatibility](/raw/runi/user-guide/compatibility.md): runi follows semantic versioning. Within a major version, code that compiles against an earlier minor release compiles against a later one.
 - [Installing](/raw/runi/user-guide/install.md): Then import only the packages you use
 - [Where it runs](/raw/runi/user-guide/where-it-runs.md): runi is written for code that runs inside a long-lived Go process — a service, a Kubernetes pod, an agent harness next to a local inference server. That shapes the design more than.
+- [Runi for Rust on crates.io](/raw/runi/user-guide/rust-crates.md): The Runi libraries published for Rust on crates.io: the seventeen crates, how to add one to a project, their Apache-2.0 licence, and the three similarly named crates that are not ours.
 
 ### Developer Guide
 - [Developer Guide](/raw/runi/developer-guide/developer-guide.md): How to build and test runi, the rules every change keeps, and how to add to it. The source is at github.com/org-runink/runi, under BSD-3-Clause.
@@ -497,3 +499,19 @@
 - [runi/toml](/raw/runi/developer-guide/pkg-toml.md): Package toml reads TOML v1.0.0, the configuration format of model sampling files, tool manifests and frontmatter, into Go values.
 - [runi/toon](/raw/runi/developer-guide/pkg-toon.md): Package toon reads and writes TOON, a token-oriented object notation that models emit instead of JSON when the point is to spend fewer tokens.
 - [runi/tree](/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.
+
+## Runink BARN — The Application Metastore Engine (Open Source) (10 pages)
+
+### User Guide
+- [Runink BARN Documentation](/raw/barn/user-guide/index.md): Runink BARN documentation: the application metastore engine, with the User and Developer guides.
+- [What is BARN](/raw/barn/user-guide/what-is-barn.md): BARN is the application metastore engine: apps keep their data in sealed BARN tables, no app owns a database.
+- [BARN concepts](/raw/barn/user-guide/concepts.md): The words used in every BARN page: tables, tenants, groups, sealing, tombstones, versions, put-if-absent, retention and vacuum, and the naming rule.
+- [BARN FAQ and limits](/raw/barn/user-guide/faq-and-limits.md): What BARN does not do, from the code: no joins, no cross-app transactions, history that vacuum removes, and more.
+- [Migrating to BARN](/raw/barn/user-guide/migrating-to-barn.md): How data gets into BARN, how the row shape changes, and the limits to plan around.
+- [Migrating from PostgreSQL](/raw/barn/user-guide/migrate-from-postgres.md): Export, key choice, type mapping and what vector embeddings can and cannot do in BARN.
+- [Migrating from DuckDB](/raw/barn/user-guide/migrate-from-duckdb.md): Export from a columnar analytics database, Parquet and CSV into BARN, and what a columnar workload gives up.
+- [Migrating from ClickHouse](/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
+
+### Developer Guide
+- [Tables and groups API (Fs, Table, TableGroup)](/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
+- [Migrations on BARN](/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
