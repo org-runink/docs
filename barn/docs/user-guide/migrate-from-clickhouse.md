@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Migrating to BARN"
 x-runink-order: 80
-resource: "https://docs.runink.org/barn/docs/user-guide/migrate-from-clickhouse/"
+resource: "https://docs.runink.org/barn/user-guide/migrate-from-clickhouse/"
 ---
 
 # Migrating from ClickHouse
@@ -86,3 +86,26 @@ tuning closes that gap — it is a difference in storage shape.
 Barn suits the metadata, state and audit side of a system: the tables where you want
 every version retained, a commit log, and a key you can address a row by. Moving a
 wide fact table is usually the wrong call.
+
+## Verified
+
+The export commands and both settings on this page were run against ClickHouse and
+produced the output described.
+
+The defaults are the thing to watch. Unset, the export gives a space-separated
+timestamp and an unquoted 64-bit integer:
+
+```json
+{"id":1,"evt":"2026-01-02 03:04:05","big":18446744073709551615}
+```
+
+With `date_time_output_format = 'iso'` and
+`output_format_json_quote_64bit_integers = 1`:
+
+```json
+{"id":"1","evt":"2026-01-02T03:04:05Z","big":"18446744073709551615"}
+```
+
+Note that the quoting setting also quotes `id`. That is usually what you want,
+because the key is written as text either way, and a quoted integer survives the
+round trip without any chance of a float conversion.
