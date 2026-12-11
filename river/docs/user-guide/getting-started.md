@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/user-guide/getting-started/"
+resource: "https://docs.runink.org/river/user-guide/getting-started/"
 ---
 
 # Getting started with Runink River

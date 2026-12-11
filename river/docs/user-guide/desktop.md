@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/user-guide/desktop/"
+resource: "https://docs.runink.org/river/user-guide/desktop/"
 ---
 
 # The Runink River desktop (DEsk)

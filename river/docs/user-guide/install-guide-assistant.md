@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 8
-resource: "https://docs.runink.org/river/docs/user-guide/install-guide-assistant/"
+resource: "https://docs.runink.org/river/user-guide/install-guide-assistant/"
 ---
 
 # The offline install guide assistant

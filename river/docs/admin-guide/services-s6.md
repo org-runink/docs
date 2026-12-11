@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/admin-guide/services-s6/"
+resource: "https://docs.runink.org/river/admin-guide/services-s6/"
 ---
 
 # Services and the s6 init system

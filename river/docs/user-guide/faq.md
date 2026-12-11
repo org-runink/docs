@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 10
-resource: "https://docs.runink.org/river/docs/user-guide/faq/"
+resource: "https://docs.runink.org/river/user-guide/faq/"
 ---
 
 # Runink River frequently asked questions

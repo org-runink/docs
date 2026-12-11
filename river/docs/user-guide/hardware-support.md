@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 9
-resource: "https://docs.runink.org/river/docs/user-guide/hardware-support/"
+resource: "https://docs.runink.org/river/user-guide/hardware-support/"
 ---
 
 # Hardware support and the installer's disk plan
