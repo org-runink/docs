@@ -1,12 +1,12 @@
 # Runink Documentation (docs.runink.org)
 
-> Complete OKF v0.3 documentation corpus (446 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
+> Complete OKF v0.3 documentation corpus (440 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
 
 ## AI Endpoints
 - Full corpus bundle: /llms-full.txt
 - Individual page raw OKF Markdown: /raw/{product}/{guide}/{slug}.md
 
-## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (88 pages)
+## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (86 pages)
 
 ### User Guide
 - [Overview](/raw/tidde/user-guide/overview-ref.md): Runink TIDDE (Trusted Intelligence for Developer & Data Experience) is the console and platform that runs the Runink applications and governs the work around them: the clusters and.
@@ -79,7 +79,6 @@
 - [API Reference](/raw/tidde/developer-guide/dataex-api.md): Every route below is registered in registerRoutes and served by the console on the same origin as the Flutter app. The auth class of each was checked in its handler.
 - [API Reference](/raw/tidde/developer-guide/intelligence-api.md): This page is the reference for every API behind Intelligence
 - [API Reference](/raw/tidde/developer-guide/studio-api.md): These are the Runink TIDDE-side contracts with TIDDE Studio. TIDDE Studio's services (forge.v1) run inside the TIDDE console and are served on the console's own same-origin gRPC-we.
-- [Agent tools & MCP](/raw/tidde/developer-guide/mcp-tools.md): This page describes the tool surfaces Runink TIDDE's agents use.
 - [CI workflows](/raw/tidde/developer-guide/ci-workflows.md): Runink TIDDE's agents run as CI jobs on your Git host. This page lists each one, what starts it, and what it does. Schedules are in UTC. A comment tag goes in an issue or pull-requ.
 - [CLI reference](/raw/tidde/developer-guide/cli-reference.md): The tidde binary is the single control surface for the platform. Everything on this page was taken from its --help output. Run tidde <command> --help for the authoritative text on.
 - [HTTP route reference](/raw/tidde/developer-guide/http-api.md): Every HTTP route the Runink TIDDE console registers. All routes are served by the TIDDE operator process on the console's own origin. There is no separate API host and no bearer-to.
@@ -99,10 +98,9 @@
 - [Trial and subscription](/raw/tidde/admin-guide/trial-and-subscription.md): No prices, plans or business-model content on this page (owner rule, 2026-11-23): prices live on runink.org. Keep only what an admin must do.
 - [Troubleshooting](/raw/tidde/admin-guide/troubleshooting.md): Problems with signing in, with refused changes, and with reading the Overview. Messages are quoted as the console shows them, so you can search for them. For other areas see the tr.
 - [Connectors, Console Voice & Control Plane Deployment](/raw/tidde/admin-guide/connectors-voice-and-controlplane.md): Technical reference for TIDDE external connectors, console voice interaction architecture, and control plane deployment.
-- [Runink TIDDE — Privacy Policy](/raw/tidde/admin-guide/privacy-policy.md): The TIDDE privacy policy. Counsel reviews it before it is linked from a store listing.
 - [Remote Host Install & Agent Connection Inference Audit](/raw/tidde/admin-guide/remote-host-and-inference-audit.md): Design and operational audit for remote host installation, agent connections, and sovereign inference routing across TIDDE.
 
-## Runink PULSE — Prescriptive Unified Lead & Social Engine (105 pages)
+## Runink PULSE — Prescriptive Unified Lead & Social Engine (103 pages)
 
 ### User Guide
 - [PULSE Documentation](/raw/pulse/user-guide/overview.md): Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and.
@@ -139,7 +137,6 @@
 - [Meeting detection](/raw/pulse/user-guide/meeting-detection.md): PULSE can notice that a lead may have booked a meeting and ask you to confirm it. It is off until you switch it on in Settings › Account › Weekly results review. It never moves a l.
 - [Old names and addresses](/raw/pulse/user-guide/old-names.md): This page is history. PULSE renamed, merged or removed these pages and words; the rest of these docs use only the current names. If a bookmark, an old email or an older guide uses.
 - [Outreach sequences](/raw/pulse/user-guide/outreach-sequences.md): An outreach sequence takes one lead from the first touch to a booked meeting: a cold email, timed follow-ups, call tasks and a LinkedIn touch as a task. Start one from the lead's c.
-- [Questions from PULSE](/raw/pulse/user-guide/questions-from-pulse.md): Sometimes the assistant or an agent cannot answer from your own data (the check-up, your leads and your plan have nothing on it). It may then ask the account's owner one short ques.
 - [Results and reports](/raw/pulse/user-guide/results-and-reports.md): PULSE shows a result only when something measured it: your own records (what PULSE did), a platform that reported it (Instagram, LinkedIn, YouTube), or an account you connected (Go.
 - [Short videos](/raw/pulse/user-guide/short-videos.md): PULSE can turn the script of a piece into a short video of 15 to 60 seconds: your own pictures (or cards in your brand colours when you have none), each line read aloud and shown a.
 - [Signing in](/raw/pulse/user-guide/sign-in.md): You sign in to PULSE with Sign in with Google. Only approved accounts get in: your Google address must be on your organisation's list of allowed addresses, which Runink keeps. Ther.
@@ -147,6 +144,7 @@
 - [The 90-day plan](/raw/pulse/user-guide/ninety-day-plan.md): The 90-day plan is first in the rail, under Plan. It is one thread from your check-up to qualified leads: fix, then publish, then convert. Every action comes from something your ch.
 - [The Brand Analysis pages](/raw/pulse/user-guide/brand-analysis-pages.md): Each card on Brand Analysis opens its own page (/brand-analysis?section=…). Every page names the check-up it reads and its date, with a way to pick another check-up, and lists ever.
 - [The site-score report](/raw/pulse/user-guide/site-score-report.md): The site score on Brand Analysis comes from fixed, rule-based checks on your live site, not from the model. Its full report, Site Relevance Audit, is at /site-audit/report: every a.
+- [The web console](/raw/pulse/user-guide/web-console.md): PULSE in your browser at pulse.runink.org/console: how to sign in with Google or with a username and password, how long the session lasts, how to sign out, and what works the same as the app and what does not yet.
 - [Voice-over studio](/raw/pulse/user-guide/voice-over-studio.md): The Voice-over studio turns a script into spoken audio: your own script, or a piece PULSE wrote for you (a podcast script, a short, an article). The audio is saved in your library.
 - [Voice-overs in your own voice](/raw/pulse/user-guide/voice-over-own-voice.md): By default a voice-over is spoken by one of the platform's built-in voices. Voice-overs in your own voice is a separate option that is switched off until you, your administrator an.
 - [Website chat](/raw/pulse/user-guide/website-chat.md): The website chat puts a PULSE assistant on your own website, for your visitors, to answer questions about your business.
@@ -183,7 +181,6 @@
 - [Leads, tenders and accounts](/raw/pulse/developer-guide/api-leads-and-accounts.md): The services behind Leads (people and public tenders), AI calls, agency clients and Settings › Integrations. Package pulse.v1; the least role of each method is in its table. See Le.
 - [Shared components](/raw/pulse/developer-guide/api-shared-components.md): These services are defined in Runink's shared component library, not in PULSE, and PULSE serves them with its own behaviour. This page covers what PULSE does with each service.
 - [Studio and content](/raw/pulse/developer-guide/api-content.md): The services behind Studio (formats, skills, the library) and the content records that Campaigns show and publish. Package pulse.v1; the least role of each method is in its table..
-- [Owner Reach Contract & Contributing Guide](/raw/pulse/developer-guide/owner-reach-and-contributing.md): Technical contract for PULSE Owner Reach delivery guarantees, repository conventions, and contributor development workflow.
 
 ### Admin Guide
 - [Admin guide](/raw/pulse/admin-guide/implementation.md): This guide is for the administrator of a PULSE deployment: who may sign in and with which role, the settings, the connections to outside accounts, and the switches that decide what.
@@ -212,10 +209,9 @@
 - [Voice](/raw/pulse/admin-guide/setup-voice.md): For the administrator. Everything PULSE says aloud comes from the platform's shared speech service: the voiceover on Reels and Stories PULSE makes, read-back in the app, podcast an.
 - [Website repository](/raw/pulse/admin-guide/setup-website-repository.md): The customer's own website repository on GitHub. When a site audit finds something PULSE can fix in the site's files, Propose as pull request opens one branch and one pull request.
 - [Troubleshooting](/raw/pulse/admin-guide/troubleshooting.md): Find the message you see, then read the cause and the fix. Messages are quoted from the source; ... marks a part that varies.
-- [House Deployment & Google Play Release Guide](/raw/pulse/admin-guide/deployment-and-play-release.md): Deployment runbook for running PULSE on Runink house infrastructure and publishing Android releases to Google Play.
 - [PULSE — Privacy Policy](/raw/pulse/admin-guide/privacy-policy.md): This policy covers the PULSE app published by Runink (Android application id org.runink.pulse, and the web app) and the PULSE backend it talks to. For the rest of the Runink platfo.
 
-## Runink FACE — Fulfilment Autonomous Claims Engine (152 pages)
+## Runink FACE — Fulfilment Autonomous Claims Engine (149 pages)
 
 ### User Guide
 - [FACE Documentation](/raw/face/user-guide/overview.md): FACE by Runink (Fulfilment Autonomous Claims Engine) is Runink's sovereign operational-intelligence product: it connects to your warehouses, ERPs, telematics, sensors and cameras.
@@ -320,7 +316,6 @@
 - [Telemetry: MQTT, RFID, GPS, sensors](/raw/face/admin-guide/data-sources-telemetry.md): Four connectors read physical telemetry: a sensor bus, a tag reader, a fleet tracker and a fixed probe gateway. Every protocol is implemented natively against its wire format. MQTT.
 - [Troubleshooting](/raw/face/admin-guide/data-sources-troubleshooting.md): These are the messages FACE connectors actually return, grouped by where you see them. An ellipsis (…) stands for a value the message fills in.
 - [Web and crawler](/raw/face/admin-guide/data-sources-web.md): FACE reads the web in two ways
-- [Amazon Redshift](/raw/face/admin-guide/ds-databases-redshift.md): Grade D · dataset: SQL (DDL and rows in the engine's dialect) · type redshift
 - [Apache Kafka](/raw/face/admin-guide/ds-streams-kafka.md): Grade A · dataset: Stream (a timestamped recording) · type kafka
 - [Apache Kafka, live estate](/raw/face/admin-guide/ds-streams-kafka-live.md): Streaming · type kafka · a broker on your machine, fed without end
 - [Business apps](/raw/face/admin-guide/ds-business-apps.md): Official documentation for Business apps.
@@ -332,10 +327,8 @@
 - [Files](/raw/face/admin-guide/ds-files-files.md): Grade D · dataset: Files (real PDFs, images, video and sheets)
 - [Files](/raw/face/admin-guide/ds-files.md): Official documentation for Files.
 - [GPS and telematics](/raw/face/admin-guide/ds-streams-gps.md): Grade D · dataset: Stream (a timestamped recording) · type gps
-- [GitHub](/raw/face/admin-guide/ds-business-apps-github.md): Grade D · dataset: API (the vendor's response payloads) · type github
 - [Google BigQuery](/raw/face/admin-guide/ds-databases-bigquery.md): Grade D · dataset: SQL (DDL and rows in the engine's dialect) · type bigquery
 - [Guidewire](/raw/face/admin-guide/ds-business-apps-guidewire.md): Grade C · dataset: API (the vendor's response payloads) · type guidewire
-- [HubSpot](/raw/face/admin-guide/ds-business-apps-hubspot.md): Grade D · dataset: API (the vendor's response payloads) · type hubspot
 - [Inventory](/raw/face/admin-guide/ds-logistics-inventory.md): Grade D · dataset: API (the vendor's response payloads) · type inventory
 - [Inventory management (IMS)](/raw/face/admin-guide/ds-logistics-ims.md): Grade D · dataset: API (the vendor's response payloads) · type ims
 - [IoT](/raw/face/admin-guide/ds-streams-iot.md): Grade D · dataset: Stream (a timestamped recording) · type iot
@@ -378,95 +371,85 @@
 ## Runink LUNA — Sovereign Personal Companion App (33 pages)
 
 ### User Guide
-- [LUNA](/raw/luna/user-guide/overview.md): The landing page of the LUNA docs. A book needs a README; Hugo tolerated its absence. Keep it short and honest: what the docs cover and where each audience starts. No prices (they.
-- [Getting Started](/raw/luna/user-guide/quickstart.md): Sign in, choose Luna's companion, and learn the one screen.
-- [User guide](/raw/luna/user-guide/guide.md): Section index for the user guide: every feature a person touches.
-- [Body, activity and weather](/raw/luna/user-guide/body-and-activity.md): Profile, body composition, wearable days, tracked activities, inner context.
-- [Chat, photos and documents](/raw/luna/user-guide/chat-and-photos.md): Chat, memory, the on-device fallback, and every photo and document feature.
-- [Free tier and paid plan](/raw/luna/user-guide/plans.md): What an account can do on the free tier, and what the coming paid plan adds. No prices: those are on the product page.
-- [Habits and streaks](/raw/luna/user-guide/habits-and-streaks.md): The three tracked habits, what qualifies a day, streak rules and the habit score.
-- [Levels, traits and skills](/raw/luna/user-guide/level-economy.md): Levels, step traits and persona skill paths, as a person sees them.
-- [Nutrition and pantry](/raw/luna/user-guide/meals.md): Meal targets, example meals, the meal checklist, meal photos and the pantry.
-- [Pets](/raw/luna/user-guide/pets.md): The person's typed pet records and the vet sheet.
-- [Privacy and data](/raw/luna/user-guide/privacy.md): Where Luna's data lives, who can read it, third-party contacts, deletion.
-- [Reminders, tone and languages](/raw/luna/user-guide/preferences.md): Gentle reminders, how Luna sounds, and the app's languages.
-- [The companion](/raw/luna/user-guide/companion.md): Luna's cartoon companions, how they grow and move, the aspects and the backdrop.
-- [Training plans](/raw/luna/user-guide/training.md): Training plans, revisions, photo import, set logging and form review.
-- [Voice](/raw/luna/user-guide/voice.md): Dictation, hands-free conversation, the AI statement, and the phone's own voice.
-- [Concepts](/raw/luna/user-guide/concepts.md): The ideas a person must understand to use LUNA.
+- [LUNA](/raw/luna/user-guide/index.md): The landing page of the LUNA docs. A book needs a README; Hugo tolerated its absence. Keep it short and honest: what the docs cover and where each audience starts. No prices (they.
+- [Getting Started](/raw/luna/user-guide/guide-getting-started.md): Sign in, choose Luna's companion, and learn the one screen.
+- [User guide](/raw/luna/user-guide/guide-index.md): Section index for the user guide: every feature a person touches.
+- [Body, activity and weather](/raw/luna/user-guide/guide-body-and-activity.md): Profile, body composition, wearable days, tracked activities, inner context.
+- [Chat, photos and documents](/raw/luna/user-guide/guide-chat-and-photos.md): Chat, memory, the on-device fallback, and every photo and document feature.
+- [Free tier and Luna Plus](/raw/luna/user-guide/guide-free-tier.md): What the free tier includes, what Luna Plus adds, and the daily budget of deeper conversations.
+- [Habits and streaks](/raw/luna/user-guide/guide-habits-and-streaks.md): The three tracked habits, what qualifies a day, streak rules and the habit score.
+- [Levels, traits and skills](/raw/luna/user-guide/guide-level-economy.md): Levels, step traits and persona skill paths, as a person sees them.
+- [Nutrition and pantry](/raw/luna/user-guide/guide-meals.md): Meal targets, example meals, the meal checklist, meal photos and the pantry.
+- [Pets](/raw/luna/user-guide/guide-pets.md): The person's typed pet records and the vet sheet.
+- [Privacy and data](/raw/luna/user-guide/guide-privacy.md): Where Luna's data lives, who can read it, third-party contacts, deletion.
+- [Reminders, tone and languages](/raw/luna/user-guide/guide-preferences.md): Gentle reminders, how Luna sounds, and the app's languages.
+- [The companion](/raw/luna/user-guide/guide-companion.md): Luna's cartoon companions, how they grow and move, the aspects and the backdrop.
+- [Training plans](/raw/luna/user-guide/guide-training.md): Training plans, revisions, photo import, set logging and form review.
+- [Voice](/raw/luna/user-guide/guide-voice.md): Dictation, hands-free conversation, the AI statement, and the phone's own voice.
+- [Concepts](/raw/luna/user-guide/concepts-index.md): The ideas a person must understand to use LUNA.
 - [How Luna checks a proposal](/raw/luna/user-guide/concepts-conscience.md): The conscience from the person's side: what is checked before a proposal is offered, the aspects' consensus, and the 'Why' panel. Describe that the checks exist and what they prote.
-- [Model cards](/raw/luna/user-guide/model-cards.md): Section index for LUNA's public model cards.
-- [Counsel](/raw/luna/user-guide/model-counsel.md): Model card for the counsel aspect.
-- [Keeper](/raw/luna/user-guide/model-keeper.md): Model card for the keeper aspect.
-- [Muse](/raw/luna/user-guide/model-muse.md): Model card for the muse aspect.
-- [Naturalist](/raw/luna/user-guide/model-naturalist.md): Model card for the naturalist aspect.
-- [Nutritionist](/raw/luna/user-guide/model-nutritionist.md): Model card for the nutritionist aspect.
-- [On-device model](/raw/luna/user-guide/model-on-device.md): Model card for the on-device model (free tier and offline chat). User behaviour only.
-- [Plan drafting](/raw/luna/user-guide/model-plan-drafting.md): Model card for the model-backed parts of training and meal plans.
-- [Safety](/raw/luna/user-guide/model-safety.md): Model card for LUNA's safety behaviour: refusals and referrals.
-- [Trainer](/raw/luna/user-guide/model-trainer.md): Model card for the trainer aspect.
+- [Model cards](/raw/luna/user-guide/concepts-models-index.md): Section index for LUNA's public model cards.
+- [Counsel](/raw/luna/user-guide/concepts-models-counsel.md): Model card for the counsel aspect.
+- [Keeper](/raw/luna/user-guide/concepts-models-keeper.md): Model card for the keeper aspect.
+- [Muse](/raw/luna/user-guide/concepts-models-muse.md): Model card for the muse aspect.
+- [Naturalist](/raw/luna/user-guide/concepts-models-naturalist.md): Model card for the naturalist aspect.
+- [Nutritionist](/raw/luna/user-guide/concepts-models-nutritionist.md): Model card for the nutritionist aspect.
+- [On-device model](/raw/luna/user-guide/concepts-models-on-device.md): Model card for the on-device model (free tier and offline chat). User behaviour only.
+- [Plan drafting](/raw/luna/user-guide/concepts-models-plan-drafting.md): Model card for the model-backed parts of training and meal plans.
+- [Safety](/raw/luna/user-guide/concepts-models-safety.md): Model card for LUNA's safety behaviour: refusals and referrals.
+- [Trainer](/raw/luna/user-guide/concepts-models-trainer.md): Model card for the trainer aspect.
+- [Troubleshooting](/raw/luna/user-guide/guide-troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.
 
 ### Developer Guide
 - [Architecture](/raw/luna/developer-guide/architecture.md): Public-safe architecture: components and how they fit. Operator detail lives in the repository's docs/ folder, not here.
-- [Developer guide](/raw/luna/developer-guide/developer-guide.md): Public-safe developer guide: what can be built on LUNA, the API concepts and the data model. Build, run and deploy instructions for Runink staff live in the repository's docs/ fold.
-- [Data model](/raw/luna/developer-guide/data-model.md): The data model at concept level.
-- [Services](/raw/luna/developer-guide/api-reference.md): The luna.v1 services at concept level, from grpc/api/proto/luna/v1/luna.proto. The full RPC-by-RPC reference for Runink staff is docs/developers/api-reference.md.
+- [Developer guide](/raw/luna/developer-guide/developers-index.md): Public-safe developer guide: what can be built on LUNA, the API concepts and the data model. Build, run and deploy instructions for Runink staff live in the repository's docs/ fold.
+- [Data model](/raw/luna/developer-guide/developers-data-model.md): The data model at concept level.
+- [Services](/raw/luna/developer-guide/developers-api-reference.md): The luna.v1 services at concept level, from grpc/api/proto/luna/v1/luna.proto. The full RPC-by-RPC reference for Runink staff is docs/developers/api-reference.md.
 
 ### Admin Guide
 - [Admin guide](/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
-- [Troubleshooting](/raw/luna/admin-guide/troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.
 
-## Runink River — Hardened Workstation OS (Open Source) (42 pages)
+## Runink River — Hardened Workstation OS (Open Source) (32 pages)
 
 ### User Guide
 - [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
-- [First boot](/raw/river/user-guide/quickstart.md): The stick is out, the machine restarts, and the puppy greets you on the boot screen. Here is what happens next.
-- [Create a USB stick](/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
-- [Download & verify](/raw/river/user-guide/getting-started-download.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
-- [Install with the graphical installer](/raw/river/user-guide/getting-started-install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
-- [Using the desktop](/raw/river/user-guide/getting-started-desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
-- [Firewall](/raw/river/user-guide/features-firewall.md): Your machine keeps its doors shut unless you open them. Nothing gets in that you did not ask for, from the first moment of boot.
-- [Installer & hardware planner](/raw/river/user-guide/features-installer.md): The installer looks at your machine before it asks you anything. It measures the machine and works out the plan itself, so it needs just one serious answer from you: which disks to.
-- [Offline install guide](/raw/river/user-guide/features-install-guide.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
-- [The linux-runink kernel](/raw/river/user-guide/features-kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
-- [ZFS & encryption](/raw/river/user-guide/features-zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
-- [river-sandbox](/raw/river/user-guide/features-sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
-- [s6 init](/raw/river/user-guide/features-s6.md): Runink River starts up with s6: small, quick and easy to read. It keeps every service running and picks it back up if it trips.
-- [Brand assets](/raw/river/user-guide/brand.md): The terms below summarise LicenseRef-Runink-Trademark as published in this repository (LICENSES/LicenseRef-Runink-Trademark.txt, NOTICE). Grant nothing here that text does not.
-- [Design principles](/raw/river/user-guide/concepts.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
+- [First boot](/raw/river/user-guide/first-boot.md): The stick is out, the machine restarts, and the puppy greets you on the boot screen. Here is what happens next.
+- [Create a USB stick](/raw/river/user-guide/write-a-usb-stick.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
+- [Download & verify](/raw/river/user-guide/download-and-verify.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
+- [Install with the graphical installer](/raw/river/user-guide/install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
+- [Using the desktop](/raw/river/user-guide/desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
+- [Offline install guide](/raw/river/user-guide/install-guide-assistant.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
 - [FAQ & troubleshooting](/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
-- [Features](/raw/river/user-guide/features.md): What is under the hood of Runink River, one page each. Every page says what works now and what is still coming.
 - [Getting started](/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
-- [Hardware support](/raw/river/user-guide/hardware.md): What a machine needs to run Runink River, how the installer decides, which disks it will and will not use, and which graphics and firmware the image carries.
-- [Releases & versioning](/raw/river/user-guide/releases.md): How Runink River versions its releases, what a release contains, the checks a release must pass, and which versions are supported.
-- [Roadmap](/raw/river/user-guide/roadmap.md): Where Runink River is headed, and what it will never do. Milestones are in the order they depend on each other, not by date: with one maintainer, dates would only be guesses. The f.
+- [Hardware support](/raw/river/user-guide/hardware-support.md): What a machine needs to run Runink River, how the installer decides, which disks it will and will not use, and which graphics and firmware the image carries.
+- [Releases & versioning](/raw/river/user-guide/releases-and-versions.md): How Runink River versions its releases, what a release contains, the checks a release must pass, and which versions are supported.
+- [Troubleshooting](/raw/river/user-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.
 
 ### Developer Guide
 - [Architecture](/raw/river/developer-guide/architecture.md): How a Runink River machine is put together: the image's two layers, the boot chain from GRUB to the desktop, the s6 service graph, and the packages Runink River builds itself.
-- [Bug reports & feature requests](/raw/river/developer-guide/contributing-issues.md): How to report a Runink River bug that can be acted on, how to propose a feature, and what will be declined because it breaks an invariant.
-- [Build from source](/raw/river/developer-guide/build.md): Build the Runink River ISO yourself: prerequisites, the local build with one root step, the make targets, VM tests, and what is and is not reproducible today.
+- [Bug reports & feature requests](/raw/river/developer-guide/reporting-issues.md): How to report a Runink River bug that can be acted on, how to propose a feature, and what will be declined because it breaks an invariant.
+- [Build from source](/raw/river/developer-guide/build-from-source.md): Build the Runink River ISO yourself: prerequisites, the local build with one root step, the make targets, VM tests, and what is and is not reproducible today.
 - [Contributing](/raw/river/developer-guide/contributing.md): Contributions are welcome: issues, reviews, documentation and code. Everyone taking part follows the Code of Conduct. Security problems go through the private process, never a publ.
-- [Governance & community](/raw/river/developer-guide/contributing-governance.md): How Runink River is governed, how decisions are made, how to become a maintainer, where the community talks, and the documents that set it all down.
-- [Kernel on Arch (AUR)](/raw/river/developer-guide/kernel-on-arch.md): linux-runink, the Runink River kernel, is also packaged for Arch Linux, in the AUR, as a community package. Already happy on Arch? You can run it next to your current kernel.
-- [Licensing](/raw/river/developer-guide/governance.md): Which licence covers which part of Runink River: MIT userspace and docs, a GPL-2.0-only kernel tree, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserv.
+- [Runink River licensing](/raw/river/developer-guide/licensing.md): Which licence covers which part of Runink River: MIT for the operating system tooling and documentation, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserved marks.
+- [Design principles](/raw/river/developer-guide/design-principles.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
 
 ### Admin Guide
-- [Boot environments & rollback](/raw/river/admin-guide/configuration-boot-environments.md): Made a change you regret? Take a snapshot before a big change, and you can go back to it if things go wrong.
-- [Configuration](/raw/river/admin-guide/configuration.md): Small how-tos for everyday life with Runink River: going back after a change, services, updates, keyboard, language and the network.
-- [Keyboard & language](/raw/river/admin-guide/configuration-keyboard-locale.md): Pick your language and keyboard once, in the installer, and Runink River uses them everywhere.
-- [Networking](/raw/river/admin-guide/configuration-networking.md): Getting online should be easy. Click the network icon in the panel, or use a terminal if you prefer.
-- [Security tools on the live stick (BlackArch)](/raw/river/admin-guide/configuration-blackarch.md): The Runink River live stick has the BlackArch repository configured and signed, so you can try a security tool in the live session. The image installs no tool, and installed system.
-- [Services (s6)](/raw/river/admin-guide/configuration-services.md): Inspect, start and stop services on Runink River, read how a service is defined, and add one of your own, with s6-rc and the s6 front end.
-- [The runink-* package repositories](/raw/river/admin-guide/configuration-package-repository.md): The signed runink-base, runink-core, runink-desktop and runink-cluster pacman repositories: what they carry, the pacman.conf stanzas and mirror lists the image installs, the releas.
-- [Updates](/raw/river/admin-guide/configuration-updates.md): Updates come from one signed place, runink, with one familiar command, pacman -Syu.
-- [Release signing](/raw/river/admin-guide/security-release-signing.md): Runink River releases are signed with a dedicated release-signing key. It is published and pinned in KEYS.
-- [Report a vulnerability](/raw/river/admin-guide/security-reporting.md): Thank you for looking out for Runink River and the people who use it.
-- [Secure Boot](/raw/river/admin-guide/security-secure-boot.md): Secure Boot makes your computer check, every time it starts, that what it starts was signed by a key it trusts. Runink River can set it up with your computer's own keys: made on yo.
-- [Security](/raw/river/admin-guide/security.md): Keeping the puppy's home safe. Here is how to report a problem, how to check what you download, and how Runink River is protected.
-- [Verify a release](/raw/river/admin-guide/security-verify.md): Check a Runink River ISO before you write it: the OpenPGP signature on SHA256SUMS, the checksum, the build provenance, the Sigstore bundle and the evidence the release gate attache.
-- [Troubleshooting](/raw/river/admin-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.
+- [Boot environments & rollback](/raw/river/admin-guide/boot-environments.md): Made a change you regret? Take a snapshot before a big change, and you can go back to it if things go wrong.
+- [Keyboard & language](/raw/river/admin-guide/keyboard-and-language.md): Pick your language and keyboard once, in the installer, and Runink River uses them everywhere.
+- [Networking](/raw/river/admin-guide/networking.md): Getting online should be easy. Click the network icon in the panel, or use a terminal if you prefer.
+- [Services (s6)](/raw/river/admin-guide/services-s6.md): Inspect, start and stop services on Runink River, read how a service is defined, and add one of your own, with s6-rc and the s6 front end.
+- [The runink-* package repositories](/raw/river/admin-guide/package-repository.md): The signed pacman repositories a Runink River machine uses, what each carries, the signature policy and the release key that pacman trusts.
+- [Updates](/raw/river/admin-guide/updates.md): Updates come from one signed place, runink, with one familiar command, pacman -Syu.
+- [Release signing](/raw/river/admin-guide/release-signing.md): Runink River releases are signed with a dedicated release-signing key. It is published and pinned in KEYS.
+- [Report a vulnerability](/raw/river/admin-guide/reporting-vulnerabilities.md): Thank you for looking out for Runink River and the people who use it.
+- [Secure Boot](/raw/river/admin-guide/secure-boot.md): Secure Boot makes your computer check, every time it starts, that what it starts was signed by a key it trusts. Runink River can set it up with your computer's own keys: made on yo.
+- [Verify a release](/raw/river/admin-guide/verify-a-release.md): Check a Runink River ISO before you write it: the OpenPGP signature on SHA256SUMS, the checksum, the build provenance, the Sigstore bundle and the evidence the release gate attache.
+- [Firewall](/raw/river/admin-guide/firewall.md): Your machine keeps its doors shut unless you open them. Nothing gets in that you did not ask for, from the first moment of boot.
+- [The linux-runink kernel](/raw/river/admin-guide/kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
+- [ZFS & encryption](/raw/river/admin-guide/zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
+- [river-sandbox](/raw/river/admin-guide/sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
 
-## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (26 pages)
+## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (27 pages)
 
 ### User Guide
 - [Runi](/raw/runi/user-guide/overview.md): BSD-3-Clause · zero dependencies
@@ -475,6 +458,7 @@
 - [Compatibility](/raw/runi/user-guide/compatibility.md): runi follows semantic versioning. Within a major version, code that compiles against an earlier minor release compiles against a later one.
 - [Installing](/raw/runi/user-guide/install.md): Then import only the packages you use
 - [Where it runs](/raw/runi/user-guide/where-it-runs.md): runi is written for code that runs inside a long-lived Go process — a service, a Kubernetes pod, an agent harness next to a local inference server. That shapes the design more than.
+- [Runi for Rust on crates.io](/raw/runi/user-guide/rust-crates.md): The Runi libraries published for Rust on crates.io: the seventeen crates, how to add one to a project, their Apache-2.0 licence, and the three similarly named crates that are not ours.
 
 ### Developer Guide
 - [Developer Guide](/raw/runi/developer-guide/developer-guide.md): How to build and test runi, the rules every change keeps, and how to add to it. The source is at github.com/org-runink/runi, under BSD-3-Clause.
@@ -497,3 +481,19 @@
 - [runi/toml](/raw/runi/developer-guide/pkg-toml.md): Package toml reads TOML v1.0.0, the configuration format of model sampling files, tool manifests and frontmatter, into Go values.
 - [runi/toon](/raw/runi/developer-guide/pkg-toon.md): Package toon reads and writes TOON, a token-oriented object notation that models emit instead of JSON when the point is to spend fewer tokens.
 - [runi/tree](/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.
+
+## Runink BARN — The Application Metastore Engine (Open Source) (10 pages)
+
+### User Guide
+- [Runink BARN Documentation](/raw/barn/user-guide/index.md): Runink BARN documentation: the application metastore engine, with the User and Developer guides.
+- [What is BARN](/raw/barn/user-guide/what-is-barn.md): BARN is the application metastore engine: apps keep their data in sealed BARN tables, no app owns a database.
+- [BARN concepts](/raw/barn/user-guide/concepts.md): The words used in every BARN page: tables, tenants, groups, sealing, tombstones, versions, put-if-absent, retention and vacuum, and the naming rule.
+- [BARN FAQ and limits](/raw/barn/user-guide/faq-and-limits.md): What BARN does not do, from the code: no joins, no cross-app transactions, history that vacuum removes, and more.
+- [Migrating to BARN](/raw/barn/user-guide/migrating-to-barn.md): How data gets into BARN, how the row shape changes, and the limits to plan around.
+- [Migrating from PostgreSQL](/raw/barn/user-guide/migrate-from-postgres.md): Export, key choice, type mapping and what vector embeddings can and cannot do in BARN.
+- [Migrating from DuckDB](/raw/barn/user-guide/migrate-from-duckdb.md): Export from a columnar analytics database, Parquet and CSV into BARN, and what a columnar workload gives up.
+- [Migrating from ClickHouse](/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
+
+### Developer Guide
+- [Tables and groups API (Fs, Table, TableGroup)](/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
+- [Migrations on BARN](/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
