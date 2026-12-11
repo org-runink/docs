@@ -26,7 +26,7 @@ Runink River does not ask whether your machine is suitable: the installer measur
 | RAM | 7168 MiB as the kernel reports it (`MemTotal`), which is what 8 GB installed shows | `... the minimum is 7168 MiB (8 GB installed)` |
 | Disk | One eligible disk of 64 GiB or more | `no eligible target disk (need a non-removable, non-USB, unused disk of at least 64 GiB)` |
 
-The numbers in the example messages are illustrations; the planner prints yours. A workstation has no minimum pool size beyond that one disk, so a single-disk install is fine (the plan warns that it has no redundancy).
+The numbers in the example messages are illustrations; the planner prints yours. A workstation has no minimum pool size beyond that one disk, so a single-disk install is fine (the plan warns that it has no redundancy). The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
 
 ### Trying anyway
 

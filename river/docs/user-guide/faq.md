@@ -54,7 +54,7 @@ Runink River does not include telemetry components, and the Firefox policy shipp
 
 ### Will it run on my computer?
 
-The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list.
+The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
 
 ### The installer says my computer is not supported.
 
