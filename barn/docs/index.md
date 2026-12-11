@@ -4,7 +4,7 @@ title: "Runink BARN Documentation"
 description: "Runink BARN documentation: the application metastore engine, with the User and Developer guides."
 tags: [barn, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -24,10 +24,11 @@ The Runink BARN documentation home page.
 
 - **User guide**: What BARN is, its concepts and the limits.
 - **Developer guide**: Tables and groups, and migrations.
+- **Migrating to BARN**: Moving data in from [PostgreSQL](user-guide/migrate-from-postgres/) (including pgvector), [DuckDB](user-guide/migrate-from-duckdb/) and [ClickHouse](user-guide/migrate-from-clickhouse/). Start with [Migrating to BARN](user-guide/migrating-to-barn/).
 
 ---
 
-*BARN is proprietary software. © 2026 Runink. All rights reserved.*
+*BARN is open source, licensed under Apache-2.0. © 2026 Runink.*
 
 ---
 
