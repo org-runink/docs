@@ -58,6 +58,8 @@ If your administrator has not set up sign-in for a platform, the card says
 instead. A pasted token works, but PULSE can neither check its permissions
 nor renew it, and the card says so.
 
+On the live PULSE, the Instagram and LinkedIn apps are not registered with Meta and LinkedIn yet, so **Connect with Instagram** and **Connect with LinkedIn** cannot be completed yet. Publishing to any channel is also off until the owner switches it on (see **Sent, or held back** in **Drafts, approval and publishing**).
+
 | Platform | What you connect | What PULSE does with it |
 | --- | --- | --- |
 | **Instagram** | A professional (business or creator) Instagram account, through Facebook Login | Publishes posts, carousels, Reels and Stories; reads results, comments, mentions and direct messages for Autopilot |
