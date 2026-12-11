@@ -37,8 +37,9 @@ The Runink BARN documentation home page.
 ### User guide
 
 1. **[What is BARN](user-guide/what-is-barn/)**: the engine in plain words, who it is for, the two layers.
-2. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
-3. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
+2. **[Quickstart](user-guide/quickstart/)**: a single-node BARN on one Linux machine, and your first query.
+3. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
+4. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
 
 ### Developer guide
 
