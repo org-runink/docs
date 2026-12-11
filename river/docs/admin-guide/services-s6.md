@@ -9,12 +9,12 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/admin-guide/services-s6/"
+resource: "https://docs.runink.org/river/admin-guide/services-s6/"
 ---
 
 # Services and the s6 init system
 
-Runink River has no systemd: no `.service` units and no `systemctl`. It starts and supervises every background service with **s6**, a small set of programs from skarnet.org. **s6-linux-init** is the first process (PID 1) and starts the supervision tree, **s6-supervise** restarts any long-running service that dies, and **s6-rc** brings services up and down in dependency order. This page explains the boot sequence and shows the commands that replace `systemctl`.
+Runink River does not use systemd: no `.service` units and no `systemctl`, and the ISO boots with no systemd-linked package. It starts and supervises every background service with **s6**, a small set of programs from skarnet.org. **s6-linux-init** is the first process (PID 1) and starts the supervision tree, **s6-supervise** restarts any long-running service that dies, and **s6-rc** brings services up and down in dependency order. This page explains the boot sequence and shows the commands that replace `systemctl`.
 
 ## The pieces
 

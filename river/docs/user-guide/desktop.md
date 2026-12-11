@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/user-guide/desktop/"
+resource: "https://docs.runink.org/river/user-guide/desktop/"
 ---
 
 # The Runink River desktop (DEsk)
@@ -31,7 +31,7 @@ The login screen is `greetd`, a small login manager, showing a graphical greeter
 | Terminal | Konsole, the only terminal on River |
 | Files, documents, images, archives | Dolphin, Okular, Gwenview, Ark (KDE applications that start only when opened) |
 | Screenshots | DEsk's own screenshot tool (the **Print** key) |
-| Ask Runink River | A chat window for the on-device assistant, with a microphone button for dictation. Dictation uses a very small speech-recognition model, so its accuracy is limited. See [The install-guide assistant](install-guide-assistant.md). |
+| Ask Runink River | A chat window for the on-device assistant. Voice (dictation with a microphone button) is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
 
 The KDE applications come from the image's developer layer, so a build without that layer will not have them.
 

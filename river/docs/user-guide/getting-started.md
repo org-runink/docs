@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/user-guide/getting-started/"
+resource: "https://docs.runink.org/river/user-guide/getting-started/"
 ---
 
 # Getting started with Runink River
@@ -37,7 +37,7 @@ The installer measures the machine first. Below these minimums it refuses and na
 | Firmware | UEFI. Legacy BIOS boot is not supported. Secure Boot must be off (or the firmware in Setup Mode) to start the stick; the installer can then turn it on with your computer's own keys, see [Secure Boot](../admin-guide/secure-boot.md). |
 | CPU | x86-64-v3 (a CPU level that includes AVX2, FMA, F16C, BMI1/2 and MOVBE): Intel Haswell, AMD Excavator or newer. |
 | Physical cores | 2 |
-| RAM | 8 GB installed (the kernel reports at least 7168 MiB) |
+| RAM | 8 GB installed (the kernel reports at least 7168 MiB); this is the minimum for the operating system only |
 | Disk | One internal disk of 64 GiB or more. USB, removable and read-only disks, disks in use and the boot stick itself are never offered as targets. |
 
-With several eligible disks the installer combines them into one pool with redundancy. [Hardware support](hardware-support.md) has the details, including which disks are used and the graphics and firmware on the image.
+With several eligible disks the installer combines them into one pool with redundancy. [Hardware support](hardware-support.md) has the details, including which disks are used and the graphics and firmware on the image. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
