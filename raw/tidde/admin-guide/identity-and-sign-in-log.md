@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/admin-guide/identity-and-sign-in-log/"
+resource: "https://docs.runink.org/tidde/admin-guide/identity-and-sign-in-log/"
 ---
 
 # Identity and the sign-in log

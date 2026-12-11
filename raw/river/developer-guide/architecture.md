@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/river/docs/developer-guide/architecture/"
+resource: "https://docs.runink.org/river/developer-guide/architecture/"
 ---
 
 # Runink River image architecture and boot chain

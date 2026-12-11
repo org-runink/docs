@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Developer Reference"
 x-runink-order: 7
-resource: "https://docs.runink.org/luna/docs/developers/data-model/"
+resource: "https://docs.runink.org/luna/developer-guide/developers-data-model/"
 ---
 
 # LUNA data model

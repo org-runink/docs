@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 20
-resource: "https://docs.runink.org/tidde/docs/admin-guide/machine-enrolment/"
+resource: "https://docs.runink.org/tidde/admin-guide/machine-enrolment/"
 ---
 
 # Machine enrolment

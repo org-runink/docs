@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Deployment & Operations"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/admin-guide/node-disk-and-registry-care/"
+resource: "https://docs.runink.org/tidde/admin-guide/node-disk-and-registry-care/"
 ---
 
 # Node disk and registry care

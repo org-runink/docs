@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "API Overview"
 x-runink-order: 10
-resource: "https://docs.runink.org/runi/docs/developer-guide/api-reference/"
+resource: "https://docs.runink.org/runi/developer-guide/api-reference/"
 ---
 
 # API reference

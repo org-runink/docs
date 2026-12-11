@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 45
-resource: "https://docs.runink.org/tidde/docs/admin-guide/release-evidence/"
+resource: "https://docs.runink.org/tidde/admin-guide/release-evidence/"
 ---
 
 # Release evidence

@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/admin-guide/firewall/"
+resource: "https://docs.runink.org/river/admin-guide/firewall/"
 ---
 
 # Host firewall (runink-fw)

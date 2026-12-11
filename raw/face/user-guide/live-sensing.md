@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/live-sensing/"
+resource: "https://docs.runink.org/face/user-guide/live-sensing/"
 ---
 
 # Live sensing and vision

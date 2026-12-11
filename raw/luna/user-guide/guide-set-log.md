@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 16
-resource: "https://docs.runink.org/luna/docs/guide/set-log/"
+resource: "https://docs.runink.org/luna/user-guide/guide-set-log/"
 ---
 
 # Set log, records and export

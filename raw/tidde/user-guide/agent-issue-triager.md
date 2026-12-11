@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/issue-triager/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-issue-triager/"
 ---
 
 # Issue Triager

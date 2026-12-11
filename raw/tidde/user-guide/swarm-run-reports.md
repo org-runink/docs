@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 26
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/swarm-run-reports/"
+resource: "https://docs.runink.org/tidde/user-guide/swarm-run-reports/"
 ---
 
 # Swarm run reports

@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 21
-resource: "https://docs.runink.org/luna/docs/guide/preferences/"
+resource: "https://docs.runink.org/luna/user-guide/guide-preferences/"
 ---
 
 # Reminders, tone and languages

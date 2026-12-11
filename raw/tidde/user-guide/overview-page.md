@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/user-guide/overview-page/"
+resource: "https://docs.runink.org/tidde/user-guide/overview-page/"
 ---
 
 # The Overview page

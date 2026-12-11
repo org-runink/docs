@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DataEx"
 x-runink-order: 35
-resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/dataex-troubleshooting/"
 ---
 
 # Troubleshooting DataEx and the harness

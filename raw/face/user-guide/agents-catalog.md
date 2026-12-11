@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 49
-resource: "https://docs.runink.org/face/docs/user-guide/agents/"
+resource: "https://docs.runink.org/face/user-guide/agents-catalog/"
 ---
 
 # Agent model cards

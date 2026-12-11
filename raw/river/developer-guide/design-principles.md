@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/developer-guide/design-principles/"
+resource: "https://docs.runink.org/river/developer-guide/design-principles/"
 ---
 
 # Runink River design principles

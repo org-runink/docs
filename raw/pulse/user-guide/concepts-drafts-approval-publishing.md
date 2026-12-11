@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/drafts-approval-publishing/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-drafts-approval-publishing/"
 ---
 
 # Drafts, approval and publishing
@@ -74,6 +74,8 @@ sent later on its own: fix the cause and schedule it again.
 The **Integrations** card of each channel tells you in advance whether it can
 publish (**Ready to publish**, or **Can't publish:** and why), so you do not
 have to wait for a post to be held back to find out.
+
+On the live PULSE the whole-deployment switch is off for now, so nothing is sent outward yet: an approved post is **Withheld** until the owner switches publishing on. LinkedIn has a switch of its own, also off.
 
 ## Posting it yourself
 

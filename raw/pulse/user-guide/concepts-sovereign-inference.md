@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/sovereign-inference/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-sovereign-inference/"
 ---
 
 # Sovereign inference

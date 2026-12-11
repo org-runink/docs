@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/deployment-guide/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-deployment-guide/"
 ---
 
 # Central verification (core/ci)

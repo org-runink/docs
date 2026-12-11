@@ -171,7 +171,7 @@
 
 ### Developer Guide
 - [Architecture](/raw/pulse/developer-guide/architecture.md): For administrators and developers: the parts of PULSE and how they fit.
-- [PULSE gRPC Services Catalog (Full RPC Reference)](/raw/pulse/developer-guide/grpc-services-catalog.md): Complete auto-verified reference of all 52 gRPC services and 311 RPC methods in Runink PULSE (pulse.v1).
+- [PULSE gRPC Services Catalog (Full RPC Reference)](/raw/pulse/developer-guide/grpc-services-catalog.md): Method-by-method reference of the gRPC services in Runink PULSE: package pulse.v1 declares 61 services and 366 RPC methods, and pulse.crm.v1 declares 28 services and 200 RPC methods (counted from the .proto files).
 - [Calling the API](/raw/pulse/developer-guide/developer-guide-calling-the-api.md): PULSE's API is gRPC, package pulse.v1, plus the shared runink.ui..v1 services. There is no REST or JSON API for business data.
 - [Developer guide](/raw/pulse/developer-guide/developer-guide.md): This guide is for developers building on Runink PULSE: Prescriptive Unified Lead & Social Engine: its API and its extension points.
 - [API reference](/raw/pulse/developer-guide/api-reference.md): The API of Runink PULSE: Prescriptive Unified Lead & Social Engine is gRPC, package pulse.v1. The contracts are PULSE's .proto files. Browsers use gRPC-Web on the same port. The fe.
@@ -421,7 +421,7 @@
 ### User Guide
 - [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
 - [First boot](/raw/river/user-guide/quickstart.md): The stick is out, the machine restarts, and the puppy greets you on the boot screen. Here is what happens next.
-- [Create a USB stick](/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models and voice, is about 7.
+- [Create a USB stick](/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
 - [Download & verify](/raw/river/user-guide/getting-started-download.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
 - [Install with the graphical installer](/raw/river/user-guide/getting-started-install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
 - [Using the desktop](/raw/river/user-guide/getting-started-desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.

@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/create-an-image/"
+resource: "https://docs.runink.org/pulse/user-guide/create-an-image/"
 ---
 
 # Create an image
@@ -21,7 +21,7 @@ approve it**, and the piece it belongs to still goes through its own approval.
 
 ## Before you start
 
-- It is **off until you switch it on**: Settings › Account › Image creation (or the button on the Create image card). Your administrator also has to have it switched on for the server; when they have not, the card says so.
+- It is **off until you switch it on**: Settings › Account › Image creation (or the button on the Create image card). Your administrator also has to have it switched on for the server; when they have not, the card says so. On the live PULSE the image service is not connected yet, so the card says Create image is not available.
 - Only a person can make an image: an editor or an administrator, in the app. Automated agents never make one, they may only suggest a description.
 - Each account can ask for a fixed number of pictures a day, and up to four at a time.
 

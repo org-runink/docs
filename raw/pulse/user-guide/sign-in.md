@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/sign-in/"
+resource: "https://docs.runink.org/pulse/user-guide/sign-in/"
 ---
 
 # Signing in
@@ -57,6 +57,8 @@ ended or a cancelled subscription makes the account read-only. Administrators
 are added by Runink, never by the subscription. The server checks your role on
 every action, so a button you can see is not a promise that the action is
 allowed. Administrators: see **Users and access**.
+
+In a browser, at pulse.runink.org/console, the sign-in works the same way, with a shorter session: see **The web console**.
 
 ## How long you stay signed in
 

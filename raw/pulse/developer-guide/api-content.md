@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/content/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-content/"
 ---
 
 # Studio and content
@@ -623,7 +623,7 @@ message ListAvatarsResponse {
 
 ## CourseService
 
-SERVICE 14: CourseService (HeyGen-style Personalized Courses)
+SERVICE 14: CourseService (Personalized Courses)
 
 `pulse.v1.CourseService`, declared in `pulse.proto`.
 
@@ -664,7 +664,7 @@ message ListCoursesResponse {
 
 ## PublishingService
 
-SERVICE 16: PublishingService (Cacarejar-style Automation)
+SERVICE 16: PublishingService (Publishing Automation)
 
 `pulse.v1.PublishingService`, declared in `pulse.proto`.
 

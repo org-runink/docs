@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 11
-resource: "https://docs.runink.org/river/docs/admin-guide/secure-boot/"
+resource: "https://docs.runink.org/river/admin-guide/secure-boot/"
 ---
 
 # Secure Boot with this machine's own keys

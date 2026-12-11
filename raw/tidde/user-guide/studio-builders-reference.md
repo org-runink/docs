@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/builders-reference/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-builders-reference/"
 ---
 
 # Verification profiles

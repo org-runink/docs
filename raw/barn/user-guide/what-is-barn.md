@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
 x-runink-order: 10
-resource: "https://docs.runink.org/barn/docs/user-guide/what-is-barn/"
+resource: "https://docs.runink.org/barn/user-guide/what-is-barn/"
 ---
 
 # What is BARN
@@ -18,7 +18,7 @@ BARN is the **application metastore engine** of the Runink platform. It is where
 
 ## In plain words
 
-- **No app owns a database.** An app does not run Postgres or SQLite for its own state. It writes rows to BARN tables. The platform's storage rule is that an app gets no transactional database of its own (`store/CLAUDE.md`, section 1).
+- **No app owns a database.** An app does not run Postgres or SQLite for its own state. It writes rows to BARN tables. The platform's storage rule is that an app gets no transactional database of its own (the store repository's engineering guide, section 1).
 - **Sealed at rest.** There is no switch that turns encryption off. A store without a key refuses to open (`store/rust/appfs/src/lib.rs`).
 - **SQL is a view, not the way in.** You can look at BARN with a SQL client, read-only. You cannot write to it through SQL. Writes go through the app that owns the data.
 - **History is kept.** A table is versioned. You can read it as it was at an earlier version, until that history is vacuumed.

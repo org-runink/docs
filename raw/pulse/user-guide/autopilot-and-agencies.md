@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/autopilot-and-agencies/"
+resource: "https://docs.runink.org/pulse/user-guide/autopilot-and-agencies/"
 ---
 
 # Autopilot and agencies

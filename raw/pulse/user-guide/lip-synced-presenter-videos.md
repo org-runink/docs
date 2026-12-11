@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/lip-synced-presenter-videos/"
+resource: "https://docs.runink.org/pulse/user-guide/lip-synced-presenter-videos/"
 ---
 
 # Lip-synced presenter videos
@@ -25,6 +25,8 @@ outside service sees your photo.
 - The twin's **appearance consent must be active**. If you withdraw it, a lip-synced video in progress is stopped and every lip-synced video made from your face is deleted; deleting the twin does the same.
 - A **clear, front-facing photo** works best.
 - The button **Make it speak as me** is disabled, with the reason, when your administrator has not switched lip-sync on (`PULSE_LIPSYNC`), the service is not available, or the consent was withdrawn.
+
+On the live PULSE the lip-sync service is not connected yet, so the button is disabled and says so.
 
 ## What happens when you press it
 

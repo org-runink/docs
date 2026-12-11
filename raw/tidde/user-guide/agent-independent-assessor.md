@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/independent-assessor/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-independent-assessor/"
 ---
 
 # Independent Assessor

@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/architecture/"
+resource: "https://docs.runink.org/pulse/developer-guide/architecture/"
 ---
 
 # Architecture
@@ -20,7 +20,7 @@ This page describes how PULSE is built, for administrators and developers: the a
 
 | Part | What it does |
 | --- | --- |
-| **The app** | A Flutter app, in English, Spanish, French and Portuguese. Android is the app that is built (Android is the platform for the current release). There is no web app. It talks to the backend over gRPC and keeps its sign-in token in the platform keystore. |
+| **The app** | A Flutter app, in English, Spanish, French and Portuguese. Android is the app that is built (Android is the platform for the current release). The same app also runs in the browser as the web console, which has its own small server in front of the backend (see **The web console**). It talks to the backend over gRPC and keeps its sign-in token in the platform keystore. |
 | **The backend** | One server per deployment, on one port: gRPC for the app and API clients, plus a few plain HTTP routes (health, media, sign-in and OAuth callbacks, the website form and website chat, the podcast feed). |
 | **The store** | Every table, account, session and media file, sealed under PULSE's own key on the platform's object store. There is no database. One writer, so one backend instance per deployment. |
 | **App metadata** | The app's labels, sentences and menus (the text a person reads), stored as tables in the same store and read by the app while it runs, per area and language. See **App text and labels**. |

@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/documents-and-plans/"
+resource: "https://docs.runink.org/face/user-guide/agent-documents-and-plans/"
 ---
 
 # Documents & plans (vision)

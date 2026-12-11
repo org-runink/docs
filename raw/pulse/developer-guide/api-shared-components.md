@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/shared-components/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-shared-components/"
 ---
 
 # Shared components

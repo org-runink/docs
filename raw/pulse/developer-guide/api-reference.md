@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/api-reference/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-reference/"
 ---
 
 

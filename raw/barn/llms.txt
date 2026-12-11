@@ -11,6 +11,10 @@ Full site index: https://docs.runink.org/llms.txt
 - [What is BARN](https://docs.runink.org/raw/barn/user-guide/what-is-barn.md): BARN is the application metastore engine: apps keep their data in sealed BARN tables, no app owns a database.
 - [BARN concepts](https://docs.runink.org/raw/barn/user-guide/concepts.md): The words used in every BARN page: tables, tenants, groups, sealing, tombstones, versions, put-if-absent, retention and vacuum, and the naming rule.
 - [BARN FAQ and limits](https://docs.runink.org/raw/barn/user-guide/faq-and-limits.md): What BARN does not do, from the code: no joins, no cross-app transactions, history that vacuum removes, and more.
+- [Migrating to BARN](https://docs.runink.org/raw/barn/user-guide/migrating-to-barn.md): How data gets into BARN, how the row shape changes, and the limits to plan around.
+- [Migrating from PostgreSQL](https://docs.runink.org/raw/barn/user-guide/migrate-from-postgres.md): Export, key choice, type mapping and what pgvector embeddings can and cannot do in BARN.
+- [Migrating from DuckDB](https://docs.runink.org/raw/barn/user-guide/migrate-from-duckdb.md): Export from DuckDB, Parquet and CSV into BARN, and what a columnar workload gives up.
+- [Migrating from ClickHouse](https://docs.runink.org/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
 
 ## Developer Guide
 

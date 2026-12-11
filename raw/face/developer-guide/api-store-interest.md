@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 28
-resource: "https://docs.runink.org/face/docs/developer-guide/api/store-interest/"
+resource: "https://docs.runink.org/face/developer-guide/api-store-interest/"
 ---
 
 # Store interest

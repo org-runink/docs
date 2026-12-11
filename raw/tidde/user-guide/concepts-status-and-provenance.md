@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/tidde/docs/concepts/status-and-provenance/"
+resource: "https://docs.runink.org/tidde/user-guide/concepts-status-and-provenance/"
 ---
 
 # Status and provenance

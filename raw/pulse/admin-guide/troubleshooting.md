@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Troubleshooting"
 x-runink-order: 80
-resource: "https://docs.runink.org/pulse/docs/troubleshooting/"
+resource: "https://docs.runink.org/pulse/admin-guide/troubleshooting/"
 ---
 
 # Troubleshooting

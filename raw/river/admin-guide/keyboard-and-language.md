@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/admin-guide/keyboard-and-language/"
+resource: "https://docs.runink.org/river/admin-guide/keyboard-and-language/"
 ---
 
 # Keyboard layout and system language

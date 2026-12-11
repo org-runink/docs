@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/vision/"
+resource: "https://docs.runink.org/face/developer-guide/api-vision/"
 ---
 
 # CCTV, surveillance & documents

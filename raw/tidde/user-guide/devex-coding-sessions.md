@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/coding-sessions/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-coding-sessions/"
 ---
 
 # Coding sessions

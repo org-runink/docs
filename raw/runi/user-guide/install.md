@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 4
-resource: "https://docs.runink.org/runi/docs/user-guide/install/"
+resource: "https://docs.runink.org/runi/user-guide/install/"
 ---
 
 # Installing

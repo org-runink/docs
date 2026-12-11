@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/streaming-kafka/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-streaming-kafka/"
 ---
 
 # Streaming: Kafka

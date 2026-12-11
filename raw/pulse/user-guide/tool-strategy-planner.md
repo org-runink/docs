@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/strategy-planner/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-strategy-planner/"
 ---
 
 # Strategy planner

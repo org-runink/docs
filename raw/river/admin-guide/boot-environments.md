@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 1
-resource: "https://docs.runink.org/river/docs/admin-guide/boot-environments/"
+resource: "https://docs.runink.org/river/admin-guide/boot-environments/"
 ---
 
 # Boot environments and rollback

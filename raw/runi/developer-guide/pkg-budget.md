@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-budget/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-budget/"
 ---
 
 # runi/budget

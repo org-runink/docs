@@ -8,7 +8,7 @@ updated: "2026-12-02"
 
 # Runink Documentation — Complete OKF v0.3 Corpus
 
-Contains 479 OKF-formatted documentation pages across TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
+Contains 484 OKF-formatted documentation pages across TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
 
 ---
 
@@ -24,7 +24,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/tidde/docs/overview/"
+resource: "https://docs.runink.org/tidde/user-guide/overview-ref/"
 ---
 
 # Overview
@@ -130,7 +130,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/tidde/docs/concepts/"
+resource: "https://docs.runink.org/tidde/user-guide/concepts/"
 ---
 
 # Concepts
@@ -170,7 +170,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/tidde/docs/concepts/goals-plans-autonomy/"
+resource: "https://docs.runink.org/tidde/user-guide/concepts-goals-plans-autonomy/"
 ---
 
 # Goals, plans and autonomy
@@ -218,7 +218,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/tidde/docs/concepts/status-and-provenance/"
+resource: "https://docs.runink.org/tidde/user-guide/concepts-status-and-provenance/"
 ---
 
 # Status and provenance
@@ -299,7 +299,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/user-guide/console-map/"
+resource: "https://docs.runink.org/tidde/user-guide/console-map/"
 ---
 
 # Console map
@@ -460,7 +460,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/user-guide/sign-in/"
+resource: "https://docs.runink.org/tidde/user-guide/sign-in/"
 ---
 
 # Sign in
@@ -526,7 +526,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/user-guide/overview-page/"
+resource: "https://docs.runink.org/tidde/user-guide/overview-page/"
 ---
 
 # The Overview page
@@ -586,7 +586,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/user-guide/"
+resource: "https://docs.runink.org/tidde/user-guide/user-guide/"
 ---
 
 # User guide
@@ -630,7 +630,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 11
-resource: "https://docs.runink.org/tidde/docs/user-guide/console-rail-and-new-ia/"
+resource: "https://docs.runink.org/tidde/user-guide/console-rail-and-new-ia/"
 ---
 
 # Console rail: groups and account footer
@@ -904,7 +904,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/"
+resource: "https://docs.runink.org/tidde/user-guide/agents/"
 ---
 
 # AGENTS
@@ -955,7 +955,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/autonomy/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-autonomy/"
 ---
 
 # Autonomy
@@ -1015,7 +1015,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/overview/birdseye-instances/"
+resource: "https://docs.runink.org/tidde/user-guide/birdseye-instances/"
 ---
 
 # Birdseye: all instances
@@ -1079,7 +1079,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/command/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-command/"
 ---
 
 # Command
@@ -1135,7 +1135,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/fleet/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-fleet/"
 ---
 
 # Fleet
@@ -1193,7 +1193,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/improvements/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-improvements/"
 ---
 
 # Improvements
@@ -1231,7 +1231,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/judge/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-judge/"
 ---
 
 # Judge
@@ -1263,7 +1263,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/loops/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-loops/"
 ---
 
 # Loops
@@ -1299,7 +1299,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/swarm/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-swarm/"
 ---
 
 # Swarm
@@ -1332,7 +1332,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/what-tidde-knows/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-what-tidde-knows/"
 ---
 
 # What TIDDE knows
@@ -1368,7 +1368,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 26
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/swarm-run-reports/"
+resource: "https://docs.runink.org/tidde/user-guide/swarm-run-reports/"
 ---
 
 # Swarm run reports
@@ -1474,7 +1474,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 27
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/tenant-agents/"
+resource: "https://docs.runink.org/tidde/user-guide/tenant-agents/"
 ---
 
 # Tenant agents
@@ -1568,7 +1568,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 28
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/self-improvement-memory/"
+resource: "https://docs.runink.org/tidde/user-guide/self-improvement-memory/"
 ---
 
 # Self-improvement memory
@@ -1645,7 +1645,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/agent-runs/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-agent-runs/"
 ---
 
 # Agent runs
@@ -1721,7 +1721,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/audit-chain/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-audit-chain/"
 ---
 
 # Audit chain and lineage
@@ -1785,7 +1785,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/barn-console/"
+resource: "https://docs.runink.org/tidde/user-guide/barn-console/"
 ---
 
 # Barn in the console
@@ -1874,7 +1874,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/getting-started/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-getting-started/"
 ---
 
 # CLI quickstart
@@ -1939,7 +1939,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/cluster/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-cluster/"
 ---
 
 # Clusters
@@ -2009,7 +2009,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/application-consoles/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-application-consoles/"
 ---
 
 # Clusters (Overview section)
@@ -2061,7 +2061,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/coding-sessions/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-coding-sessions/"
 ---
 
 # Coding sessions
@@ -2208,7 +2208,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/"
+resource: "https://docs.runink.org/tidde/user-guide/devex/"
 ---
 
 # DevEx
@@ -2261,7 +2261,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/reviews/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-reviews/"
 ---
 
 # Reviews
@@ -2331,7 +2331,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-troubleshooting/"
 ---
 
 # Troubleshooting DevEx and the tidde CLI
@@ -2380,7 +2380,7 @@ Each entry quotes the message as the code emits it (`%s`, `%v` and `%d` are fill
 
 ### inference endpoint %s not reachable: %v
 
-**Fix:** check the URL you passed. The session expects an chat-completions-compatible endpoint.
+**Fix:** check the URL you passed. The session expects a chat-completions-compatible endpoint.
 
 ### --repo must be owner/name, got %q / one of --issue or --prompt is required
 
@@ -2523,7 +2523,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DataEx"
 x-runink-order: 35
-resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/governance-rules/"
+resource: "https://docs.runink.org/tidde/user-guide/dataex-governance-rules/"
 ---
 
 # Data governance
@@ -2603,7 +2603,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DataEx"
 x-runink-order: 35
-resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/"
+resource: "https://docs.runink.org/tidde/user-guide/dataex/"
 ---
 
 # DataEx › Harness
@@ -2661,7 +2661,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DataEx"
 x-runink-order: 35
-resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/trust/"
+resource: "https://docs.runink.org/tidde/user-guide/dataex-trust/"
 ---
 
 # Harness findings
@@ -2719,7 +2719,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DataEx"
 x-runink-order: 35
-resource: "https://docs.runink.org/tidde/docs/user-guide/dataex/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/dataex-troubleshooting/"
 ---
 
 # Troubleshooting DataEx and the harness
@@ -2842,7 +2842,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 39
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-cards/"
 ---
 
 # Agent model cards
@@ -2914,7 +2914,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/ask-core/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-ask-tidde/"
 ---
 
 # Ask TIDDE
@@ -2988,7 +2988,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/autonomous-doctor/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-autonomous-doctor/"
 ---
 
 # Autonomous Doctor
@@ -3063,7 +3063,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/backlog-hunter/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-backlog-hunter/"
 ---
 
 # Backlog Hunter
@@ -3140,7 +3140,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/ci-doctor/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-ci-doctor/"
 ---
 
 # CI Doctor
@@ -3217,7 +3217,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/code-reviewer/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-code-reviewer/"
 ---
 
 # Code Reviewer
@@ -3297,7 +3297,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/compliance-evidence/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-compliance-evidence/"
 ---
 
 # Compliance Evidence
@@ -3370,7 +3370,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/data-governance-checker/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-data-governance-checker/"
 ---
 
 # Data Governance Checker
@@ -3435,7 +3435,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/dependency-risk/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-dependency-risk/"
 ---
 
 # Dependency Risk
@@ -3501,7 +3501,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/fix-drafter/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-fix-drafter/"
 ---
 
 # Fix Drafter
@@ -3571,7 +3571,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/independent-assessor/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-independent-assessor/"
 ---
 
 # Independent Assessor
@@ -3637,7 +3637,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/issue-triager/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-issue-triager/"
 ---
 
 # Issue Triager
@@ -3704,7 +3704,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/release-curator/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-release-curator/"
 ---
 
 # Release Curator
@@ -3776,7 +3776,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/task-deployer/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-task-deployer/"
 ---
 
 # Task Deployer
@@ -3844,7 +3844,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/forge/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-studio/"
 ---
 
 # TIDDE Studio planner and forger
@@ -3913,7 +3913,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DataEx"
 x-runink-order: 45
-resource: "https://docs.runink.org/tidde/docs/user-guide/data-sources-and-test-sql-access/"
+resource: "https://docs.runink.org/tidde/user-guide/data-sources-and-test-sql-access/"
 ---
 
 # Data sources and Test SQL access
@@ -3989,7 +3989,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/deployment-guide/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-deployment-guide/"
 ---
 
 # Central verification (core/ci)
@@ -4080,7 +4080,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/getting-started/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-getting-started/"
 ---
 
 # Chats and projects
@@ -4168,7 +4168,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/pipeline-syntax/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-pipeline-syntax/"
 ---
 
 # Project manifest (tidde-studio.yaml) & pipeline files
@@ -4284,7 +4284,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/"
+resource: "https://docs.runink.org/tidde/user-guide/studio/"
 ---
 
 # TIDDE Studio
@@ -4333,7 +4333,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-troubleshooting/"
 ---
 
 # Troubleshooting TIDDE Studio
@@ -4439,7 +4439,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "TIDDE Studio"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/user-guide/forge/builders-reference/"
+resource: "https://docs.runink.org/tidde/user-guide/studio-builders-reference/"
 ---
 
 # Verification profiles
@@ -4509,7 +4509,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/audits-lineage/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence-audits-lineage/"
 ---
 
 # Data audit & lineage
@@ -4584,7 +4584,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/estate/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence-estate/"
 ---
 
 # Estate
@@ -4710,7 +4710,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence/"
 ---
 
 # Intelligence
@@ -4754,7 +4754,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/overview/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence-overview/"
 ---
 
 # Intelligence overview
@@ -4809,7 +4809,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/knowledge-graph/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence-knowledge-graph/"
 ---
 
 # Knowledge graph
@@ -4845,7 +4845,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence-troubleshooting/"
 ---
 
 # Troubleshooting Intelligence and Estate
@@ -4937,7 +4937,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 65
-resource: "https://docs.runink.org/tidde/docs/faq/"
+resource: "https://docs.runink.org/tidde/user-guide/faq/"
 ---
 
 # FAQ
@@ -5048,7 +5048,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Models"
 x-runink-order: 1
-resource: "https://docs.runink.org/tidde/docs/architecture/"
+resource: "https://docs.runink.org/tidde/developer-guide/architecture/"
 ---
 
 # Architecture
@@ -5171,7 +5171,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Models"
 x-runink-order: 1
-resource: "https://docs.runink.org/tidde/docs/architecture/models-inference/"
+resource: "https://docs.runink.org/tidde/developer-guide/architecture-models-inference/"
 ---
 
 # Models & inference
@@ -5255,7 +5255,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/developer-guide/"
+resource: "https://docs.runink.org/tidde/developer-guide/developer-guide/"
 ---
 
 # Developer guide
@@ -6110,7 +6110,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/ci-workflows/"
+resource: "https://docs.runink.org/tidde/developer-guide/ci-workflows/"
 ---
 
 # CI workflows
@@ -6208,7 +6208,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/cli-reference/"
+resource: "https://docs.runink.org/tidde/developer-guide/cli-reference/"
 ---
 
 # CLI reference
@@ -6396,7 +6396,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/dataex-api/"
+resource: "https://docs.runink.org/tidde/developer-guide/dataex-api/"
 ---
 
 # DataEx API reference
@@ -6606,7 +6606,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/http-api/"
+resource: "https://docs.runink.org/tidde/developer-guide/http-api/"
 ---
 
 # HTTP route reference
@@ -6882,7 +6882,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/intelligence-api/"
+resource: "https://docs.runink.org/tidde/developer-guide/intelligence-api/"
 ---
 
 # Intelligence API reference
@@ -6984,7 +6984,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/forge-api/"
+resource: "https://docs.runink.org/tidde/developer-guide/studio-api/"
 ---
 
 # TIDDE Studio API reference
@@ -7095,7 +7095,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Models"
 x-runink-order: 20
-resource: "https://docs.runink.org/tidde/docs/developer-guide/model-selection/"
+resource: "https://docs.runink.org/tidde/developer-guide/model-selection/"
 ---
 
 # Model selection
@@ -7187,7 +7187,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Barn & Data Access"
 x-runink-order: 24
-resource: "https://docs.runink.org/tidde/docs/developer-guide/application-metadata-appmeta/"
+resource: "https://docs.runink.org/tidde/developer-guide/application-metadata-appmeta/"
 ---
 
 # Application metadata in Barn
@@ -7329,7 +7329,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Barn & Data Access"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/developer-guide/data-model/"
+resource: "https://docs.runink.org/tidde/developer-guide/data-model/"
 ---
 
 # TIDDE data model
@@ -7540,7 +7540,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Design"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/developer-guide/conscience-rules-engine/"
+resource: "https://docs.runink.org/tidde/developer-guide/conscience-rules-engine/"
 ---
 
 # Conscience rules engine
@@ -7654,7 +7654,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Design"
 x-runink-order: 31
-resource: "https://docs.runink.org/tidde/docs/developer-guide/repo-guardrails-and-merge-gate/"
+resource: "https://docs.runink.org/tidde/developer-guide/repo-guardrails-and-merge-gate/"
 ---
 
 # Repo guardrails and the merge gate
@@ -8163,7 +8163,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 1
-resource: "https://docs.runink.org/tidde/docs/admin-guide/"
+resource: "https://docs.runink.org/tidde/admin-guide/implementation/"
 ---
 
 # Admin guide
@@ -9510,7 +9510,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/admin-guide/access-and-roles/"
+resource: "https://docs.runink.org/tidde/admin-guide/access-and-roles/"
 ---
 
 # Access and roles
@@ -9596,7 +9596,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/admin-guide/integrations/"
+resource: "https://docs.runink.org/tidde/admin-guide/integrations/"
 ---
 
 
@@ -9772,7 +9772,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/admin-guide/runners/"
+resource: "https://docs.runink.org/tidde/admin-guide/runners/"
 ---
 
 # Integrations › Runners
@@ -9975,7 +9975,7 @@ In Prometheus the dots become underscores (`core_workloads_total`).
 
 ### What consumes them
 
-`grpc/infrastructure/apps/_shared/otel/monitoring/`: `gmp-podmonitoring.yaml` (Google Managed Prometheus scrape of the collector's `:8889`), `gmp-rules.yaml` (alerts `CoreTelemetryAbsent`, `CoreWorkloadsDegraded`, `ConnectorDown`, `CoreFinOpsBudgetBurn`), `dashboard-tidde-platform.yaml` (a Grafana dashboard ConfigMap), and the Prometheus-Operator equivalents `servicemonitor.yaml` and `alerts-prometheusrule.yaml` for clusters without Google Managed Prometheus.
+`grpc/infrastructure/apps/_shared/otel/monitoring/`: `gmp-podmonitoring.yaml` (Google Managed Prometheus scrape of the collector's `:8889`), `gmp-rules.yaml` (alerts `CoreTelemetryAbsent`, `CoreWorkloadsDegraded`, `ConnectorDown`, `CoreFinOpsBudgetBurn`), `dashboard-tidde-platform.yaml` (a dashboard ConfigMap), and the Prometheus-Operator equivalents `servicemonitor.yaml` and `alerts-prometheusrule.yaml` for clusters without Google Managed Prometheus.
 
 ### DevEx metrics and run history
 
@@ -10162,7 +10162,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/admin-guide/personas/"
+resource: "https://docs.runink.org/tidde/admin-guide/personas/"
 ---
 
 
@@ -10249,7 +10249,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/admin-guide/trial-and-subscription/"
+resource: "https://docs.runink.org/tidde/admin-guide/trial-and-subscription/"
 ---
 
 # Trial and subscription
@@ -10314,7 +10314,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 11
-resource: "https://docs.runink.org/tidde/docs/admin-guide/rust-runners-and-runner-pools/"
+resource: "https://docs.runink.org/tidde/admin-guide/rust-runners-and-runner-pools/"
 ---
 
 # CI runner pools and cloud runners
@@ -10446,7 +10446,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 12
-resource: "https://docs.runink.org/tidde/docs/admin-guide/data-runners/"
+resource: "https://docs.runink.org/tidde/admin-guide/data-runners/"
 ---
 
 # Data runners
@@ -10543,7 +10543,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 20
-resource: "https://docs.runink.org/tidde/docs/admin-guide/machine-enrolment/"
+resource: "https://docs.runink.org/tidde/admin-guide/machine-enrolment/"
 ---
 
 # Machine enrolment
@@ -10666,7 +10666,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/admin-guide/identity-and-sign-in-log/"
+resource: "https://docs.runink.org/tidde/admin-guide/identity-and-sign-in-log/"
 ---
 
 # Identity and the sign-in log
@@ -10801,7 +10801,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Deployment & Operations"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/admin-guide/node-disk-and-registry-care/"
+resource: "https://docs.runink.org/tidde/admin-guide/node-disk-and-registry-care/"
 ---
 
 # Node disk and registry care
@@ -10916,7 +10916,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/admin-guide/public-edge-ingress/"
+resource: "https://docs.runink.org/tidde/admin-guide/public-edge-ingress/"
 ---
 
 # Public edge ingress
@@ -11034,7 +11034,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/admin-guide/security-listeners-pentester/"
+resource: "https://docs.runink.org/tidde/admin-guide/security-listeners-pentester/"
 ---
 
 # Security listeners (Pentester persona)
@@ -11106,7 +11106,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 45
-resource: "https://docs.runink.org/tidde/docs/admin-guide/release-evidence/"
+resource: "https://docs.runink.org/tidde/admin-guide/release-evidence/"
 ---
 
 # Release evidence
@@ -11240,7 +11240,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 50
-resource: "https://docs.runink.org/tidde/docs/admin-guide/account-deletion-and-erase/"
+resource: "https://docs.runink.org/tidde/admin-guide/account-deletion-and-erase/"
 ---
 
 # Account deletion and erase
@@ -11322,7 +11322,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 60
-resource: "https://docs.runink.org/tidde/docs/admin-guide/mqtt-device-broker/"
+resource: "https://docs.runink.org/tidde/admin-guide/mqtt-device-broker/"
 ---
 
 # MQTT device broker
@@ -11446,7 +11446,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Troubleshooting"
 x-runink-order: 60
-resource: "https://docs.runink.org/tidde/docs/user-guide/troubleshooting/"
+resource: "https://docs.runink.org/tidde/admin-guide/troubleshooting/"
 ---
 
 # Troubleshooting: sign-in, refused changes and the Overview
@@ -11540,7 +11540,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 70
-resource: "https://docs.runink.org/tidde/docs/admin-guide/release-notes/"
+resource: "https://docs.runink.org/tidde/admin-guide/release-notes/"
 ---
 
 # Release notes
@@ -11635,7 +11635,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 80
-resource: "https://docs.runink.org/tidde/docs/admin-guide/connection-manifests-and-quickstart-connections/"
+resource: "https://docs.runink.org/tidde/admin-guide/connection-manifests-and-quickstart-connections/"
 ---
 
 # Connection manifests and first connections
@@ -12052,7 +12052,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/user-guide/"
+resource: "https://docs.runink.org/pulse/user-guide/user-guide/"
 ---
 
 # User guide
@@ -12067,6 +12067,7 @@ installs it for approved organisations, and you sign in with Google.
 
 - **Sign in and first check-up**: Sign in, answer a few questions, and start your first check-up.
 - **Signing in**: Google sign-in for approved accounts, and what your role lets you do.
+- **The web console**: PULSE in your browser at pulse.runink.org/console, how its session works and what is not the same as the app yet.
 - **The 90-day plan**: Fix, publish, convert: weekly actions from your check-up.
 
 ## Every feature
@@ -12222,7 +12223,8 @@ the platform's own models; PULSE calls no outside AI service.
 >
 >
 > - PULSE is one app (Android and Linux), in English, Spanish, French
-> and Portuguese. There is no web app.
+> and Portuguese. The same app also runs in the browser as the **web console**
+> (see **The web console**).
 > - PULSE is **not on Google Play yet**. Runink installs it for approved
 > organisations.
 > - Sign-in is **Google** for accounts Runink approved; the sign-in screen can
@@ -12287,7 +12289,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 2
-resource: "https://docs.runink.org/pulse/docs/user-guide/getting-started/"
+resource: "https://docs.runink.org/pulse/user-guide/quickstart/"
 ---
 
 # Sign in and first check-up
@@ -12345,7 +12347,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/drafts-approval-publishing/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-drafts-approval-publishing/"
 ---
 
 # Drafts, approval and publishing
@@ -12411,6 +12413,8 @@ The **Integrations** card of each channel tells you in advance whether it can
 publish (**Ready to publish**, or **Can't publish:** and why), so you do not
 have to wait for a post to be held back to find out.
 
+On the live PULSE the whole-deployment switch is off for now, so nothing is sent outward yet: an approved post is **Withheld** until the owner switches publishing on. LinkedIn has a switch of its own, also off.
+
 ## Posting it yourself
 
 Any approved, scheduled or sent piece can be **downloaded** as files you post
@@ -12445,7 +12449,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts/"
 ---
 
 # How PULSE works
@@ -12484,7 +12488,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/measured-and-not-measured/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-measured-and-not-measured/"
 ---
 
 # Measured and not measured
@@ -12553,7 +12557,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/personas/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-personas/"
 ---
 
 # Personas
@@ -12607,7 +12611,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/sovereign-inference/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-sovereign-inference/"
 ---
 
 # Sovereign inference
@@ -12677,7 +12681,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/agent-activity/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-agent-activity/"
 ---
 
 # The activity card
@@ -12713,7 +12717,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/plan-gate/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-plan-gate/"
 ---
 
 # The plan gate
@@ -12767,7 +12771,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/ai-calls/"
+resource: "https://docs.runink.org/pulse/user-guide/ai-calls/"
 ---
 
 # AI calls to leads
@@ -12850,7 +12854,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/answer-vendor-pitches/"
+resource: "https://docs.runink.org/pulse/user-guide/answer-vendor-pitches/"
 ---
 
 # Answer vendor pitches (user guide)
@@ -13007,7 +13011,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/assistant-and-voice/"
+resource: "https://docs.runink.org/pulse/user-guide/assistant-and-voice/"
 ---
 
 # Assistant and voice
@@ -13120,7 +13124,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/attribution/"
+resource: "https://docs.runink.org/pulse/user-guide/attribution/"
 ---
 
 # Attribution
@@ -13190,7 +13194,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/audit-a-domain/"
+resource: "https://docs.runink.org/pulse/user-guide/audit-a-domain/"
 ---
 
 # Audit a domain
@@ -13417,7 +13421,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/autonomy-and-kill-switch/"
+resource: "https://docs.runink.org/pulse/user-guide/autonomy-and-kill-switch/"
 ---
 
 # Autonomy, kill switch and weekly owner report
@@ -13505,7 +13509,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/autopilot-and-agencies/"
+resource: "https://docs.runink.org/pulse/user-guide/autopilot-and-agencies/"
 ---
 
 # Autopilot and agencies
@@ -13610,7 +13614,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/brand-analysis/"
+resource: "https://docs.runink.org/pulse/user-guide/brand-analysis/"
 ---
 
 # Brand Analysis
@@ -13749,7 +13753,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/calendar/"
+resource: "https://docs.runink.org/pulse/user-guide/calendar/"
 ---
 
 # Calendar: what goes out when
@@ -13793,7 +13797,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/campaigns/"
+resource: "https://docs.runink.org/pulse/user-guide/campaigns/"
 ---
 
 # Campaigns
@@ -14017,7 +14021,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/cold-calls-from-sequences/"
+resource: "https://docs.runink.org/pulse/user-guide/cold-calls-from-sequences/"
 ---
 
 # Cold and follow-up calls from Leads
@@ -14093,7 +14097,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/youtube-and-instagram-engagement/"
+resource: "https://docs.runink.org/pulse/user-guide/youtube-and-instagram-engagement/"
 ---
 
 # Comments on YouTube and Instagram
@@ -14160,7 +14164,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/integrations/"
+resource: "https://docs.runink.org/pulse/user-guide/integrations/"
 ---
 
 # Connect your accounts
@@ -14208,6 +14212,8 @@ If your administrator has not set up sign-in for a platform, the card says
 **… sign-in isn't set up on this server** and offers to paste a token
 instead. A pasted token works, but PULSE can neither check its permissions
 nor renew it, and the card says so.
+
+On the live PULSE, the Instagram and LinkedIn apps are not registered with Meta and LinkedIn yet, so **Connect with Instagram** and **Connect with LinkedIn** cannot be completed yet. Publishing to any channel is also off until the owner switches it on (see **Sent, or held back** in **Drafts, approval and publishing**).
 
 | Platform | What you connect | What PULSE does with it |
 | --- | --- | --- |
@@ -14355,7 +14361,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/create-an-image/"
+resource: "https://docs.runink.org/pulse/user-guide/create-an-image/"
 ---
 
 # Create an image
@@ -14367,7 +14373,7 @@ approve it**, and the piece it belongs to still goes through its own approval.
 
 ## Before you start
 
-- It is **off until you switch it on**: Settings › Account › Image creation (or the button on the Create image card). Your administrator also has to have it switched on for the server; when they have not, the card says so.
+- It is **off until you switch it on**: Settings › Account › Image creation (or the button on the Create image card). Your administrator also has to have it switched on for the server; when they have not, the card says so. On the live PULSE the image service is not connected yet, so the card says Create image is not available.
 - Only a person can make an image: an editor or an administrator, in the app. Automated agents never make one, they may only suggest a description.
 - Each account can ask for a fixed number of pictures a day, and up to four at a time.
 
@@ -14408,7 +14414,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/delete-your-account/"
+resource: "https://docs.runink.org/pulse/user-guide/delete-your-account/"
 ---
 
 # Delete your account
@@ -14454,7 +14460,7 @@ If you no longer have the app, email **contact@runink.org** (subject "Delete my
 PULSE account") from the address
 of your PULSE account and ask for your account to be deleted. Name the
 organisation whose PULSE you use. PULSE's privacy policy is at
-[docs.runink.org/pulse/privacy](/pulse/admin-guide/privacy-policy).
+[docs.runink.org/pulse/admin-guide/privacy-policy](/pulse/admin-guide/privacy-policy).
 
 ---
 
@@ -14470,7 +14476,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/digital-twins/"
+resource: "https://docs.runink.org/pulse/user-guide/digital-twins/"
 ---
 
 # Digital twins and presenter videos
@@ -14567,7 +14573,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/email-from-your-mailbox/"
+resource: "https://docs.runink.org/pulse/user-guide/email-from-your-mailbox/"
 ---
 
 # Email from your own mailbox
@@ -14633,7 +14639,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/first-response-to-enquiries/"
+resource: "https://docs.runink.org/pulse/user-guide/first-response-to-enquiries/"
 ---
 
 # First response to enquiries (user guide)
@@ -14737,7 +14743,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/glossary/"
+resource: "https://docs.runink.org/pulse/user-guide/glossary/"
 ---
 
 # Glossary
@@ -14812,7 +14818,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/google-business-profile/"
+resource: "https://docs.runink.org/pulse/user-guide/google-business-profile/"
 ---
 
 # Google Business Profile and reviews
@@ -14862,7 +14868,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/inbox/"
+resource: "https://docs.runink.org/pulse/user-guide/inbox/"
 ---
 
 # Inbox
@@ -14975,7 +14981,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/leads/"
+resource: "https://docs.runink.org/pulse/user-guide/leads/"
 ---
 
 # Leads
@@ -15321,7 +15327,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/lip-synced-presenter-videos/"
+resource: "https://docs.runink.org/pulse/user-guide/lip-synced-presenter-videos/"
 ---
 
 # Lip-synced presenter videos
@@ -15337,6 +15343,8 @@ outside service sees your photo.
 - The twin's **appearance consent must be active**. If you withdraw it, a lip-synced video in progress is stopped and every lip-synced video made from your face is deleted; deleting the twin does the same.
 - A **clear, front-facing photo** works best.
 - The button **Make it speak as me** is disabled, with the reason, when your administrator has not switched lip-sync on (`PULSE_LIPSYNC`), the service is not available, or the consent was withdrawn.
+
+On the live PULSE the lip-sync service is not connected yet, so the button is disabled and says so.
 
 ## What happens when you press it
 
@@ -15374,7 +15382,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/meeting-detection/"
+resource: "https://docs.runink.org/pulse/user-guide/meeting-detection/"
 ---
 
 # Meeting detection
@@ -15420,7 +15428,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/old-names/"
+resource: "https://docs.runink.org/pulse/user-guide/old-names/"
 ---
 
 # Old names and addresses
@@ -15485,7 +15493,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/outreach-sequences/"
+resource: "https://docs.runink.org/pulse/user-guide/outreach-sequences/"
 ---
 
 # Outreach sequences
@@ -15554,7 +15562,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/results-and-reports/"
+resource: "https://docs.runink.org/pulse/user-guide/results-and-reports/"
 ---
 
 # Results and reports
@@ -15643,7 +15651,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/short-videos/"
+resource: "https://docs.runink.org/pulse/user-guide/short-videos/"
 ---
 
 # Short videos
@@ -15722,7 +15730,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/sign-in/"
+resource: "https://docs.runink.org/pulse/user-guide/sign-in/"
 ---
 
 # Signing in
@@ -15771,6 +15779,8 @@ are added by Runink, never by the subscription. The server checks your role on
 every action, so a button you can see is not a promise that the action is
 allowed. Administrators: see **Users and access**.
 
+In a browser, at pulse.runink.org/console, the sign-in works the same way, with a shorter session: see **The web console**.
+
 ## How long you stay signed in
 
 The app renews your sign-in by itself for up to 30 days. It keeps it in the
@@ -15804,7 +15814,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/spend/"
+resource: "https://docs.runink.org/pulse/user-guide/spend/"
 ---
 
 # Spend: import ad spend and review proposed moves
@@ -15857,7 +15867,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/studio/"
+resource: "https://docs.runink.org/pulse/user-guide/studio/"
 ---
 
 # Studio
@@ -16039,7 +16049,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/ninety-day-plan/"
+resource: "https://docs.runink.org/pulse/user-guide/ninety-day-plan/"
 ---
 
 # The 90-day plan
@@ -16109,7 +16119,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/brand-analysis-pages/"
+resource: "https://docs.runink.org/pulse/user-guide/brand-analysis-pages/"
 ---
 
 # The Brand Analysis pages
@@ -16129,7 +16139,7 @@ this check-up**, and **could not be read** right now.
 **Your plan: fixes for your site and posts** (`?section=plan`).
 
 - **Fixes for your site**: what the site score found, highest impact first.
-- **Your 30-day plan**: the follow-up cycle the check-up made from its plan: the week you are in, **Tasks, week by week**, a **Calendar by channel**, and **Where you started and where you are**, which is measured only from your weekly check-ins (you add them on **Leads**).
+- **Your 90-day plan**: the weekly actions that come from this check-up are on **The 90-day plan** (`/plan`), and the weekly check-in is its **Weekly review**. The old 30-day cycle is retired (see **Old names and addresses**).
 
 The open tasks are what **Needs you now** counts as "things to do".
 
@@ -16210,7 +16220,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/site-score-report/"
+resource: "https://docs.runink.org/pulse/user-guide/site-score-report/"
 ---
 
 # The site-score report
@@ -16282,7 +16292,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/voice-over-studio/"
+resource: "https://docs.runink.org/pulse/user-guide/voice-over-studio/"
 ---
 
 # Voice-over studio
@@ -16363,7 +16373,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/voice-over-own-voice/"
+resource: "https://docs.runink.org/pulse/user-guide/voice-over-own-voice/"
 ---
 
 # Voice-overs in your own voice
@@ -16431,7 +16441,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/website-chat/"
+resource: "https://docs.runink.org/pulse/user-guide/website-chat/"
 ---
 
 # Website chat
@@ -16493,7 +16503,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/website-form/"
+resource: "https://docs.runink.org/pulse/user-guide/website-form/"
 ---
 
 # Website form
@@ -16575,7 +16585,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/weekly-growth-advisor/"
+resource: "https://docs.runink.org/pulse/user-guide/weekly-growth-advisor/"
 ---
 
 # Weekly growth advisor
@@ -16630,7 +16640,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/weekly-recap/"
+resource: "https://docs.runink.org/pulse/user-guide/weekly-recap/"
 ---
 
 # Weekly recap: one honest summary of the week
@@ -16677,7 +16687,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/weekly-results-review/"
+resource: "https://docs.runink.org/pulse/user-guide/weekly-results-review/"
 ---
 
 # Weekly results review
@@ -16723,7 +16733,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/weekly-roadmap-suggestions/"
+resource: "https://docs.runink.org/pulse/user-guide/weekly-roadmap-suggestions/"
 ---
 
 # Weekly roadmap suggestions
@@ -16799,7 +16809,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/weekly-site-reaudit/"
+resource: "https://docs.runink.org/pulse/user-guide/weekly-site-reaudit/"
 ---
 
 # Weekly site re-audit
@@ -16843,7 +16853,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/market-memory/"
+resource: "https://docs.runink.org/pulse/user-guide/market-memory/"
 ---
 
 # What PULSE has learned about your market
@@ -16943,7 +16953,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/why-it-wasnt-sent/"
+resource: "https://docs.runink.org/pulse/user-guide/why-it-wasnt-sent/"
 ---
 
 # Why it wasn't sent
@@ -17021,6 +17031,93 @@ PULSE already keeps and writes nothing.
 
 ---
 
+<!-- OKF-CONCEPT: pulse/user-guide/web-console | URL: /pulse/user-guide/web-console | RAW: /raw/pulse/user-guide/web-console.md -->
+---
+type: Guide
+title: "The web console"
+description: "PULSE in your browser at pulse.runink.org/console: how to sign in with Google or with a username and password, how long the session lasts, how to sign out, and what works the same as the app and what does not yet."
+tags: [pulse, user, user-guide, web]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: pulse
+x-runink-guide: user-guide
+x-runink-group: "User Guide"
+x-runink-order: 16
+resource: "https://docs.runink.org/pulse/user-guide/web-console/"
+---
+
+# The web console
+
+The **web console** is PULSE in your browser. It is the same app as the Android
+app, built once and served at **https://pulse.runink.org/console/**, so the
+screens, the roles and your account are the same. Use it on a computer when
+you do not want to open the phone.
+
+## Sign in
+
+Open the address above. The sign-in screen offers:
+
+- **Sign in with Google**, with the Google account your organisation registered. Only approved addresses get in, exactly as in the app (see **Signing in**).
+- A **Username** and **Password** form, when your account has password sign-in switched on. The screen shows the form only when the server offers it. If it does not, use Google.
+
+A wrong username or password gets one general refusal that does not say which
+of the two was wrong. If you try again and again in a short time from the same
+address, the console slows you down and asks you to wait.
+
+Your role (viewer, editor or admin) is the same as in the app, and the server
+checks it on every action in the browser too.
+
+## Your session
+
+When you sign in, the console starts a session on the server. Your browser keeps
+only a random identifier in a **secure session cookie**: the cookie is sent over
+https only, it cannot be read by the page's own scripts, and it is not sent from
+other sites. **No sign-in token is kept in the browser.** The token PULSE uses to
+act for you stays on the server.
+
+A session ends when either limit is reached, whichever comes first. These are
+the defaults of the console server; an administrator can change them:
+
+| Limit | Default |
+| --- | --- |
+| Idle: no call for this long | 30 minutes |
+| Maximum: this long after you signed in, whatever you do | 8 hours |
+
+After either, the console asks you to sign in again. Closing the tab does not
+sign you out; the session simply runs until one of the two limits.
+
+## Sign out
+
+Choose **Sign out** at the foot of the navigation rail, as in the app. It ends
+the session on the console server, asks PULSE to end the sign-in too, and
+removes the cookie. Sign out on a computer that other people use.
+
+## What is the same as the app, and what is not
+
+| | In the web console |
+| --- | --- |
+| Screens, roles, approval, drafts, Studio, Leads, Settings | The same as the app |
+| Pictures and files PULSE made for you | You can view and download them. One file can be up to **512 MiB** |
+| Dictating to the assistant with the microphone | Works: the recording is uploaded for transcription, up to **32 MiB** per recording. The browser asks your permission for the microphone first |
+| Other requests | Each request body is limited (8 MiB by default) |
+| Live voice calls with the assistant (WebRTC) | **Not available in the console yet**: the call's audio is not routed through the console host. Use the app |
+| Signing in | Google or username and password (above). The app keeps you signed in for up to 30 days; the console uses the shorter session above |
+
+Everything that is switched off for your PULSE is switched off in the browser
+too: the console shows the same app, not a different set of features.
+
+## For administrators
+
+The console is a separate small server in front of the PULSE backend. It serves
+the app, holds each session and passes your calls to the backend with your
+token added on the server. The session limits and size limits above are
+settings of that server (idle and maximum session length, the largest media
+file, the largest voice upload and the largest request body). Sign-in
+configuration is public: the console's `/console/auth/config` tells the
+browser the Google client and whether password sign-in is on.
+
+---
+
 <!-- OKF-CONCEPT: pulse/user-guide/ai-tools | URL: /pulse/user-guide/ai-tools | RAW: /raw/pulse/user-guide/ai-tools.md -->
 ---
 type: Guide
@@ -17033,7 +17130,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 44
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/"
+resource: "https://docs.runink.org/pulse/user-guide/ai-tools/"
 ---
 
 # The AI tools and their model cards
@@ -17123,7 +17220,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/channel-content-creator/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-channel-content-creator/"
 ---
 
 # Channel content creator
@@ -17217,7 +17314,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/content-strategy-and-roadmaps/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-content-strategy-and-roadmaps/"
 ---
 
 # Content strategy and roadmaps
@@ -17292,7 +17389,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/diagnostic-analyst/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-diagnostic-analyst/"
 ---
 
 # Diagnostic analyst
@@ -17372,7 +17469,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/long-form-studio/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-long-form-studio/"
 ---
 
 # Long-form studio
@@ -17456,7 +17553,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/market-research/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-market-research/"
 ---
 
 # Market research
@@ -17543,7 +17640,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/partnership-outreach/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-partnership-outreach/"
 ---
 
 # Partnership outreach
@@ -17615,7 +17712,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/pulse-assistant/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-pulse-assistant/"
 ---
 
 # PULSE assistant
@@ -17704,7 +17801,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/sales-and-voice-agent/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-sales-and-voice-agent/"
 ---
 
 # Sales and voice agent
@@ -17803,7 +17900,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/self-healing/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-self-healing/"
 ---
 
 # Self-healing operations agent
@@ -17850,7 +17947,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/strategy-planner/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-strategy-planner/"
 ---
 
 # Strategy planner
@@ -17927,7 +18024,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/architecture/"
+resource: "https://docs.runink.org/pulse/developer-guide/architecture/"
 ---
 
 # Architecture
@@ -17938,7 +18035,7 @@ This page describes how PULSE is built, for administrators and developers: the a
 
 | Part | What it does |
 | --- | --- |
-| **The app** | A Flutter app, in English, Spanish, French and Portuguese. Android is the app that is built (Android is the platform for the current release). There is no web app. It talks to the backend over gRPC and keeps its sign-in token in the platform keystore. |
+| **The app** | A Flutter app, in English, Spanish, French and Portuguese. Android is the app that is built (Android is the platform for the current release). The same app also runs in the browser as the web console, which has its own small server in front of the backend (see **The web console**). It talks to the backend over gRPC and keeps its sign-in token in the platform keystore. |
 | **The backend** | One server per deployment, on one port: gRPC for the app and API clients, plus a few plain HTTP routes (health, media, sign-in and OAuth callbacks, the website form and website chat, the podcast feed). |
 | **The store** | Every table, account, session and media file, sealed under PULSE's own key on the platform's object store. There is no database. One writer, so one backend instance per deployment. |
 | **App metadata** | The app's labels, sentences and menus (the text a person reads), stored as tables in the same store and read by the app while it runs, per area and language. See **App text and labels**. |
@@ -18004,7 +18101,7 @@ updated: "2026-12-06"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-order: 4
-resource: "https://docs.runink.org/pulse/docs/developer-guide/grpc-services-catalog/"
+resource: "https://docs.runink.org/pulse/developer-guide/grpc-services-catalog/"
 related:
   - /pulse/docs/api-reference/
   - /pulse/docs/architecture/
@@ -19241,7 +19338,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/developer-guide/calling-the-api/"
+resource: "https://docs.runink.org/pulse/developer-guide/developer-guide-calling-the-api/"
 ---
 
 # Calling the API
@@ -19418,7 +19515,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/developer-guide/"
+resource: "https://docs.runink.org/pulse/developer-guide/developer-guide/"
 ---
 
 # Developer guide
@@ -19473,7 +19570,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/api-reference/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-reference/"
 ---
 
 
@@ -19605,7 +19702,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/ai-and-platform/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-ai-and-platform/"
 ---
 
 # AI and platform
@@ -21275,7 +21372,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/analysis/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-analysis/"
 ---
 
 # Brand analysis and audits
@@ -23252,7 +23349,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/campaigns-and-results/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-campaigns-and-results/"
 ---
 
 # Campaigns and results
@@ -24752,7 +24849,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/common-types/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-common-types/"
 ---
 
 # Common types
@@ -24989,7 +25086,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/http-endpoints/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-http-endpoints/"
 ---
 
 # HTTP endpoints
@@ -25024,7 +25121,7 @@ content, leads, and everything else are gRPC only.
 | `GET /oauth/search-console/callback` | The single-use state from `StartSearchConsoleConnect` | Google returns here after **Connect Search Console**. |
 | `GET /oauth/google-business/callback` | The single-use state from `StartGBPConnect` | Google returns here after the Google Business Profile connect; the tokens are sealed and the locations are listed. |
 | `/loops/v1/report`, `/runs`, `/handoffs`, `/engines` (`GET`), `/controls`, `/handoffs/resolve` | An administrator's bearer session; the reads also accept the operator console's token | The agent-loop interface for operators: the report, runs, hand-offs and engines, and the admin writes that lower a loop's level, pause it or resolve a hand-off. Nothing here can raise a level. |
-| anything else | None | Not found (404). The backend serves no web app; PULSE is an Android app. |
+| anything else | None | Not found (404). The backend itself serves no web app; the web console is a separate server in front of it (see **The web console**). |
 
 Requests with gRPC-Web content types go to the gRPC server before any of these
 routes are checked.
@@ -25051,7 +25148,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/leads-and-accounts/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-leads-and-accounts/"
 ---
 
 # Leads, tenders and accounts
@@ -26066,7 +26163,7 @@ message FreelanceBoard {
 
 ## InfluencerService
 
-SERVICE 15: InfluencerService (Favikon-style CRM)
+SERVICE 15: InfluencerService (Influencer CRM)
 
 `pulse.v1.InfluencerService`, declared in `pulse.proto`.
 
@@ -27234,7 +27331,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/shared-components/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-shared-components/"
 ---
 
 # Shared components
@@ -27347,7 +27444,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/content/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-content/"
 ---
 
 # Studio and content
@@ -27961,7 +28058,7 @@ message ListAvatarsResponse {
 
 ## CourseService
 
-SERVICE 14: CourseService (HeyGen-style Personalized Courses)
+SERVICE 14: CourseService (Personalized Courses)
 
 `pulse.v1.CourseService`, declared in `pulse.proto`.
 
@@ -28002,7 +28099,7 @@ message ListCoursesResponse {
 
 ## PublishingService
 
-SERVICE 16: PublishingService (Cacarejar-style Automation)
+SERVICE 16: PublishingService (Publishing Automation)
 
 `pulse.v1.PublishingService`, declared in `pulse.proto`.
 
@@ -29188,7 +29285,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 21
-resource: "https://docs.runink.org/pulse/docs/api-reference/crm/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-crm/"
 ---
 
 # CRM services: pipeline, triage and spend
@@ -30109,7 +30206,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 22
-resource: "https://docs.runink.org/pulse/docs/api-reference/marketing/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-marketing/"
 ---
 
 # Marketing services: channels, journeys, autonomy, experiments and presence
@@ -31349,7 +31446,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/admin-guide/"
+resource: "https://docs.runink.org/pulse/admin-guide/implementation/"
 ---
 
 # Admin guide
@@ -31432,7 +31529,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/agents-reach-the-user/"
+resource: "https://docs.runink.org/pulse/admin-guide/agents-reach-the-user/"
 ---
 
 # Agents that reach the user
@@ -31486,7 +31583,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/answer-vendor-pitches/"
+resource: "https://docs.runink.org/pulse/admin-guide/answer-vendor-pitches/"
 ---
 
 # Answer vendor pitches (administrator)
@@ -31567,7 +31664,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/autonomy-and-kill-switch/"
+resource: "https://docs.runink.org/pulse/admin-guide/autonomy-and-kill-switch/"
 ---
 
 # Autonomy levels and the kill switch
@@ -31702,7 +31799,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/billing/"
+resource: "https://docs.runink.org/pulse/admin-guide/billing/"
 ---
 
 # Billing
@@ -31770,7 +31867,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/channels-deliverability-and-consent/"
+resource: "https://docs.runink.org/pulse/admin-guide/channels-deliverability-and-consent/"
 ---
 
 # Channels, deliverability, consent and quiet hours
@@ -31883,7 +31980,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/configuration/"
+resource: "https://docs.runink.org/pulse/admin-guide/configuration/"
 ---
 
 # Configuration reference
@@ -32087,7 +32184,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/first-response-to-enquiries/"
+resource: "https://docs.runink.org/pulse/admin-guide/first-response-to-enquiries/"
 ---
 
 # First response to enquiries (administrator)
@@ -32182,7 +32279,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/knowledge-probe/"
+resource: "https://docs.runink.org/pulse/admin-guide/knowledge-probe/"
 ---
 
 # Knowledge probe
@@ -32337,7 +32434,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/operations/"
+resource: "https://docs.runink.org/pulse/admin-guide/operations/"
 ---
 
 # Operations
@@ -32470,7 +32567,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/plans/"
+resource: "https://docs.runink.org/pulse/admin-guide/plans/"
 ---
 
 # Plans and the trial
@@ -32500,7 +32597,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/publishing-controls/"
+resource: "https://docs.runink.org/pulse/admin-guide/publishing-controls/"
 ---
 
 # Publishing controls
@@ -32701,7 +32798,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup/"
 ---
 
 # Setup
@@ -32757,7 +32854,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/site-pipeline/"
+resource: "https://docs.runink.org/pulse/admin-guide/site-pipeline/"
 ---
 
 # Site pipeline
@@ -32875,7 +32972,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/spend-control/"
+resource: "https://docs.runink.org/pulse/admin-guide/spend-control/"
 ---
 
 # Spend control
@@ -32975,7 +33072,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/switches-and-arming-order/"
+resource: "https://docs.runink.org/pulse/admin-guide/switches-and-arming-order/"
 ---
 
 # Switches and arming order
@@ -33186,7 +33283,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/telephony-and-messaging/"
+resource: "https://docs.runink.org/pulse/admin-guide/telephony-and-messaging/"
 ---
 
 # Telephony and messaging
@@ -33264,7 +33361,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/users-and-access/"
+resource: "https://docs.runink.org/pulse/admin-guide/users-and-access/"
 ---
 
 # Users and access
@@ -33428,7 +33525,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/web-reading/"
+resource: "https://docs.runink.org/pulse/admin-guide/web-reading/"
 ---
 
 # Web reading settings
@@ -33486,7 +33583,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/business-profile/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-business-profile/"
 ---
 
 # Business profile
@@ -33496,9 +33593,10 @@ appearance, and your business profile and content defaults. The page reads them 
 and saves them with `UpdateConfig`. Nothing is saved until you choose **Save
 changes**.
 
-Settings has four tabs: **Account**, **Integrations** (see
-**Connections**), **Clients** (for agencies) and
-**Subscription** (your plan and seats).
+Settings has seven tabs: **Account**, **Integrations** (see
+**Connections**), **Autonomy** (see **Autonomy, kill switch and weekly owner
+report**), **Clients** (for agencies), **Subscription** (your plan and seats),
+**Chat history** and **Website chat**.
 
 ## Business profile
 
@@ -33565,7 +33663,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/connections/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-connections/"
 ---
 
 # Connections
@@ -33736,7 +33834,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/email/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-email/"
 ---
 
 # Email
@@ -33820,7 +33918,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/google/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-google/"
 ---
 
 # Google
@@ -33975,7 +34073,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/linkedin/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-linkedin/"
 ---
 
 # LinkedIn
@@ -34023,7 +34121,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/meta/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-meta/"
 ---
 
 # Meta (Instagram)
@@ -34182,7 +34280,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/public-address/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-public-address/"
 ---
 
 # Public address and redirects
@@ -34243,7 +34341,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/voice/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-voice/"
 ---
 
 # Voice
@@ -34278,7 +34376,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/website-repository/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-website-repository/"
 ---
 
 # Website repository
@@ -34344,7 +34442,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Troubleshooting"
 x-runink-order: 80
-resource: "https://docs.runink.org/pulse/docs/troubleshooting/"
+resource: "https://docs.runink.org/pulse/admin-guide/troubleshooting/"
 ---
 
 # Troubleshooting
@@ -34517,7 +34615,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
 x-runink-order: 95
-resource: "https://docs.runink.org/pulse/privacy/"
+resource: "https://docs.runink.org/pulse/admin-guide/privacy-policy/"
 ---
 
 # PULSE — Privacy Policy
@@ -34802,7 +34900,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/face/docs/overview/"
+resource: "https://docs.runink.org/face/user-guide/overview-ref/"
 ---
 
 # FACE overview and availability
@@ -34862,7 +34960,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/face/docs/user-guide/"
+resource: "https://docs.runink.org/face/user-guide/user-guide/"
 ---
 
 # User guide
@@ -34922,7 +35020,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 2
-resource: "https://docs.runink.org/face/docs/overview/sustainability-dangerous-goods-luxury/"
+resource: "https://docs.runink.org/face/user-guide/overview-sustainability-dangerous-goods-luxury/"
 ---
 
 # Sustainability: dangerous goods and luxury assets
@@ -35001,7 +35099,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 2
-resource: "https://docs.runink.org/face/docs/overview/what-is-face/"
+resource: "https://docs.runink.org/face/user-guide/overview-what-is-face/"
 ---
 
 # What FACE is
@@ -35085,7 +35183,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-order: 7
 x-runink-group: "User Guide"
-resource: "https://docs.runink.org/face/docs/user-guide/live-sensors-ocr-and-voice/"
+resource: "https://docs.runink.org/face/user-guide/live-sensors-ocr-and-voice/"
 ---
 
 # Live Sensors, OCR Forms, Customs/eBL & Voice TTS
@@ -35468,7 +35566,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-order: 8
 x-runink-group: "User Guide"
-resource: "https://docs.runink.org/face/docs/user-guide/digital-twin-and-customs-ebl/"
+resource: "https://docs.runink.org/face/user-guide/digital-twin-and-customs-ebl/"
 related:
   - /face/user-guide/agents-catalog
   - /face/user-guide/live-sensors-ocr-and-voice
@@ -35549,7 +35647,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/action-cards-and-money/"
+resource: "https://docs.runink.org/face/user-guide/concepts-action-cards-and-money/"
 ---
 
 # Action cards & money
@@ -35720,7 +35818,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/agents-and-oversight/"
+resource: "https://docs.runink.org/face/user-guide/concepts-agents-and-oversight/"
 ---
 
 # Agents & oversight
@@ -35828,7 +35926,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/compliance-finance-operations/"
+resource: "https://docs.runink.org/face/user-guide/concepts-compliance-finance-operations/"
 ---
 
 # Compliance, finance, operations
@@ -35938,7 +36036,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/"
+resource: "https://docs.runink.org/face/user-guide/concepts/"
 ---
 
 # Concepts
@@ -36024,7 +36122,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/evidence-documents/"
+resource: "https://docs.runink.org/face/user-guide/concepts-evidence-documents/"
 ---
 
 # Evidence documents
@@ -36141,7 +36239,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/fetch-pipeline/"
+resource: "https://docs.runink.org/face/user-guide/concepts-fetch-pipeline/"
 ---
 
 # Fetch pipeline
@@ -36315,7 +36413,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/grounding/"
+resource: "https://docs.runink.org/face/user-guide/concepts-grounding/"
 ---
 
 # Grounding
@@ -36387,7 +36485,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/posture-and-maturity/"
+resource: "https://docs.runink.org/face/user-guide/concepts-posture-and-maturity/"
 ---
 
 # Posture & maturity
@@ -36502,7 +36600,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/simulation-and-twins/"
+resource: "https://docs.runink.org/face/user-guide/concepts-simulation-and-twins/"
 ---
 
 # Simulation & twins
@@ -36621,7 +36719,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/sovereign-models/"
+resource: "https://docs.runink.org/face/user-guide/concepts-sovereign-models/"
 ---
 
 # Sovereign models
@@ -36722,7 +36820,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/statistics-and-ml/"
+resource: "https://docs.runink.org/face/user-guide/concepts-statistics-and-ml/"
 ---
 
 # Statistics & ML
@@ -36841,7 +36939,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/structured-output/"
+resource: "https://docs.runink.org/face/user-guide/concepts-structured-output/"
 ---
 
 # Structured output
@@ -36885,7 +36983,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/twin-ontology/"
+resource: "https://docs.runink.org/face/user-guide/concepts-twin-ontology/"
 ---
 
 # Twin ontology & graph
@@ -37050,7 +37148,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/vision/"
+resource: "https://docs.runink.org/face/user-guide/concepts-vision/"
 ---
 
 # Vision & CCTV
@@ -37154,7 +37252,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/face/docs/user-guide/overview/"
+resource: "https://docs.runink.org/face/user-guide/user-guide-overview/"
 ---
 
 # Overview page (/overview)
@@ -37199,7 +37297,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/accessibility/"
+resource: "https://docs.runink.org/face/user-guide/accessibility/"
 ---
 
 # Accessibility and languages
@@ -37269,7 +37367,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/actionable-twins/"
+resource: "https://docs.runink.org/face/user-guide/actionable-twins/"
 ---
 
 # Actionable Twins
@@ -37551,7 +37649,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/ask/"
+resource: "https://docs.runink.org/face/user-guide/ask/"
 ---
 
 # Ask
@@ -37858,7 +37956,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/briefs/"
+resource: "https://docs.runink.org/face/user-guide/briefs/"
 ---
 
 # Briefs
@@ -38019,7 +38117,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/contacts-and-verification/"
+resource: "https://docs.runink.org/face/user-guide/contacts-and-verification/"
 ---
 
 # Contacts and verification
@@ -38068,7 +38166,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/account-deletion/"
+resource: "https://docs.runink.org/face/user-guide/account-deletion/"
 ---
 
 # Delete your account
@@ -38168,7 +38266,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/live-sensing/"
+resource: "https://docs.runink.org/face/user-guide/live-sensing/"
 ---
 
 # Live sensing and vision
@@ -38216,7 +38314,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/navigation/"
+resource: "https://docs.runink.org/face/user-guide/navigation/"
 ---
 
 # Navigation
@@ -38345,7 +38443,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/options/"
+resource: "https://docs.runink.org/face/user-guide/options/"
 ---
 
 # Options
@@ -38478,7 +38576,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/fleet-and-control/"
+resource: "https://docs.runink.org/face/user-guide/fleet-and-control/"
 ---
 
 # Routes, fleet and the twin map
@@ -38525,7 +38623,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/settings/"
+resource: "https://docs.runink.org/face/user-guide/settings/"
 ---
 
 # Settings
@@ -38716,7 +38814,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/sign-in/"
+resource: "https://docs.runink.org/face/user-guide/sign-in/"
 ---
 
 # Sign in
@@ -38797,7 +38895,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/voice-and-calls/"
+resource: "https://docs.runink.org/face/user-guide/voice-and-calls/"
 ---
 
 # Voice and calls
@@ -38853,7 +38951,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/user-guide/why/"
+resource: "https://docs.runink.org/face/user-guide/why/"
 ---
 
 # Why
@@ -39063,7 +39161,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 49
-resource: "https://docs.runink.org/face/docs/user-guide/agents/"
+resource: "https://docs.runink.org/face/user-guide/agents-catalog/"
 ---
 
 # Agent model cards
@@ -39176,7 +39274,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/claims-recovery/"
+resource: "https://docs.runink.org/face/user-guide/agent-claims-recovery/"
 ---
 
 # Claims & recovery
@@ -39255,7 +39353,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/claims-leakage/"
+resource: "https://docs.runink.org/face/user-guide/agent-claims-leakage/"
 ---
 
 # Claims leakage
@@ -39339,7 +39437,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/cold-chain-telemetry/"
+resource: "https://docs.runink.org/face/user-guide/agent-cold-chain-telemetry/"
 ---
 
 # Cold chain & telemetry
@@ -39420,7 +39518,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/compliance-review/"
+resource: "https://docs.runink.org/face/user-guide/agent-compliance-review/"
 ---
 
 # Compliance review
@@ -39501,7 +39599,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/counterparty-background-check/"
+resource: "https://docs.runink.org/face/user-guide/agent-counterparty-background-check/"
 ---
 
 # Counterparty background check
@@ -39626,7 +39724,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/customer-analysis/"
+resource: "https://docs.runink.org/face/user-guide/agent-customer-analysis/"
 ---
 
 # Customer analysis
@@ -39730,7 +39828,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/customs-trade-documents/"
+resource: "https://docs.runink.org/face/user-guide/agent-customs-trade-documents/"
 ---
 
 # Customs & trade documents
@@ -39804,7 +39902,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/data-posture/"
+resource: "https://docs.runink.org/face/user-guide/agent-data-posture/"
 ---
 
 # Data posture
@@ -39879,7 +39977,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/documents-and-plans/"
+resource: "https://docs.runink.org/face/user-guide/agent-documents-and-plans/"
 ---
 
 # Documents & plans (vision)
@@ -39956,7 +40054,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/field-readings/"
+resource: "https://docs.runink.org/face/user-guide/agent-field-readings/"
 ---
 
 # Field readings (edge)
@@ -40030,7 +40128,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/fraud-detection/"
+resource: "https://docs.runink.org/face/user-guide/agent-fraud-detection/"
 ---
 
 # Fraud indicators
@@ -40122,7 +40220,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/freight-invoice-audit/"
+resource: "https://docs.runink.org/face/user-guide/agent-freight-invoice-audit/"
 ---
 
 # Freight invoice audit
@@ -40197,7 +40295,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/freight-market-analyst/"
+resource: "https://docs.runink.org/face/user-guide/agent-freight-market-analyst/"
 ---
 
 # Freight market analyst
@@ -40302,7 +40400,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/insurance-claim-files/"
+resource: "https://docs.runink.org/face/user-guide/agent-insurance-claim-files/"
 ---
 
 # Insurance claim files
@@ -40383,7 +40481,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/maintenance/"
+resource: "https://docs.runink.org/face/user-guide/agent-maintenance/"
 ---
 
 # Maintenance
@@ -40458,7 +40556,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/options-and-approvals/"
+resource: "https://docs.runink.org/face/user-guide/agent-options-and-approvals/"
 ---
 
 # Options & approvals
@@ -40542,7 +40640,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/returns/"
+resource: "https://docs.runink.org/face/user-guide/agent-returns/"
 ---
 
 # Returns
@@ -40622,7 +40720,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/self-healing/"
+resource: "https://docs.runink.org/face/user-guide/agent-self-healing/"
 ---
 
 # Self-healing
@@ -40701,7 +40799,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/stock-and-demand/"
+resource: "https://docs.runink.org/face/user-guide/agent-stock-and-demand/"
 ---
 
 # Stock & demand
@@ -40780,7 +40878,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/voice-dispatch/"
+resource: "https://docs.runink.org/face/user-guide/agent-voice-dispatch/"
 ---
 
 # Voice dispatch
@@ -40856,7 +40954,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 50
-resource: "https://docs.runink.org/face/docs/user-guide/agents/yard-and-transport/"
+resource: "https://docs.runink.org/face/user-guide/agent-yard-and-transport/"
 ---
 
 # Yard & transport
@@ -40940,7 +41038,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/face/docs/architecture/"
+resource: "https://docs.runink.org/face/developer-guide/architecture/"
 ---
 
 # Architecture
@@ -41142,7 +41240,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/face/docs/developer-guide/connector-model/"
+resource: "https://docs.runink.org/face/developer-guide/developer-guide-connector-model/"
 ---
 
 # Connector model
@@ -41190,7 +41288,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/face/docs/developer-guide/"
+resource: "https://docs.runink.org/face/developer-guide/developer-guide/"
 ---
 
 # Developer guide
@@ -41245,7 +41343,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/developer-guide/api/"
+resource: "https://docs.runink.org/face/developer-guide/api-reference/"
 ---
 
 # gRPC API reference
@@ -41693,7 +41791,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/orchestrator/"
+resource: "https://docs.runink.org/face/developer-guide/api-orchestrator/"
 ---
 
 # Agent orchestrator
@@ -41850,7 +41948,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/analysis/"
+resource: "https://docs.runink.org/face/developer-guide/api-analysis/"
 ---
 
 # Analysis, posture & rules
@@ -42590,7 +42688,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/calling-support/"
+resource: "https://docs.runink.org/face/developer-guide/api-calling-support/"
 ---
 
 # Calling & support
@@ -42787,7 +42885,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/vision/"
+resource: "https://docs.runink.org/face/developer-guide/api-vision/"
 ---
 
 # CCTV, surveillance & documents
@@ -43542,7 +43640,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/compliance/"
+resource: "https://docs.runink.org/face/developer-guide/api-compliance/"
 ---
 
 # Compliance, finance & operations
@@ -44030,7 +44128,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/connections/"
+resource: "https://docs.runink.org/face/developer-guide/api-connections/"
 ---
 
 # Configuration, connections & runners
@@ -45442,7 +45540,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/web-crm/"
+resource: "https://docs.runink.org/face/developer-guide/api-web-crm/"
 ---
 
 # Crawler, metasearch & CRM
@@ -45713,7 +45811,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/fetch/"
+resource: "https://docs.runink.org/face/developer-guide/api-fetch/"
 ---
 
 # Fetch & traces
@@ -46477,7 +46575,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/identity/"
+resource: "https://docs.runink.org/face/developer-guide/api-identity/"
 ---
 
 # Identity, licences & landing
@@ -47056,7 +47154,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/lineage-activity/"
+resource: "https://docs.runink.org/face/developer-guide/api-lineage-activity/"
 ---
 
 # Lineage & activity
@@ -47308,7 +47406,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/metering-schedules/"
+resource: "https://docs.runink.org/face/developer-guide/api-metering-schedules/"
 ---
 
 # Schedules (and the deprecated metering service)
@@ -47733,7 +47831,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/sql/"
+resource: "https://docs.runink.org/face/developer-guide/api-sql/"
 ---
 
 # SQL
@@ -47893,7 +47991,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 25
-resource: "https://docs.runink.org/face/docs/developer-guide/api/twins/"
+resource: "https://docs.runink.org/face/developer-guide/api-twins/"
 ---
 
 # Twins, simulation & claims
@@ -49397,7 +49495,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 26
-resource: "https://docs.runink.org/face/docs/developer-guide/api/ask-attachments/"
+resource: "https://docs.runink.org/face/developer-guide/api-ask-attachments/"
 ---
 
 # Ask attachments
@@ -49486,7 +49584,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 27
-resource: "https://docs.runink.org/face/docs/developer-guide/api/supplier-portal/"
+resource: "https://docs.runink.org/face/developer-guide/api-supplier-portal/"
 ---
 
 # Supplier portal
@@ -49577,7 +49675,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 28
-resource: "https://docs.runink.org/face/docs/developer-guide/api/store-interest/"
+resource: "https://docs.runink.org/face/developer-guide/api-store-interest/"
 ---
 
 # Store interest
@@ -49683,7 +49781,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 29
-resource: "https://docs.runink.org/face/docs/developer-guide/api/factory-model-and-metadata/"
+resource: "https://docs.runink.org/face/developer-guide/api-factory-model-and-metadata/"
 ---
 
 # Factory model and application metadata
@@ -49937,7 +50035,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 1
-resource: "https://docs.runink.org/face/docs/admin-guide/"
+resource: "https://docs.runink.org/face/admin-guide/implementation/"
 ---
 
 # Admin guide
@@ -49978,7 +50076,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/admin-guide/access-and-trial/"
+resource: "https://docs.runink.org/face/admin-guide/access-and-trial/"
 ---
 
 # Access and the trial
@@ -50043,7 +50141,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/admin-guide/deployment/"
+resource: "https://docs.runink.org/face/admin-guide/deployment/"
 ---
 
 # Deployment
@@ -50092,7 +50190,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/admin-guide/admin-page/"
+resource: "https://docs.runink.org/face/admin-guide/admin-page/"
 ---
 
 # The Admin page
@@ -50230,7 +50328,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/cctv-video/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-cctv-video/"
 ---
 
 # CCTV and video
@@ -50359,7 +50457,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/connections/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-connections/"
 ---
 
 # Connections and credentials
@@ -50602,7 +50700,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources/"
 ---
 
 # Data sources
@@ -50681,7 +50779,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/enterprise-saas/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-enterprise-saas/"
 ---
 
 # Enterprise SaaS and ERP
@@ -50873,7 +50971,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/event-listeners/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-event-listeners/"
 ---
 
 # Event listeners
@@ -51067,7 +51165,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/discovery/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-discovery/"
 ---
 
 # Explore, sample and profile
@@ -51207,7 +51305,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/files-object-storage/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-files-object-storage/"
 ---
 
 # Files and object storage
@@ -51379,7 +51477,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/edge-flipper/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-edge-flipper/"
 ---
 
 # Flipper edge reader
@@ -51532,7 +51630,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/logistics-systems/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-logistics-systems/"
 ---
 
 # Logistics systems of record
@@ -51665,7 +51763,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/networking/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-networking/"
 ---
 
 # Networking and address policy
@@ -51808,7 +51906,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-quickstarts/"
 ---
 
 # Quickstarts
@@ -51871,7 +51969,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/runners/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-runners/"
 ---
 
 # Runners
@@ -52045,7 +52143,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/sql-warehouses/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-sql-warehouses/"
 ---
 
 # SQL warehouses and databases
@@ -52192,7 +52290,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/streaming-kafka/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-streaming-kafka/"
 ---
 
 # Streaming: Kafka
@@ -52336,7 +52434,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/telemetry/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-telemetry/"
 ---
 
 # Telemetry: MQTT, RFID, GPS and sensor gateways
@@ -52574,7 +52672,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/troubleshooting/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-troubleshooting/"
 ---
 
 # Troubleshooting data-source connections
@@ -52707,7 +52805,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Data Sources"
 x-runink-order: 20
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/web/"
+resource: "https://docs.runink.org/face/admin-guide/data-sources-web/"
 ---
 
 # Web and crawler
@@ -52778,7 +52876,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/kafka/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-kafka/"
 ---
 
 # Apache Kafka
@@ -52888,7 +52986,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/kafka-live/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-kafka-live/"
 ---
 
 # Apache Kafka, live estate
@@ -52987,7 +53085,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps/"
 ---
 
 # Business apps
@@ -53027,7 +53125,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/cctv/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-cctv/"
 ---
 
 # CCTV cameras
@@ -53099,7 +53197,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/"
+resource: "https://docs.runink.org/face/admin-guide/ds-databases/"
 ---
 
 # Databases & warehouses
@@ -53140,7 +53238,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/databricks/"
+resource: "https://docs.runink.org/face/admin-guide/ds-databases-databricks/"
 ---
 
 # Databricks
@@ -53273,7 +53371,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/files/document/"
+resource: "https://docs.runink.org/face/admin-guide/ds-files-document/"
 ---
 
 # Document (legacy type)
@@ -53317,7 +53415,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/files/excel/"
+resource: "https://docs.runink.org/face/admin-guide/ds-files-excel/"
 ---
 
 # Excel
@@ -53378,7 +53476,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/files/"
+resource: "https://docs.runink.org/face/admin-guide/ds-files/"
 ---
 
 # File connectors
@@ -53410,7 +53508,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/files/files/"
+resource: "https://docs.runink.org/face/admin-guide/ds-files-files/"
 ---
 
 # Files connector (type files)
@@ -53507,7 +53605,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/bigquery/"
+resource: "https://docs.runink.org/face/admin-guide/ds-databases-bigquery/"
 ---
 
 # Google BigQuery
@@ -53637,7 +53735,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/gps/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-gps/"
 ---
 
 # GPS and telematics
@@ -53715,7 +53813,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/guidewire/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps-guidewire/"
 ---
 
 # Guidewire
@@ -53845,7 +53943,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/inventory/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-inventory/"
 ---
 
 # Inventory
@@ -53930,7 +54028,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/ims/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-ims/"
 ---
 
 # Inventory management (IMS)
@@ -54015,7 +54113,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/iot/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-iot/"
 ---
 
 # IoT
@@ -54087,7 +54185,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/logisticsapi/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-logisticsapi/"
 ---
 
 # Logistics API
@@ -54187,7 +54285,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics/"
 ---
 
 # Logistics systems
@@ -54237,7 +54335,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/d365/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps-d365/"
 ---
 
 # Microsoft Dynamics 365
@@ -54373,7 +54471,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/mqtt/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-mqtt/"
 ---
 
 # MQTT
@@ -54445,7 +54543,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/mysql/"
+resource: "https://docs.runink.org/face/admin-guide/ds-databases-mysql/"
 ---
 
 # MySQL
@@ -54597,7 +54695,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/files/objectstore/"
+resource: "https://docs.runink.org/face/admin-guide/ds-files-objectstore/"
 ---
 
 # Object store
@@ -54663,7 +54761,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/oms/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-oms/"
 ---
 
 # Order management (OMS)
@@ -54748,7 +54846,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/postgres/"
+resource: "https://docs.runink.org/face/admin-guide/ds-databases-postgres/"
 ---
 
 # PostgreSQL
@@ -54841,7 +54939,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/rfid/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-rfid/"
 ---
 
 # RFID readers
@@ -54910,7 +55008,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/salesforce/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps-salesforce/"
 ---
 
 # Salesforce
@@ -55045,7 +55143,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/sap/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps-sap/"
 ---
 
 # SAP
@@ -55192,7 +55290,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/all-connectors/"
+resource: "https://docs.runink.org/face/admin-guide/ds-all-connectors/"
 ---
 
 # See all connectors at once
@@ -55377,7 +55475,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/sensorgateway/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams-sensorgateway/"
 ---
 
 # Sensor gateway
@@ -55458,7 +55556,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/servicenow/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps-servicenow/"
 ---
 
 # ServiceNow
@@ -55589,7 +55687,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/business-apps/sharepoint/"
+resource: "https://docs.runink.org/face/admin-guide/ds-business-apps-sharepoint/"
 ---
 
 # SharePoint lists
@@ -55713,7 +55811,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/databases/snowflake/"
+resource: "https://docs.runink.org/face/admin-guide/ds-databases-snowflake/"
 ---
 
 # Snowflake
@@ -55782,7 +55880,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/streams/"
+resource: "https://docs.runink.org/face/admin-guide/ds-streams/"
 ---
 
 # Streams
@@ -55840,7 +55938,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/tms/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-tms/"
 ---
 
 # Transport management (TMS)
@@ -55925,7 +56023,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/whs/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-whs/"
 ---
 
 # Warehouse (WHS)
@@ -56012,7 +56110,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/logistics/yms/"
+resource: "https://docs.runink.org/face/admin-guide/ds-logistics-yms/"
 ---
 
 # Yard management (YMS)
@@ -56097,7 +56195,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 59
-resource: "https://docs.runink.org/face/docs/architecture/security/"
+resource: "https://docs.runink.org/face/admin-guide/security/"
 ---
 
 # Security & trust
@@ -56165,7 +56263,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/ai-safety/"
+resource: "https://docs.runink.org/face/admin-guide/sec-ai-safety/"
 ---
 
 # AI safety
@@ -56261,7 +56359,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/audit-lineage/"
+resource: "https://docs.runink.org/face/admin-guide/sec-audit-lineage/"
 ---
 
 # Auditability & lineage
@@ -56380,7 +56478,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/compliance/"
+resource: "https://docs.runink.org/face/admin-guide/sec-compliance/"
 ---
 
 # Compliance posture
@@ -56476,7 +56574,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/zero-trust/"
+resource: "https://docs.runink.org/face/admin-guide/sec-zero-trust/"
 ---
 
 # Defence in depth
@@ -56630,7 +56728,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/encryption/"
+resource: "https://docs.runink.org/face/admin-guide/sec-encryption/"
 ---
 
 # Encryption at rest
@@ -56754,7 +56852,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/identity-access/"
+resource: "https://docs.runink.org/face/admin-guide/sec-identity-access/"
 ---
 
 # Identity & access
@@ -56895,7 +56993,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/network-egress/"
+resource: "https://docs.runink.org/face/admin-guide/sec-network-egress/"
 ---
 
 # Network egress controls
@@ -56995,7 +57093,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/sovereign-inference/"
+resource: "https://docs.runink.org/face/admin-guide/sec-sovereign-inference/"
 ---
 
 # Sovereign inference
@@ -57057,7 +57155,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Troubleshooting"
 x-runink-order: 80
-resource: "https://docs.runink.org/face/docs/user-guide/troubleshooting/"
+resource: "https://docs.runink.org/face/admin-guide/troubleshooting/"
 ---
 
 # Troubleshooting FACE messages
@@ -57160,7 +57258,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
 x-runink-order: 95
-resource: "https://docs.runink.org/face/privacy/"
+resource: "https://docs.runink.org/face/admin-guide/privacy-policy/"
 ---
 
 # FACE app privacy policy
@@ -57372,7 +57470,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Privacy & Legal"
 x-runink-order: 96
-resource: "https://docs.runink.org/face/privacy/es/"
+resource: "https://docs.runink.org/face/admin-guide/privacy-es/"
 ---
 
 [English](/face/admin-guide/privacy-policy) · [Français](/face/admin-guide/privacy-fr-ca) · **Español** · [Português](/face/admin-guide/privacy-pt-br)
@@ -57587,7 +57685,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Privacy & Legal"
 x-runink-order: 97
-resource: "https://docs.runink.org/face/privacy/fr-ca/"
+resource: "https://docs.runink.org/face/admin-guide/privacy-fr-ca/"
 ---
 
 [English](/face/admin-guide/privacy-policy) · **Français** · [Español](/face/admin-guide/privacy-es) · [Português](/face/admin-guide/privacy-pt-br)
@@ -57808,7 +57906,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Privacy & Legal"
 x-runink-order: 98
-resource: "https://docs.runink.org/face/privacy/pt-br/"
+resource: "https://docs.runink.org/face/admin-guide/privacy-pt-br/"
 ---
 
 [English](/face/admin-guide/privacy-policy) · [Français](/face/admin-guide/privacy-fr-ca) · [Español](/face/admin-guide/privacy-es) · **Português**
@@ -58023,7 +58121,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/luna/docs/"
+resource: "https://docs.runink.org/luna/user-guide/index/"
 ---
 
 # LUNA
@@ -58117,7 +58215,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 2
-resource: "https://docs.runink.org/luna/docs/guide/getting-started/"
+resource: "https://docs.runink.org/luna/user-guide/guide-getting-started/"
 ---
 
 # Getting Started
@@ -58219,7 +58317,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 3
-resource: "https://docs.runink.org/luna/docs/guide/"
+resource: "https://docs.runink.org/luna/user-guide/guide-index/"
 ---
 
 # User guide
@@ -58273,7 +58371,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/luna/docs/guide/companion/"
+resource: "https://docs.runink.org/luna/user-guide/guide-companion/"
 ---
 
 # The companion
@@ -58425,7 +58523,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 11
-resource: "https://docs.runink.org/luna/docs/guide/chat-and-photos/"
+resource: "https://docs.runink.org/luna/user-guide/guide-chat-and-photos/"
 ---
 
 # Chat, photos and documents
@@ -58533,7 +58631,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 12
-resource: "https://docs.runink.org/luna/docs/guide/voice/"
+resource: "https://docs.runink.org/luna/user-guide/guide-voice/"
 ---
 
 # Voice
@@ -58618,7 +58716,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 13
-resource: "https://docs.runink.org/luna/docs/guide/habits-and-streaks/"
+resource: "https://docs.runink.org/luna/user-guide/guide-habits-and-streaks/"
 ---
 
 # Habits and streaks
@@ -58745,7 +58843,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 14
-resource: "https://docs.runink.org/luna/docs/guide/level-economy/"
+resource: "https://docs.runink.org/luna/user-guide/guide-level-economy/"
 ---
 
 # Levels, traits and skills
@@ -58863,7 +58961,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/luna/docs/guide/training/"
+resource: "https://docs.runink.org/luna/user-guide/guide-training/"
 ---
 
 # Training plans
@@ -59015,7 +59113,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 16
-resource: "https://docs.runink.org/luna/docs/guide/set-log/"
+resource: "https://docs.runink.org/luna/user-guide/guide-set-log/"
 ---
 
 # Set log, records and export
@@ -59089,7 +59187,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 17
-resource: "https://docs.runink.org/luna/docs/guide/meals/"
+resource: "https://docs.runink.org/luna/user-guide/guide-meals/"
 ---
 
 # Nutrition and pantry
@@ -59229,7 +59327,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 18
-resource: "https://docs.runink.org/luna/docs/guide/body-and-activity/"
+resource: "https://docs.runink.org/luna/user-guide/guide-body-and-activity/"
 ---
 
 # Body, activity and weather
@@ -59394,7 +59492,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 19
-resource: "https://docs.runink.org/luna/docs/guide/pets/"
+resource: "https://docs.runink.org/luna/user-guide/guide-pets/"
 ---
 
 # Pets
@@ -59461,7 +59559,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/luna/docs/guide/butler/"
+resource: "https://docs.runink.org/luna/user-guide/guide-butler/"
 ---
 
 # The butler: food and table bookings
@@ -59553,7 +59651,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 21
-resource: "https://docs.runink.org/luna/docs/guide/preferences/"
+resource: "https://docs.runink.org/luna/user-guide/guide-preferences/"
 ---
 
 # Reminders, tone and languages
@@ -59634,7 +59732,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 22
-resource: "https://docs.runink.org/luna/docs/guide/knowledge/"
+resource: "https://docs.runink.org/luna/user-guide/guide-knowledge/"
 ---
 
 # What Luna remembers
@@ -59705,7 +59803,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 23
-resource: "https://docs.runink.org/luna/docs/guide/free-tier/"
+resource: "https://docs.runink.org/luna/user-guide/guide-free-tier/"
 ---
 
 # Free tier and Luna Plus
@@ -59775,7 +59873,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 24
-resource: "https://docs.runink.org/luna/docs/guide/privacy/"
+resource: "https://docs.runink.org/luna/user-guide/guide-privacy/"
 ---
 
 # Privacy and data
@@ -59862,7 +59960,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 25
-resource: "https://docs.runink.org/luna/docs/guide/erase-data/"
+resource: "https://docs.runink.org/luna/user-guide/guide-erase-data/"
 ---
 
 # Erase my data
@@ -59911,7 +60009,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 26
-resource: "https://docs.runink.org/luna/docs/guide/troubleshooting/"
+resource: "https://docs.runink.org/luna/user-guide/guide-troubleshooting/"
 ---
 
 # Troubleshooting
@@ -60013,7 +60111,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Concepts & Conscience"
 x-runink-order: 30
-resource: "https://docs.runink.org/luna/docs/concepts/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-index/"
 ---
 
 # LUNA concepts
@@ -60129,7 +60227,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Concepts & Conscience"
 x-runink-order: 31
-resource: "https://docs.runink.org/luna/docs/concepts/conscience/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-conscience/"
 ---
 
 # How Luna checks a proposal
@@ -60213,7 +60311,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/luna/docs/concepts/models/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-index/"
 ---
 
 # Model cards
@@ -60305,7 +60403,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 41
-resource: "https://docs.runink.org/luna/docs/concepts/models/trainer/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-trainer/"
 ---
 
 # Trainer model card
@@ -60414,7 +60512,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 42
-resource: "https://docs.runink.org/luna/docs/concepts/models/nutritionist/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-nutritionist/"
 ---
 
 # Nutritionist model card
@@ -60520,7 +60618,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 43
-resource: "https://docs.runink.org/luna/docs/concepts/models/keeper/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-keeper/"
 ---
 
 # Keeper model card
@@ -60608,7 +60706,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 44
-resource: "https://docs.runink.org/luna/docs/concepts/models/counsel/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-counsel/"
 ---
 
 # Counsel model card
@@ -60708,7 +60806,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 45
-resource: "https://docs.runink.org/luna/docs/concepts/models/muse/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-muse/"
 ---
 
 # Muse model card
@@ -60796,7 +60894,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 46
-resource: "https://docs.runink.org/luna/docs/concepts/models/naturalist/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-naturalist/"
 ---
 
 # Naturalist model card
@@ -60891,7 +60989,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 47
-resource: "https://docs.runink.org/luna/docs/concepts/models/plan-drafting/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-plan-drafting/"
 ---
 
 # Plan drafting model card
@@ -61000,7 +61098,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 48
-resource: "https://docs.runink.org/luna/docs/concepts/models/on-device/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-on-device/"
 ---
 
 # On-device model card
@@ -61073,7 +61171,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 49
-resource: "https://docs.runink.org/luna/docs/concepts/models/safety/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-safety/"
 ---
 
 # Safety model card
@@ -61176,7 +61274,7 @@ x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Developer Reference"
 x-runink-order: 5
-resource: "https://docs.runink.org/luna/docs/developers/"
+resource: "https://docs.runink.org/luna/developer-guide/developers-index/"
 ---
 
 # Developer guide
@@ -61240,7 +61338,7 @@ x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Developer Reference"
 x-runink-order: 6
-resource: "https://docs.runink.org/luna/docs/developers/api-reference/"
+resource: "https://docs.runink.org/luna/developer-guide/developers-api-reference/"
 ---
 
 # LUNA API services
@@ -61461,7 +61559,7 @@ x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Developer Reference"
 x-runink-order: 7
-resource: "https://docs.runink.org/luna/docs/developers/data-model/"
+resource: "https://docs.runink.org/luna/developer-guide/developers-data-model/"
 ---
 
 # LUNA data model
@@ -61560,7 +61658,7 @@ x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 8
-resource: "https://docs.runink.org/luna/docs/architecture/"
+resource: "https://docs.runink.org/luna/developer-guide/architecture/"
 ---
 
 # LUNA architecture
@@ -61690,7 +61788,7 @@ x-runink-product: luna
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 9
-resource: "https://docs.runink.org/luna/docs/admin/"
+resource: "https://docs.runink.org/luna/admin-guide/admin/"
 ---
 
 # Admin guide
@@ -61776,7 +61874,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 1
-resource: "https://docs.runink.org/river/docs/user-guide/overview/"
+resource: "https://docs.runink.org/river/user-guide/overview/"
 ---
 
 # Runink River overview
@@ -61798,7 +61896,7 @@ The name is always "Runink River" in full: a bare "River" is the name of an unre
 
 ## Not available
 
-Unlocking the disk with a TPM (a security chip on the motherboard) is not available: the disk key is typed at every boot. Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
+Unlocking the disk with a TPM (a security chip on the motherboard) is not available: the disk key is typed at every boot. Voice with the assistant is not available yet: it has not been shown to work end to end. Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
 
 ## Where to go, by role
 
@@ -61826,7 +61924,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/user-guide/getting-started/"
+resource: "https://docs.runink.org/river/user-guide/getting-started/"
 ---
 
 # Getting started with Runink River
@@ -61854,10 +61952,10 @@ The installer measures the machine first. Below these minimums it refuses and na
 | Firmware | UEFI. Legacy BIOS boot is not supported. Secure Boot must be off (or the firmware in Setup Mode) to start the stick; the installer can then turn it on with your computer's own keys, see [Secure Boot](../admin-guide/secure-boot.md). |
 | CPU | x86-64-v3 (a CPU level that includes AVX2, FMA, F16C, BMI1/2 and MOVBE): Intel Haswell, AMD Excavator or newer. |
 | Physical cores | 2 |
-| RAM | 8 GB installed (the kernel reports at least 7168 MiB) |
+| RAM | 8 GB installed (the kernel reports at least 7168 MiB); this is the minimum for the operating system only |
 | Disk | One internal disk of 64 GiB or more. USB, removable and read-only disks, disks in use and the boot stick itself are never offered as targets. |
 
-With several eligible disks the installer combines them into one pool with redundancy. [Hardware support](hardware-support.md) has the details, including which disks are used and the graphics and firmware on the image.
+With several eligible disks the installer combines them into one pool with redundancy. [Hardware support](hardware-support.md) has the details, including which disks are used and the graphics and firmware on the image. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
 
 ---
 
@@ -61873,7 +61971,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 3
-resource: "https://docs.runink.org/river/docs/user-guide/download-and-verify/"
+resource: "https://docs.runink.org/river/user-guide/download-and-verify/"
 ---
 
 # Download and verify the Runink River image
@@ -61979,7 +62077,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/user-guide/write-a-usb-stick/"
+resource: "https://docs.runink.org/river/user-guide/write-a-usb-stick/"
 ---
 
 # Write the Runink River image to a USB stick
@@ -62069,7 +62167,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 5
-resource: "https://docs.runink.org/river/docs/user-guide/install/"
+resource: "https://docs.runink.org/river/user-guide/install/"
 ---
 
 # Install Runink River from the live USB stick
@@ -62170,7 +62268,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 6
-resource: "https://docs.runink.org/river/docs/user-guide/first-boot/"
+resource: "https://docs.runink.org/river/user-guide/first-boot/"
 ---
 
 # First boot of an installed Runink River machine
@@ -62228,7 +62326,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/user-guide/desktop/"
+resource: "https://docs.runink.org/river/user-guide/desktop/"
 ---
 
 # The Runink River desktop (DEsk)
@@ -62250,7 +62348,7 @@ The login screen is `greetd`, a small login manager, showing a graphical greeter
 | Terminal | Konsole, the only terminal on River |
 | Files, documents, images, archives | Dolphin, Okular, Gwenview, Ark (KDE applications that start only when opened) |
 | Screenshots | DEsk's own screenshot tool (the **Print** key) |
-| Ask Runink River | A chat window for the on-device assistant, with a microphone button for dictation. Dictation uses a very small speech-recognition model, so its accuracy is limited. See [The install-guide assistant](install-guide-assistant.md). |
+| Ask Runink River | A chat window for the on-device assistant. Voice (dictation with a microphone button) is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
 
 The KDE applications come from the image's developer layer, so a build without that layer will not have them.
 
@@ -62290,14 +62388,14 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 8
-resource: "https://docs.runink.org/river/docs/user-guide/install-guide-assistant/"
+resource: "https://docs.runink.org/river/user-guide/install-guide-assistant/"
 ---
 
 # The offline install guide assistant
 
 The install guide assistant is a helper that runs on the Runink River live medium (the USB stick you start the installer from) and works with no network. It walks you through the install steps, answers questions about them from the install guide itself, and never touches your disks. Its program is called `river-guide`, and it relies on a small language model, called the guide model here, that runs on your own machine.
 
-> The guide model is part of the image sources, but no signed Runink River release exists yet, so nothing here is available in a published release. This page describes the assistant as it is in the current source tree.
+> The guide model is part of the image sources, but no signed Runink River release exists yet, so nothing here is available in a published release. This page describes the assistant as it is in the current source tree. Voice is not available yet, and how fast the guide model answers on a computer with no GPU has not been measured on real hardware.
 
 ## Answers come from the guide, or not at all
 
@@ -62358,7 +62456,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
 x-runink-order: 9
-resource: "https://docs.runink.org/river/docs/user-guide/hardware-support/"
+resource: "https://docs.runink.org/river/user-guide/hardware-support/"
 ---
 
 # Hardware support and the installer's disk plan
@@ -62375,7 +62473,7 @@ Runink River does not ask whether your machine is suitable: the installer measur
 | RAM | 7168 MiB as the kernel reports it (`MemTotal`), which is what 8 GB installed shows | `... the minimum is 7168 MiB (8 GB installed)` |
 | Disk | One eligible disk of 64 GiB or more | `no eligible target disk (need a non-removable, non-USB, unused disk of at least 64 GiB)` |
 
-The numbers in the example messages are illustrations; the planner prints yours. A workstation has no minimum pool size beyond that one disk, so a single-disk install is fine (the plan warns that it has no redundancy).
+The numbers in the example messages are illustrations; the planner prints yours. A workstation has no minimum pool size beyond that one disk, so a single-disk install is fine (the plan warns that it has no redundancy). The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
 
 ### Trying anyway
 
@@ -62440,7 +62538,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 10
-resource: "https://docs.runink.org/river/docs/user-guide/faq/"
+resource: "https://docs.runink.org/river/user-guide/faq/"
 ---
 
 # Runink River frequently asked questions
@@ -62459,7 +62557,7 @@ The desktop is DEsk, a Wayland desktop (Wayland is the modern Linux display prot
 
 ### Is there an assistant?
 
-The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input, where present, uses a very small speech-recognition model and its accuracy is limited.
+The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware.
 
 ### Why always the full name, "Runink River"?
 
@@ -62485,7 +62583,7 @@ Runink River does not include telemetry components, and the Firefox policy shipp
 
 ### Will it run on my computer?
 
-The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list.
+The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
 
 ### The installer says my computer is not supported.
 
@@ -62543,7 +62641,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 11
-resource: "https://docs.runink.org/river/docs/user-guide/troubleshooting/"
+resource: "https://docs.runink.org/river/user-guide/troubleshooting/"
 ---
 
 # Troubleshooting Runink River
@@ -62706,7 +62804,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 12
-resource: "https://docs.runink.org/river/docs/user-guide/releases-and-versions/"
+resource: "https://docs.runink.org/river/user-guide/releases-and-versions/"
 ---
 
 # Runink River releases and versions
@@ -62803,7 +62901,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/river/docs/developer-guide/architecture/"
+resource: "https://docs.runink.org/river/developer-guide/architecture/"
 ---
 
 # Runink River image architecture and boot chain
@@ -62864,7 +62962,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/developer-guide/design-principles/"
+resource: "https://docs.runink.org/river/developer-guide/design-principles/"
 ---
 
 # Runink River design principles
@@ -62909,7 +63007,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 3
-resource: "https://docs.runink.org/river/docs/developer-guide/build-from-source/"
+resource: "https://docs.runink.org/river/developer-guide/build-from-source/"
 ---
 
 # Build the Runink River ISO from source
@@ -62979,7 +63077,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/developer-guide/contributing/"
+resource: "https://docs.runink.org/river/developer-guide/contributing/"
 ---
 
 # Contributing to Runink River
@@ -63056,7 +63154,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 5
-resource: "https://docs.runink.org/river/docs/developer-guide/reporting-issues/"
+resource: "https://docs.runink.org/river/developer-guide/reporting-issues/"
 ---
 
 # Reporting bugs and requesting features
@@ -63127,7 +63225,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 6
-resource: "https://docs.runink.org/river/docs/developer-guide/governance/"
+resource: "https://docs.runink.org/river/developer-guide/governance/"
 ---
 
 # How Runink River is governed
@@ -63197,7 +63295,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/developer-guide/licensing/"
+resource: "https://docs.runink.org/river/developer-guide/licensing/"
 ---
 
 # Runink River licensing
@@ -63252,7 +63350,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 1
-resource: "https://docs.runink.org/river/docs/admin-guide/boot-environments/"
+resource: "https://docs.runink.org/river/admin-guide/boot-environments/"
 ---
 
 # Boot environments and rollback
@@ -63346,7 +63444,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 2
-resource: "https://docs.runink.org/river/docs/admin-guide/keyboard-and-language/"
+resource: "https://docs.runink.org/river/admin-guide/keyboard-and-language/"
 ---
 
 # Keyboard layout and system language
@@ -63398,7 +63496,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 3
-resource: "https://docs.runink.org/river/docs/admin-guide/networking/"
+resource: "https://docs.runink.org/river/admin-guide/networking/"
 ---
 
 # Networking with NetworkManager
@@ -63458,12 +63556,12 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/admin-guide/services-s6/"
+resource: "https://docs.runink.org/river/admin-guide/services-s6/"
 ---
 
 # Services and the s6 init system
 
-Runink River has no systemd: no `.service` units and no `systemctl`. It starts and supervises every background service with **s6**, a small set of programs from skarnet.org. **s6-linux-init** is the first process (PID 1) and starts the supervision tree, **s6-supervise** restarts any long-running service that dies, and **s6-rc** brings services up and down in dependency order. This page explains the boot sequence and shows the commands that replace `systemctl`.
+Runink River does not use systemd: no `.service` units and no `systemctl`, and the ISO boots with no systemd-linked package. It starts and supervises every background service with **s6**, a small set of programs from skarnet.org. **s6-linux-init** is the first process (PID 1) and starts the supervision tree, **s6-supervise** restarts any long-running service that dies, and **s6-rc** brings services up and down in dependency order. This page explains the boot sequence and shows the commands that replace `systemctl`.
 
 ## The pieces
 
@@ -63572,7 +63670,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 5
-resource: "https://docs.runink.org/river/docs/admin-guide/updates/"
+resource: "https://docs.runink.org/river/admin-guide/updates/"
 ---
 
 # Updating the system with pacman
@@ -63627,7 +63725,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 6
-resource: "https://docs.runink.org/river/docs/admin-guide/package-repository/"
+resource: "https://docs.runink.org/river/admin-guide/package-repository/"
 ---
 
 # The runink-* package repositories
@@ -63677,7 +63775,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/admin-guide/firewall/"
+resource: "https://docs.runink.org/river/admin-guide/firewall/"
 ---
 
 # Host firewall (runink-fw)
@@ -63751,7 +63849,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 8
-resource: "https://docs.runink.org/river/docs/admin-guide/sandbox/"
+resource: "https://docs.runink.org/river/admin-guide/sandbox/"
 ---
 
 # Running untrusted code with river-sandbox
@@ -63816,7 +63914,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 9
-resource: "https://docs.runink.org/river/docs/admin-guide/zfs-encryption/"
+resource: "https://docs.runink.org/river/admin-guide/zfs-encryption/"
 ---
 
 # ZFS root and disk encryption
@@ -63914,7 +64012,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 10
-resource: "https://docs.runink.org/river/docs/admin-guide/kernel/"
+resource: "https://docs.runink.org/river/admin-guide/kernel/"
 ---
 
 # The linux-runink kernel
@@ -63968,7 +64066,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 11
-resource: "https://docs.runink.org/river/docs/admin-guide/secure-boot/"
+resource: "https://docs.runink.org/river/admin-guide/secure-boot/"
 ---
 
 # Secure Boot with this machine's own keys
@@ -64020,7 +64118,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 12
-resource: "https://docs.runink.org/river/docs/admin-guide/release-signing/"
+resource: "https://docs.runink.org/river/admin-guide/release-signing/"
 ---
 
 # How Runink River releases are signed
@@ -64071,7 +64169,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 13
-resource: "https://docs.runink.org/river/docs/admin-guide/verify-a-release/"
+resource: "https://docs.runink.org/river/admin-guide/verify-a-release/"
 ---
 
 # Verify a Runink River download
@@ -64153,7 +64251,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 14
-resource: "https://docs.runink.org/river/docs/admin-guide/reporting-vulnerabilities/"
+resource: "https://docs.runink.org/river/admin-guide/reporting-vulnerabilities/"
 ---
 
 # Report a Runink River security problem
@@ -64211,7 +64309,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/runi/docs/user-guide/overview/"
+resource: "https://docs.runink.org/runi/user-guide/overview/"
 ---
 
 # What runi is
@@ -64258,7 +64356,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 2
-resource: "https://docs.runink.org/runi/docs/user-guide/quickstart/"
+resource: "https://docs.runink.org/runi/user-guide/quickstart/"
 ---
 
 # Quickstart
@@ -64338,7 +64436,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 3
-resource: "https://docs.runink.org/runi/docs/user-guide/choosing/"
+resource: "https://docs.runink.org/runi/user-guide/choosing/"
 ---
 
 # Choosing a package
@@ -64418,7 +64516,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 4
-resource: "https://docs.runink.org/runi/docs/user-guide/install/"
+resource: "https://docs.runink.org/runi/user-guide/install/"
 ---
 
 # Installing
@@ -64486,7 +64584,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/runi/docs/user-guide/where-it-runs/"
+resource: "https://docs.runink.org/runi/user-guide/where-it-runs/"
 ---
 
 # Where it runs
@@ -64559,7 +64657,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 6
-resource: "https://docs.runink.org/runi/docs/user-guide/compatibility/"
+resource: "https://docs.runink.org/runi/user-guide/compatibility/"
 ---
 
 # Compatibility
@@ -64614,7 +64712,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 7
-resource: "https://docs.runink.org/runi/docs/user-guide/rust-crates/"
+resource: "https://docs.runink.org/runi/user-guide/rust-crates/"
 ---
 
 # Runi for Rust on crates.io
@@ -64677,7 +64775,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 5
-resource: "https://docs.runink.org/runi/docs/developer-guide/developer-guide/"
+resource: "https://docs.runink.org/runi/developer-guide/developer-guide/"
 ---
 
 # Contributing to runi
@@ -64744,7 +64842,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "API Overview"
 x-runink-order: 10
-resource: "https://docs.runink.org/runi/docs/developer-guide/api-reference/"
+resource: "https://docs.runink.org/runi/developer-guide/api-reference/"
 ---
 
 # API reference
@@ -64789,7 +64887,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-arimax/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-arimax/"
 ---
 
 # runi/arimax
@@ -65185,7 +65283,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-avro/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-avro/"
 ---
 
 # runi/avro
@@ -65648,7 +65746,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-barn/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-barn/"
 ---
 
 # runi/barn
@@ -66210,7 +66308,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-bm25/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-bm25/"
 ---
 
 # runi/bm25
@@ -66399,7 +66497,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-budget/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-budget/"
 ---
 
 # runi/budget
@@ -66769,7 +66867,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-chain/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-chain/"
 ---
 
 # runi/chain
@@ -66967,7 +67065,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-drift/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-drift/"
 ---
 
 # runi/drift
@@ -67957,7 +68055,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-ingress/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-ingress/"
 ---
 
 # runi/ingress
@@ -68079,7 +68177,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-lazy/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-lazy/"
 ---
 
 # runi/lazy
@@ -68290,7 +68388,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-memo/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-memo/"
 ---
 
 # runi/memo
@@ -68605,7 +68703,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-rate/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-rate/"
 ---
 
 # runi/rate
@@ -69257,7 +69355,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-salvage/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-salvage/"
 ---
 
 # runi/salvage
@@ -69489,7 +69587,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-season/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-season/"
 ---
 
 # runi/season
@@ -69863,7 +69961,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-stats/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-stats/"
 ---
 
 # runi/stats
@@ -70657,7 +70755,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-sustain/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-sustain/"
 ---
 
 # runi/sustain
@@ -71620,7 +71718,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-throttle/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-throttle/"
 ---
 
 # runi/throttle
@@ -72651,7 +72749,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-toml/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-toml/"
 ---
 
 # runi/toml
@@ -72996,7 +73094,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-toon/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-toon/"
 ---
 
 # runi/toon
@@ -73222,7 +73320,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
 x-runink-order: 20
-resource: "https://docs.runink.org/runi/docs/developer-guide/pkg-tree/"
+resource: "https://docs.runink.org/runi/developer-guide/pkg-tree/"
 ---
 
 # runi/tree
@@ -73843,7 +73941,7 @@ title: "Runink BARN Documentation"
 description: "Runink BARN documentation: the application metastore engine, with the User and Developer guides."
 tags: [barn, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -73863,10 +73961,11 @@ The Runink BARN documentation home page.
 
 - **User guide**: What BARN is, its concepts and the limits.
 - **Developer guide**: Tables and groups, and migrations.
+- **Migrating to BARN**: Moving data in from [PostgreSQL](user-guide/migrate-from-postgres/) (including pgvector), [DuckDB](user-guide/migrate-from-duckdb/) and [ClickHouse](user-guide/migrate-from-clickhouse/). Start with [Migrating to BARN](user-guide/migrating-to-barn/).
 
 ---
 
-*BARN is proprietary software. © 2026 Runink. All rights reserved.*
+*BARN is open source, licensed under Apache-2.0. © 2026 Runink.*
 
 ---
 
@@ -73897,7 +73996,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
 x-runink-order: 10
-resource: "https://docs.runink.org/barn/docs/user-guide/what-is-barn/"
+resource: "https://docs.runink.org/barn/user-guide/what-is-barn/"
 ---
 
 # What is BARN
@@ -73906,7 +74005,7 @@ BARN is the **application metastore engine** of the Runink platform. It is where
 
 ## In plain words
 
-- **No app owns a database.** An app does not run Postgres or SQLite for its own state. It writes rows to BARN tables. The platform's storage rule is that an app gets no transactional database of its own (`store/CLAUDE.md`, section 1).
+- **No app owns a database.** An app does not run Postgres or SQLite for its own state. It writes rows to BARN tables. The platform's storage rule is that an app gets no transactional database of its own (the store repository's engineering guide, section 1).
 - **Sealed at rest.** There is no switch that turns encryption off. A store without a key refuses to open (`store/rust/appfs/src/lib.rs`).
 - **SQL is a view, not the way in.** You can look at BARN with a SQL client, read-only. You cannot write to it through SQL. Writes go through the app that owns the data.
 - **History is kept.** A table is versioned. You can read it as it was at an earlier version, until that history is vacuumed.
@@ -73954,7 +74053,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
 x-runink-order: 20
-resource: "https://docs.runink.org/barn/docs/user-guide/concepts/"
+resource: "https://docs.runink.org/barn/user-guide/concepts/"
 ---
 
 # BARN concepts
@@ -74041,7 +74140,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
 x-runink-order: 40
-resource: "https://docs.runink.org/barn/docs/user-guide/faq-and-limits/"
+resource: "https://docs.runink.org/barn/user-guide/faq-and-limits/"
 ---
 
 # BARN FAQ and limits
@@ -74078,6 +74177,555 @@ Every limit below is stated in the code or its docs. Where a number is not measu
 
 ---
 
+<!-- OKF-CONCEPT: barn/user-guide/migrating-to-barn | URL: /barn/user-guide/migrating-to-barn | RAW: /raw/barn/user-guide/migrating-to-barn.md -->
+---
+type: Guide
+title: "Migrating to BARN"
+description: "How data gets into BARN, how the row shape changes, and the limits to plan around."
+tags: [barn, user, migration]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: user-guide
+x-runink-group: "Migrating to BARN"
+x-runink-order: 50
+resource: "https://docs.runink.org/barn/user-guide/migrating-to-barn/"
+---
+
+# Migrating to Barn
+
+This page explains how data gets into Barn, and what changes about querying it once
+it is there. Read it before the per-database pages: the shape of the move is the same
+for every source, and the surprises are here rather than there.
+
+## What is different about Barn
+
+Three things decide how a migration works.
+
+**Barn stores a key and a payload, not columns.** A table is an append-only log of
+`key -> bytes`. Your rows become one JSON document each.
+
+**The SQL gateway is read-only.** It answers `SELECT`, `EXPLAIN`, `SHOW` and `SET`,
+and it accepts `BEGIN`/`COMMIT` so existing clients do not break. There is no
+`INSERT`, no `COPY` and no `CREATE TABLE`. You cannot migrate by connecting a SQL
+client and loading rows; writes go through the Barn library.
+
+**Every table presents the same columns.** Whatever your source table looked like,
+in Barn it is:
+
+| column | meaning |
+| --- | --- |
+| `key` | the row key you chose at import |
+| `op` | what the entry did |
+| `ts` | when it was written |
+| `ver` | the table version it belongs to |
+| `ord` | its order within that version |
+| `payload` | your JSON document, as `jsonb` |
+| `payload_raw` | the exact bytes, as `bytea` |
+
+So a column `email` in your old table is `payload->>'email'` in Barn. The JSON
+operators `->`, `->>`, `#>` and `#>>` are supported, along with `jsonb_typeof`,
+`jsonb_array_length` and 60-odd other functions.
+
+## The three steps
+
+1. **Export each row as one line of JSON.** Every database in these guides can do
+   this with one command.
+2. **Choose a key.** It must be stable and unique. Re-importing the same key
+   *replaces* that row rather than adding one, which is what makes an import safe to
+   re-run after a failure.
+3. **Import with the tool below.**
+
+## The importer
+
+This is a complete program. It was compiled against the published crates and run
+against a real table before being put in this guide.
+
+`Cargo.toml`:
+
+```toml
+[package]
+name = "barn-import"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "barn-import"
+path = "src/main.rs"
+
+[dependencies]
+runi-barn = "0.2"
+runi-context = "0.1"
+runi-seal = "0.1"
+serde_json = "1"
+```
+
+`src/main.rs`:
+
+```rust
+use runi_barn::{FileStore, Options, Row, Table};
+use runi_context::Context;
+use runi_seal::Kek;
+use std::io::BufRead;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let a: Vec<String> = std::env::args().collect();
+    if a.len() < 5 {
+        return Err("usage: barn-import <root> <scope> <table> <key-field> < rows.jsonl".into());
+    }
+    let (root, scope, table, keyfield) = (&a[1], &a[2], &a[3], &a[4]);
+
+    let hex = std::env::var("BARN_KEK_HEX")
+        .map_err(|_| "set BARN_KEK_HEX to 64 hex characters (32 bytes)")?;
+    if hex.len() != 64 {
+        return Err("BARN_KEK_HEX must be exactly 64 hex characters".into());
+    }
+    let mut key = [0u8; 32];
+    for i in 0..32 {
+        key[i] = u8::from_str_radix(&hex[i * 2..i * 2 + 2], 16)?;
+    }
+    let kek = Kek::from_bytes(key, "barn-import")?;
+
+    let store = FileStore::new(root)?;
+    let t = Table::open(store, kek, scope, table, Options::default())?;
+    let ctx = Context::background();
+
+    let mut rows = Vec::new();
+    for line in std::io::stdin().lock().lines() {
+        let line = line?;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v: serde_json::Value = serde_json::from_str(&line)?;
+        let k = v
+            .get(keyfield)
+            .ok_or_else(|| format!("row has no field {keyfield:?}: {line}"))?;
+        let k = match k {
+            serde_json::Value::String(s) => s.clone(),
+            other => other.to_string(),
+        };
+        rows.push(Row::new(k, line.into_bytes()));
+    }
+    if rows.is_empty() {
+        return Err("no rows on stdin".into());
+    }
+    let n = rows.len();
+    let version = t.put(&ctx, &rows)?;
+    println!("wrote {n} rows, table version {version}");
+
+    let back = t.scan(&ctx, "")?;
+    println!("scan sees {} live rows", back.len());
+    Ok(())
+}
+```
+
+Build and run it:
+
+```sh
+cargo build --release
+export BARN_KEK_HEX=<64 hex characters>
+./target/release/barn-import /var/lib/barn public people id < rows.jsonl
+```
+
+Running it twice over the same file is the check worth doing before you trust a
+large import:
+
+```
+wrote 3 rows, table version 1
+scan sees 3 live rows
+wrote 3 rows, table version 2
+scan sees 3 live rows
+```
+
+The version advances because a second commit happened; the live row count does not,
+because the same keys replaced the same rows.
+
+## The sealing key
+
+`BARN_KEK_HEX` is the key the table is sealed with. **Use the same key every time.**
+A table written with one key cannot be opened with another, and there is no recovery
+path if you lose it. Keep it where you keep your other secrets, not in a shell
+history or a build file.
+
+## Limits to plan around
+
+- **No bulk SQL load.** Imports go through the library, not through a SQL client.
+- **No CSV or Parquet reader.** Convert to JSON lines first; the per-database pages
+  show the one-line command for each source.
+- **No vector index and no distance function.** Embeddings survive the move as
+  arrays inside the payload, but Barn cannot rank by similarity. See the Postgres
+  page for what that means in practice.
+- **One document per row.** If your rows are very wide, the payload is wide too;
+  Barn does not split columns into separate storage.
+
+## Checking the result
+
+```sql
+SELECT count(*) FROM people;
+SELECT key, payload->>'name' AS name FROM people LIMIT 5;
+SELECT payload->>'email' FROM people WHERE payload->>'name' = 'Ada';
+```
+
+---
+
+<!-- OKF-CONCEPT: barn/user-guide/migrate-from-postgres | URL: /barn/user-guide/migrate-from-postgres | RAW: /raw/barn/user-guide/migrate-from-postgres.md -->
+---
+type: Guide
+title: "Migrating from PostgreSQL"
+description: "Export, key choice, type mapping and what pgvector embeddings can and cannot do in BARN."
+tags: [barn, user, migration]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: user-guide
+x-runink-group: "Migrating to BARN"
+x-runink-order: 60
+resource: "https://docs.runink.org/barn/user-guide/migrate-from-postgres/"
+---
+
+# Migrating from PostgreSQL
+
+Read [Migrating to Barn](migrating-to-barn.md) first: it explains the row shape, the
+read-only SQL surface and the importer used here.
+
+## Export
+
+One row per line, as JSON:
+
+```sh
+psql -d yourdb -At -c \
+  "SELECT row_to_json(t) FROM public.people t" > rows.jsonl
+```
+
+For a large table, stream it to avoid holding the result in memory:
+
+```sh
+psql -d yourdb -At -c \
+  "\copy (SELECT row_to_json(t) FROM public.people t) TO 'rows.jsonl'"
+```
+
+## Choose the key
+
+Use the primary key. If it is composite, build the key in the query so it stays
+stable and unique:
+
+```sql
+SELECT row_to_json(t) FROM (
+  SELECT tenant_id || ':' || id AS barn_key, * FROM public.people
+) t
+```
+
+Then import with `barn_key` as the key field.
+
+## Import
+
+```sh
+export BARN_KEK_HEX=<64 hex characters>
+./barn-import /var/lib/barn public people id < rows.jsonl
+```
+
+## What your queries become
+
+| PostgreSQL | Barn |
+| --- | --- |
+| `SELECT name FROM people` | `SELECT payload->>'name' FROM people` |
+| `WHERE email = $1` | `WHERE payload->>'email' = $1` |
+| `WHERE age > 30` | `WHERE (payload->>'age')::int > 30` |
+| `SELECT * FROM people` | `SELECT key, payload FROM people` |
+
+Types are the thing to watch. Everything inside `payload` is JSON, so numeric and
+date comparisons need a cast. `payload->>'age'` is text; `(payload->>'age')::int`
+is a number.
+
+## Types that need thought
+
+- **`timestamp` / `date`** export as ISO-8601 strings and compare correctly as text
+  when the format is consistent, which `row_to_json` guarantees. Cast when you need
+  date arithmetic.
+- **`numeric`** exports as a JSON number. Very large or high-precision values are
+  worth checking after import; if exactness matters, export them as text with
+  `to_char` and cast on read.
+- **`bytea`** exports as a hex string. If you need the raw bytes, keep them out of
+  the payload and use `payload_raw` instead.
+- **`NULL`** becomes JSON `null`. `payload->>'x'` yields SQL NULL for it, so
+  `IS NULL` behaves as you expect.
+- **Arrays and composites** survive as JSON arrays and objects, reachable with
+  `->` and `#>`.
+
+## pgvector
+
+**Barn has no vector type, no vector index and no distance function.** There is no
+`<->`, no cosine similarity and no ANN search. This is a real limitation, not a
+syntax difference, and it is the one thing to settle before migrating a vector
+workload.
+
+What does work: embeddings export as JSON arrays and are stored and returned intact.
+
+```sh
+psql -d yourdb -At -c \
+  "SELECT row_to_json(t) FROM (
+     SELECT id, content, embedding::float4[] AS embedding FROM docs
+   ) t" > rows.jsonl
+```
+
+Casting `vector` to `float4[]` is what makes it export as a JSON array rather than
+pgvector's text form. After import:
+
+```sql
+SELECT key, payload->'embedding' FROM docs LIMIT 1;
+SELECT jsonb_array_length(payload->'embedding') FROM docs LIMIT 1;
+```
+
+The vectors are all there and the dimensions are intact. What you cannot do is ask
+Barn for the nearest neighbours — ranking has to happen in your application, after
+reading the candidates out. For a small corpus that is often fine. For a large one,
+with an ANN index doing the work today, Barn is not a replacement for that part of
+your stack, and you should keep the vector search where it is.
+
+## Verify
+
+```sql
+SELECT count(*) FROM people;
+```
+
+Compare it with `SELECT count(*) FROM public.people` on the source. The counts
+should match exactly; if they do not, the usual cause is a key collision, which
+means two source rows shared the key you chose and one replaced the other.
+
+## Verified
+
+Every command on this page was run against PostgreSQL 16 with the `vector`
+extension, and the exported rows were imported into a real Barn table and read
+back. The type notes above are what the export actually produced, not what it
+should produce.
+
+The `::float4[]` cast is the part worth keeping. Without it, pgvector exports the
+embedding as a *string*:
+
+```json
+{"id":1,"embedding":"[0.1,0.2,0.3]"}
+```
+
+With it, the embedding is a JSON array that Barn stores and returns as an array:
+
+```json
+{"id":1,"content":"hello","embedding":[0.1,0.2,0.3]}
+```
+
+---
+
+<!-- OKF-CONCEPT: barn/user-guide/migrate-from-duckdb | URL: /barn/user-guide/migrate-from-duckdb | RAW: /raw/barn/user-guide/migrate-from-duckdb.md -->
+---
+type: Guide
+title: "Migrating from DuckDB"
+description: "Export from DuckDB, Parquet and CSV into BARN, and what a columnar workload gives up."
+tags: [barn, user, migration]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: user-guide
+x-runink-group: "Migrating to BARN"
+x-runink-order: 70
+resource: "https://docs.runink.org/barn/user-guide/migrate-from-duckdb/"
+---
+
+# Migrating from DuckDB
+
+Read [Migrating to Barn](migrating-to-barn.md) first.
+
+## Export
+
+DuckDB writes newline-delimited JSON directly:
+
+```sql
+COPY (SELECT * FROM people) TO 'rows.jsonl' (FORMAT JSON);
+```
+
+From the shell:
+
+```sh
+duckdb yourdb.duckdb -c "COPY (SELECT * FROM people) TO 'rows.jsonl' (FORMAT JSON);"
+```
+
+If you have a Parquet file rather than a database, DuckDB is also the shortest way
+to convert it, since Barn has no Parquet reader:
+
+```sh
+duckdb -c "COPY (SELECT * FROM 'data.parquet') TO 'rows.jsonl' (FORMAT JSON);"
+```
+
+The same trick works for CSV: `SELECT * FROM 'data.csv'`.
+
+## Choose the key
+
+DuckDB tables often have no primary key. Pick a column that is genuinely unique, or
+build one:
+
+```sql
+COPY (SELECT *, printf('%s:%s', tenant, id) AS barn_key FROM people)
+  TO 'rows.jsonl' (FORMAT JSON);
+```
+
+Do not use `row_number()` unless the table is static. A row number changes between
+exports, so a second import would write every row again under new keys instead of
+replacing the old ones.
+
+## Import
+
+```sh
+export BARN_KEK_HEX=<64 hex characters>
+./barn-import /var/lib/barn public people barn_key < rows.jsonl
+```
+
+## Types
+
+DuckDB's JSON export is close to what Barn wants, with two things to check:
+
+- **`BLOB`** exports base64-encoded. As with other sources, prefer `payload_raw`
+  when you need real bytes.
+- **`DECIMAL`** exports as a number and may lose precision at the extremes. Cast to
+  `VARCHAR` in the export if exactness matters.
+- **`LIST` and `STRUCT`** export as JSON arrays and objects and are reachable with
+  `->` and `#>`.
+
+## What you give up
+
+DuckDB is a columnar analytical engine; Barn is an append-only log with a read-only
+SQL view over JSON documents. Aggregate queries that DuckDB answers by scanning one
+column will, in Barn, read whole documents. If your workload is wide-table analytics
+over many columns, measure before committing to the move.
+
+What you gain is the log: every version is retained, `ver` and `ts` are on every
+row, and an import can be re-run safely.
+
+## Verified
+
+The import side of this page is tested: the importer in
+[Migrating to BARN](migrating-to-barn.md) was compiled and run against a real
+table, and the same importer is used here.
+
+The DuckDB `COPY ... (FORMAT JSON)` commands on this page are the documented form
+and have **not** been run by us, unlike the PostgreSQL and ClickHouse pages, where
+every command was executed. If you hit a difference, please open an issue so this
+note can be replaced with a tested one.
+
+---
+
+<!-- OKF-CONCEPT: barn/user-guide/migrate-from-clickhouse | URL: /barn/user-guide/migrate-from-clickhouse | RAW: /raw/barn/user-guide/migrate-from-clickhouse.md -->
+---
+type: Guide
+title: "Migrating from ClickHouse"
+description: "Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit."
+tags: [barn, user, migration]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: user-guide
+x-runink-group: "Migrating to BARN"
+x-runink-order: 80
+resource: "https://docs.runink.org/barn/user-guide/migrate-from-clickhouse/"
+---
+
+# Migrating from ClickHouse
+
+Read [Migrating to Barn](migrating-to-barn.md) first.
+
+## Export
+
+ClickHouse has a format that is exactly one JSON object per line:
+
+```sh
+clickhouse-client --query \
+  "SELECT * FROM people FORMAT JSONEachRow" > rows.jsonl
+```
+
+For a large table, export in ordered chunks so a failure can be resumed rather than
+restarted:
+
+```sh
+clickhouse-client --query \
+  "SELECT * FROM people ORDER BY id LIMIT 1000000 OFFSET 0 FORMAT JSONEachRow" \
+  > rows-000.jsonl
+```
+
+Import each chunk as it lands. Because keys replace rather than duplicate, a chunk
+that is imported twice after a retry costs nothing.
+
+## Choose the key
+
+ClickHouse's sorting key is usually the right choice, but it is **not required to be
+unique**, and that is the trap in this migration. Two rows sharing a key means the
+second replaces the first, and the import will quietly finish with fewer rows than
+the source.
+
+Check first:
+
+```sql
+SELECT count() AS rows, uniqExact(id) AS distinct_ids FROM people;
+```
+
+If those differ, build a composite key in the export:
+
+```sql
+SELECT *, concat(toString(id), ':', toString(event_time)) AS barn_key
+FROM people FORMAT JSONEachRow
+```
+
+## Import
+
+```sh
+export BARN_KEK_HEX=<64 hex characters>
+./barn-import /var/lib/barn public people barn_key < rows.jsonl
+```
+
+## Types
+
+- **`DateTime` / `DateTime64`** export as strings. Use
+  `SETTINGS date_time_output_format = 'iso'` for ISO-8601, which sorts and compares
+  as text correctly.
+- **`UInt64` and `Int64`** can exceed what a JSON number holds exactly. ClickHouse
+  has a setting for this: `SETTINGS output_format_json_quote_64bit_integers = 1`
+  exports them as strings, which is what you want for keys and identifiers.
+- **`Nullable`** becomes JSON `null`.
+- **`Array` and `Map`** export as JSON arrays and objects.
+- **`LowCardinality`** is a storage detail and exports as the underlying type.
+
+## What you give up
+
+ClickHouse answers aggregate queries over billions of rows by reading a few columns.
+Barn reads whole JSON documents and has no columnar index. A migration that moves an
+analytical workload onto Barn will be slower, often by a lot, and no amount of query
+tuning closes that gap — it is a difference in storage shape.
+
+Barn suits the metadata, state and audit side of a system: the tables where you want
+every version retained, a commit log, and a key you can address a row by. Moving a
+wide fact table is usually the wrong call.
+
+## Verified
+
+The export commands and both settings on this page were run against ClickHouse and
+produced the output described.
+
+The defaults are the thing to watch. Unset, the export gives a space-separated
+timestamp and an unquoted 64-bit integer:
+
+```json
+{"id":1,"evt":"2026-01-02 03:04:05","big":18446744073709551615}
+```
+
+With `date_time_output_format = 'iso'` and
+`output_format_json_quote_64bit_integers = 1`:
+
+```json
+{"id":"1","evt":"2026-01-02T03:04:05Z","big":"18446744073709551615"}
+```
+
+Note that the quoting setting also quotes `id`. That is usually what you want,
+because the key is written as text either way, and a quoted integer survives the
+round trip without any chance of a float conversion.
+
+---
+
 <!-- OKF-CONCEPT: barn/developer-guide/tables-and-groups-api | URL: /barn/developer-guide/tables-and-groups-api | RAW: /raw/barn/developer-guide/tables-and-groups-api.md -->
 ---
 type: Guide
@@ -74090,7 +74738,7 @@ x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
 x-runink-order: 10
-resource: "https://docs.runink.org/barn/docs/developer-guide/tables-and-groups-api/"
+resource: "https://docs.runink.org/barn/developer-guide/tables-and-groups-api/"
 ---
 
 # Tables and groups API (Fs, Table, TableGroup)
@@ -74282,7 +74930,7 @@ x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
 x-runink-order: 30
-resource: "https://docs.runink.org/barn/docs/developer-guide/migrations-on-barn/"
+resource: "https://docs.runink.org/barn/developer-guide/migrations-on-barn/"
 ---
 
 # Migrations on BARN

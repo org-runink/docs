@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 11
-resource: "https://docs.runink.org/luna/docs/guide/chat-and-photos/"
+resource: "https://docs.runink.org/luna/user-guide/guide-chat-and-photos/"
 ---
 
 # Chat, photos and documents

@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 3
-resource: "https://docs.runink.org/river/docs/admin-guide/networking/"
+resource: "https://docs.runink.org/river/admin-guide/networking/"
 ---
 
 # Networking with NetworkManager

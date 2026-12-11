@@ -8,7 +8,7 @@ updated: "2026-12-06"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-order: 4
-resource: "https://docs.runink.org/pulse/docs/developer-guide/grpc-services-catalog/"
+resource: "https://docs.runink.org/pulse/developer-guide/grpc-services-catalog/"
 related:
   - /pulse/docs/api-reference/
   - /pulse/docs/architecture/

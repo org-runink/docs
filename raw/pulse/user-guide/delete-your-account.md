@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/delete-your-account/"
+resource: "https://docs.runink.org/pulse/user-guide/delete-your-account/"
 ---
 
 # Delete your account
@@ -55,4 +55,4 @@ If you no longer have the app, email **contact@runink.org** (subject "Delete my
 PULSE account") from the address
 of your PULSE account and ask for your account to be deleted. Name the
 organisation whose PULSE you use. PULSE's privacy policy is at
-[docs.runink.org/pulse/privacy](/pulse/admin-guide/privacy-policy).
+[docs.runink.org/pulse/admin-guide/privacy-policy](/pulse/admin-guide/privacy-policy).

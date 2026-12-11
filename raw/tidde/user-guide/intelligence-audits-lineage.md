@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 55
-resource: "https://docs.runink.org/tidde/docs/user-guide/intelligence/audits-lineage/"
+resource: "https://docs.runink.org/tidde/user-guide/intelligence-audits-lineage/"
 ---
 
 # Data audit & lineage

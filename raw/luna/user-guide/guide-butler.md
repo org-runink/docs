@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 20
-resource: "https://docs.runink.org/luna/docs/guide/butler/"
+resource: "https://docs.runink.org/luna/user-guide/guide-butler/"
 ---
 
 # The butler: food and table bookings

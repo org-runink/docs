@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 1
-resource: "https://docs.runink.org/river/docs/user-guide/overview/"
+resource: "https://docs.runink.org/river/user-guide/overview/"
 ---
 
 # Runink River overview
@@ -31,7 +31,7 @@ The name is always "Runink River" in full: a bare "River" is the name of an unre
 
 ## Not available
 
-Unlocking the disk with a TPM (a security chip on the motherboard) is not available: the disk key is typed at every boot. Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
+Unlocking the disk with a TPM (a security chip on the motherboard) is not available: the disk key is typed at every boot. Voice with the assistant is not available yet: it has not been shown to work end to end. Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
 
 ## Where to go, by role
 

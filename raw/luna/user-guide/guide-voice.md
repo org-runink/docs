@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 12
-resource: "https://docs.runink.org/luna/docs/guide/voice/"
+resource: "https://docs.runink.org/luna/user-guide/guide-voice/"
 ---
 
 # Voice

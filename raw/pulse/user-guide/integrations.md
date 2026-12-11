@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/integrations/"
+resource: "https://docs.runink.org/pulse/user-guide/integrations/"
 ---
 
 # Connect your accounts
@@ -57,6 +57,8 @@ If your administrator has not set up sign-in for a platform, the card says
 **… sign-in isn't set up on this server** and offers to paste a token
 instead. A pasted token works, but PULSE can neither check its permissions
 nor renew it, and the card says so.
+
+On the live PULSE, the Instagram and LinkedIn apps are not registered with Meta and LinkedIn yet, so **Connect with Instagram** and **Connect with LinkedIn** cannot be completed yet. Publishing to any channel is also off until the owner switches it on (see **Sent, or held back** in **Drafts, approval and publishing**).
 
 | Platform | What you connect | What PULSE does with it |
 | --- | --- | --- |

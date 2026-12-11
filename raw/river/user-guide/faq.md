@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 10
-resource: "https://docs.runink.org/river/docs/user-guide/faq/"
+resource: "https://docs.runink.org/river/user-guide/faq/"
 ---
 
 # Runink River frequently asked questions
@@ -28,7 +28,7 @@ The desktop is DEsk, a Wayland desktop (Wayland is the modern Linux display prot
 
 ### Is there an assistant?
 
-The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input, where present, uses a very small speech-recognition model and its accuracy is limited.
+The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware.
 
 ### Why always the full name, "Runink River"?
 
@@ -54,7 +54,7 @@ Runink River does not include telemetry components, and the Firefox policy shipp
 
 ### Will it run on my computer?
 
-The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list.
+The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
 
 ### The installer says my computer is not supported.
 

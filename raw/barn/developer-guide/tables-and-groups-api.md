@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
 x-runink-order: 10
-resource: "https://docs.runink.org/barn/docs/developer-guide/tables-and-groups-api/"
+resource: "https://docs.runink.org/barn/developer-guide/tables-and-groups-api/"
 ---
 
 # Tables and groups API (Fs, Table, TableGroup)

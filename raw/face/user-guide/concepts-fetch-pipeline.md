@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/fetch-pipeline/"
+resource: "https://docs.runink.org/face/user-guide/concepts-fetch-pipeline/"
 ---
 
 # Fetch pipeline

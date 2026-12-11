@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Barn & Data Access"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/developer-guide/data-model/"
+resource: "https://docs.runink.org/tidde/developer-guide/data-model/"
 ---
 
 # TIDDE data model

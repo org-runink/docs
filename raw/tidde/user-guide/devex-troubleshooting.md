@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-troubleshooting/"
 ---
 
 # Troubleshooting DevEx and the tidde CLI
@@ -58,7 +58,7 @@ Each entry quotes the message as the code emits it (`%s`, `%v` and `%d` are fill
 
 ### inference endpoint %s not reachable: %v
 
-**Fix:** check the URL you passed. The session expects an chat-completions-compatible endpoint.
+**Fix:** check the URL you passed. The session expects a chat-completions-compatible endpoint.
 
 ### --repo must be owner/name, got %q / one of --issue or --prompt is required
 

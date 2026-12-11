@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Models"
 x-runink-order: 1
-resource: "https://docs.runink.org/tidde/docs/architecture/"
+resource: "https://docs.runink.org/tidde/developer-guide/architecture/"
 ---
 
 # Architecture

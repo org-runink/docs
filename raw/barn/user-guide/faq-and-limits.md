@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
 x-runink-order: 40
-resource: "https://docs.runink.org/barn/docs/user-guide/faq-and-limits/"
+resource: "https://docs.runink.org/barn/user-guide/faq-and-limits/"
 ---
 
 # BARN FAQ and limits

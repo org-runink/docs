@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/first-response-to-enquiries/"
+resource: "https://docs.runink.org/pulse/user-guide/first-response-to-enquiries/"
 ---
 
 # First response to enquiries (user guide)

@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/http-endpoints/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-http-endpoints/"
 ---
 
 # HTTP endpoints
@@ -44,7 +44,7 @@ content, leads, and everything else are gRPC only.
 | `GET /oauth/search-console/callback` | The single-use state from `StartSearchConsoleConnect` | Google returns here after **Connect Search Console**. |
 | `GET /oauth/google-business/callback` | The single-use state from `StartGBPConnect` | Google returns here after the Google Business Profile connect; the tokens are sealed and the locations are listed. |
 | `/loops/v1/report`, `/runs`, `/handoffs`, `/engines` (`GET`), `/controls`, `/handoffs/resolve` | An administrator's bearer session; the reads also accept the operator console's token | The agent-loop interface for operators: the report, runs, hand-offs and engines, and the admin writes that lower a loop's level, pause it or resolve a hand-off. Nothing here can raise a level. |
-| anything else | None | Not found (404). The backend serves no web app; PULSE is an Android app. |
+| anything else | None | Not found (404). The backend itself serves no web app; the web console is a separate server in front of it (see **The web console**). |
 
 Requests with gRPC-Web content types go to the gRPC server before any of these
 routes are checked.

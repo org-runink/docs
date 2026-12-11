@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 10
-resource: "https://docs.runink.org/river/docs/admin-guide/kernel/"
+resource: "https://docs.runink.org/river/admin-guide/kernel/"
 ---
 
 # The linux-runink kernel

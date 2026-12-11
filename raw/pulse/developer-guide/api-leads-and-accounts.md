@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/leads-and-accounts/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-leads-and-accounts/"
 ---
 
 # Leads, tenders and accounts
@@ -1024,7 +1024,7 @@ message FreelanceBoard {
 
 ## InfluencerService
 
-SERVICE 15: InfluencerService (Favikon-style CRM)
+SERVICE 15: InfluencerService (Influencer CRM)
 
 `pulse.v1.InfluencerService`, declared in `pulse.proto`.
 
