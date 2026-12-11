@@ -19,9 +19,10 @@ appearance, and your business profile and content defaults. The page reads them 
 and saves them with `UpdateConfig`. Nothing is saved until you choose **Save
 changes**.
 
-Settings has four tabs: **Account**, **Integrations** (see
-**Connections**), **Clients** (for agencies) and
-**Subscription** (your plan and seats).
+Settings has seven tabs: **Account**, **Integrations** (see
+**Connections**), **Autonomy** (see **Autonomy, kill switch and weekly owner
+report**), **Clients** (for agencies), **Subscription** (your plan and seats),
+**Chat history** and **Website chat**.
 
 ## Business profile
 
