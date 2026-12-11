@@ -69,7 +69,7 @@ export const PRODUCTS: ProductMeta[] = [
     fullName: "Runink River",
     tagline: "Hardened Workstation OS with s6, ZFS & Zen Kernel",
     summary:
-      "Boot-from-USB Linux desktop built on s6 init (never systemd), linux-runink zen kernel, encrypted ZFS boot environments, default-deny nftables, and river-sandbox.",
+      "Boot-from-USB Linux desktop built on s6 init (the ISO boots with no systemd-linked package), linux-runink zen kernel, encrypted ZFS boot environments, default-deny nftables, and river-sandbox.",
     badge: "Workstation OS",
     category: "open-source",
     logoUrl: brand(riverLogo.url),

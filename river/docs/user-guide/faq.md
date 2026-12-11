@@ -28,7 +28,7 @@ The desktop is DEsk, a Wayland desktop (Wayland is the modern Linux display prot
 
 ### Is there an assistant?
 
-The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input, where present, uses a very small speech-recognition model and its accuracy is limited.
+The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware.
 
 ### Why always the full name, "Runink River"?
 

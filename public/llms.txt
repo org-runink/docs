@@ -421,7 +421,7 @@
 ### User Guide
 - [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
 - [First boot](/raw/river/user-guide/quickstart.md): The stick is out, the machine restarts, and the puppy greets you on the boot screen. Here is what happens next.
-- [Create a USB stick](/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models and voice, is about 7.
+- [Create a USB stick](/raw/river/user-guide/getting-started-usb.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
 - [Download & verify](/raw/river/user-guide/getting-started-download.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
 - [Install with the graphical installer](/raw/river/user-guide/getting-started-install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
 - [Using the desktop](/raw/river/user-guide/getting-started-desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.

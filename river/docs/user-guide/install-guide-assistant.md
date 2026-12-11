@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/river/docs/user-guide/install-guide-assistant
 
 The install guide assistant is a helper that runs on the Runink River live medium (the USB stick you start the installer from) and works with no network. It walks you through the install steps, answers questions about them from the install guide itself, and never touches your disks. Its program is called `river-guide`, and it relies on a small language model, called the guide model here, that runs on your own machine.
 
-> The guide model is part of the image sources, but no signed Runink River release exists yet, so nothing here is available in a published release. This page describes the assistant as it is in the current source tree.
+> The guide model is part of the image sources, but no signed Runink River release exists yet, so nothing here is available in a published release. This page describes the assistant as it is in the current source tree. Voice is not available yet, and how fast the guide model answers on a computer with no GPU has not been measured on real hardware.
 
 ## Answers come from the guide, or not at all
 
