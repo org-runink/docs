@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Migrating to BARN"
 x-runink-order: 70
-resource: "https://docs.runink.org/barn/docs/user-guide/migrate-from-duckdb/"
+resource: "https://docs.runink.org/barn/user-guide/migrate-from-duckdb/"
 ---
 
 # Migrating from DuckDB
@@ -80,3 +80,14 @@ over many columns, measure before committing to the move.
 
 What you gain is the log: every version is retained, `ver` and `ts` are on every
 row, and an import can be re-run safely.
+
+## Verified
+
+The import side of this page is tested: the importer in
+[Migrating to BARN](migrating-to-barn.md) was compiled and run against a real
+table, and the same importer is used here.
+
+The DuckDB `COPY ... (FORMAT JSON)` commands on this page are the documented form
+and have **not** been run by us, unlike the PostgreSQL and ClickHouse pages, where
+every command was executed. If you hit a difference, please open an issue so this
+note can be replaced with a tested one.

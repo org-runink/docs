@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Migrating to BARN"
 x-runink-order: 50
-resource: "https://docs.runink.org/barn/docs/user-guide/migrating-to-barn/"
+resource: "https://docs.runink.org/barn/user-guide/migrating-to-barn/"
 ---
 
 # Migrating to Barn

@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Migrating to BARN"
 x-runink-order: 60
-resource: "https://docs.runink.org/barn/docs/user-guide/migrate-from-postgres/"
+resource: "https://docs.runink.org/barn/user-guide/migrate-from-postgres/"
 ---
 
 # Migrating from PostgreSQL
@@ -120,3 +120,23 @@ SELECT count(*) FROM people;
 Compare it with `SELECT count(*) FROM public.people` on the source. The counts
 should match exactly; if they do not, the usual cause is a key collision, which
 means two source rows shared the key you chose and one replaced the other.
+
+## Verified
+
+Every command on this page was run against PostgreSQL 16 with the `vector`
+extension, and the exported rows were imported into a real Barn table and read
+back. The type notes above are what the export actually produced, not what it
+should produce.
+
+The `::float4[]` cast is the part worth keeping. Without it, pgvector exports the
+embedding as a *string*:
+
+```json
+{"id":1,"embedding":"[0.1,0.2,0.3]"}
+```
+
+With it, the embedding is a JSON array that Barn stores and returns as an array:
+
+```json
+{"id":1,"content":"hello","embedding":[0.1,0.2,0.3]}
+```
