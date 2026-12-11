@@ -376,7 +376,7 @@
 - [User guide](/raw/luna/user-guide/guide-index.md): Section index for the user guide: every feature a person touches.
 - [Body, activity and weather](/raw/luna/user-guide/guide-body-and-activity.md): Profile, body composition, wearable days, tracked activities, inner context.
 - [Chat, photos and documents](/raw/luna/user-guide/guide-chat-and-photos.md): Chat, memory, the on-device fallback, and every photo and document feature.
-- [Free tier and paid plan](/raw/luna/user-guide/guide-free-tier.md): What an account can do on the free tier, and what the coming paid plan adds. No prices: those are on the product page.
+- [Free tier and Luna Plus](/raw/luna/user-guide/guide-free-tier.md): What the free tier includes, what Luna Plus adds, and the daily budget of deeper conversations.
 - [Habits and streaks](/raw/luna/user-guide/guide-habits-and-streaks.md): The three tracked habits, what qualifies a day, streak rules and the habit score.
 - [Levels, traits and skills](/raw/luna/user-guide/guide-level-economy.md): Levels, step traits and persona skill paths, as a person sees them.
 - [Nutrition and pantry](/raw/luna/user-guide/guide-meals.md): Meal targets, example meals, the meal checklist, meal photos and the pantry.
@@ -398,6 +398,7 @@
 - [Plan drafting](/raw/luna/user-guide/concepts-models-plan-drafting.md): Model card for the model-backed parts of training and meal plans.
 - [Safety](/raw/luna/user-guide/concepts-models-safety.md): Model card for LUNA's safety behaviour: refusals and referrals.
 - [Trainer](/raw/luna/user-guide/concepts-models-trainer.md): Model card for the trainer aspect.
+- [Troubleshooting](/raw/luna/user-guide/guide-troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.
 
 ### Developer Guide
 - [Architecture](/raw/luna/developer-guide/architecture.md): Public-safe architecture: components and how they fit. Operator detail lives in the repository's docs/ folder, not here.
@@ -407,7 +408,6 @@
 
 ### Admin Guide
 - [Admin guide](/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
-- [Troubleshooting](/raw/luna/user-guide/guide-troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.
 
 ## Runink River — Hardened Workstation OS (Open Source) (32 pages)
 
@@ -418,23 +418,20 @@
 - [Download & verify](/raw/river/user-guide/download-and-verify.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
 - [Install with the graphical installer](/raw/river/user-guide/install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
 - [Using the desktop](/raw/river/user-guide/desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
-- [Firewall](/raw/river/admin-guide/firewall.md): Your machine keeps its doors shut unless you open them. Nothing gets in that you did not ask for, from the first moment of boot.
 - [Offline install guide](/raw/river/user-guide/install-guide-assistant.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
-- [The linux-runink kernel](/raw/river/admin-guide/kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
-- [ZFS & encryption](/raw/river/admin-guide/zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
-- [river-sandbox](/raw/river/admin-guide/sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
-- [Design principles](/raw/river/developer-guide/design-principles.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
 - [FAQ & troubleshooting](/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
 - [Getting started](/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
 - [Hardware support](/raw/river/user-guide/hardware-support.md): What a machine needs to run Runink River, how the installer decides, which disks it will and will not use, and which graphics and firmware the image carries.
 - [Releases & versioning](/raw/river/user-guide/releases-and-versions.md): How Runink River versions its releases, what a release contains, the checks a release must pass, and which versions are supported.
+- [Troubleshooting](/raw/river/user-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.
 
 ### Developer Guide
 - [Architecture](/raw/river/developer-guide/architecture.md): How a Runink River machine is put together: the image's two layers, the boot chain from GRUB to the desktop, the s6 service graph, and the packages Runink River builds itself.
 - [Bug reports & feature requests](/raw/river/developer-guide/reporting-issues.md): How to report a Runink River bug that can be acted on, how to propose a feature, and what will be declined because it breaks an invariant.
 - [Build from source](/raw/river/developer-guide/build-from-source.md): Build the Runink River ISO yourself: prerequisites, the local build with one root step, the make targets, VM tests, and what is and is not reproducible today.
 - [Contributing](/raw/river/developer-guide/contributing.md): Contributions are welcome: issues, reviews, documentation and code. Everyone taking part follows the Code of Conduct. Security problems go through the private process, never a publ.
-- [Licensing](/raw/river/developer-guide/governance.md): Which licence covers which part of Runink River: MIT userspace and docs, a GPL-2.0-only kernel tree, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserv.
+- [Runink River licensing](/raw/river/developer-guide/licensing.md): Which licence covers which part of Runink River: MIT for the operating system tooling and documentation, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserved marks.
+- [Design principles](/raw/river/developer-guide/design-principles.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
 
 ### Admin Guide
 - [Boot environments & rollback](/raw/river/admin-guide/boot-environments.md): Made a change you regret? Take a snapshot before a big change, and you can go back to it if things go wrong.
@@ -447,7 +444,10 @@
 - [Report a vulnerability](/raw/river/admin-guide/reporting-vulnerabilities.md): Thank you for looking out for Runink River and the people who use it.
 - [Secure Boot](/raw/river/admin-guide/secure-boot.md): Secure Boot makes your computer check, every time it starts, that what it starts was signed by a key it trusts. Runink River can set it up with your computer's own keys: made on yo.
 - [Verify a release](/raw/river/admin-guide/verify-a-release.md): Check a Runink River ISO before you write it: the OpenPGP signature on SHA256SUMS, the checksum, the build provenance, the Sigstore bundle and the evidence the release gate attache.
-- [Troubleshooting](/raw/river/user-guide/troubleshooting.md): What Runink River's messages mean and how to fix them: the USB stick, the installer, the passphrase prompt, a missing desktop, kernel updates, the firewall and the sandbox, plus a.
+- [Firewall](/raw/river/admin-guide/firewall.md): Your machine keeps its doors shut unless you open them. Nothing gets in that you did not ask for, from the first moment of boot.
+- [The linux-runink kernel](/raw/river/admin-guide/kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
+- [ZFS & encryption](/raw/river/admin-guide/zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
+- [river-sandbox](/raw/river/admin-guide/sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
 
 ## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (27 pages)
 
