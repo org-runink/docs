@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "Migrating from DuckDB"
-description: "Export from DuckDB, Parquet and CSV into BARN, and what a columnar workload gives up."
+title: "Migrate from an embedded analytics database"
+description: "Export from an embedded analytics database, Parquet and CSV into BARN, and what a columnar workload gives up."
 tags: [barn, user, migration]
 okf_version: "0.3"
 updated: "2026-12-11"
@@ -12,7 +12,7 @@ x-runink-order: 70
 resource: "https://docs.runink.org/barn/user-guide/migrate-from-duckdb/"
 ---
 
-# Migrating from DuckDB
+# Migrate from an embedded analytics database
 
 Read [Migrating to Barn](migrating-to-barn.md) first.
 

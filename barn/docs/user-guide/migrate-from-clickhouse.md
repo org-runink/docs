@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: "Migrating from ClickHouse"
+title: "Migrate from a columnar analytics server"
 description: "Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit."
 tags: [barn, user, migration]
 okf_version: "0.3"
@@ -12,7 +12,7 @@ x-runink-order: 80
 resource: "https://docs.runink.org/barn/user-guide/migrate-from-clickhouse/"
 ---
 
-# Migrating from ClickHouse
+# Migrate from a columnar analytics server
 
 Read [Migrating to Barn](migrating-to-barn.md) first.
 

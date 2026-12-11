@@ -1,7 +1,7 @@
 ---
 type: Guide
-title: "Migrating from PostgreSQL"
-description: "Export, key choice, type mapping and what pgvector embeddings can and cannot do in BARN."
+title: "Migrate from a relational database"
+description: "Export, key choice, type mapping and what vector embeddings can and cannot do in BARN."
 tags: [barn, user, migration]
 okf_version: "0.3"
 updated: "2026-12-11"
@@ -12,7 +12,7 @@ x-runink-order: 60
 resource: "https://docs.runink.org/barn/user-guide/migrate-from-postgres/"
 ---
 
-# Migrating from PostgreSQL
+# Migrate from a relational database
 
 Read [Migrating to Barn](migrating-to-barn.md) first: it explains the row shape, the
 read-only SQL surface and the importer used here.

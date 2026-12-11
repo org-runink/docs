@@ -24,7 +24,7 @@ The Runink BARN documentation home page.
 
 - **User guide**: What BARN is, its concepts and the limits.
 - **Developer guide**: Tables and groups, and migrations.
-- **Migrating to BARN**: Moving data in from [PostgreSQL](user-guide/migrate-from-postgres/) (including pgvector), [DuckDB](user-guide/migrate-from-duckdb/) and [ClickHouse](user-guide/migrate-from-clickhouse/). Start with [Migrating to BARN](user-guide/migrating-to-barn/).
+- **Migrating to BARN**: Moving data in from [a relational database](user-guide/migrate-from-postgres/) (including vector embeddings), [an embedded analytics database](user-guide/migrate-from-duckdb/) and [a columnar analytics server](user-guide/migrate-from-clickhouse/). Start with [Migrating to BARN](user-guide/migrating-to-barn/).
 
 ---
 
