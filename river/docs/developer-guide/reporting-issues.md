@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 5
-resource: "https://docs.runink.org/river/docs/developer-guide/reporting-issues/"
+resource: "https://docs.runink.org/river/developer-guide/reporting-issues/"
 ---
 
 # Reporting bugs and requesting features

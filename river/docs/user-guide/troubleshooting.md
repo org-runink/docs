@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 11
-resource: "https://docs.runink.org/river/docs/user-guide/troubleshooting/"
+resource: "https://docs.runink.org/river/user-guide/troubleshooting/"
 ---
 
 # Troubleshooting Runink River

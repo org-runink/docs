@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 40
-resource: "https://docs.runink.org/tidde/docs/admin-guide/public-edge-ingress/"
+resource: "https://docs.runink.org/tidde/admin-guide/public-edge-ingress/"
 ---
 
 # Public edge ingress

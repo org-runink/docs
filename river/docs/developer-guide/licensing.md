@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 7
-resource: "https://docs.runink.org/river/docs/developer-guide/licensing/"
+resource: "https://docs.runink.org/river/developer-guide/licensing/"
 ---
 
 # Runink River licensing

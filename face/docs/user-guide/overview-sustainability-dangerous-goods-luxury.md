@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 2
-resource: "https://docs.runink.org/face/docs/overview/sustainability-dangerous-goods-luxury/"
+resource: "https://docs.runink.org/face/user-guide/overview-sustainability-dangerous-goods-luxury/"
 ---
 
 # Sustainability: dangerous goods and luxury assets

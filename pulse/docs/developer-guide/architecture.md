@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/architecture/"
+resource: "https://docs.runink.org/pulse/developer-guide/architecture/"
 ---
 
 # Architecture

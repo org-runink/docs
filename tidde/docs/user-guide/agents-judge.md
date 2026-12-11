@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/judge/"
+resource: "https://docs.runink.org/tidde/user-guide/agents-judge/"
 ---
 
 # Judge

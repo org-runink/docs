@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/voice-over-own-voice/"
+resource: "https://docs.runink.org/pulse/user-guide/voice-over-own-voice/"
 ---
 
 # Voice-overs in your own voice

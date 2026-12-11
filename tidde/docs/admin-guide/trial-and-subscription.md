@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/admin-guide/trial-and-subscription/"
+resource: "https://docs.runink.org/tidde/admin-guide/trial-and-subscription/"
 ---
 
 # Trial and subscription

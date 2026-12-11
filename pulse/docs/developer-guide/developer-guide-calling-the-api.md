@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/developer-guide/calling-the-api/"
+resource: "https://docs.runink.org/pulse/developer-guide/developer-guide-calling-the-api/"
 ---
 
 # Calling the API

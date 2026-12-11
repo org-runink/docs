@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "DevEx"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/devex/troubleshooting/"
+resource: "https://docs.runink.org/tidde/user-guide/devex-troubleshooting/"
 ---
 
 # Troubleshooting DevEx and the tidde CLI

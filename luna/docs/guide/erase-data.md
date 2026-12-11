@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 25
-resource: "https://docs.runink.org/luna/docs/guide/erase-data/"
+resource: "https://docs.runink.org/luna/user-guide/guide-erase-data/"
 ---
 
 # Erase my data

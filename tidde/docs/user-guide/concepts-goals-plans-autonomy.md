@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/tidde/docs/concepts/goals-plans-autonomy/"
+resource: "https://docs.runink.org/tidde/user-guide/concepts-goals-plans-autonomy/"
 ---
 
 # Goals, plans and autonomy

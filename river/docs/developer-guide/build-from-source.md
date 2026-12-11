@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 3
-resource: "https://docs.runink.org/river/docs/developer-guide/build-from-source/"
+resource: "https://docs.runink.org/river/developer-guide/build-from-source/"
 ---
 
 # Build the Runink River ISO from source

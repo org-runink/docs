@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 3
-resource: "https://docs.runink.org/river/docs/user-guide/download-and-verify/"
+resource: "https://docs.runink.org/river/user-guide/download-and-verify/"
 ---
 
 # Download and verify the Runink River image

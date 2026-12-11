@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 14
-resource: "https://docs.runink.org/river/docs/admin-guide/reporting-vulnerabilities/"
+resource: "https://docs.runink.org/river/admin-guide/reporting-vulnerabilities/"
 ---
 
 # Report a Runink River security problem

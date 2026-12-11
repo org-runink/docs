@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 25
-resource: "https://docs.runink.org/tidde/docs/user-guide/overview/birdseye-instances/"
+resource: "https://docs.runink.org/tidde/user-guide/birdseye-instances/"
 ---
 
 # Birdseye: all instances

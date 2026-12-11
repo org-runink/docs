@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Models"
 x-runink-order: 20
-resource: "https://docs.runink.org/tidde/docs/developer-guide/model-selection/"
+resource: "https://docs.runink.org/tidde/developer-guide/model-selection/"
 ---
 
 # Model selection

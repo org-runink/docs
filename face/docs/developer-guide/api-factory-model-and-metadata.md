@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 29
-resource: "https://docs.runink.org/face/docs/developer-guide/api/factory-model-and-metadata/"
+resource: "https://docs.runink.org/face/developer-guide/api-factory-model-and-metadata/"
 ---
 
 # Factory model and application metadata

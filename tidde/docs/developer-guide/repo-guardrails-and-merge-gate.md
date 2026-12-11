@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Design"
 x-runink-order: 31
-resource: "https://docs.runink.org/tidde/docs/developer-guide/repo-guardrails-and-merge-gate/"
+resource: "https://docs.runink.org/tidde/developer-guide/repo-guardrails-and-merge-gate/"
 ---
 
 # Repo guardrails and the merge gate

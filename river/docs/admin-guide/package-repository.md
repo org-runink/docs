@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
 x-runink-order: 6
-resource: "https://docs.runink.org/river/docs/admin-guide/package-repository/"
+resource: "https://docs.runink.org/river/admin-guide/package-repository/"
 ---
 
 # The runink-* package repositories

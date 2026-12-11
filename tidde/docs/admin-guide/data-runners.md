@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 12
-resource: "https://docs.runink.org/tidde/docs/admin-guide/data-runners/"
+resource: "https://docs.runink.org/tidde/admin-guide/data-runners/"
 ---
 
 # Data runners

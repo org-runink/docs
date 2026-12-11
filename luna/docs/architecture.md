@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 8
-resource: "https://docs.runink.org/luna/docs/architecture/"
+resource: "https://docs.runink.org/luna/developer-guide/architecture/"
 ---
 
 # LUNA architecture

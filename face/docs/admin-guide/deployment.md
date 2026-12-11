@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/admin-guide/deployment/"
+resource: "https://docs.runink.org/face/admin-guide/deployment/"
 ---
 
 # Deployment

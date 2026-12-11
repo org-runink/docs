@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 11
-resource: "https://docs.runink.org/tidde/docs/user-guide/console-rail-and-new-ia/"
+resource: "https://docs.runink.org/tidde/user-guide/console-rail-and-new-ia/"
 ---
 
 # Console rail: groups and account footer

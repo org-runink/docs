@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
 x-runink-order: 95
-resource: "https://docs.runink.org/face/privacy/"
+resource: "https://docs.runink.org/face/admin-guide/privacy-policy/"
 ---
 
 # FACE app privacy policy

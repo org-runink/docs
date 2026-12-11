@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/user-guide/sign-in/"
+resource: "https://docs.runink.org/tidde/user-guide/sign-in/"
 ---
 
 # Sign in

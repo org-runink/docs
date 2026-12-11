@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/compliance-finance-operations/"
+resource: "https://docs.runink.org/face/user-guide/concepts-compliance-finance-operations/"
 ---
 
 # Compliance, finance, operations

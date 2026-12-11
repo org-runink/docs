@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 8
-resource: "https://docs.runink.org/river/docs/admin-guide/sandbox/"
+resource: "https://docs.runink.org/river/admin-guide/sandbox/"
 ---
 
 # Running untrusted code with river-sandbox

@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/face/docs/overview/"
+resource: "https://docs.runink.org/face/user-guide/overview-ref/"
 ---
 
 # FACE overview and availability

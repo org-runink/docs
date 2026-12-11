@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 60
-resource: "https://docs.runink.org/tidde/docs/admin-guide/mqtt-device-broker/"
+resource: "https://docs.runink.org/tidde/admin-guide/mqtt-device-broker/"
 ---
 
 # MQTT device broker

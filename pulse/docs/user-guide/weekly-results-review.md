@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/weekly-results-review/"
+resource: "https://docs.runink.org/pulse/user-guide/weekly-results-review/"
 ---
 
 # Weekly results review

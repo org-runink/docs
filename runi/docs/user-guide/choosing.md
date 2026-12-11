@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 3
-resource: "https://docs.runink.org/runi/docs/user-guide/choosing/"
+resource: "https://docs.runink.org/runi/user-guide/choosing/"
 ---
 
 # Choosing a package

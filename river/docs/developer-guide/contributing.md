@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/developer-guide/contributing/"
+resource: "https://docs.runink.org/river/developer-guide/contributing/"
 ---
 
 # Contributing to Runink River

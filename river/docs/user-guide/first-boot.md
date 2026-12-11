@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 6
-resource: "https://docs.runink.org/river/docs/user-guide/first-boot/"
+resource: "https://docs.runink.org/river/user-guide/first-boot/"
 ---
 
 # First boot of an installed Runink River machine

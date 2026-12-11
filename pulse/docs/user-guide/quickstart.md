@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 2
-resource: "https://docs.runink.org/pulse/docs/user-guide/getting-started/"
+resource: "https://docs.runink.org/pulse/user-guide/quickstart/"
 ---
 
 # Sign in and first check-up

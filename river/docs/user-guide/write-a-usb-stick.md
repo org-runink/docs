@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 4
-resource: "https://docs.runink.org/river/docs/user-guide/write-a-usb-stick/"
+resource: "https://docs.runink.org/river/user-guide/write-a-usb-stick/"
 ---
 
 # Write the Runink River image to a USB stick

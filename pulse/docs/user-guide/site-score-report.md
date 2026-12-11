@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/site-score-report/"
+resource: "https://docs.runink.org/pulse/user-guide/site-score-report/"
 ---
 
 # The site-score report

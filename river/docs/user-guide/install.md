@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
 x-runink-order: 5
-resource: "https://docs.runink.org/river/docs/user-guide/install/"
+resource: "https://docs.runink.org/river/user-guide/install/"
 ---
 
 # Install Runink River from the live USB stick

@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 13
-resource: "https://docs.runink.org/river/docs/admin-guide/verify-a-release/"
+resource: "https://docs.runink.org/river/admin-guide/verify-a-release/"
 ---
 
 # Verify a Runink River download

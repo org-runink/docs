@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 27
-resource: "https://docs.runink.org/face/docs/developer-guide/api/supplier-portal/"
+resource: "https://docs.runink.org/face/developer-guide/api-supplier-portal/"
 ---
 
 # Supplier portal

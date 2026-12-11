@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/dataex-api/"
+resource: "https://docs.runink.org/tidde/developer-guide/dataex-api/"
 ---
 
 # DataEx API reference

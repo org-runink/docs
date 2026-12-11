@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/user-guide/"
+resource: "https://docs.runink.org/pulse/user-guide/user-guide/"
 ---
 
 # User guide

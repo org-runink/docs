@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 44
-resource: "https://docs.runink.org/luna/docs/concepts/models/counsel/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-counsel/"
 ---
 
 # Counsel model card

@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 10
-resource: "https://docs.runink.org/tidde/docs/developer-guide/"
+resource: "https://docs.runink.org/tidde/developer-guide/developer-guide/"
 ---
 
 # Developer guide

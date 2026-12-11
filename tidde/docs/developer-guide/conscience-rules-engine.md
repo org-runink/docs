@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Architecture & Design"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/developer-guide/conscience-rules-engine/"
+resource: "https://docs.runink.org/tidde/developer-guide/conscience-rules-engine/"
 ---
 
 # Conscience rules engine

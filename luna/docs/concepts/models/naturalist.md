@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 46
-resource: "https://docs.runink.org/luna/docs/concepts/models/naturalist/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-naturalist/"
 ---
 
 # Naturalist model card

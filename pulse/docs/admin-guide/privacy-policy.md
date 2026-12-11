@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
 x-runink-order: 95
-resource: "https://docs.runink.org/pulse/privacy/"
+resource: "https://docs.runink.org/pulse/admin-guide/privacy-policy/"
 ---
 
 # PULSE — Privacy Policy

@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 13
-resource: "https://docs.runink.org/luna/docs/guide/habits-and-streaks/"
+resource: "https://docs.runink.org/luna/user-guide/guide-habits-and-streaks/"
 ---
 
 # Habits and streaks

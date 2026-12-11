@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 49
-resource: "https://docs.runink.org/luna/docs/concepts/models/safety/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-safety/"
 ---
 
 # Safety model card

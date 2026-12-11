@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/runi/docs/user-guide/where-it-runs/"
+resource: "https://docs.runink.org/runi/user-guide/where-it-runs/"
 ---
 
 # Where it runs

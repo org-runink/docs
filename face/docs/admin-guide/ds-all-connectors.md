@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Connector Quickstarts"
 x-runink-order: 40
-resource: "https://docs.runink.org/face/docs/admin-guide/data-sources/quickstarts/all-connectors/"
+resource: "https://docs.runink.org/face/admin-guide/ds-all-connectors/"
 ---
 
 # See all connectors at once

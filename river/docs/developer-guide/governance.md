@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 6
-resource: "https://docs.runink.org/river/docs/developer-guide/governance/"
+resource: "https://docs.runink.org/river/developer-guide/governance/"
 ---
 
 # How Runink River is governed

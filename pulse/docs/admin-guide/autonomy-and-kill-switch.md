@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/autonomy-and-kill-switch/"
+resource: "https://docs.runink.org/pulse/admin-guide/autonomy-and-kill-switch/"
 ---
 
 # Autonomy levels and the kill switch
