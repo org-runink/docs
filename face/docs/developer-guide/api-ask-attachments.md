@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "gRPC API Reference"
 x-runink-order: 26
-resource: "https://docs.runink.org/face/docs/developer-guide/api/ask-attachments/"
+resource: "https://docs.runink.org/face/developer-guide/api-ask-attachments/"
 ---
 
 # Ask attachments

@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 9
-resource: "https://docs.runink.org/luna/docs/admin/"
+resource: "https://docs.runink.org/luna/admin-guide/admin/"
 ---
 
 # Admin guide

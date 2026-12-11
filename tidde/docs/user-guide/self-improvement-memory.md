@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 28
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/self-improvement-memory/"
+resource: "https://docs.runink.org/tidde/user-guide/self-improvement-memory/"
 ---
 
 # Self-improvement memory

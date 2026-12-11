@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/channels-deliverability-and-consent/"
+resource: "https://docs.runink.org/pulse/admin-guide/channels-deliverability-and-consent/"
 ---
 
 # Channels, deliverability, consent and quiet hours

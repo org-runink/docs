@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 11
-resource: "https://docs.runink.org/tidde/docs/admin-guide/rust-runners-and-runner-pools/"
+resource: "https://docs.runink.org/tidde/admin-guide/rust-runners-and-runner-pools/"
 ---
 
 # CI runner pools and cloud runners

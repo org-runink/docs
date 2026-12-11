@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
 x-runink-order: 5
-resource: "https://docs.runink.org/face/docs/developer-guide/"
+resource: "https://docs.runink.org/face/developer-guide/developer-guide/"
 ---
 
 # Developer guide

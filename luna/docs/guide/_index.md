@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 3
-resource: "https://docs.runink.org/luna/docs/guide/"
+resource: "https://docs.runink.org/luna/user-guide/guide-index/"
 ---
 
 # User guide

@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
 x-runink-order: 9
-resource: "https://docs.runink.org/river/docs/admin-guide/zfs-encryption/"
+resource: "https://docs.runink.org/river/admin-guide/zfs-encryption/"
 ---
 
 # ZFS root and disk encryption

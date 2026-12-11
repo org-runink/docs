@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 80
-resource: "https://docs.runink.org/tidde/docs/admin-guide/connection-manifests-and-quickstart-connections/"
+resource: "https://docs.runink.org/tidde/admin-guide/connection-manifests-and-quickstart-connections/"
 ---
 
 # Connection manifests and first connections

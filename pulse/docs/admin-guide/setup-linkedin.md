@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Channel & System Setup"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/admin-guide/setup/linkedin/"
+resource: "https://docs.runink.org/pulse/admin-guide/setup-linkedin/"
 ---
 
 # LinkedIn

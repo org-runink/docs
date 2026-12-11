@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 5
-resource: "https://docs.runink.org/pulse/docs/concepts/drafts-approval-publishing/"
+resource: "https://docs.runink.org/pulse/user-guide/concepts-drafts-approval-publishing/"
 ---
 
 # Drafts, approval and publishing

@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 10
-resource: "https://docs.runink.org/pulse/docs/admin-guide/spend-control/"
+resource: "https://docs.runink.org/pulse/admin-guide/spend-control/"
 ---
 
 # Spend control

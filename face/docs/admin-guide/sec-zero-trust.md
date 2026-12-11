@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Security & Trust"
 x-runink-order: 60
-resource: "https://docs.runink.org/face/docs/architecture/security/zero-trust/"
+resource: "https://docs.runink.org/face/admin-guide/sec-zero-trust/"
 ---
 
 # Defence in depth

@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: admin-guide
 x-runink-group: "Troubleshooting"
 x-runink-order: 60
-resource: "https://docs.runink.org/tidde/docs/user-guide/troubleshooting/"
+resource: "https://docs.runink.org/tidde/admin-guide/troubleshooting/"
 ---
 
 # Troubleshooting: sign-in, refused changes and the Overview

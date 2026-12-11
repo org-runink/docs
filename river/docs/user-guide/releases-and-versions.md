@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
 x-runink-order: 12
-resource: "https://docs.runink.org/river/docs/user-guide/releases-and-versions/"
+resource: "https://docs.runink.org/river/user-guide/releases-and-versions/"
 ---
 
 # Runink River releases and versions

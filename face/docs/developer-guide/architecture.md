@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
 x-runink-order: 1
-resource: "https://docs.runink.org/face/docs/architecture/"
+resource: "https://docs.runink.org/face/developer-guide/architecture/"
 ---
 
 # Architecture

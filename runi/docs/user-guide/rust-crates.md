@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 7
-resource: "https://docs.runink.org/runi/docs/user-guide/rust-crates/"
+resource: "https://docs.runink.org/runi/user-guide/rust-crates/"
 ---
 
 # Runi for Rust on crates.io

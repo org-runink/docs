@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 40
-resource: "https://docs.runink.org/luna/docs/concepts/models/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-index/"
 ---
 
 # Model cards

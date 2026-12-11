@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/outreach-sequences/"
+resource: "https://docs.runink.org/pulse/user-guide/outreach-sequences/"
 ---
 
 # Outreach sequences

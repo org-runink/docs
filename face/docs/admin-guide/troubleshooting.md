@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Troubleshooting"
 x-runink-order: 80
-resource: "https://docs.runink.org/face/docs/user-guide/troubleshooting/"
+resource: "https://docs.runink.org/face/admin-guide/troubleshooting/"
 ---
 
 # Troubleshooting FACE messages

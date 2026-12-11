@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/luna/docs/guide/training/"
+resource: "https://docs.runink.org/luna/user-guide/guide-training/"
 ---
 
 # Training plans

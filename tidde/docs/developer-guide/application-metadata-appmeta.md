@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "Barn & Data Access"
 x-runink-order: 24
-resource: "https://docs.runink.org/tidde/docs/developer-guide/application-metadata-appmeta/"
+resource: "https://docs.runink.org/tidde/developer-guide/application-metadata-appmeta/"
 ---
 
 # Application metadata in Barn

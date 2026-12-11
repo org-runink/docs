@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "Overview"
 x-runink-order: 1
-resource: "https://docs.runink.org/runi/docs/user-guide/overview/"
+resource: "https://docs.runink.org/runi/user-guide/overview/"
 ---
 
 # What runi is

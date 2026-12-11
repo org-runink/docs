@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agents & Swarm"
 x-runink-order: 27
-resource: "https://docs.runink.org/tidde/docs/user-guide/agents/tenant-agents/"
+resource: "https://docs.runink.org/tidde/user-guide/tenant-agents/"
 ---
 
 # Tenant agents

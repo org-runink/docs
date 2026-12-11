@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
 x-runink-order: 14
-resource: "https://docs.runink.org/luna/docs/guide/level-economy/"
+resource: "https://docs.runink.org/luna/user-guide/guide-level-economy/"
 ---
 
 # Levels, traits and skills

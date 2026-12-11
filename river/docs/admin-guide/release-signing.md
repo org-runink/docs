@@ -9,7 +9,7 @@ x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
 x-runink-order: 12
-resource: "https://docs.runink.org/river/docs/admin-guide/release-signing/"
+resource: "https://docs.runink.org/river/admin-guide/release-signing/"
 ---
 
 # How Runink River releases are signed

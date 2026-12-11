@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/analysis/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-analysis/"
 ---
 
 # Brand analysis and audits

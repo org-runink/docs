@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 45
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/partnership-outreach/"
+resource: "https://docs.runink.org/pulse/user-guide/tool-partnership-outreach/"
 ---
 
 # Partnership outreach

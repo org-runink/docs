@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
 x-runink-order: 20
-resource: "https://docs.runink.org/barn/docs/user-guide/concepts/"
+resource: "https://docs.runink.org/barn/user-guide/concepts/"
 ---
 
 # BARN concepts

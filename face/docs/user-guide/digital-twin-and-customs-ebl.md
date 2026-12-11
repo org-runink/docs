@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-order: 8
 x-runink-group: "User Guide"
-resource: "https://docs.runink.org/face/docs/user-guide/digital-twin-and-customs-ebl/"
+resource: "https://docs.runink.org/face/user-guide/digital-twin-and-customs-ebl/"
 related:
   - /face/user-guide/agents-catalog
   - /face/user-guide/live-sensors-ocr-and-voice

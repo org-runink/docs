@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "AI Tools"
 x-runink-order: 44
-resource: "https://docs.runink.org/pulse/docs/user-guide/tools/"
+resource: "https://docs.runink.org/pulse/user-guide/ai-tools/"
 ---
 
 # The AI tools and their model cards

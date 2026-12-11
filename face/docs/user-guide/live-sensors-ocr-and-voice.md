@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-order: 7
 x-runink-group: "User Guide"
-resource: "https://docs.runink.org/face/docs/user-guide/live-sensors-ocr-and-voice/"
+resource: "https://docs.runink.org/face/user-guide/live-sensors-ocr-and-voice/"
 ---
 
 # Live Sensors, OCR Forms, Customs/eBL & Voice TTS

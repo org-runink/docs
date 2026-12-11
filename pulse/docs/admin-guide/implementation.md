@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
 x-runink-order: 1
-resource: "https://docs.runink.org/pulse/docs/admin-guide/"
+resource: "https://docs.runink.org/pulse/admin-guide/implementation/"
 ---
 
 # Admin guide

@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Concepts & Conscience"
 x-runink-order: 31
-resource: "https://docs.runink.org/luna/docs/concepts/conscience/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-conscience/"
 ---
 
 # How Luna checks a proposal

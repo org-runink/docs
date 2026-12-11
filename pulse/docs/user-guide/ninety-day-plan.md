@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
 x-runink-order: 15
-resource: "https://docs.runink.org/pulse/docs/user-guide/ninety-day-plan/"
+resource: "https://docs.runink.org/pulse/user-guide/ninety-day-plan/"
 ---
 
 # The 90-day plan

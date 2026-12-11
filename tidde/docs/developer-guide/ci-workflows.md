@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: developer-guide
 x-runink-group: "APIs, CLI & MCP"
 x-runink-order: 15
-resource: "https://docs.runink.org/tidde/docs/developer-guide/ci-workflows/"
+resource: "https://docs.runink.org/tidde/developer-guide/ci-workflows/"
 ---
 
 # CI workflows

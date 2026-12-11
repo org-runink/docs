@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Concepts & Conscience"
 x-runink-order: 30
-resource: "https://docs.runink.org/luna/docs/concepts/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-index/"
 ---
 
 # LUNA concepts

@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Intelligence"
 x-runink-order: 30
-resource: "https://docs.runink.org/tidde/docs/user-guide/barn-console/"
+resource: "https://docs.runink.org/tidde/user-guide/barn-console/"
 ---
 
 # Barn in the console

@@ -9,7 +9,7 @@ x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
 x-runink-order: 20
-resource: "https://docs.runink.org/pulse/docs/api-reference/campaigns-and-results/"
+resource: "https://docs.runink.org/pulse/developer-guide/api-campaigns-and-results/"
 ---
 
 # Campaigns and results

@@ -9,7 +9,7 @@ x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
 x-runink-order: 5
-resource: "https://docs.runink.org/runi/docs/developer-guide/developer-guide/"
+resource: "https://docs.runink.org/runi/developer-guide/developer-guide/"
 ---
 
 # Contributing to runi

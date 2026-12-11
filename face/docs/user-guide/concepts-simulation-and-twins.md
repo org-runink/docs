@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
 x-runink-order: 10
-resource: "https://docs.runink.org/face/docs/concepts/simulation-and-twins/"
+resource: "https://docs.runink.org/face/user-guide/concepts-simulation-and-twins/"
 ---
 
 # Simulation & twins

@@ -9,7 +9,7 @@ x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
 x-runink-order: 30
-resource: "https://docs.runink.org/barn/docs/developer-guide/migrations-on-barn/"
+resource: "https://docs.runink.org/barn/developer-guide/migrations-on-barn/"
 ---
 
 # Migrations on BARN

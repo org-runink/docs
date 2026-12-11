@@ -9,7 +9,7 @@ x-runink-product: tidde
 x-runink-guide: user-guide
 x-runink-group: "Agent Model Cards"
 x-runink-order: 39
-resource: "https://docs.runink.org/tidde/docs/concepts/agent-cards/"
+resource: "https://docs.runink.org/tidde/user-guide/agent-cards/"
 ---
 
 # Agent model cards

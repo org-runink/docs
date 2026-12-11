@@ -9,7 +9,7 @@ x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
 x-runink-order: 47
-resource: "https://docs.runink.org/luna/docs/concepts/models/plan-drafting/"
+resource: "https://docs.runink.org/luna/user-guide/concepts-models-plan-drafting/"
 ---
 
 # Plan drafting model card

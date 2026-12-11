@@ -9,7 +9,7 @@ x-runink-product: face
 x-runink-guide: admin-guide
 x-runink-group: "Privacy & Legal"
 x-runink-order: 97
-resource: "https://docs.runink.org/face/privacy/fr-ca/"
+resource: "https://docs.runink.org/face/admin-guide/privacy-fr-ca/"
 ---
 
 [English](/face/admin-guide/privacy-policy) · **Français** · [Español](/face/admin-guide/privacy-es) · [Português](/face/admin-guide/privacy-pt-br)
