@@ -70,7 +70,8 @@ the platform's own models; PULSE calls no outside AI service.
 >
 >
 > - PULSE is one app (Android and Linux), in English, Spanish, French
-> and Portuguese. There is no web app.
+> and Portuguese. The same app also runs in the browser as the **web console**
+> (see **The web console**).
 > - PULSE is **not on Google Play yet**. Runink installs it for approved
 > organisations.
 > - Sign-in is **Google** for accounts Runink approved; the sign-in screen can

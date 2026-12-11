@@ -75,6 +75,8 @@ The **Integrations** card of each channel tells you in advance whether it can
 publish (**Ready to publish**, or **Can't publish:** and why), so you do not
 have to wait for a post to be held back to find out.
 
+On the live PULSE the whole-deployment switch is off for now, so nothing is sent outward yet: an approved post is **Withheld** until the owner switches publishing on. LinkedIn has a switch of its own, also off.
+
 ## Posting it yourself
 
 Any approved, scheduled or sent piece can be **downloaded** as files you post

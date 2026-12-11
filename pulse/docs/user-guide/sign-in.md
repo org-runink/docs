@@ -58,6 +58,8 @@ are added by Runink, never by the subscription. The server checks your role on
 every action, so a button you can see is not a promise that the action is
 allowed. Administrators: see **Users and access**.
 
+In a browser, at pulse.runink.org/console, the sign-in works the same way, with a shorter session: see **The web console**.
+
 ## How long you stay signed in
 
 The app renews your sign-in by itself for up to 30 days. It keeps it in the

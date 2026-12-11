@@ -26,6 +26,8 @@ outside service sees your photo.
 - A **clear, front-facing photo** works best.
 - The button **Make it speak as me** is disabled, with the reason, when your administrator has not switched lip-sync on (`PULSE_LIPSYNC`), the service is not available, or the consent was withdrawn.
 
+On the live PULSE the lip-sync service is not connected yet, so the button is disabled and says so.
+
 ## What happens when you press it
 
 1. PULSE first makes the usual **voice-over presenter video** from your script. It is ready straight away, and it says plainly that the lips do not move.

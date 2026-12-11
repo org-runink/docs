@@ -24,6 +24,7 @@ installs it for approved organisations, and you sign in with Google.
 
 - **Sign in and first check-up**: Sign in, answer a few questions, and start your first check-up.
 - **Signing in**: Google sign-in for approved accounts, and what your role lets you do.
+- **The web console**: PULSE in your browser at pulse.runink.org/console, how its session works and what is not the same as the app yet.
 - **The 90-day plan**: Fix, publish, convert: weekly actions from your check-up.
 
 ## Every feature
