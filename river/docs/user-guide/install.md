@@ -16,6 +16,8 @@ resource: "https://docs.runink.org/river/user-guide/install/"
 
 Runink River installs from the USB stick you wrote ([Write a USB stick](write-a-usb-stick.md)). The stick starts a live desktop with an installer beside it. The installer is written for someone who has never installed an operating system: you answer a few plain questions and confirm once which disks get erased. It needs no network, because it copies the live system from the stick onto your disk.
 
+> **Status, 2026-12-12.** The graphical installer has run start to finish onto a blank virtual disk in a test machine: the install reached 100%, and the installed system came up with its home folder, firewall, machine identity and on-device assistant model. Not shown yet: installing with Secure Boot enrolment, installing onto a real disk, and one check that the installed system carries no live-session-only programs, which failed and is being looked into. The installer has not been used on real hardware by us.
+
 There are two installers that run the same steps with the same safety checks: a graphical one, and a text one (`sudo runink-install`) for when there is no screen to click on.
 
 Runink River is a whole operating system and replaces what is on the disks you confirm. You cannot install it "into" Linux, macOS, WSL or a container.

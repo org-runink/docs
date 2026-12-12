@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/river/admin-guide/self-healing-doctor/"
 
 `river-doctor` is the machine's own doctor. It watches the machine, works out what is wrong with fixed rules, repairs it with actions from a short fixed list, checks that the repair held, and writes down everything it did. The one thing it will not do without asking a person is suppress files.
 
-> **Status, 2026-12-11.** The doctor is part of the image's package list and runs as an s6 service (see [Services with s6](services-s6.md)), but no signed Runink River release exists yet, so nothing here is in a published release. This page describes the program as it is in the current source tree. It has been tested with automated scenarios. We have not yet watched it look after a real machine over weeks, and its exchange with Runink's cluster tooling has not been observed live.
+> **Status, 2026-12-12.** The doctor is part of the image's package list and runs as an s6 service (see [Services with s6](services-s6.md)), but no signed Runink River release exists yet, so nothing here is in a published release. This page describes the program as it is in the current source tree. It has been tested with automated scenarios. We have not yet watched it look after a real machine over weeks, and its exchange with Runink's cluster tooling has not been observed live.
 
 ## What it watches
 

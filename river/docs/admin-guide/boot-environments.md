@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/river/admin-guide/boot-environments/"
 
 A **boot environment** (BE) is the ZFS dataset that holds the whole operating system on a Runink River machine, everything except `/home`. A ZFS snapshot of it is instant and costs no space until files change, so taking one before a risky change is cheap insurance. This page shows how to snapshot, roll back, and run a changed copy beside the old system.
 
-> **There is no boot-environment manager command.** The steps below use `zfs` and GRUB directly. Booting each update into a new environment is not built.
+> **Status, 2026-12-12.** The image now has a boot-environment command, `river-be`, with `list`, `status`, `create`, `activate`, `rollback`, `destroy` and `prune`, and a package-manager hook that takes a boot environment before every package transaction. If it cannot take one, the transaction is stopped, so an update that cannot be undone does not start. `river-be` is tested by automated tests and, with real ZFS, in a test virtual machine; we have not run it on a real machine. A separate tool, `river-upgrade`, stages a whole release into a new environment and returns to the old one if it fails; a failed upgrade cleaning up is shown in the test machine, a finished upgrade and the restart into it are not yet, and the installer does not use it. The steps below use `zfs` and GRUB directly, and they remain correct.
 
 The installer creates the BE as `<pool>/ROOT/<name>` with `canmount=noauto mountpoint=/`. The pool is named `zriver` (see [ZFS and encryption](zfs-encryption.md)). Your files in `/home` are a separate dataset, `zriver/home`, and are not affected by anything on this page.
 
