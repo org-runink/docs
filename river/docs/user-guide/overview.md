@@ -4,7 +4,7 @@ title: "Runink River overview"
 description: "Runink River is a Linux desktop operating system that boots from a USB stick, installs onto an encrypted disk, and uses its own kernel, package repository and s6 service manager."
 tags: [river, user, overview]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-11"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -29,16 +29,30 @@ Runink River is a Linux operating system for desktop and workstation computers, 
 
 The name is always "Runink River" in full: a bare "River" is the name of an unrelated Wayland compositor. Package and command names such as `runink-*` and `river-*` keep their spelling.
 
-## Not available
+## Status, 2026-12-11
 
-Unlocking the disk with a TPM (a security chip on the motherboard) is not available: the disk key is typed at every boot. Voice with the assistant is not available yet: it has not been shown to work end to end. Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
+What the current development build has:
+
+- **No systemd anywhere.** The image build checks every package and its dependencies; in the build of 2026-12-11, measured, none of the repository's packages links or loads systemd.
+- **Self-care programs in the image.** [The self-healing doctor](../admin-guide/self-healing-doctor.md) repairs problems from a fixed list and records what it did, and [the janitor](../admin-guide/janitor.md) tidies only what it can prove is unused. Both are tested by automated tests; we have not yet watched them on a real machine over weeks.
+- **Secure Boot with this machine's own keys** passed its virtual-machine tests on the build of 2026-12-11, including refusing a tampered boot file. It has not been tried on real hardware by us. See [Secure Boot](../admin-guide/secure-boot.md).
+- **Reading an answer aloud** works on its own in a test virtual machine.
+
+In progress, not available yet:
+
+- **Unlocking the disk with a TPM** (a security chip on the motherboard). It is being built, and has not yet been tried on a real or a software TPM. Until it is finished and tried on real hardware, the disk key is typed at every boot.
+- **Voice with the assistant.** Spoken answers through the assistant and dictation with a microphone have not been shown to work end to end.
+- **Answers that appear word by word** in the chat window. Today an answer appears in one piece.
+- **Updates installed as a new boot environment** for each release, with an automatic return to the old one if the new one fails. It is designed on ZFS boot environments but not built into the installer; today you [snapshot and roll back by hand](../admin-guide/boot-environments.md).
+
+Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
 
 ## Where to go, by role
 
 | You want to | Read |
 |---|---|
 | Use it: get the image, install, everyday tasks | [Getting started](getting-started.md), [Download and verify](download-and-verify.md), [Write a USB stick](write-a-usb-stick.md), [Install](install.md), [First boot](first-boot.md), [The desktop](desktop.md), [Hardware support](hardware-support.md), [FAQ](faq.md), [Troubleshooting](troubleshooting.md) |
-| Administer a machine | [Boot environments](../admin-guide/boot-environments.md), [Keyboard and language](../admin-guide/keyboard-and-language.md), [Networking](../admin-guide/networking.md), [Services with s6](../admin-guide/services-s6.md), [Updates](../admin-guide/updates.md), [Firewall](../admin-guide/firewall.md), [Secure Boot](../admin-guide/secure-boot.md), [Verify a release](../admin-guide/verify-a-release.md) |
+| Administer a machine | [Boot environments](../admin-guide/boot-environments.md), [Keyboard and language](../admin-guide/keyboard-and-language.md), [Networking](../admin-guide/networking.md), [Services with s6](../admin-guide/services-s6.md), [Updates](../admin-guide/updates.md), [The janitor](../admin-guide/janitor.md), [The self-healing doctor](../admin-guide/self-healing-doctor.md), [Firewall](../admin-guide/firewall.md), [Secure Boot](../admin-guide/secure-boot.md), [Verify a release](../admin-guide/verify-a-release.md) |
 | Develop or contribute | [Architecture](../developer-guide/architecture.md), [Design principles](../developer-guide/design-principles.md), [Build from source](../developer-guide/build-from-source.md), [Contributing](../developer-guide/contributing.md), [Governance](../developer-guide/governance.md), [Licensing](../developer-guide/licensing.md) |
 
 ## Scope
