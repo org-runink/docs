@@ -23,7 +23,7 @@ Runink River is a Linux workstation operating system. It is delivered as one ins
 | Kernel | `linux-runink`, a single kernel built from the zen kernel's stable series; the only kernel on the image. See [The kernel](../admin-guide/kernel.md). |
 | Root filesystem | OpenZFS with native encryption, built as a separate kernel-module package so it is never merged into the kernel. See [ZFS and encryption](../admin-guide/zfs-encryption.md). |
 | Init | s6, s6-rc and s6-linux-init (a small supervision suite) instead of systemd. See [Services and s6](../admin-guide/services-s6.md). |
-| Desktop | DEsk, a Wayland desktop, with greetd and gtkgreet (run inside the cage kiosk compositor) as the login screen, PipeWire for sound and NetworkManager for networking. See [Using the desktop](../user-guide/desktop.md). |
+| Desktop | KDE Plasma, Wayland only, in Runink's theme (chosen 2026-12-11; not yet built into an image or tried), with greetd and gtkgreet (run inside the cage kiosk compositor) as the login screen, elogind for the session, PipeWire for sound and NetworkManager for networking. See [Using the desktop](../user-guide/desktop.md). |
 | Installer | a graphical installer, a text installer and a numbered series of install steps, with a hardware probe and planner. See [Install](../user-guide/install.md). |
 | Host policy | the `runink-fw` firewall, `river-perms` (secret-file permissions), `river-sandbox` for untrusted code, and sysctl and zram tuning. See [Firewall](../admin-guide/firewall.md) and [The river-sandbox](../admin-guide/sandbox.md). |
 | Self-care | `river-doctor`, the self-healing doctor, and `river-janitor`, the housekeeping program. See [The self-healing doctor](../admin-guide/self-healing-doctor.md) and [The janitor](../admin-guide/janitor.md). |
@@ -55,4 +55,4 @@ Image components written in Rust include the installer's backend and first-boot 
 
 ## Not available today
 
-The kernel is not booted as a signed unified image, there is no TPM unlock of the pool, and updates are not installed as one new boot environment per release. TPM unlock is under construction and in-place upgrades on ZFS boot environments are at the design stage; neither is a feature yet.
+The kernel is not booted as a signed unified image, the pool is not unlocked by a TPM, and releases are not installed as one new boot environment each. Two tools exist and are tested but are not wired into the installed system: a TPM unlock tool, which passes 18 of 18 steps in a virtual machine with a software TPM and has not met a real TPM, and `river-upgrade`, which stages a release into a new ZFS boot environment and, in a test virtual machine, cleans up after a failed upgrade; a finished upgrade followed by a restart is not shown yet. The boot-environment command `river-be` and its pre-update hook are in the image (see [Boot environments and rollback](../admin-guide/boot-environments.md)).

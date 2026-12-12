@@ -4,7 +4,7 @@ title: "Contributing to Runink River"
 description: "How to propose a change to Runink River: the rules every change keeps, the Developer Certificate of Origin sign-off on every commit, licence headers on new files, the checks to run and the test expected with each behaviour change."
 tags: [river, developer, contributing]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -13,6 +13,9 @@ resource: "https://docs.runink.org/river/developer-guide/contributing/"
 ---
 
 # Contributing to Runink River
+
+
+> **The river-rs source tree is private**, so there is no public place to send a change to it. Contributions to the open parts (Barn, Runi and, once published, the Runink River ISO sources) follow the rules of that repository. The rest of this page describes the intended rules ([Licensing](licensing.md), [Governance](governance.md)).
 
 Runink River is a developer workstation operating system built on s6, a small init and service supervisor. This page tells you how to propose a change: what to read first, how to sign off your commits, how new files declare their licence and which checks to run. Contributions of every kind are welcome (issues, reviews, documentation, testing on real hardware, code), and everyone taking part follows the project's Code of Conduct, the Contributor Covenant 2.1. Only the project's maintainers can merge ([Governance](governance.md)).
 
@@ -55,14 +58,7 @@ Your sign-off covers the whole change, whatever tools you used to write it, so r
 
 ## Licence headers on new files
 
-Every file declares its licence in an SPDX header (a standard one-line licence tag), or in the project's licence map if it cannot carry a comment:
-
-```sh
-# SPDX-FileCopyrightText: 2026 The RIVER Authors
-# SPDX-License-Identifier: MIT
-```
-
-MIT is the default; the kernel packaging is GPL-2.0-only and the OpenZFS packaging CDDL-1.0. [Licensing](licensing.md) lists the map.
+Every file declares its licence in an SPDX header (a standard one-line licence tag). The header to use, and which licence covers which part, are on [Licensing](licensing.md#new-files).
 
 ## Checks to run
 

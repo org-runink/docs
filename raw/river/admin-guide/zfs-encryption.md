@@ -56,7 +56,7 @@ Every dataset should show `aes-256-gcm`, encryption root `zriver`, and key statu
 - **Chosen by you in the graphical installer** (a passphrase of at least 12 characters, typed twice), or **generated in memory by the text installer** by default (32 random bytes as 64 hexadecimal characters). Either way it is passed to `zpool create` on standard input and never written to any file.
 - **A generated key is shown once**, as the recovery key, in groups of eight characters. Type it without the spaces.
 - **The same secret as the boot passphrase.** ZFS keeps exactly one wrapping key per encryption root, so the secret you set at install (your passphrase or the generated recovery key) is what the machine asks for at every boot.
-- **Asked for at every boot** by the initramfs. Unlocking with a hardware security chip is not built, so every boot is attended.
+- **Asked for at every boot** by the initramfs. An unlock tool for a hardware security chip (TPM) exists and passes its test in a virtual machine with a software TPM, but it has not been tried on a real TPM and the installer does not set it up, so every boot is attended.
 
 ### Change it
 

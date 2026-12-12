@@ -4,7 +4,7 @@ title: "Delete your account"
 description: "How to delete your own PULSE account from the app at any time: take a copy of your data first, the steps in the app, what is not deleted, and how to ask without the app."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-12"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -28,7 +28,7 @@ You can delete your PULSE account yourself, from the app, at any time.
 > - experiments;
 > - reasoning records.
 >
-> What deletion and export do cover today is what the existing backend keeps and lists as described on this page. To ask for removal or a copy of the rest, email **contact@runink.org** from your account's address, name your organisation, and say which records you mean. We read that mailbox and answer within 30 days. Until deletion and export reach these records, treat the promises on this page as limited to what is listed here as covered.
+> The newer server does have per-contact erase calls for the pipeline (`EraseContact`), consent (`EraseContactConsent`) and journeys (`EraseContactJourneys`). They are administrator-only and remove one contact's rows at a time; they do not delete an account and they are not the data export. What deletion and export do cover today is what the existing backend keeps and lists as described on this page. To ask for removal or a copy of the rest, email **contact@runink.org** from your account's address, name your organisation, and say which records you mean. We read that mailbox and answer within 30 days. Until deletion and export reach these records, treat the promises on this page as limited to what is listed here as covered.
 
 ## Take a copy of your data first
 

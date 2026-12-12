@@ -4,7 +4,7 @@ title: "Secure Boot with this machine's own keys"
 description: "Turn on Secure Boot on a Runink River machine using keys generated on that machine: setup steps, what is signed, recovery commands and current limits."
 tags: [river, admin, security]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
@@ -46,3 +46,10 @@ Already installed? Put the firmware in Setup Mode and run `sudo river-secureboot
 - The USB stick starts only with Secure Boot off or in Setup Mode, because its boot loader is not signed by a key your firmware knows.
 - Secure Boot protects the boot chain up to the kernel; the kernel then refuses unsigned modules. A module you build yourself loads once you sign it with `sudo river-secureboot resign`. A firmware password is what stops someone from switching Secure Boot off.
 - Secure Boot keys are separate from the key that signs releases: see [Release signing](release-signing.md).
+
+## Firmware and TPM notes
+
+- **UEFI only.** The image starts in UEFI mode on 64-bit x86. A BIOS-only machine, or the firmware's legacy (CSM) mode, is not supported.
+- **No signed shim.** There is no boot shim signed by a key that stock firmware trusts, so the live stick cannot start with Secure Boot on. Turn it off (or use Setup Mode), install, then enrol this machine's own keys as above.
+- **TPM unlock** is an opt-in install step. If you tick it, the disk key is sealed to the TPM after the first boot, tied to the Secure Boot state, and the passphrase or recovery key keeps working. It is not on by default and has not been shown to work on real hardware: keep the passphrase or recovery key whatever you choose ([ZFS and disk encryption](zfs-encryption.md)).
+- Hardware coverage and what the image ships for graphics, firmware and drivers: [Hardware support](../user-guide/hardware-support.md).

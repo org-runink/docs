@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/river/admin-guide/janitor/"
 
 `river-janitor` is the small program that keeps an installed Runink River machine tidy. It removes old package downloads, old logs and similar clutter, but only what it can prove nobody is using. It never touches system configuration or your documents, and it writes down every decision it makes.
 
-> **Status, 2026-12-11.** The janitor is part of the image's package list, but no signed Runink River release exists yet, so nothing here is in a published release. This page describes the program as it is in the current source tree. It has been tested with automated tests; we have not yet watched it tidy a real machine over weeks.
+> **Status, 2026-12-12.** The janitor is part of the image's package list, but no signed Runink River release exists yet, so nothing here is in a published release. This page describes the program as it is in the current source tree. It has been tested with automated tests; we have not yet watched it tidy a real machine over weeks.
 
 ## When it runs
 

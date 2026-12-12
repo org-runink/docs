@@ -1,6 +1,6 @@
 # Runink Documentation (docs.runink.org)
 
-> Complete OKF v0.3 documentation corpus (494 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
+> Complete OKF v0.3 documentation corpus (507 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
 
 ## AI Endpoints
 - Full corpus bundle: /llms-full.txt
@@ -462,9 +462,10 @@
 - [Create a USB stick](/raw/river/user-guide/write-a-usb-stick.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
 - [Download & verify](/raw/river/user-guide/download-and-verify.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
 - [Install with the graphical installer](/raw/river/user-guide/install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
-- [The Runink River desktop (DEsk)](/raw/river/user-guide/desktop.md): The Runink River desktop is DEsk, a lightweight desktop that runs on Wayland (the modern Linux display system) and is dressed in Runink's colours: the Runink puppy on the boot menu and sign-in screen, and a pasture wallpaper behind it. DEsk replaced KDE Plasma as River's desktop in December 2026.
+- [The Runink River desktop (KDE Plasma)](/raw/river/user-guide/desktop.md): The Runink River desktop is KDE Plasma, running on Wayland only (the modern Linux display system) and dressed in Runink's colours: the Runink puppy on the boot menu and sign-in screen, and a pasture wallpaper. Plasma is chosen but not built or tried yet on this release (the last image booted still has DEsk), and programs that can only draw through X will not run.
 - [Offline install guide](/raw/river/user-guide/install-guide-assistant.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
 - [FAQ & troubleshooting](/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
+- [Quickstart: install Runink River](/raw/river/user-guide/quickstart.md): The shortest path from download to an installed Runink River machine: verify the image, write a USB stick, boot it in UEFI mode with Secure Boot off, and run the installer.
 - [Getting started](/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
 - [Hardware support](/raw/river/user-guide/hardware-support.md): What a machine needs to run Runink River, how the installer decides, which disks it will and will not use, and which graphics and firmware the image carries.
 - [Releases & versioning](/raw/river/user-guide/releases-and-versions.md): How Runink River versions its releases, what a release contains, the checks a release must pass, and which versions are supported.
@@ -475,7 +476,7 @@
 - [Bug reports & feature requests](/raw/river/developer-guide/reporting-issues.md): How to report a Runink River bug that can be acted on, how to propose a feature, and what will be declined because it breaks an invariant.
 - [Build from source](/raw/river/developer-guide/build-from-source.md): Build the Runink River ISO yourself: prerequisites, the local build with one root step, the make targets, VM tests, and what is and is not reproducible today.
 - [Contributing](/raw/river/developer-guide/contributing.md): Contributions are welcome: issues, reviews, documentation and code. Everyone taking part follows the Code of Conduct. Security problems go through the private process, never a publ.
-- [Runink River licensing](/raw/river/developer-guide/licensing.md): Which licence covers which part of Runink River: MIT for the operating system tooling and documentation, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserved marks.
+- [Runink River licensing](/raw/river/developer-guide/licensing.md): Which licence covers which part of Runink River: Apache-2.0 for the open-source parts Runink writes, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, third-party licences and the reserved marks.
 - [Design principles](/raw/river/developer-guide/design-principles.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
 - [How Runink River is governed](/raw/river/developer-guide/governance.md): Who decides what in the Runink River project: the roles, how decisions are made by lazy consensus and votes, how to become a maintainer, the neutrality rules and how conduct reports are handled.
 
@@ -531,7 +532,7 @@
 - [runi/tree](/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.
 - [runi/ingress](/raw/runi/developer-guide/pkg-ingress.md): Reference for the runi/ingress Go package, which records defensible evidence about who connected, for a service behind a TLS-terminating proxy: it believes the proxy's headers only from the proxy, says why when it does not, and keeps the records in a hash chain.
 
-## Runink BARN — The Application Metastore Engine (Open Source) (15 pages)
+## Runink BARN — The Application Metastore Engine (Open Source) (28 pages)
 
 ### User Guide
 - [Runink BARN Documentation](/raw/barn/user-guide/index.md): Runink BARN documentation: the application metastore engine, with the User and Developer guides.
@@ -543,13 +544,26 @@
 - [Migrating from DuckDB](/raw/barn/user-guide/migrate-from-duckdb.md): Export from a columnar analytics database, Parquet and CSV into BARN, and what a columnar workload gives up.
 - [Migrating from ClickHouse](/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
 - [Quickstart: a single-node BARN](/raw/barn/user-guide/quickstart.md): Install a single-node BARN with a read-only SQL endpoint on one Linux machine, and run your first query.
+- [The quickstart data](/raw/barn/user-guide/quickstart-data.md): The quickstart BARN holds Quillmere Freight Lines, a made-up freight company, as BARN tables.
+- [Query the quickstart data](/raw/barn/user-guide/query-the-quickstart-data.md): You query BARN tables with any PostgreSQL client. The gateway is read-only: every write is refused.
+- [Troubleshooting](/raw/barn/user-guide/troubleshooting.md): What you see, why, and what to do. Codes are in Error codes.
 
 ### Developer Guide
 - [Tables and groups API (Fs, Table, TableGroup)](/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
 - [Migrations on BARN](/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
+- [Sealing and keys](/raw/barn/developer-guide/sealing-and-keys.md): Everything BARN stores is encrypted before it reaches the disk or the object store. There is no switch to turn this off.
+- [SQL gateway reference](/raw/barn/developer-guide/sql-gateway-reference.md): The gateway is a read-only PostgreSQL-wire (v3) server. It lets any PostgreSQL client read BARN tables with SELECT. It never writes to BARN.
+- [MCP reference](/raw/barn/developer-guide/mcp-reference.md): barn-mcp is a Model Context Protocol server that lets an agent read BARN. It is read-only in this version: every tool is annotated readOnlyHint: true and none writes.
+- [Graph language reference (BGL)](/raw/barn/developer-guide/graph-language-reference.md): BGL asks graph-shaped questions about entities stored in a BARN table: which entities carry a tag, what is next to this one, how two are connected.
+- [Vectors reference (barn-vec)](/raw/barn/developer-guide/vectors-reference.md): barn-vec is a Rust library crate. Read this page first for what is not there.
+- [Quickstart seeder reference](/raw/barn/developer-guide/quickstart-seeder-reference.md): tidde-demo-seed loads FACE's committed Quillmere quickstart into the quickstart BARN. It writes only what the sources hold; a statement or file it does not understand is an error, never skipped.
+- [BARN error code registry](/raw/barn/developer-guide/error-codes.md): A BARN error code looks like BARN-<FAMILY>-<NNN>. The family says which part of the system raised it.
 
 ### Admin Guide
 - [Operating BARN](/raw/barn/admin-guide/operating.md): The six commands a BARN node answers to, what each one touches, and where to look when a service does not come up.
 - [Backup and restore](/raw/barn/admin-guide/backup-and-restore.md): What to copy to back up a BARN node, what is useless without it, and why stopping first matters.
 - [Upgrading and verifying a release](/raw/barn/admin-guide/upgrading.md): How to check a BARN release is ours before installing it, and how to move an existing node to a new version.
 - [Securing a BARN node](/raw/barn/admin-guide/security.md): What a single-node BARN protects by default, what it does not, and what changes the moment you bind off loopback.
+- [Topology and the replicated object server](/raw/barn/admin-guide/topology-and-objectd-ha.md): BARN, the application metastore engine, keeps its tables as objects. The object store under it is objectd.
+- [Deploy the quickstart BARN](/raw/barn/admin-guide/deploy-the-quickstart-barn.md): The quickstart BARN is a one-replica object server plus a seed Job that loads the Quillmere demo data.
+- [Access and credentials](/raw/barn/admin-guide/access-and-credentials.md): Who may read or write BARN data, and with what. Three kinds of credential exist; none is stored in git.
