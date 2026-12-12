@@ -454,7 +454,7 @@
 ### Admin Guide
 - [Admin guide](/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
 
-## Runink River — Hardened Workstation OS (Open Source) (35 pages)
+## Runink River — Hardened Workstation OS (Open Source) (38 pages)
 
 ### User Guide
 - [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
@@ -497,6 +497,9 @@
 - [river-sandbox](/raw/river/admin-guide/sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
 - [The janitor: housekeeping that deletes only what it can prove is unused](/raw/river/admin-guide/janitor.md): What river-janitor tidies on an installed Runink River machine, when it runs, the rules it never breaks, and the settings in /etc/river/janitor.conf.
 - [The self-healing doctor](/raw/river/admin-guide/self-healing-doctor.md): What river-doctor watches on a Runink River machine, the fixed list of repairs it may make, its kill switch and its tamper-evident audit log.
+- [Runbooks for operators](/raw/river/admin-guide/runbooks.md): Step-by-step procedures for common Runink River problems: a service that is down, a doctor that misbehaves, a bad update, a locked disk, a firewall surprise.
+- [Compliance mapping: CIS, SOC 2 and ISO 27001](/raw/river/admin-guide/compliance-mapping.md): Which Runink River mechanism covers which control family of the CIS Linux benchmarks, SOC 2 and ISO 27001 Annex A. A mapping, not a certification.
+- [Incident response and vulnerability disclosure](/raw/river/admin-guide/incident-response.md): How Runink handles a reported vulnerability from report to advisory, severity, supported versions, and what to do if you suspect an incident.
 
 ## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (28 pages)
 
