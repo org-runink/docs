@@ -1,6 +1,6 @@
 # Runink Documentation (docs.runink.org)
 
-> Complete OKF v0.3 documentation corpus (494 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
+> Complete OKF v0.3 documentation corpus (507 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
 
 ## AI Endpoints
 - Full corpus bundle: /llms-full.txt
@@ -532,7 +532,7 @@
 - [runi/tree](/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.
 - [runi/ingress](/raw/runi/developer-guide/pkg-ingress.md): Reference for the runi/ingress Go package, which records defensible evidence about who connected, for a service behind a TLS-terminating proxy: it believes the proxy's headers only from the proxy, says why when it does not, and keeps the records in a hash chain.
 
-## Runink BARN — The Application Metastore Engine (Open Source) (15 pages)
+## Runink BARN — The Application Metastore Engine (Open Source) (28 pages)
 
 ### User Guide
 - [Runink BARN Documentation](/raw/barn/user-guide/index.md): Runink BARN documentation: the application metastore engine, with the User and Developer guides.
@@ -544,13 +544,26 @@
 - [Migrating from DuckDB](/raw/barn/user-guide/migrate-from-duckdb.md): Export from a columnar analytics database, Parquet and CSV into BARN, and what a columnar workload gives up.
 - [Migrating from ClickHouse](/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
 - [Quickstart: a single-node BARN](/raw/barn/user-guide/quickstart.md): Install a single-node BARN with a read-only SQL endpoint on one Linux machine, and run your first query.
+- [The quickstart data](/raw/barn/user-guide/quickstart-data.md): The quickstart BARN holds Quillmere Freight Lines, a made-up freight company, as BARN tables.
+- [Query the quickstart data](/raw/barn/user-guide/query-the-quickstart-data.md): You query BARN tables with any PostgreSQL client. The gateway is read-only: every write is refused.
+- [Troubleshooting](/raw/barn/user-guide/troubleshooting.md): What you see, why, and what to do. Codes are in Error codes.
 
 ### Developer Guide
 - [Tables and groups API (Fs, Table, TableGroup)](/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
 - [Migrations on BARN](/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
+- [Sealing and keys](/raw/barn/developer-guide/sealing-and-keys.md): Everything BARN stores is encrypted before it reaches the disk or the object store. There is no switch to turn this off.
+- [SQL gateway reference](/raw/barn/developer-guide/sql-gateway-reference.md): The gateway is a read-only PostgreSQL-wire (v3) server. It lets any PostgreSQL client read BARN tables with SELECT. It never writes to BARN.
+- [MCP reference](/raw/barn/developer-guide/mcp-reference.md): barn-mcp is a Model Context Protocol server that lets an agent read BARN. It is read-only in this version: every tool is annotated readOnlyHint: true and none writes.
+- [Graph language reference (BGL)](/raw/barn/developer-guide/graph-language-reference.md): BGL asks graph-shaped questions about entities stored in a BARN table: which entities carry a tag, what is next to this one, how two are connected.
+- [Vectors reference (barn-vec)](/raw/barn/developer-guide/vectors-reference.md): barn-vec is a Rust library crate. Read this page first for what is not there.
+- [Quickstart seeder reference](/raw/barn/developer-guide/quickstart-seeder-reference.md): tidde-demo-seed loads FACE's committed Quillmere quickstart into the quickstart BARN. It writes only what the sources hold; a statement or file it does not understand is an error, never skipped.
+- [BARN error code registry](/raw/barn/developer-guide/error-codes.md): A BARN error code looks like BARN-<FAMILY>-<NNN>. The family says which part of the system raised it.
 
 ### Admin Guide
 - [Operating BARN](/raw/barn/admin-guide/operating.md): The six commands a BARN node answers to, what each one touches, and where to look when a service does not come up.
 - [Backup and restore](/raw/barn/admin-guide/backup-and-restore.md): What to copy to back up a BARN node, what is useless without it, and why stopping first matters.
 - [Upgrading and verifying a release](/raw/barn/admin-guide/upgrading.md): How to check a BARN release is ours before installing it, and how to move an existing node to a new version.
 - [Securing a BARN node](/raw/barn/admin-guide/security.md): What a single-node BARN protects by default, what it does not, and what changes the moment you bind off loopback.
+- [Topology and the replicated object server](/raw/barn/admin-guide/topology-and-objectd-ha.md): BARN, the application metastore engine, keeps its tables as objects. The object store under it is objectd.
+- [Deploy the quickstart BARN](/raw/barn/admin-guide/deploy-the-quickstart-barn.md): The quickstart BARN is a one-replica object server plus a seed Job that loads the Quillmere demo data.
+- [Access and credentials](/raw/barn/admin-guide/access-and-credentials.md): Who may read or write BARN data, and with what. Three kinds of credential exist; none is stored in git.
