@@ -4,7 +4,7 @@ title: "Marketing services: channels, journeys, autonomy, experiments and presen
 description: "Developer reference for the pulse.crm.v1 marketing services: email deliverability and the SMS channel, journeys, autonomy with the kill switch, the weekly owner report and recap, the month calendar, experiments and presence. Not every deployment serves it."
 tags: [pulse, developer, api-reference, marketing]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-12"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "API Reference"
@@ -658,7 +658,10 @@ The rules a reader can rely on:
   * A winner is a PROPOSAL. Nothing is applied until a person approves it (or the account's autonomy level
     approves it); the kill switch stops every experiment from assigning.
   * People in an experiment are stored as a keyed hash of their id, never the id; erasing a contact removes
-    their exposures and outcomes, and their data export lists them.
+    their exposures and outcomes, and their data export lists them. Status, 2026-12-11: that is what the
+    experiments store does when asked; no call serves a contact's experiment erase or export yet, and
+    where the newer PULSE server is in service the in-app account deletion and data export do not reach
+    experiments (see **Delete your account**).
 ```
 
 | Method | Request → Response | Least role | Notes |
