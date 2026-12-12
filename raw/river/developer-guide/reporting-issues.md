@@ -4,7 +4,7 @@ title: "Reporting bugs and requesting features"
 description: "How to report a Runink River bug that can be acted on, what to collect for each kind of problem, how to propose a feature, and which requests are declined because they break an invariant."
 tags: [river, developer, issues]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -41,7 +41,7 @@ Useful output, depending on the problem:
 
 Runink River uses s6, not systemd, so there is no `journalctl` and no `systemctl status`. If the live medium showed its hardware summary screen, attach the saved report described in [Troubleshooting](../user-guide/troubleshooting.md#the-usb-stick).
 
-**Remove private data before you paste.** Hostnames, IP and MAC addresses, disk serial numbers, user names and SSH keys all appear in the output above. Never paste a passphrase or a recovery key.
+**Remove private data before you paste.** Hostnames, IP and MAC addresses, disk serial numbers, user names and SSH keys all appear in the output above. Never paste a passphrase.
 
 Search the open issues and [Troubleshooting](../user-guide/troubleshooting.md) before you open a new one.
 

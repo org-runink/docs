@@ -1,10 +1,10 @@
 ---
 type: Security
 title: "ZFS root and disk encryption"
-description: "How Runink River encrypts the whole disk with ZFS native encryption: the layout, the disk passphrase and the text installer's recovery key, changing the passphrase, memory limits, encrypted backups and file permissions."
+description: "How Runink River encrypts the whole disk with ZFS native encryption: the layout, the disk passphrase you choose, opt-in TPM unlock, changing the passphrase, memory limits, encrypted backups and file permissions."
 tags: [river, admin, zfs-encryption]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Platform"
@@ -53,10 +53,14 @@ Every dataset should show `aes-256-gcm`, encryption root `zriver`, and key statu
 
 ## The key
 
-- **Chosen by you in the graphical installer** (a passphrase of at least 12 characters, typed twice), or **generated in memory by the text installer** by default (32 random bytes as 64 hexadecimal characters). Either way it is passed to `zpool create` on standard input and never written to any file.
-- **A generated key is shown once**, as the recovery key, in groups of eight characters. Type it without the spaces.
-- **The same secret as the boot passphrase.** ZFS keeps exactly one wrapping key per encryption root, so the secret you set at install (your passphrase or the generated recovery key) is what the machine asks for at every boot.
-- **Asked for at every boot** by the initramfs. An unlock tool for a hardware security chip (TPM) exists and passes its test in a virtual machine with a software TPM, but it has not been tried on a real TPM and the installer does not set it up, so every boot is attended.
+- **You choose it.** The graphical installer asks for a passphrase of at least 12 characters, typed twice. It generates nothing: there is no recovery key, no QR code and no groups to copy back. It is passed to `zpool create` on standard input and never written to any file. It lives only in the installer's memory, so if the installer restarts before the install starts, it asks again.
+- **The text installer** asks whether the key is generated or your own. By default it generates 32 random bytes as 64 hexadecimal characters and shows them once, in groups of eight; type that key at boot without the spaces. Answer `own` to choose a passphrase instead.
+- **The same secret at every boot.** ZFS keeps exactly one wrapping key per encryption root, so the secret you set at install is what the machine asks for at every boot.
+- **Lose it and the data is gone.** No escrow exists: Runink keeps no copy and cannot reset it.
+
+### TPM unlock (opt-in)
+
+Ticking the TPM box in the graphical installer (TPM 2.0 only) adds a step after the first boot with Secure Boot on. It asks for the pool passphrase, checks it with ZFS (a typo is refused and nothing is sealed), then seals it to the TPM against PCR 7, which holds the Secure Boot state and enrolled keys. While that state is unchanged the machine can unlock itself; if it changes, the TPM refuses and the boot prompt asks for the passphrase. The passphrase is never changed or removed and always keeps working. `river-tpm forget` removes the sealed copy. It passes its tests with a software TPM and has not been shown on real hardware; see [Secure Boot](secure-boot.md#firmware-and-tpm-notes).
 
 ### Change it
 
@@ -64,9 +68,9 @@ Every dataset should show `aes-256-gcm`, encryption root `zriver`, and key statu
 sudo zfs change-key zriver       # prompts for the new passphrase, twice
 ```
 
-This re-wraps the master key without rewriting data. Because there is one wrapping key, **the new passphrase replaces the old secret**: the old one stops working at once. Record the new one before you reboot.
+This re-wraps the master key without rewriting data. Because there is one wrapping key, **the new passphrase replaces the old one**: the old one stops working at once. Record the new one before you reboot.
 
-> **Lose the passphrase and the recovery key, and the data is gone.** There is no back door.
+> **Lose the passphrase and the data is gone.** There is no back door.
 
 ## Memory: the ZFS cache and zram
 

@@ -4,7 +4,7 @@ title: "Keyboard layout and system language"
 description: "Where Runink River stores the language and keyboard settings the installer applied, and how to change the console, login screen, desktop layout and language afterwards."
 tags: [river, admin, locale]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
@@ -38,7 +38,7 @@ sudo mkinitcpio -P
 
 - **For the login screen:** edit the `XKB_DEFAULT_LAYOUT` (and `XKB_DEFAULT_VARIANT`) values on the `command` line in `/etc/greetd/config.toml`. They apply from the next login screen.
 
-> **Check the passphrase first.** Your disk passphrase is typed at boot with the console keymap. The recovery key is only hexadecimal characters, but make sure you can still type your passphrase with the new layout before you reboot.
+> **Check the passphrase first.** Your disk passphrase is typed at boot with the console keymap. Make sure you can still type your passphrase with the new layout before you reboot.
 
 ## Change the language
 

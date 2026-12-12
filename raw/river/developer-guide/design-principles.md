@@ -4,7 +4,7 @@ title: "Runink River design principles"
 description: "The invariants every change to Runink River must keep, what each means on your machine, and how it is checked."
 tags: [river, developer, design-principles]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -20,7 +20,7 @@ Runink River is a Linux workstation operating system. Its maintainers keep a sho
 |---|---|---|
 | s6, never systemd | No `.service` units and no `systemctl`. Services are s6-rc oneshots and longruns. See [Services and s6](../admin-guide/services-s6.md). | systemd packages are on the closure ban list |
 | Exactly one kernel, `linux-runink` | One pinned kernel; the stock `linux` package is forbidden. OpenZFS is a separate module package. See [The kernel](../admin-guide/kernel.md). | the closure ban list and the kernel build |
-| ZFS root, encrypted | Every dataset inherits aes-256-gcm encryption from one encryption root; the key is a passphrase you choose, or a generated recovery key shown once. The EFI partition at `/boot` is the only unencrypted filesystem. See [ZFS and encryption](../admin-guide/zfs-encryption.md). | the installer's disk step |
+| ZFS root, encrypted | Every dataset inherits aes-256-gcm encryption from one encryption root; the key is a passphrase you choose; nothing is generated for you and nothing escrows it. The EFI partition at `/boot` is the only unencrypted filesystem. See [ZFS and encryption](../admin-guide/zfs-encryption.md). | the installer's disk step |
 | Secrets handled like `/etc/shadow` | Secret files are mode 0600 in 0700 directories, owned by their one reader, and re-checked at every boot. No secret or key is baked into an image. | the `river-perms` service and the release gate's secret scan |
 | Pinned, signed software supply | Software comes from pinned repositories and the signed `[runink]` repository. There is no app store, Flatpak or container runtime in the base image, and no telemetry. | the explicit and closure ban lists |
 | The package manifest is an allow-list | Packages are listed one by one, never by group. | the profile-manifest and closure lints |

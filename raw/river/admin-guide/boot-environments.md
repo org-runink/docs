@@ -4,7 +4,7 @@ title: "Boot environments and rollback"
 description: "Snapshot the system's ZFS boot environment before a risky change, roll back from the live USB stick, or boot a clone, using zfs and GRUB directly."
 tags: [river, admin, boot-environments]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
@@ -53,7 +53,7 @@ A rollback returns the BE to the snapshot and discards every change since. Do it
 ```bash
 # in the live session (a terminal)
 sudo zpool import -N zriver
-sudo zfs load-key zriver                            # your passphrase or recovery key
+sudo zfs load-key zriver                            # your passphrase
 sudo zfs rollback -r zriver/ROOT/runink@pre-update
 sudo zpool export zriver                            # always export before rebooting
 ```

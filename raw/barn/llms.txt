@@ -19,6 +19,7 @@ Full site index: https://docs.runink.org/llms.txt
 - [Query the quickstart data](https://docs.runink.org/raw/barn/user-guide/query-the-quickstart-data.md): You query BARN tables with any PostgreSQL client. The gateway is read-only: every write is refused. See the SQL gateway reference for the protocol, tokens and limits.
 - [Migrating from ClickHouse](https://docs.runink.org/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
 - [Troubleshooting](https://docs.runink.org/raw/barn/user-guide/troubleshooting.md): What you see, why, and what to do. Codes are in Error codes.
+- [Compatibility and support](https://docs.runink.org/raw/barn/user-guide/compatibility-and-support.md): What a version number promises, which Rust version BARN is built with, how a release is verified, and what is not promised yet.
 
 ## Developer Guide
 

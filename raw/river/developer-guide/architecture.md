@@ -4,7 +4,7 @@ title: "Runink River image architecture and boot chain"
 description: "How a Runink River machine is put together: the two image layers, how an installed machine boots from GRUB to the login screen, and the s6 services involved."
 tags: [river, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -44,7 +44,7 @@ The package set is an allow-list: a manifest curated package by package, never b
 ## From power-on to the login screen
 
 1. **Firmware and GRUB.** UEFI firmware loads GRUB from the EFI system partition. That partition is mounted at `/boot` and holds the kernel, the initramfs and `grub.cfg`, because GRUB cannot read a natively encrypted ZFS pool.
-2. **Initramfs.** The kernel command line names the root dataset (`root=ZFS=<pool>/ROOT/<boot environment>`). The initramfs is built with the hooks `base udev autodetect microcode modconf kms plymouth keyboard keymap block zfs filesystems`. The `zfs` hook imports the pool, asks on the console for the pool passphrase (or recovery key) and mounts the boot environment at `/`; the Plymouth splash covers the wait.
+2. **Initramfs.** The kernel command line names the root dataset (`root=ZFS=<pool>/ROOT/<boot environment>`). The initramfs is built with the hooks `base udev autodetect microcode modconf kms plymouth keyboard keymap block zfs filesystems`. The `zfs` hook imports the pool, asks on the console for the pool passphrase and mounts the boot environment at `/`; the Plymouth splash covers the wait.
 3. **s6-linux-init and s6-rc.** `s6-linux-init` becomes process 1 and starts supervision; `s6-rc` brings up the compiled service bundle in dependency order.
 4. **Services.** The project's own services include `runink-fw` (loads the default-deny firewall), `zfs-mount` (mounts the pool's remaining datasets such as `/home`), `river-perms` (re-asserts secret-file modes), `river-acl`, `NetworkManager`, `sshd` (still blocked by the firewall until you open port 22), `plymouth-quit` and `greetd`. Network and SSH services depend on the firewall, so they never run before it.
 5. **Login.** greetd shows the login screen and opens the session through PAM with elogind (the standalone login and seat manager). Per-user PipeWire and WirePlumber run as that user's s6 services.
