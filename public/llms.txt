@@ -1,12 +1,12 @@
 # Runink Documentation (docs.runink.org)
 
-> Complete OKF v0.3 documentation corpus (489 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
+> Complete OKF v0.3 documentation corpus (494 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
 
 ## AI Endpoints
 - Full corpus bundle: /llms-full.txt
 - Individual page raw OKF Markdown: /raw/{product}/{guide}/{slug}.md
 
-## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (111 pages)
+## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (112 pages)
 
 ### User Guide
 - [Overview](/raw/tidde/user-guide/overview-ref.md): Runink TIDDE (Trusted Intelligence for Developer & Data Experience) is the console and platform that runs the Runink applications and governs the work around them: the clusters and.
@@ -124,8 +124,9 @@
 - [Release notes](/raw/tidde/admin-guide/release-notes.md): How release notes are produced from merged changes: the curator's grounded notes in each repository, and the release question that shows the merged list to the accountable person.
 - [CI runner pools and cloud runners](/raw/tidde/admin-guide/rust-runners-and-runner-pools.md): How the CI runner pools work: how the pool controller decides replica counts, the slot loop, just-in-time runners on cloud platforms, and what is and is not live.
 - [Security listeners (Pentester persona)](/raw/tidde/admin-guide/security-listeners-pentester.md): How TIDDE's Pentester persona is meant to turn public security advisories into a local answer to 'are we in danger?': the feeds, the local match, and the Alarm, Digest and Ignore decisions.
+- [Single sign-on: Google and Microsoft](/raw/tidde/admin-guide/single-sign-on-google-and-microsoft.md): Administrator page on setting up single sign-on for the TIDDE console: how to create the Google OAuth client and the Microsoft Entra app registration, which settings the TIDDE console reads, who is allowed in, and what to check when sign-in is refused.
 
-## Runink PULSE — Prescriptive Unified Lead & Social Engine (112 pages)
+## Runink PULSE — Prescriptive Unified Lead & Social Engine (113 pages)
 
 ### User Guide
 - [PULSE Documentation](/raw/pulse/user-guide/overview.md): Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and.
@@ -244,8 +245,9 @@
 - [Autonomy levels and the kill switch](/raw/pulse/admin-guide/autonomy-and-kill-switch.md): Administrator page for Settings › Autonomy: how an account sets how much PULSE may do on its own, what it may never do, and how to stop everything at once.
 - [Channels, deliverability, consent and quiet hours](/raw/pulse/admin-guide/channels-deliverability-and-consent.md): Administrator page for the four Settings › Integrations cards that control email deliverability, SMS templates and messages, journeys, and consent with quiet hours.
 - [Spend control](/raw/pulse/admin-guide/spend-control.md): Administrator page on spend control: caps per channel, pacing, spend imported from a CSV, the stop switch and pause or scale proposals.
+- [Single sign-on: Google and Microsoft](/raw/pulse/admin-guide/single-sign-on-google-and-microsoft.md): Administrator page on setting up single sign-on for PULSE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings PULSE reads, who is allowed in, and what to check when sign-in is refused.
 
-## Runink FACE — Fulfilment Autonomous Claims Engine (153 pages)
+## Runink FACE — Fulfilment Autonomous Claims Engine (154 pages)
 
 ### User Guide
 - [FACE Documentation](/raw/face/user-guide/overview.md): FACE by Runink (Fulfilment Autonomous Claims Engine) is Runink's sovereign operational-intelligence product: it connects to your warehouses, ERPs, telematics, sensors and cameras.
@@ -405,6 +407,7 @@
 - [Política de privacidad de la app FACE (ES)](/raw/face/admin-guide/privacy-es.md): SPDX-FileCopyrightText: 2026 Runink
 - [Politique de confidentialité de l'application FACE (FR-CA)](/raw/face/admin-guide/privacy-fr-ca.md): SPDX-FileCopyrightText: 2026 Runink
 - [Política de privacidade do app FACE (PT-BR)](/raw/face/admin-guide/privacy-pt-br.md): SPDX-FileCopyrightText: 2026 Runink
+- [Single sign-on: Google and Microsoft](/raw/face/admin-guide/single-sign-on-google-and-microsoft.md): Administrator page on setting up single sign-on for FACE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings FACE reads, who is allowed in, and what to check when sign-in is refused.
 
 ## Runink LUNA — Sovereign Personal Companion App (37 pages)
 
@@ -451,7 +454,7 @@
 ### Admin Guide
 - [Admin guide](/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
 
-## Runink River — Hardened Workstation OS (Open Source) (33 pages)
+## Runink River — Hardened Workstation OS (Open Source) (35 pages)
 
 ### User Guide
 - [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
@@ -459,7 +462,7 @@
 - [Create a USB stick](/raw/river/user-guide/write-a-usb-stick.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
 - [Download & verify](/raw/river/user-guide/download-and-verify.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
 - [Install with the graphical installer](/raw/river/user-guide/install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
-- [Using the desktop](/raw/river/user-guide/desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
+- [The Runink River desktop (DEsk)](/raw/river/user-guide/desktop.md): The Runink River desktop is DEsk, a lightweight desktop that runs on Wayland (the modern Linux display system) and is dressed in Runink's colours: the Runink puppy on the boot menu and sign-in screen, and a pasture wallpaper behind it. DEsk replaced KDE Plasma as River's desktop in December 2026.
 - [Offline install guide](/raw/river/user-guide/install-guide-assistant.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
 - [FAQ & troubleshooting](/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
 - [Getting started](/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
@@ -491,6 +494,8 @@
 - [The linux-runink kernel](/raw/river/admin-guide/kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
 - [ZFS & encryption](/raw/river/admin-guide/zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
 - [river-sandbox](/raw/river/admin-guide/sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
+- [The janitor: housekeeping that deletes only what it can prove is unused](/raw/river/admin-guide/janitor.md): What river-janitor tidies on an installed Runink River machine, when it runs, the rules it never breaks, and the settings in /etc/river/janitor.conf.
+- [The self-healing doctor](/raw/river/admin-guide/self-healing-doctor.md): What river-doctor watches on a Runink River machine, the fixed list of repairs it may make, its kill switch and its tamper-evident audit log.
 
 ## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (28 pages)
 
