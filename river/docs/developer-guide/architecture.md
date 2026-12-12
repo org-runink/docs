@@ -4,7 +4,7 @@ title: "Runink River image architecture and boot chain"
 description: "How a Runink River machine is put together: the two image layers, how an installed machine boots from GRUB to the login screen, and the s6 services involved."
 tags: [river, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-11"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -26,6 +26,7 @@ Runink River is a Linux workstation operating system. It is delivered as one ins
 | Desktop | DEsk, a Wayland desktop, with greetd and gtkgreet (run inside the cage kiosk compositor) as the login screen, PipeWire for sound and NetworkManager for networking. See [Using the desktop](../user-guide/desktop.md). |
 | Installer | a graphical installer, a text installer and a numbered series of install steps, with a hardware probe and planner. See [Install](../user-guide/install.md). |
 | Host policy | the `runink-fw` firewall, `river-perms` (secret-file permissions), `river-sandbox` for untrusted code, and sysctl and zram tuning. See [Firewall](../admin-guide/firewall.md) and [The river-sandbox](../admin-guide/sandbox.md). |
+| Self-care | `river-doctor`, the self-healing doctor, and `river-janitor`, the housekeeping program. See [The self-healing doctor](../admin-guide/self-healing-doctor.md) and [The janitor](../admin-guide/janitor.md). |
 
 Most other software on the image is an Arch Linux package taken from one pinned archive snapshot at build time, verified, and republished unchanged into Runink River's own signed `[runink]` repository. That repository is the only one an installed machine uses: see [The runink package repositories](../admin-guide/package-repository.md).
 
@@ -54,4 +55,4 @@ Image components written in Rust include the installer's backend and first-boot 
 
 ## Not available today
 
-The kernel is not booted as a signed unified image, there is no TPM unlock of the pool, and updates are not installed as one new boot environment per release. These are plans, not features.
+The kernel is not booted as a signed unified image, there is no TPM unlock of the pool, and updates are not installed as one new boot environment per release. TPM unlock is under construction and in-place upgrades on ZFS boot environments are at the design stage; neither is a feature yet.
