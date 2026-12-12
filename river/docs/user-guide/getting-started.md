@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/river/user-guide/getting-started/"
 
 Runink River is a Linux desktop operating system that fits on a USB stick. You boot the stick, look around the live desktop, and install it when you like it. The install needs no network, because it copies the live system from the stick to your disk.
 
-> The first signed release has not been cut, so there is no signed image yet. Use an unsigned development build or build the image yourself ([Releases and versions](releases-and-versions.md)).
+> For the shortest path see the [Quickstart](quickstart.md). The first signed release has not been cut, so there is no signed image yet. Use an unsigned development build or build the image yourself ([Releases and versions](releases-and-versions.md)).
 
 ## The steps
 

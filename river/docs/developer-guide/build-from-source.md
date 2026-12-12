@@ -4,7 +4,7 @@ title: "Build the Runink River ISO from source"
 description: "Prerequisites, the local build with one root step, the make targets, VM tests and what is reproducible when building the Runink River installer ISO."
 tags: [river, developer, build-from-source]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -16,6 +16,8 @@ resource: "https://docs.runink.org/river/developer-guide/build-from-source/"
 
 Runink River is a Linux workstation operating system delivered as an installer ISO named `runink-river-<date>-x86_64.iso`. This page is the short path to building that ISO yourself on a Linux machine and testing it in a virtual machine. The build compiles the kernel and ZFS from source, installs the image from a local signed `[runink]` package repository, and runs in a pinned Arch Linux container.
 
+> The river-rs source tree is private; only the ISO is downloadable ([Licensing](licensing.md)). This page is for maintainers and people given access to the tree.
+
 ## What you need
 
 - A Linux host with rootless podman. The build environment, an Arch Linux container pinned by digest and archive snapshot, runs inside it.
@@ -23,6 +25,7 @@ Runink River is a Linux workstation operating system delivered as an installer I
 - Time: the kernel and ZFS are compiled on every build.
 - Root once, for the last step, which needs mounts and loop devices.
 - For VM tests: QEMU with KVM and OVMF firmware.
+- A `go` binary on the host: the build script's prerequisite check still asks for it, although nothing in the build uses Go.
 
 ## Build
 
@@ -55,11 +58,23 @@ The ISO step needs an overlay upper directory that is not on ZFS. A nested or sa
 
 Two scripts under `build/` boot the ISO in QEMU with OVMF firmware: `qemu-gui-test.sh` installs with no human by driving the graphical installer's calls, reboots into the installed system, unlocks the pool and checks the desktop and network; `qemu-test.sh` checks the live medium without installing. Both overlay the source tree's installer onto an older image, so passing the installer test does not prove the unaided live medium boots to the installer.
 
+## Package pins and the build
+
+The Rust components are packaged by a release workflow that builds every package in the pinned Arch root and publishes the packages and a `rust-bin.lock` as a draft release. A maintainer publishes that draft, then pins the lock into `build/rust-bin.lock` by pull request. The local ISO build today builds the components from source and rewrites `build/rust-bin.lock` in your checkout, so a build leaves that tracked file modified: do not commit it by accident.
+
+The last step of the build needs root and is run by the release owner, not by CI. No workflow builds or uploads the ISO yet: signing and publishing an image are manual steps ([How releases are signed](../admin-guide/release-signing.md)).
+
+The installer's own checks are unit tests with a fake system, plus the two guest harnesses above, which are run by hand and are not a release gate. A real-hardware run and a TPM test in a guest have not been done.
+
 ## Pins and reproducibility
 
 - A pinned mirror list fixes the one Arch Linux Archive snapshot all Arch packages come from at build time.
 - The kernel, its patch and OpenZFS are pinned by checksum and checked against upstream signatures.
 - The ISO is not reproducible: bit-for-bit identical rebuilds have not been achieved or compared. A release maintainer therefore checks published artifacts against their own build before signing. See [How releases are signed](../admin-guide/release-signing.md).
+
+## Licence headers
+
+New files carry an SPDX header; see [Licensing](licensing.md#new-files). To contribute, see [Contributing](contributing.md).
 
 ## Implementation languages
 

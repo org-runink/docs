@@ -72,7 +72,7 @@ Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
 
 | You want to | Read |
 |---|---|
-| Use it: get the image, install, everyday tasks | [Getting started](getting-started.md), [Download and verify](download-and-verify.md), [Write a USB stick](write-a-usb-stick.md), [Install](install.md), [First boot](first-boot.md), [The desktop](desktop.md), [Hardware support](hardware-support.md), [FAQ](faq.md), [Troubleshooting](troubleshooting.md) |
+| Use it: get the image, install, everyday tasks | [Quickstart](quickstart.md), [Getting started](getting-started.md), [Download and verify](download-and-verify.md), [Write a USB stick](write-a-usb-stick.md), [Install](install.md), [First boot](first-boot.md), [The desktop](desktop.md), [Hardware support](hardware-support.md), [FAQ](faq.md), [Troubleshooting](troubleshooting.md) |
 | Administer a machine | [Boot environments](../admin-guide/boot-environments.md), [Keyboard and language](../admin-guide/keyboard-and-language.md), [Networking](../admin-guide/networking.md), [Services with s6](../admin-guide/services-s6.md), [Updates](../admin-guide/updates.md), [The janitor](../admin-guide/janitor.md), [The self-healing doctor](../admin-guide/self-healing-doctor.md), [Firewall](../admin-guide/firewall.md), [Secure Boot](../admin-guide/secure-boot.md), [Verify a release](../admin-guide/verify-a-release.md) |
 | Develop or contribute | [Architecture](../developer-guide/architecture.md), [Design principles](../developer-guide/design-principles.md), [Build from source](../developer-guide/build-from-source.md), [Contributing](../developer-guide/contributing.md), [Governance](../developer-guide/governance.md), [Licensing](../developer-guide/licensing.md) |
 

@@ -4,7 +4,7 @@ title: "Contributing to Runink River"
 description: "How to propose a change to Runink River: the rules every change keeps, the Developer Certificate of Origin sign-off on every commit, licence headers on new files, the checks to run and the test expected with each behaviour change."
 tags: [river, developer, contributing]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -55,14 +55,7 @@ Your sign-off covers the whole change, whatever tools you used to write it, so r
 
 ## Licence headers on new files
 
-Every file declares its licence in an SPDX header (a standard one-line licence tag), or in the project's licence map if it cannot carry a comment:
-
-```sh
-# SPDX-FileCopyrightText: 2026 The RIVER Authors
-# SPDX-License-Identifier: MIT
-```
-
-MIT is the default; the kernel packaging is GPL-2.0-only and the OpenZFS packaging CDDL-1.0. [Licensing](licensing.md) lists the map.
+Every file declares its licence in an SPDX header (a standard one-line licence tag). The header to use, and which licence covers which part, are on [Licensing](licensing.md#new-files).
 
 ## Checks to run
 

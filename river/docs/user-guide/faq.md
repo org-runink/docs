@@ -48,7 +48,7 @@ Runink River does not include telemetry components, and the Firefox policy shipp
 
 ### What is the licence?
 
-[Licensing](../developer-guide/licensing.md) lists which licence covers which part.
+The sources the ISO is built from, and the open-source parts of Barn and Runi, are Apache-2.0, copyright Daniel Paes. The river-rs source tree is private and only the ISO is downloadable. [Licensing](../developer-guide/licensing.md) lists which licence covers which part.
 
 ## Installing
 

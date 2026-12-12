@@ -4,7 +4,7 @@ title: "Install Runink River from the live USB stick"
 description: "Boot the stick, try the live desktop, then install with the graphical or text installer: how the installer measures your machine, confirms disks by serial, asks for your disk passphrase and what it sets up."
 tags: [river, user, install]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -25,9 +25,9 @@ Runink River is a whole operating system and replaces what is on the disks you c
 ## Before you start
 
 - **Back up** anything on the disks you will install to. Disks you confirm are erased completely; other disks are left alone.
-- Have **pen and paper** ready, or a password manager, for the disk passphrase you will choose.
+- Have **pen and paper** ready, or a password manager, for the disk recovery key the installer shows you (see [the recovery key](#the-encryption-passphrase-and-the-recovery-key)).
 - On a laptop, plug in the power cable.
-- Turn **Secure Boot off** in the firmware settings to start the stick. To have Secure Boot on the installed system, choose **Reset to Setup Mode** in the firmware and tick the Secure Boot box in the installer ([Secure Boot](../admin-guide/secure-boot.md)).
+- Start the machine in **UEFI** mode; a BIOS-only machine is not supported. Turn **Secure Boot off** in the firmware settings first: the live stick does not start with it on. To have Secure Boot on the installed system, choose **Reset to Setup Mode** in the firmware and tick the Secure Boot box in the installer ([Secure Boot](../admin-guide/secure-boot.md)).
 - Check the machine against the [system requirements](getting-started.md#system-requirements).
 
 ## Start the live system
@@ -43,6 +43,8 @@ Runink River is a whole operating system and replaces what is on the disks you c
    | **Runink River — Try or Install (show boot messages)** | No splash screen: every kernel and service line scrolls by. |
    | **Runink River — Text installer (no graphics)** | No desktop: the text installer on the console. |
 
+The graphical entries show the Runink River splash with a progress bar while the system starts; press **Esc** to see the boot messages behind it.
+
 3. **Try it.** The default entry signs in by itself as a live user and starts the desktop ([The desktop](desktop.md)). Nothing on your disks is touched until you confirm the install. If the desktop cannot start on your computer, the installer opens full screen instead.
 4. **Install it.** Use the installer window, or open it again from the desktop. A text console is on Ctrl+Alt+F2.
 
@@ -55,7 +57,7 @@ Runink River is a whole operating system and replaces what is on the disks you c
 3. **Your computer.** The installer has already measured the machine and made a plan: the processor, the memory, which disks it will use and how. Each disk to be erased is shown with its model, size and **serial number**; disks it will not use are listed with the reason. A machine below the [minimums](hardware-support.md#minimums) stops here with "This computer is not supported" and the reason. On a test machine or virtual machine, **Details**, then **Try anyway (lab)** waives the minimums.
 4. **Erase and install.** The one safety question. A confirmation says what will be deleted and asks you to type `ERASE` (the word in the screen's language). It confirms exactly the disks shown, by serial. The stick you started from is never offered.
 5. **Name and administrator.** Choose a computer name (lowercase letters, numbers and dashes; default `runink`), an administrator user name and a password typed twice, and optionally paste an SSH public key to sign in over the network later. SSH also needs port 22 opened in the [firewall](../admin-guide/firewall.md). Your account uses `sudo` with its own password; the root account stays locked.
-6. **Disk passphrase.** The disk is encrypted. Choose the passphrase that unlocks it: at least 12 characters, typed twice (an empty, too short or mismatched entry is refused, and there is no attempt limit). **The computer asks for this passphrase every time it starts.** It is never stored on the computer and never written to a file or log, and without it nothing on the disk can be read. Write it down and keep it safe: nobody can reset it for you.
+6. **Your recovery key.** The disk is encrypted, and the installer makes the key. It is shown once, large, as eight groups of eight characters, with a QR code for a phone. Write it down, or save it as a text file to a second USB stick if one is plugged in (never to the stick you started from). To go on you must type some of the groups back, which proves your copy is readable. **The computer asks for this key every time it starts**, typed without the spaces. It is never stored on the computer and never written to a log, and without it nothing on the disk can be read. Nobody can reset it for you.
 7. **Installing.** A progress bar and one plain-words line per step. If a step fails the screen names it, with the log and **Retry**.
 8. **Finished.** Take out the stick and restart. Continue with [First boot](first-boot.md).
 
@@ -97,3 +99,33 @@ With two or more eligible internal disks, the plan combines them into one pool w
 | The kernel | `sudo dmesg`, or boot **Try or Install (show boot messages)** |
 
 For a bug report, the hardware report describes the computer: graphics chip, network devices, devices with no driver and the kernel messages that matter. Print it in a live terminal with `river-live-fallback --report`. Serial numbers, network addresses, host and user names and e-mail addresses are removed before a copy can be saved to the stick, because that part of the stick is not encrypted. You can attach the report to an issue ([Reporting issues](../developer-guide/reporting-issues.md)).
+
+## The encryption passphrase and the recovery key
+
+The installed disk is encrypted with ZFS native encryption ([ZFS and disk encryption](../admin-guide/zfs-encryption.md) is the one place that explains how). What you do:
+
+- The **graphical installer** makes a random key and shows it once as the recovery key: 64 characters in eight groups of eight. That key is the boot passphrase. Type it at every start, without the spaces.
+- The **text installer** can instead take a passphrase of your own, or generate the key the same way.
+- Nothing stores the key on the computer. If you lose it, the data cannot be read: there is no reset.
+
+To change it later, see [First boot](first-boot.md#next-steps).
+
+## Installing over the local network (LAN pairing)
+
+One machine can install another on the same network. Both start the live stick and run `sudo runink-install`, then choose a role:
+
+| Role | Menu entry | What it does |
+|---|---|---|
+| The machine to be installed (target) | **Let another machine install this one** | Shows a name, a one-time pairing code valid for 15 minutes, and the fingerprint of a fresh key made for this session. |
+| The machine you work at (operator) | **Install other machines on this network** | Lists the targets that announce themselves, asks you to type the target's code and shows the target's key fingerprint. |
+
+Compare the fingerprint with the target's screen before you go on. The target's owner then answers `y` on the target to allow this one operator. The operator sees the plan, types the serial of every disk to be erased, and the install output streams to the operator's screen. The recovery key is shown once on the operator and once on the target. Pairing uses IPv6 link-local addresses only, so it works inside one network segment and never across routers. The live stick's firewall opens the pairing ports for this and an installed machine keeps them closed ([Firewall](../admin-guide/firewall.md#on-the-live-medium)).
+
+## What the installer does not do yet
+
+- **No boot on real hardware has been proven.** The installer and the installed system have been exercised in virtual machines, not shown to work on a range of real machines.
+- **Secure Boot must be off to start the stick.** There is no signed boot shim, so the stick does not start with Secure Boot on. An installed system can use Secure Boot with its own keys ([Secure Boot](../admin-guide/secure-boot.md)), but that is also not proven on real hardware.
+- **TPM unlock is opt-in and not proven on hardware.** Unlocking the disk with a TPM is not on by default and has not been shown to work on a real machine ([Secure Boot](../admin-guide/secure-boot.md#firmware-and-tpm-notes)).
+- **UEFI only.** BIOS-only machines are not supported.
+- **No signed release exists yet**, so there is nothing signed to download ([Releases and versions](releases-and-versions.md)).
+- **The first Plasma image is not built yet.** KDE Plasma (Wayland only) is chosen as the desktop, but the last image anyone started still has DEsk ([The desktop](desktop.md)).
