@@ -33,6 +33,25 @@ The name is always "Runink River" in full: a bare "River" is the name of an unre
 
 **The desktop.** The desktop is now KDE Plasma on Wayland only ([The desktop](desktop.md)). The change is in the source tree, but no image has been built with it, so every desktop statement on these pages about Plasma is untried. The measurements below come from the build of 2026-12-11, which still had the previous desktop (DEsk): it started a live desktop in a virtual machine with as little as 4 GiB of memory, reaching the sign-in screen in 28 to 91 seconds. The spread comes mostly from whether the host machine had the image cached already, not from the memory size, so treat these as rough. Plasma's start time has not been measured.
 
+### What is in place today
+
+Everything below was run in a virtual machine or by automated tests unless it says otherwise. Nothing has been run on real hardware by us yet.
+
+| Area | What works | What is not shown yet |
+|---|---|---|
+| Install | The graphical installer ran start to finish onto a blank virtual disk, and the installed system came up with its home folder, firewall, machine identity and on-device assistant model | Secure Boot enrolment during install; one check that the installed system carries no live-session-only programs failed and is being looked into; real disks |
+| Secure Boot | Own keys, 9 of 9 virtual-machine checks, including a tampered boot file being refused | Real hardware |
+| TPM unlock | Seal, unattended unseal after a restart, and refusal after the boot state changes, 18 of 18 steps with a software TPM | A real TPM; wiring into the installer, so the disk key is still typed at every boot |
+| Updates as a new boot environment | A failed upgrade cleans up and leaves the old system untouched, on a real ZFS pool | A completed upgrade followed by a restart; the installer does not use it |
+| Self-care programs | The doctor and the janitor are in the image and pass their automated tests | Weeks of use on a real machine |
+| Cluster agent | Three nodes with mutual TLS agree on a plan and refuse one that would lose a quorum, in tests on one machine | Separate machines |
+| Cloud image | A smaller cloud and headless install that leaves out the model files and fetches them at first boot | A published cloud image |
+| Build and checks | The installer's package tools and the build lints now run as Rust programs; the older Go programs are still in the source tree | Removal of the Go programs |
+
+**Not in place:** a signed release, a boot on real hardware, an image with the new KDE Plasma desktop, spoken dictation working in a test machine, signed build provenance (SLSA), and the benchmark runs.
+
+### Detail
+
 What the current development build has:
 
 - **No systemd anywhere.** The image build checks every package and its dependencies; in the build of 2026-12-11, measured, none of the repository's packages links or loads systemd.
@@ -44,7 +63,7 @@ In progress, not available yet:
 
 - **Unlocking the disk with a TPM** (a security chip on the motherboard). The unlock tool works in a test virtual machine with a software TPM: it seals a test secret, unseals it after a restart with nobody typing, and refuses once the measured boot state changes. The virtual machine's firmware sometimes hangs when a TPM is attached, so those runs are retried. It has not been tried on a real TPM or on an installed system, so the disk key is still typed at every boot.
 - **Voice with the assistant.** Spoken answers through the assistant and dictation with a microphone have not been shown to work end to end.
-- **Answers that appear word by word** in the chat window. Today an answer appears in one piece.
+- **Answers that appear word by word** in the chat window. The assistant can now send an answer in pieces behind a setting, tested with stand-in answers only and not yet with the real model. Today an answer appears in one piece.
 - **Updates installed as a new boot environment** for each release, with an automatic return to the old one if the new one fails. A tool for it exists and passes its automated tests. In a test virtual machine on a real ZFS pool, an upgrade that fails cleans up after itself and leaves the old system untouched. A successful upgrade, and the return to the old system, have not been shown to work end to end yet, and the tool is not part of the installer; today you [snapshot and roll back by hand](../admin-guide/boot-environments.md).
 
 Installs happen from a USB stick on x86-64 PCs with UEFI firmware.

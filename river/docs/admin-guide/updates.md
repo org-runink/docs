@@ -20,6 +20,8 @@ Runink River is a workstation, so it keeps **pacman** (Arch Linux's package mana
 
 ## Update the system
 
+> **Status, 2026-12-12.** The image has a package-manager hook that takes a boot environment (a bootable copy with its own kernel) before every package transaction, and stops the transaction if it cannot (see [Boot environments and rollback](boot-environments.md)). It is tested by automated tests and in a test virtual machine, not yet on a real machine. The manual snapshot below is still a good habit and works without it.
+
 Snapshot the boot environment first, then update:
 
 ```bash

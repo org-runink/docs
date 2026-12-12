@@ -55,4 +55,4 @@ Image components written in Rust include the installer's backend and first-boot 
 
 ## Not available today
 
-The kernel is not booted as a signed unified image, there is no TPM unlock of the pool, and updates are not installed as one new boot environment per release. TPM unlock is under construction and in-place upgrades on ZFS boot environments are at the design stage; neither is a feature yet.
+The kernel is not booted as a signed unified image, the pool is not unlocked by a TPM, and releases are not installed as one new boot environment each. Two tools exist and are tested but are not wired into the installed system: a TPM unlock tool, which passes 18 of 18 steps in a virtual machine with a software TPM and has not met a real TPM, and `river-upgrade`, which stages a release into a new ZFS boot environment and, in a test virtual machine, cleans up after a failed upgrade; a finished upgrade followed by a restart is not shown yet. The boot-environment command `river-be` and its pre-update hook are in the image (see [Boot environments and rollback](../admin-guide/boot-environments.md)).
