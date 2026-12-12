@@ -67,7 +67,7 @@ Status: seeds, the loader and the ratchet are merged. The read service and the a
 ## Where data lives
 
 - **All PULSE data** is in its sealed store. Credential and personal fields are sealed a second time, column by column, before they are written.
-- Deleting an account deletes its rows in the tables the deployed server owns. The newer CRM and marketing tables are covered only where the deployment serves them. See **Delete your account**.
+- Status, 2026-12-11: deleting an account deletes its rows only in the tables the existing backend registers. Where the newer PULSE server (CRM and marketing) is in service, the records it writes into the same storage (pipeline, consent and contact history, spend, autonomy settings and logs, timelines, journeys, presence monitoring, experiments, reasoning records) are not deleted or exported by it yet. See **Delete your account**.
 
 Configuration, switches and operations are in the
 **Admin guide**; the API and extension points in the

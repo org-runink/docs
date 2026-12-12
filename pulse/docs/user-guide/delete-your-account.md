@@ -4,7 +4,7 @@ title: "Delete your account"
 description: "How to delete your own PULSE account from the app at any time: take a copy of your data first, the steps in the app, what is not deleted, and how to ask without the app."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -15,6 +15,20 @@ resource: "https://docs.runink.org/pulse/user-guide/delete-your-account/"
 # Delete your account
 
 You can delete your PULSE account yourself, from the app, at any time.
+
+> **Status, 2026-12-11.** Deleting your account and exporting your data do not yet cover everything PULSE keeps. Where the newer PULSE server (the separate server that serves the CRM and marketing package) is in service, it stores its records in the same storage as the app, but account deletion and the data export do not reach them, and that server has no delete or export of its own yet. Today, deleting an account in the app leaves these records in place, and the export leaves them out:
+>
+> - the sales pipeline;
+> - consent records and contact history;
+> - spend;
+> - autonomy settings and their logs;
+> - timelines;
+> - journeys;
+> - presence monitoring;
+> - experiments;
+> - reasoning records.
+>
+> What deletion and export do cover today is what the existing backend keeps and lists as described on this page. To ask for removal or a copy of the rest, email **contact@runink.org** from your account's address, name your organisation, and say which records you mean. We read that mailbox and answer within 30 days. Until deletion and export reach these records, treat the promises on this page as limited to what is listed here as covered.
 
 ## Take a copy of your data first
 
