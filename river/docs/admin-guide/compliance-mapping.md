@@ -44,7 +44,7 @@ The CIS benchmarks are written for a particular distribution and version. Runink
 | Logging and auditing: tamper-evident record | The doctor's audit log is sealed at rest and hash-chained; `river-doctor verify` checks it. See [The self-healing doctor](self-healing-doctor.md). | `crates/river-doctor` (`audit.rs`, `scenarios.rs`); `runi-chain` and `runi-seal` crates | Implemented and tested |
 | Logging and auditing: other records | Firewall drops go to the kernel log; the janitor writes its own action log. | [Firewall](firewall.md), [The janitor](janitor.md) | Implemented, unrun on ISO |
 | Logging and auditing: system-call audit, central log shipping | Not mapped. | none | Not implemented |
-| Access and authentication: disk | Passphrase or recovery key at every boot; opt-in TPM unlock keeps the passphrase valid. See [Secure Boot](secure-boot.md). | `crates/river-tpm` tests with a software TPM; `tpm-guest.sh` | Implemented, unrun on ISO |
+| Access and authentication: disk | Passphrase at every boot; opt-in TPM unlock keeps the passphrase valid. See [Secure Boot](secure-boot.md). | `crates/river-tpm` tests with a software TPM; `tpm-guest.sh` | Implemented, unrun on ISO |
 | Access and authentication: accounts | Password policy, lockout and multi-factor sign-in are not mapped. | none | Not implemented |
 | Access and authentication: confined code | `river-sandbox` runs untrusted code with no capabilities and a deny-list of paths. See [river-sandbox](sandbox.md). | `crates/riverd/tests/sandbox-confinement.sh` (skips, and says so, where the host lacks bubblewrap) | Implemented and tested |
 | System maintenance: signed updates | Every package and database must carry a valid signature from the one release key. See [The package repositories](package-repository.md). | pacman `SigLevel = Required DatabaseRequired`; `river repo verify` (publisher side) | Implemented, unrun on ISO |
@@ -66,7 +66,7 @@ SOC 2 is an attestation by an auditor about an organisation's controls over a pe
 | CC7.1 Detection of configuration changes and vulnerabilities | The doctor watches services, pools, network, certificates, clock, kernel log and resources; lints check the build. | `crates/river-doctor` (`scenarios.rs`, `observers.rs`) | Implemented and tested |
 | CC7.2 Monitoring for anomalies | The doctor learns a baseline per machine and flags a change of regime; every decision is audited. | `crates/river-doctor` | Implemented and tested (not watched on a real machine over weeks) |
 | CC7.3, CC7.4 Evaluating and responding to incidents | Project-side process in [Incident response and vulnerability disclosure](incident-response.md); machine-side steps in [Runbooks](runbooks.md). | those pages | Owner process |
-| CC7.5 Recovery from incidents | Boot-environment rollback; recovery key for the disk. | `crates/river-be` tests | Implemented and tested |
+| CC7.5 Recovery from incidents | Boot-environment rollback; the disk has no recovery key or escrow: the passphrase is the only way in. | `crates/river-be` tests | Implemented and tested |
 | CC8.1 Change management | Boot environment before every update; signed releases; pinned inputs; project review rules ([Contributing](../developer-guide/contributing.md)). No independent reviewer exists today. | `crates/river-be`; [Governance](../developer-guide/governance.md) | Implemented and tested for the update path; independent review is a gap (owner process) |
 | A1.1 Capacity | The doctor watches memory and disk; the janitor removes only what it can prove unused. | `crates/river-doctor`, `crates/river-janitor` | Implemented and tested |
 | A1.2 Recovery infrastructure, backups | Boot-environment snapshots are on the same pool; they are not a backup. No backup product is shipped. | none | Not implemented |
@@ -81,7 +81,7 @@ The standard certifies an organisation's management system. Annex A lists contro
 | A.5 Organisational: policies, roles, supplier relationships, incident management | Security policy and disclosure process; the licence map. The package set includes third-party software under its own licences. | [Incident response and vulnerability disclosure](incident-response.md), [Licensing](../developer-guide/licensing.md) | Owner process |
 | A.6 People | Not a software matter. | none | Owner process |
 | A.7 Physical | Disk encryption protects a lost or stolen machine at rest. The rest is the operator's. | [ZFS and encryption](zfs-encryption.md) | Implemented, unrun on ISO (the rest is owner process) |
-| A.8.5 Secure authentication | Boot passphrase or recovery key; opt-in TPM unlock. Account policy not mapped. | `crates/river-tpm` | Implemented, unrun on ISO |
+| A.8.5 Secure authentication | Boot passphrase; opt-in TPM unlock. Account policy not mapped. | `crates/river-tpm` | Implemented, unrun on ISO |
 | A.8.7 Protection against malware | Signed packages; Secure Boot opt-in; sandbox. No malware scanner is shipped. | see CC6.8 | Implemented, unrun on ISO |
 | A.8.8 Management of technical vulnerabilities | Pinned upstreams so a fixed version is a deliberate bump; private reporting channel. | `seed.lock`, `sources.lock`; [Report a vulnerability](reporting-vulnerabilities.md) | Implemented and tested (pins); owner process (response) |
 | A.8.9 Configuration management | Image profile in source control; the lints check it at build time. | `river lint` | Implemented and tested |
@@ -98,7 +98,7 @@ One place for the facts the rows lean on:
 
 - Default-deny firewall: [Firewall](firewall.md). No systemd, s6 service tree: [Services with s6](services-s6.md).
 - Sealed state, hash-chained audit log, fixed action catalogue and kill switch: [The self-healing doctor](self-healing-doctor.md).
-- ZFS native encryption and the recovery key: [ZFS and encryption](zfs-encryption.md). TPM unlock (opt-in) and Secure Boot chain: [Secure Boot](secure-boot.md).
+- ZFS native encryption and the disk passphrase: [ZFS and encryption](zfs-encryption.md). TPM unlock (opt-in) and Secure Boot chain: [Secure Boot](secure-boot.md).
 - Signed releases and package pins: [Release signing](release-signing.md), [The package repositories](package-repository.md).
 - Licence: Apache-2.0 for what Runink writes; a single third-party manifest for the ISO is **not yet published** ([Licensing](../developer-guide/licensing.md)).
 

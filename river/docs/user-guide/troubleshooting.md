@@ -4,7 +4,7 @@ title: "Troubleshooting Runink River"
 description: "Error messages from the USB stick, installer, passphrase prompt, desktop login, kernel updates, firewall and sandbox, what each means and how to fix it, plus a rescue procedure from the live medium."
 tags: [river, user, troubleshooting]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
@@ -56,11 +56,11 @@ Runink River starts services with s6, not systemd, so there is no `journalctl` a
 
 **The console asks for a passphrase and does not accept it.** It asks again after every wrong attempt. Check, in order:
 
-1. You are typing the passphrase you chose in the installer. If you used the text installer's generated recovery key instead, type it exactly as shown, without the spaces: it is 64 characters of lowercase hexadecimal (`0`-`9`, `a`-`f`).
+1. You are typing the passphrase you chose in the installer, exactly, with the same capitals and punctuation. (If you used the text installer's generated key, see [ZFS and disk encryption](../admin-guide/zfs-encryption.md#the-key).)
 2. The keyboard layout. The prompt uses the console keymap set from your choice on the first installer screen, so on a layout where digits need Shift, they need it here too.
 3. Caps Lock.
 
-There is no other way in. Without the passphrase or the recovery key the data cannot be read.
+There is no other way in. Without the passphrase the data cannot be read.
 
 **`ZFS: Unable to import pool zriver.`** The pool (`zriver`, the encrypted ZFS storage the system lives on) could not be imported at all, for example because a disk of a mirror set is missing or failing. Start the live medium and run `sudo zpool import` to see the pool's state and the devices it is missing (see [Rescue from the live medium](#rescue-from-the-live-medium)). The boot entry already passes `zfs_force=1`, so a pool that was not exported cleanly after a crash still imports.
 
@@ -136,7 +136,7 @@ When the installed system does not start, start the Runink River USB stick and o
 ```bash
 sudo zpool import                                  # list the pools the live system can see
 sudo zpool import -N -f -R /mnt zriver             # import without mounting, rooted at /mnt
-sudo zfs load-key zriver                           # your passphrase or recovery key
+sudo zfs load-key zriver                           # your passphrase
 zfs list -r zriver/ROOT                            # find the boot environment's name
 sudo zfs mount zriver/ROOT/<be>                    # the system, at /mnt
 sudo zfs mount -a                                  # /home and the rest, under /mnt
