@@ -4,7 +4,7 @@ title: "Architecture"
 description: "Developer and administrator overview of how PULSE is built: the app, the backend, the sealed store, app metadata, models, connections, the two API packages and the chain every call goes through."
 tags: [pulse, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -33,7 +33,7 @@ This page describes how PULSE is built, for administrators and developers: the a
 ## The API: two packages
 
 - **`pulse.v1`** holds the services the app uses today.
-- **`pulse.crm.v1`** is the CRM and marketing automation: pipeline, inbound triage, channels and email deliverability, journeys, autonomy levels and the kill switch, spend control, attribution, experiments and presence. Its services have screens in the app. Where a deployment does not serve them, the app says "Not available on this server yet" where they would show data. See the **API reference**.
+- **`pulse.crm.v1`** is the CRM and marketing automation: pipeline, inbound triage, channels and email deliverability, journeys, autonomy levels and the kill switch, spend control, attribution, experiments and presence. Its services have screens in the app. Where a deployment does not serve them, the app says "Not available on this server yet" where they would show data. Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral Hunter are not available on every server: this package is served by a separate server that is not yet in service. See the **API reference**.
 
 ## Every call goes through the same chain
 
@@ -49,7 +49,7 @@ A per-caller rate limit runs before authentication.
 3. A person approves it (**Drafts, approval and publishing**).
 4. It goes out only if the administrator armed that channel (**Switches**).
 
-For the CRM and marketing services the last two steps are the **autonomy level** and the kill switch: every outward act (send, post, call, spend) passes the kill switch, the level, the brand and legal guardrails, consent, the caps and an audit record, and by default every outward act waits for a person. See **Autonomy levels and the kill switch**.
+For the CRM and marketing services the last two steps are the **autonomy level** and the kill switch: every act they govern (journeys, channel messages, spend) passes the kill switch, the level, the brand and legal guardrails, consent, the caps and an audit record, and by default every such act waits for a person. Posts, mail and calls sent by the existing backend workers are not governed by that kill switch or those levels; they follow the publishing switches and approvals. See **Autonomy levels and the kill switch**.
 
 ## App text and labels
 

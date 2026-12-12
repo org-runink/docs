@@ -4,7 +4,7 @@ title: "What PULSE is and where to start"
 description: "Overview of PULSE, an app that does a small business's weekly marketing work with its own models and your approval on everything that goes out: what it does, who each guide is for, and what is available today."
 tags: [pulse, user, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -27,7 +27,7 @@ PULSE checks how your business looks online, plans campaigns, writes and makes t
 - **Brand Analysis**: One check-up of your site and your market: your score, the fixes to make, who could buy from you, who you compete with and what people search for.
 - **Campaigns**: Every campaign on one board of action cards, from planned to sent, with each post's steps traced on its campaign's page.
 - **Studio**: Posts, carousels, Instagram Reels and Stories, YouTube Shorts and documents in your brand colours, checked before you see them, ready to download or publish.
-- **Calendar, Spend and Weekly recap**: What goes out when, the ad spend you import with the moves PULSE proposes, and one summary of the week, each with its source and a clear Not measured where nothing was read.
+- **Calendar, Spend and Weekly recap**: What goes out when, the ad spend you import with the moves PULSE proposes, and one summary of the week, each with its source and a clear Not measured where nothing was read. Not available on every server: see Availability below.
 - **Leads and public tenders**: People who could buy from you and public tenders that ask for websites, apps and content, on one board.
 - **Measured, never made up**: Every figure comes from a source PULSE read. What it could not read says “not measured”, never 0.
 - **Connect your accounts**: Instagram, YouTube, LinkedIn, Search Console, Google Analytics and Ads, and your website's repository, from Settings.
@@ -69,7 +69,7 @@ the platform's own models; PULSE calls no outside AI service.
 >
 >
 >
-> - PULSE is one app (Android and Linux), in English, Spanish, French
+> - PULSE is one app, available on Android today, in English, Spanish, French
 > and Portuguese. The same app also runs in the browser as the **web console**
 > (see **The web console**).
 > - PULSE is **not on Google Play yet**. Runink installs it for approved
@@ -86,6 +86,9 @@ the platform's own models; PULSE calls no outside AI service.
 > deliverability, messages and templates, journeys, consent and Autonomy) are
 > built in the app but need server services that some servers do not provide
 > yet. There they say **Not available on this server yet**.
+> - **Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and
+> Viral Hunter** are also not available on every server. This package is served
+> by a separate server that is not yet in service.
 > - **Google Business Profile and reviews** need Google to have granted API
 > access to your PULSE's Google project.
 >
