@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Runink
+# SPDX-License-Identifier: LicenseRef-Runink-Proprietary
+#
+# Manual BUILD of the docs site for inspection. It does NOT publish: it never pushes or writes to
+# gh-pages and never touches published content. Output is a workflow artifact only.
+#
+# DOCS_BASE=/ is deliberate. The default (/docs/) targets the github.io subpath; on the custom
+# domain every asset of every page would 404.
+name: docs-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and upload the artifact only. Publishing is not wired in either way.'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Public repo: the org's own public-ci runner, as runi does. No GitHub-hosted runners.
+    runs-on: [self-hosted, public-ci]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      # Node: the runner's own bundled Node 24 (same approach as tidde-verify.yml; setup-node would
+      # be a per-run download).
+      - name: node and npm on PATH
+        run: |
+          if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+            exit 0
+          fi
+          d="$HOME/externals/node24/bin"
+          if [ -x "$d/node" ] && [ -x "$d/npm" ]; then
+            echo "$d" >> "$GITHUB_PATH"
+            exit 0
+          fi
+          echo "::error::No node/npm on PATH and none at ${d}."
+          exit 1
+      - name: npm ci
+        run: npm ci
+      - name: stage content
+        run: npm run stage
+      - name: check internal links
+        run: npm run check-links
+      - name: build (DOCS_BASE=/)
+        env:
+          DOCS_BASE: /
+        run: |
+          npx vite build
+          sh scripts/scan-third-party.sh
+      - name: upload built site (inspection only)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site-base-root
+          path: dist/client
+          if-no-files-found: error
+          retention-days: 7
+      # PUBLISH PLACEHOLDER: intentionally disabled (`if: false`) and empty. Whether and how to
+      # publish is the owner's decision. dry_run=false does NOT enable it. To enable later, the
+      # owner replaces this step with their chosen publish mechanism and the condition.
+      - name: publish (DISABLED placeholder, owner decision)
+        if: ${{ false && inputs.dry_run == false }}
+        run: echo "publishing is not implemented; owner enables this deliberately"
