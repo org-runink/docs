@@ -42,6 +42,26 @@ access credentials, so a leaked backup of it is a leaked database. Treat the
 backup with the same care as the directory, which the installer creates as
 `drwx------` for exactly this reason.
 
+This was tested rather than assumed. Restoring `data/` without `secrets/` and
+starting the node fails with:
+
+```
+BARN-INST-051  envelope: sealed under a KEK that is not configured (id 87ec9e4b3283b2d0)
+```
+
+Two things about that failure are worth knowing before it happens to you.
+
+**It fails late, and the start looks healthy until it does.** `up` generates
+fresh credentials and a new key first (`BARN-INST-024`), writes `config.json`
+and starts the processes. Only when it reads the table log does it find data
+sealed under a key it does not have. A run that gets several steps in is not
+evidence that the backup was complete.
+
+**Your data is not lost.** The failure is closed, not destructive: the sealed
+files are untouched. Put the original `secrets/` back beside the same `data/`
+and the node starts and serves every row. Confirmed on a node taken through
+exactly that sequence.
+
 ## Taking a backup
 
 Stop first. The object server holds a lock and writes in place, so a copy taken
@@ -54,8 +74,13 @@ runink-barn-install up --yes
 ```
 
 A stop is not a `down`: `stop` leaves data and credentials alone, and the
-restart brings the same tables back. Confirmed on a live node, where the sample
-table still held its twenty rows after a stop and a fresh `up`.
+restart brings the same tables back.
+
+The whole cycle has been drilled, not just the restart: a node was stopped,
+archived, **deleted entirely**, restored from the archive and started again. It
+came back with every row, and `up` reported `sample table already present:
+nothing written`, which is how you can tell the rows came from the backup and
+were not quietly re-seeded. `verify` passed afterwards.
 
 ## Restoring
 
