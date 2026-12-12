@@ -4,7 +4,7 @@ title: "The Runink River desktop (DEsk)"
 description: "The Runink River desktop is DEsk, a Wayland desktop in Runink colours: how you sign in, the programs on the image, everyday tasks, and what the desktop does not have yet."
 tags: [river, user, desktop]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-11"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
@@ -31,7 +31,7 @@ The login screen is `greetd`, a small login manager, showing a graphical greeter
 | Terminal | Konsole, the only terminal on River |
 | Files, documents, images, archives | Dolphin, Okular, Gwenview, Ark (KDE applications that start only when opened) |
 | Screenshots | DEsk's own screenshot tool (the **Print** key) |
-| Ask Runink River | A chat window for the on-device assistant. Voice (dictation with a microphone button) is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
+| Ask Runink River | A chat window for the on-device assistant. Voice is not available yet: reading an answer aloud works on its own in a test virtual machine, but spoken answers through the assistant and dictation with a microphone button have not been shown to work end to end. Answers appear in one piece, not word by word. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
 
 The KDE applications come from the image's developer layer, so a build without that layer will not have them.
 
