@@ -4,7 +4,7 @@ title: "Answer vendor pitches (administrator)"
 description: "Administrator page: the switches, limits and gates behind Answer vendor pitches, which lets an account's PULSE reply to an unsolicited vendor pitch with the account's own counter-offer."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-12"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -27,7 +27,7 @@ Every answer passes, in this order, and stops at the first refusal:
 
 1. the account's switch (Settings › Account, off by default) and its terms (client offer, partnership offer, upfront-payment rule, signature) plus the Outreach sender name and postal address and an https `PULSE_PUBLIC_BASE_URL` for the unsubscribe link. Missing any of these, nothing happens and Settings names what is missing;
 2. the fixed classification of the message, the one-answer-per-sender rule, the suppression list and the ten-a-day cap;
-3. the loop gate (**Answer vendor pitches** in the loop controls: a paused loop sends nothing) and the screening of the answer;
+3. the loop gate (**Answer vendor pitches** in the loop controls: a paused loop sends nothing; an administrator pauses it with `PUT /loops/v1/controls` and `{"target":"answer-vendor-pitches","paused":true}`, or every loop with `"target":"global"`) and the screening of the answer;
 4. **My rules** and the conscience gate, as the partnerships agent (contact hours 09:00 to 18:00 and at most ten a day, plus the account's own rules);
 5. the global kill switch `PULSE_APPLY_ENABLED` and the channel's own switch: `PULSE_PUBLISH_EMAIL` for an answer sent from the account's mailbox (website form), and `PULSE_PUBLISH_INSTAGRAM` with `PULSE_PUBLISH_INSTAGRAM_DMS` for a direct message, which also needs Autopilot on for Instagram and Meta's 24-hour window.
 
