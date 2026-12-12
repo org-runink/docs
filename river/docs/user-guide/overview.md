@@ -25,11 +25,13 @@ Runink River is a Linux operating system for desktop and workstation computers, 
 - **An encrypted disk.** The installer puts the system on ZFS (a file system with built-in snapshots and redundancy) with native encryption, and the disk is unlocked by a passphrase you choose in the installer. Boot environments, which are bootable snapshots, let you roll back a bad update. See [ZFS and disk encryption](../admin-guide/zfs-encryption.md) and [Boot environments and rollback](../admin-guide/boot-environments.md).
 - **A firewall that starts closed**, and `river-sandbox`, a tool that runs code you do not trust in a box. See [Firewall](../admin-guide/firewall.md) and [river-sandbox](../admin-guide/sandbox.md).
 - **An installer that checks first.** It measures the machine, refuses hardware below the minimums, asks before it erases any disk, and asks you to choose the disk passphrase. See [Install](install.md).
-- **DEsk, the desktop.** A lightweight Wayland desktop in Runink's colours, with the Runink puppy on the boot menu and the wallpaper. See [The desktop](desktop.md).
+- **KDE Plasma, the desktop.** Plasma on Wayland only, in Runink's colours, with the Runink puppy on the boot menu and the wallpaper. It was chosen on 2026-12-11 and has not been built into an image or tried yet. See [The desktop](desktop.md).
 
 The name is always "Runink River" in full: a bare "River" is the name of an unrelated Wayland compositor. Package and command names such as `runink-*` and `river-*` keep their spelling.
 
-## Status, 2026-12-11
+## Status, 2026-12-12
+
+**The desktop.** The desktop is now KDE Plasma on Wayland only ([The desktop](desktop.md)). The change is in the source tree, but no image has been built with it, so every desktop statement on these pages about Plasma is untried. The measurements below come from the build of 2026-12-11, which still had the previous desktop (DEsk): it started a live desktop in a virtual machine with as little as 4 GiB of memory, reaching the sign-in screen in 28 to 91 seconds. The spread comes mostly from whether the host machine had the image cached already, not from the memory size, so treat these as rough. Plasma's start time has not been measured.
 
 What the current development build has:
 
@@ -40,10 +42,10 @@ What the current development build has:
 
 In progress, not available yet:
 
-- **Unlocking the disk with a TPM** (a security chip on the motherboard). It is being built, and has not yet been tried on a real or a software TPM. Until it is finished and tried on real hardware, the disk key is typed at every boot.
+- **Unlocking the disk with a TPM** (a security chip on the motherboard). The unlock tool works in a test virtual machine with a software TPM: it seals a test secret, unseals it after a restart with nobody typing, and refuses once the measured boot state changes. The virtual machine's firmware sometimes hangs when a TPM is attached, so those runs are retried. It has not been tried on a real TPM or on an installed system, so the disk key is still typed at every boot.
 - **Voice with the assistant.** Spoken answers through the assistant and dictation with a microphone have not been shown to work end to end.
 - **Answers that appear word by word** in the chat window. Today an answer appears in one piece.
-- **Updates installed as a new boot environment** for each release, with an automatic return to the old one if the new one fails. It is designed on ZFS boot environments but not built into the installer; today you [snapshot and roll back by hand](../admin-guide/boot-environments.md).
+- **Updates installed as a new boot environment** for each release, with an automatic return to the old one if the new one fails. A tool for it exists and passes its automated tests. In a test virtual machine on a real ZFS pool, an upgrade that fails cleans up after itself and leaves the old system untouched. A successful upgrade, and the return to the old system, have not been shown to work end to end yet, and the tool is not part of the installer; today you [snapshot and roll back by hand](../admin-guide/boot-environments.md).
 
 Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
 

@@ -24,7 +24,7 @@ Not a signed one yet. The release-signing key exists and its fingerprint is publ
 
 ### Which desktop do I get?
 
-The desktop is DEsk, a Wayland desktop (Wayland is the modern Linux display protocol) in Runink River's colours. There is no X11 server and no X session. The login screen is greetd, a minimal login manager, running a greeter in a kiosk compositor. [The desktop](desktop.md) lists what is included.
+The desktop is KDE Plasma, on Wayland (the modern Linux display protocol), in Runink River's colours. That choice was made on 2026-12-11 and has not been built into an image or tried yet; the images built so far have the previous desktop, DEsk. There is no X11 server and no X session, so programs that can only draw through X will not run. The login screen is greetd, a minimal login manager, running a greeter in a kiosk compositor. [The desktop](desktop.md) lists what is included.
 
 ### Is there an assistant?
 
