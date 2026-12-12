@@ -4,7 +4,7 @@ title: "Drafts, approval and publishing"
 description: "Concept page: the five steps every post PULSE prepares goes through (planned, drafted, approved, scheduled, sent or held back), the step trail you can follow, and what happens to replies."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
@@ -95,4 +95,4 @@ limited to three kinds of reply, each checked first.
 For administrators, every switch, its default and the safe order to turn them
 on: **Switches and arming order**.
 
-On top of these switches, **Settings › Autonomy** has a kill switch that stops every outward act, and levels that decide how much PULSE may do without asking. See **Autonomy, kill switch and weekly owner report**.
+**Settings › Autonomy** has a separate kill switch and levels, but they govern only the newer CRM and marketing service (journeys, channel messages and spend). They do not stop the posts, mail and calls described on this page: those are governed by the switches above (the whole-PULSE publishing switch and the channel's own), the loop's pause and your approval. To stop them, ask your administrator to switch publishing off. See **Autonomy, kill switch and weekly owner report**.

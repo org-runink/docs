@@ -4,7 +4,7 @@ title: "PULSE — Privacy Policy"
 description: "Privacy policy of the PULSE app and its backend: who can use it, what is collected, how it is used and shared, AI phone calls, digital twins, deleting your account, children, your rights and how to contact Runink."
 tags: [pulse, admin, governance-privacy]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
@@ -164,6 +164,20 @@ as described above.
 ---
 
 ## Deleting your account
+
+> **Status, 2026-12-11.** Deleting your account and exporting your data do not yet cover everything PULSE keeps. Where the newer PULSE server (the separate server that serves the CRM and marketing package) is in service, it stores its records in the same storage as the app, but account deletion and the data export do not reach them, and that server has no delete or export of its own yet. Today, deleting an account in the app leaves these records in place, and the export leaves them out:
+>
+> - the sales pipeline;
+> - consent records and contact history;
+> - spend;
+> - autonomy settings and their logs;
+> - timelines;
+> - journeys;
+> - presence monitoring;
+> - experiments;
+> - reasoning records.
+>
+> What deletion and export do cover today is what the existing backend keeps and lists as described on this page. To ask for removal or a copy of the rest, email **contact@runink.org** from your account's address, name your organisation, and say which records you mean. We read that mailbox and answer within 30 days. Until deletion and export reach these records, treat the promises on this page as limited to what is listed here as covered.
 
 In the app: **Account › Privacy and your account › Delete my account**. This
 signs you out everywhere and deletes your account and what PULSE keeps under

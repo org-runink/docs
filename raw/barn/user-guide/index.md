@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: "Runink BARN Documentation"
-description: "Runink BARN documentation: the application metastore engine, with the User and Developer guides."
+description: "Runink BARN documentation: the application metastore engine, with the User, Developer and Admin guides."
 tags: [barn, overview]
 okf_version: "0.3"
 updated: "2026-12-11"
@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/barn/"
 
 # Runink BARN Documentation
 
-*Runink BARN documentation: the application metastore engine, with the User and Developer guides.*
+*Runink BARN documentation: the application metastore engine, with the User, Developer and Admin guides.*
 
 The Runink BARN documentation home page.
 
@@ -24,6 +24,7 @@ The Runink BARN documentation home page.
 
 - **User guide**: What BARN is, its concepts and the limits.
 - **Developer guide**: Tables and groups, and migrations.
+- **Admin guide**: Running a node, backup and restore, upgrading and verifying a release, and securing it.
 - **Migrating to BARN**: Moving data in from [PostgreSQL](user-guide/migrate-from-postgres/) (including pgvector), [DuckDB](user-guide/migrate-from-duckdb/) and [ClickHouse](user-guide/migrate-from-clickhouse/). Start with [Migrating to BARN](user-guide/migrating-to-barn/).
 
 ---
@@ -37,8 +38,9 @@ The Runink BARN documentation home page.
 ### User guide
 
 1. **[What is BARN](user-guide/what-is-barn/)**: the engine in plain words, who it is for, the two layers.
-2. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
-3. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
+2. **[Quickstart](user-guide/quickstart/)**: a single-node BARN on one Linux machine, and your first query.
+3. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
+4. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
 
 ### Developer guide
 

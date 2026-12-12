@@ -8,7 +8,7 @@ updated: "2026-12-02"
 
 # Runink Documentation — Complete OKF v0.3 Corpus
 
-Contains 484 OKF-formatted documentation pages across TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
+Contains 494 OKF-formatted documentation pages across TIDDE, PULSE, FACE, LUNA, RIVER, and Runi.
 
 ---
 
@@ -10434,6 +10434,132 @@ The GitHub App key stays in the entrypoint process: children get an environment 
 
 ---
 
+<!-- OKF-CONCEPT: tidde/admin-guide/single-sign-on-google-and-microsoft | URL: /tidde/admin-guide/single-sign-on-google-and-microsoft | RAW: /raw/tidde/admin-guide/single-sign-on-google-and-microsoft.md -->
+---
+type: Guide
+title: "Single sign-on: Google and Microsoft"
+description: "Administrator page on setting up single sign-on for the TIDDE console: how to create the Google OAuth client and the Microsoft Entra app registration, which settings the TIDDE console reads, who is allowed in, and what to check when sign-in is refused."
+tags: [tidde, admin, administration, sso, google, microsoft]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: tidde
+x-runink-guide: admin-guide
+x-runink-group: "Administration"
+x-runink-order: 11
+resource: "https://docs.runink.org/tidde/admin-guide/single-sign-on-google-and-microsoft/"
+---
+
+# Single sign-on: Google and Microsoft
+
+the TIDDE console verifies the identity token your identity provider issues. Runink runs no sign-in broker
+in between and holds no password of yours. This page covers both providers: **Google**, which is
+available today, and **Microsoft** (Microsoft Entra ID), which is **planned and not yet shipped**.
+The Microsoft steps are published now so the app registration can be prepared before the release.
+
+In both cases being signed in to the provider is **not** enough. An administrator must approve the
+person first, and the sign-in fails closed when nothing is configured.
+
+## Google (available)
+
+### 1. Create the OAuth client in Google Cloud
+
+1. In the Google Cloud console, pick or create a project, then open **APIs & Services > OAuth consent screen**.
+   Set the app name, the support email and your authorised domain. Choose **Internal** if only people in
+   your Google Workspace will sign in, otherwise **External**.
+2. Open **APIs & Services > Credentials > Create credentials > OAuth client ID** and choose
+   **Web application**. Under **Authorised JavaScript origins** add the origin of your the TIDDE console sign-in
+   page (scheme and host, no path, for example `https://your-host`). No redirect URI is needed.
+3. The console is a web page, so no Android or iOS client is needed.
+4. Copy the **Client ID**. There is no secret to copy for sign-in.
+
+### 2. Tell the TIDDE console about it
+
+| Setting | What it is |
+| --- | --- |
+| `CONSOLE_GOOGLE_CLIENT_ID` (else `GOOGLE_CLIENT_ID`) | The Web application client ID from step 1. When unset there is no Google button. |
+| `CONSOLE_ALLOWED_EMAILS` / `CONSOLE_ALLOWED_HD` | Who may sign in: a list of addresses, or one approved domain. An empty setting admits nobody. |
+
+Access is by approval: the address must be on the console sign-in list, or belong to an admitted subscription. See **Access and roles** for the roles an approved person gets.
+
+Google must have verified the email address. An unverified address is refused.
+
+## Microsoft (planned, not yet shipped)
+
+Microsoft sign-in accepts **work or school accounts** of the tenants you approve. Personal Microsoft
+accounts are not accepted. The person's identity is their **tenant ID and object ID** together; their
+email address is shown but never decides who they are, so renaming a mailbox or reusing an address
+cannot move an account.
+
+### 1. Register the app in Microsoft Entra
+
+In the Microsoft Entra admin center open **Entra ID > App registrations > New registration** and create
+**one registration per Runink application** (do not share one between the TIDDE console and another app).
+
+| Field | Value |
+| --- | --- |
+| Name | Anything your users recognise, for example `the TIDDE console` |
+| Supported account types | **Accounts in any organizational directory (Multitenant)**. Not "personal Microsoft accounts". |
+| Redirect URI | Leave empty at creation; add it in step 2. |
+
+### 2. Authentication
+
+Open **Manage > Authentication** and configure exactly this:
+
+| Setting | Value |
+| --- | --- |
+| Platform | **Single-page application** (not "Web"). Sign-in uses the authorization code flow with PKCE, which needs no client secret. |
+| Redirect URI | `https://tidde.runink.org/` (the console sign-in page on the console's own origin). *Provisional until the Microsoft button ships; the exact value is confirmed then.* Match scheme, host, path and trailing slash exactly. |
+| Mobile and desktop platform | Not used. Microsoft sign-in is web-console only in the first release. |
+| Implicit grant and hybrid flow | **Leave both unticked.** |
+| Allow public client flows | Leave at the default unless Runink's release notes say otherwise. |
+
+### 3. Certificates and API permissions
+
+- **Certificates & secrets:** create nothing. the TIDDE console does not use a client secret for sign-in.
+- **API permissions:** the default `User.Read` (delegated) is enough; sign-in asks only for `openid` and `profile`. Add no other permission.
+- **Token configuration:** change nothing. the TIDDE console does not use the email or group claims to decide access.
+
+### 4. Copy two values
+
+From the registration's **Overview** page copy the **Application (client) ID** and, for single-tenant
+setups, the **Directory (tenant) ID**. Both are public identifiers, not secrets, and may be pasted into
+tickets. Never paste a client secret anywhere; there should not be one.
+
+### 5. Tell the TIDDE console about it (planned names)
+
+| Setting | What it is |
+| --- | --- |
+| `CONSOLE_MICROSOFT_CLIENT_ID` (else `MICROSOFT_CLIENT_ID`) | The Application (client) ID. Public value. |
+| `CONSOLE_MICROSOFT_TENANT_ID` (else `MICROSOFT_TENANT_ID`) | The Directory (tenant) ID. Both settings must be set for the Microsoft button to appear. The first release is single-tenant: one tenant ID, and `organizations` is refused. |
+| Approved tenants | **Planned.** A list of approved tenant IDs arrives with multi-tenant support; its setting name is decided then. |
+
+**Access** works as it does for Google: the address must already be on `CONSOLE_ALLOWED_EMAILS` or belong to an admitted subscription. At the first Microsoft sign-in of an admitted address the console records that person's tenant ID and object ID; later sign-ins must match. The same address arriving with a different object ID is refused. There is not yet an admin screen to clear a recorded binding.
+
+### 6. Customers' tenants
+
+A person from another organisation can sign in only if that organisation's tenant ID is on your
+approved list **and** the person is approved as above. Depending on that organisation's Microsoft
+settings, its own administrator may first have to allow the app ("Need admin approval" in Microsoft's
+dialog). That is a decision in their tenant; you cannot grant it from yours.
+
+## When sign-in is refused
+
+| What the person sees | Usual cause | Who fixes it |
+| --- | --- | --- |
+| "Access is by approval only. Ask your Runink administrator to add you." | The person or their tenant is not approved, or the Microsoft account does not match the one recorded for them. | A TIDDE administrator, on **Admin > Members**. |
+| No Microsoft button | One of the two Microsoft settings is unset. | Whoever installs the console. |
+| Microsoft's own "Need admin approval" dialog | The person's organisation restricts which apps its users may consent to. | That organisation's Microsoft administrator. |
+
+the TIDDE console deliberately gives the same refusal for "tenant not approved", "person not approved" and
+"wrong account for this person", so the screen never reveals which tenants or people are on a list.
+
+## What this page does not cover
+
+- Username and password sign-in for the installer's break-glass administrator, described in the private install guide.
+- Connecting a mailbox or another data source. Those are separate connections with their own credentials, never a sign-in.
+
+---
+
 <!-- OKF-CONCEPT: tidde/admin-guide/data-runners | URL: /tidde/admin-guide/data-runners | RAW: /raw/tidde/admin-guide/data-runners.md -->
 ---
 type: Guide
@@ -12047,7 +12173,7 @@ title: "User guide"
 description: "Start page of the PULSE user guide: every feature you use, one page each, with whether it is built, off by default or not yet available, and a map of the app's navigation."
 tags: [pulse, user, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -12109,6 +12235,10 @@ installs it for approved organisations, and you sign in with Google.
 | Questions from PULSE | **Agents that reach the user** (administrator guide) | Built; phone delivery off by default |
 | Delete your account | **Delete your account** | Built |
 
+Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral
+Hunter are not available on every server. This package is served by a separate
+server that is not yet in service.
+
 The AI behind each feature has its own card: what it does, what it reads and
 where it stops. See **The AI tools**.
 
@@ -12157,7 +12287,7 @@ title: "What PULSE is and where to start"
 description: "Overview of PULSE, an app that does a small business's weekly marketing work with its own models and your approval on everything that goes out: what it does, who each guide is for, and what is available today."
 tags: [pulse, user, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -12180,7 +12310,7 @@ PULSE checks how your business looks online, plans campaigns, writes and makes t
 - **Brand Analysis**: One check-up of your site and your market: your score, the fixes to make, who could buy from you, who you compete with and what people search for.
 - **Campaigns**: Every campaign on one board of action cards, from planned to sent, with each post's steps traced on its campaign's page.
 - **Studio**: Posts, carousels, Instagram Reels and Stories, YouTube Shorts and documents in your brand colours, checked before you see them, ready to download or publish.
-- **Calendar, Spend and Weekly recap**: What goes out when, the ad spend you import with the moves PULSE proposes, and one summary of the week, each with its source and a clear Not measured where nothing was read.
+- **Calendar, Spend and Weekly recap**: What goes out when, the ad spend you import with the moves PULSE proposes, and one summary of the week, each with its source and a clear Not measured where nothing was read. Not available on every server: see Availability below.
 - **Leads and public tenders**: People who could buy from you and public tenders that ask for websites, apps and content, on one board.
 - **Measured, never made up**: Every figure comes from a source PULSE read. What it could not read says “not measured”, never 0.
 - **Connect your accounts**: Instagram, YouTube, LinkedIn, Search Console, Google Analytics and Ads, and your website's repository, from Settings.
@@ -12222,7 +12352,7 @@ the platform's own models; PULSE calls no outside AI service.
 >
 >
 >
-> - PULSE is one app (Android and Linux), in English, Spanish, French
+> - PULSE is one app, available on Android today, in English, Spanish, French
 > and Portuguese. The same app also runs in the browser as the **web console**
 > (see **The web console**).
 > - PULSE is **not on Google Play yet**. Runink installs it for approved
@@ -12239,6 +12369,9 @@ the platform's own models; PULSE calls no outside AI service.
 > deliverability, messages and templates, journeys, consent and Autonomy) are
 > built in the app but need server services that some servers do not provide
 > yet. There they say **Not available on this server yet**.
+> - **Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and
+> Viral Hunter** are also not available on every server. This package is served
+> by a separate server that is not yet in service.
 > - **Google Business Profile and reviews** need Google to have granted API
 > access to your PULSE's Google project.
 >
@@ -12284,7 +12417,7 @@ title: "Sign in and first check-up"
 description: "Getting started with PULSE: sign in, answer a few questions and start your first check-up."
 tags: [pulse, user, getting-started]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -12305,7 +12438,10 @@ you from the sign-in screen to that first check-up. It assumes your
 organisation already has PULSE and that Runink approved your Google account.
 
 > **Warning:** **Availability.** PULSE is not on Google Play yet; Runink
-> installs it for approved organisations. There is no open sign-up.
+> installs it for approved organisations. There is no open sign-up. Calendar,
+> Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral Hunter are
+> not available on every server: this package is served by a separate server
+> that is not yet in service.
 
 1. **Sign in** Open PULSE. Until you sign in, every page sends you to the sign-in screen. Choose **Sign in with Google** with the Google account your organisation registered. Only approved addresses can sign in. See **Signing in**. PULSE opens on **Home**: the assistant, and one card each for Brand Analysis, the 90-day plan, Leads, Campaigns and Studio. Choose **Brand Analysis**.
 2. **Start your first check-up** Before the first check-up, Brand Analysis says **No check-up yet** and what a check-up shows: your site score, whether AI answers and Google searches name you, and the leads and competitors PULSE finds. Choose **New site audit**. The check-up asks one question per screen. Only the first one is required; every other screen has **Skip**. Choose **Start my check-up**. It takes a few minutes. You can close the screen and carry on: the check-up keeps running, and the title line of every page shows how far it got. **See what we found** opens the result. You can also start a check-up by typing one line to the assistant: `Audit example.com`. See **Audit a domain**.
@@ -12342,7 +12478,7 @@ title: "Drafts, approval and publishing"
 description: "Concept page: the five steps every post PULSE prepares goes through (planned, drafted, approved, scheduled, sent or held back), the step trail you can follow, and what happens to replies."
 tags: [pulse, user, concepts]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Concepts"
@@ -12433,7 +12569,7 @@ limited to three kinds of reply, each checked first.
 For administrators, every switch, its default and the safe order to turn them
 on: **Switches and arming order**.
 
-On top of these switches, **Settings › Autonomy** has a kill switch that stops every outward act, and levels that decide how much PULSE may do without asking. See **Autonomy, kill switch and weekly owner report**.
+**Settings › Autonomy** has a separate kill switch and levels, but they govern only the newer CRM and marketing service (journeys, channel messages and spend). They do not stop the posts, mail and calls described on this page: those are governed by the switches above (the whole-PULSE publishing switch and the channel's own), the loop's pause and your approval. To stop them, ask your administrator to switch publishing off. See **Autonomy, kill switch and weekly owner report**.
 
 ---
 
@@ -13416,7 +13552,7 @@ title: "Autonomy, kill switch and weekly owner report"
 description: "User page on Settings › Autonomy: how much PULSE may do on its own per channel and kind of act, the kill switch, daily caps, a spending cap, the audit trail and the weekly owner report."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -13427,9 +13563,18 @@ resource: "https://docs.runink.org/pulse/user-guide/autonomy-and-kill-switch/"
 # Autonomy, kill switch and weekly owner report
 
 **Settings › Autonomy** ("Autonomy and approvals") says how much PULSE may do on
-its own, what it may never do, and how to stop it. Every outward act (send,
-post, call, spend) still passes the kill switch, the guardrails, consent and
-your approval first.
+its own, what it may never do, and how to stop it. The kill switch, the levels
+and the caps on this screen are enforced by the newer CRM and marketing service
+only: its journeys, its channels (messages) and spend. Each of those acts still
+passes the kill switch, the guardrails, consent and your approval first.
+
+> **Warning:** **This screen does not govern every outward act.** Posts, mail
+> and calls that the existing PULSE backend sends are governed by their own
+> switches, not by **Stop outward acts**: the publishing switches your
+> administrator sets (`PULSE_APPLY_ENABLED` and the per-channel
+> `PULSE_PUBLISH_*` switches), the loop's pause, and your approval. To stop
+> posts, mail and calls, ask your administrator to switch off publishing for the
+> whole PULSE or for that channel. See **Drafts, approval and publishing**.
 
 > **Warning:** **Built, but not served everywhere yet.** The screen is in the
 > app. When the server you are connected to does not serve it, the screen says
@@ -13438,8 +13583,11 @@ your approval first.
 
 ## Kill switch
 
-**Stop outward acts** halts every send, post, call and spend at once, for the
-whole account or for one channel, with a reason in your own words.
+**Stop outward acts** halts the acts the CRM and marketing service governs
+(journeys, channel messages and spend) at once, for the whole account or for one
+channel, with a reason in your own words. It does not halt posts, mail or calls
+sent by the existing backend; those follow the publishing switches described
+above.
 
 - Editors and administrators can stop.
 - Only an administrator can **Let acts resume**. Resuming is recorded in the audit trail, and acts still go out only behind approval, guardrails and consent.
@@ -14409,7 +14557,7 @@ title: "Delete your account"
 description: "How to delete your own PULSE account from the app at any time: take a copy of your data first, the steps in the app, what is not deleted, and how to ask without the app."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -14420,6 +14568,20 @@ resource: "https://docs.runink.org/pulse/user-guide/delete-your-account/"
 # Delete your account
 
 You can delete your PULSE account yourself, from the app, at any time.
+
+> **Status, 2026-12-11.** Deleting your account and exporting your data do not yet cover everything PULSE keeps. Where the newer PULSE server (the separate server that serves the CRM and marketing package) is in service, it stores its records in the same storage as the app, but account deletion and the data export do not reach them, and that server has no delete or export of its own yet. Today, deleting an account in the app leaves these records in place, and the export leaves them out:
+>
+> - the sales pipeline;
+> - consent records and contact history;
+> - spend;
+> - autonomy settings and their logs;
+> - timelines;
+> - journeys;
+> - presence monitoring;
+> - experiments;
+> - reasoning records.
+>
+> What deletion and export do cover today is what the existing backend keeps and lists as described on this page. To ask for removal or a copy of the rest, email **contact@runink.org** from your account's address, name your organisation, and say which records you mean. We read that mailbox and answer within 30 days. Until deletion and export reach these records, treat the promises on this page as limited to what is listed here as covered.
 
 ## Take a copy of your data first
 
@@ -14738,7 +14900,7 @@ title: "Glossary"
 description: "Glossary of the words the PULSE app uses, in alphabetical order, each defined in one or two sentences."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -14773,7 +14935,7 @@ The words the app uses, in alphabetical order.
 | **Dry run** | Running an automation to see what it would do, without doing it. |
 | **Held back (withheld)** | A post, reply or proposal that was stopped on purpose: by a publishing switch, a missing connection, or the plan gate. It is never sent later without you. |
 | **Integrations** | The **Settings** tab where you connect accounts and switch channels on. |
-| **Kill switch** | On **Settings → Autonomy**: stops every outward act at once, for the whole account or one channel. Editors and administrators can stop; only an administrator lets acts resume. |
+| **Kill switch** | On **Settings → Autonomy**: stops the acts of the CRM and marketing service (journeys, channel messages, spend) at once, for the whole account or one channel. It does not stop posts, mail or calls sent by the existing backend; those follow the publishing switches. Editors and administrators can stop; only an administrator lets acts resume. |
 | **Lead** | A person or business that could buy from you, on the **Leads** board. |
 | **Measured / Not measured** | Measured: a real source answered. Not measured: no source did, so no figure is shown. Never a 0. See **Measured and not measured**. |
 | **Missed** | A post whose time passed while it waited for approval. It is never sent late. |
@@ -18019,7 +18181,7 @@ title: "Architecture"
 description: "Developer and administrator overview of how PULSE is built: the app, the backend, the sealed store, app metadata, models, connections, the two API packages and the chain every call goes through."
 tags: [pulse, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -18048,7 +18210,7 @@ This page describes how PULSE is built, for administrators and developers: the a
 ## The API: two packages
 
 - **`pulse.v1`** holds the services the app uses today.
-- **`pulse.crm.v1`** is the CRM and marketing automation: pipeline, inbound triage, channels and email deliverability, journeys, autonomy levels and the kill switch, spend control, attribution, experiments and presence. Its services have screens in the app. Where a deployment does not serve them, the app says "Not available on this server yet" where they would show data. See the **API reference**.
+- **`pulse.crm.v1`** is the CRM and marketing automation: pipeline, inbound triage, channels and email deliverability, journeys, autonomy levels and the kill switch, spend control, attribution, experiments and presence. Its services have screens in the app. Where a deployment does not serve them, the app says "Not available on this server yet" where they would show data. Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral Hunter are not available on every server: this package is served by a separate server that is not yet in service. See the **API reference**.
 
 ## Every call goes through the same chain
 
@@ -18064,7 +18226,7 @@ A per-caller rate limit runs before authentication.
 3. A person approves it (**Drafts, approval and publishing**).
 4. It goes out only if the administrator armed that channel (**Switches**).
 
-For the CRM and marketing services the last two steps are the **autonomy level** and the kill switch: every outward act (send, post, call, spend) passes the kill switch, the level, the brand and legal guardrails, consent, the caps and an audit record, and by default every outward act waits for a person. See **Autonomy levels and the kill switch**.
+For the CRM and marketing services the last two steps are the **autonomy level** and the kill switch: every act they govern (journeys, channel messages, spend) passes the kill switch, the level, the brand and legal guardrails, consent, the caps and an audit record, and by default every such act waits for a person. Posts, mail and calls sent by the existing backend workers are not governed by that kill switch or those levels; they follow the publishing switches and approvals. See **Autonomy levels and the kill switch**.
 
 ## App text and labels
 
@@ -18082,7 +18244,7 @@ Status: seeds, the loader and the ratchet are merged. The read service and the a
 ## Where data lives
 
 - **All PULSE data** is in its sealed store. Credential and personal fields are sealed a second time, column by column, before they are written.
-- Deleting an account deletes its rows in the tables the deployed server owns. The newer CRM and marketing tables are covered only where the deployment serves them. See **Delete your account**.
+- Status, 2026-12-11: deleting an account deletes its rows only in the tables the existing backend registers. Where the newer PULSE server (CRM and marketing) is in service, the records it writes into the same storage (pipeline, consent and contact history, spend, autonomy settings and logs, timelines, journeys, presence monitoring, experiments, reasoning records) are not deleted or exported by it yet. See **Delete your account**.
 
 Configuration, switches and operations are in the
 **Admin guide**; the API and extension points in the
@@ -19510,7 +19672,7 @@ title: "Developer guide"
 description: "Start page of the developer guide: what you can build on PULSE (the gRPC API, the CRM and marketing services, agent-to-agent calls, a website form, a website chat, connections) and the rules every client can rely on."
 tags: [pulse, developer, developer-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
@@ -19540,7 +19702,7 @@ Runink's TIDDE platform deploys and runs the instance. See
 | Extension point | What it is | Where |
 | --- | --- | --- |
 | The gRPC API | Every service the app uses, with each method's least role. Native gRPC, or gRPC-Web from an allowed origin. | **Calling the API**, **API reference** |
-| CRM and marketing services | Pipeline and the weekly touch list, inbound triage, channels and deliverability, journeys, autonomy and the kill switch, spend, attribution, experiments and presence, in package `pulse.crm.v1`. A deployment that does not serve a service answers `Unimplemented` or `Unavailable`. | **CRM services**, **Marketing services** |
+| CRM and marketing services | Pipeline and the weekly touch list, inbound triage, channels and deliverability, journeys, autonomy and the kill switch, spend, attribution, experiments and presence, in package `pulse.crm.v1`. A deployment that does not serve a service answers `Unimplemented` or `Unavailable`. Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral Hunter are not available on every server: this package is served by a separate server that is not yet in service. | **CRM services**, **Marketing services** |
 | Agent-to-agent (A2A) | Another agent calls PULSE's skills over the platform's agent protocol. | **A2A** |
 | Website form endpoint | Your site posts contact-form enquiries straight to Leads. | **Website form**, **HTTP endpoints** |
 | Website chat widget | One script tag on your site; a public, origin-pinned site key. | **Website chat** |
@@ -31656,10 +31818,10 @@ logged with their text.
 ---
 type: Guide
 title: "Autonomy levels and the kill switch"
-description: "Administrator page for Settings › Autonomy: how an account sets how much PULSE may do on its own, what it may never do, and how to stop everything at once. Needs a server that serves pulse.crm.v1."
+description: "Administrator page for Settings › Autonomy: how an account sets how much PULSE may do on its own, what it may never do, and how to stop the acts of the CRM and marketing service at once. Needs a server that serves pulse.crm.v1."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -31672,9 +31834,19 @@ resource: "https://docs.runink.org/pulse/admin-guide/autonomy-and-kill-switch/"
 **Settings › Autonomy** (`/settings?tab=autonomy`, titled **Autonomy and
 approvals**) is where an account decides how much PULSE may do on its own, what
 it may never do, and how to stop it. "Autonomous" means PULSE decides and
-prepares. Every outward act (send, post, call, spend) still passes the same
-gate, in this order: the kill switch, the level, the brand and legal
-guardrails, consent, the daily caps, and an audit record.
+prepares. Every act the newer CRM and marketing service governs (journeys,
+channel messages and spend) still passes the same gate, in this order: the kill
+switch, the level, the brand and legal guardrails, consent, the daily caps, and
+an audit record.
+
+> **Warning:** **Scope.** The account kill switch, the levels L0 to L3 and the
+> caps are enforced by that CRM and marketing service only. Posts, mail and
+> calls sent by the existing backend workers are **not** halted by **Stop
+> outward acts**. They are governed by `PULSE_APPLY_ENABLED`, the
+> `PULSE_PUBLISH_<CHANNEL>` switches, the loop's pause and approvals. To stop
+> posts, mail and calls, turn off `PULSE_APPLY_ENABLED` (everything) or the
+> channel's `PULSE_PUBLISH_<CHANNEL>` switch (one channel). See **Switches and
+> arming order**.
 
 > **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The
 > Autonomy tab and the service behind it (`pulse.crm.v1.AutonomyService`) are on
@@ -31728,8 +31900,10 @@ always waits for a person.
 
 ## The kill switch
 
-The **Kill switch** card stops every outward act at once, for the whole account
-or for one channel. It lists what is halted, since when, and who stopped it.
+The **Kill switch** card stops the acts of the CRM and marketing service
+(journeys, channel messages and spend) at once, for the whole account or for one
+channel. It does not stop posts, mail or calls sent by the existing backend
+workers (see the scope note above). It lists what is halted, since when, and who stopped it.
 
 - **Stop outward acts** asks for a reason in words and, optionally, a channel
   name (empty means the whole account).
@@ -33067,7 +33241,7 @@ title: "Switches and arming order"
 description: "Administrator reference: every switch that gates an outward action in PULSE (publishing, email, SMS, calls, automations), its default, what it does and the order in which to turn them on safely."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -33261,10 +33435,13 @@ The marketing and CRM work on `main` adds controls that live in the app, not in
 an environment variable: **Settings › Autonomy** (levels, daily caps, the
 spending cap and an account kill switch), the spend stop switch and caps on the
 **Ad budget and spend** card, and the domain cap and consent settings under
-**Settings › Integrations**. They sit **after** the environment switches on this
-page: the gate reads the master switch `PULSE_APPLY_ENABLED` first (it is the first
-check of the autonomy gate), so the master switch stays the final word on
-whether anything is armed. They are served only by servers that implement `pulse.crm.v1` (on others the
+**Settings › Integrations**. They are enforced by the newer CRM and marketing
+service only (journeys, channel messages and spend). They do **not** govern the
+posts, mail and calls sent by the existing backend workers: those are governed
+by the environment switches on this page (`PULSE_APPLY_ENABLED`, the
+`PULSE_PUBLISH_<CHANNEL>` switches and the loop's pause) and by approvals. To
+stop posts, mail and calls, turn off `PULSE_APPLY_ENABLED` or the channel's
+`PULSE_PUBLISH_<CHANNEL>` switch, not the account kill switch. They are served only by servers that implement `pulse.crm.v1` (on others the
 app shows "Not available on this server yet"), so on those none of them is a switch you
 can rely on yet. See **Autonomy levels and the kill switch**,
 **Channels, deliverability, consent and quiet hours** and **Spend control**.
@@ -33568,6 +33745,134 @@ recorded like any other.
 | --- | --- |
 | Public tender APIs (TED, OCDS, PNCP, CanadaBuys, SAM.gov, job boards) | Documented APIs, not pages. |
 | Your connected accounts (Google Ads, Google Analytics, HubSpot and others) | Read through their APIs with your own grant, not from the web. |
+
+---
+
+<!-- OKF-CONCEPT: pulse/admin-guide/single-sign-on-google-and-microsoft | URL: /pulse/admin-guide/single-sign-on-google-and-microsoft | RAW: /raw/pulse/admin-guide/single-sign-on-google-and-microsoft.md -->
+---
+type: Guide
+title: "Single sign-on: Google and Microsoft"
+description: "Administrator page on setting up single sign-on for PULSE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings PULSE reads, who is allowed in, and what to check when sign-in is refused."
+tags: [pulse, admin, administration, sso, google, microsoft]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: pulse
+x-runink-guide: admin-guide
+x-runink-group: "Administration"
+x-runink-order: 11
+resource: "https://docs.runink.org/pulse/admin-guide/single-sign-on-google-and-microsoft/"
+---
+
+# Single sign-on: Google and Microsoft
+
+PULSE verifies the identity token your identity provider issues. Runink runs no sign-in broker
+in between and holds no password of yours. This page covers both providers: **Google**, which is
+available today, and **Microsoft** (Microsoft Entra ID), which is **planned and not yet shipped**.
+The Microsoft steps are published now so the app registration can be prepared before the release.
+
+In both cases being signed in to the provider is **not** enough. An administrator must approve the
+person first, and the sign-in fails closed when nothing is configured.
+
+## Google (available)
+
+### 1. Create the OAuth client in Google Cloud
+
+1. In the Google Cloud console, pick or create a project, then open **APIs & Services > OAuth consent screen**.
+   Set the app name, the support email and your authorised domain. Choose **Internal** if only people in
+   your Google Workspace will sign in, otherwise **External**.
+2. Open **APIs & Services > Credentials > Create credentials > OAuth client ID** and choose
+   **Web application**. Under **Authorised JavaScript origins** add the origin of your PULSE sign-in
+   page (scheme and host, no path, for example `https://your-host`). No redirect URI is needed.
+3. For the Android app, create a second client of type **Android** in the same project with the app's package name and the SHA-1 certificate fingerprint, including the fingerprint of the Play App Signing key from the Play Console. The app uses the Web client ID above as its server client ID, so the token PULSE verifies is addressed to that one client.
+4. Copy the **Client ID**. There is no secret to copy for sign-in.
+
+### 2. Tell PULSE about it
+
+| Setting | What it is |
+| --- | --- |
+| `GOOGLE_CLIENT_ID` | The Web application client ID from step 1. When unset there is no Google button. |
+| `AUTH_ALLOWED_EMAILS` | The people allowed in. Empty admits nobody. Re-checked on every request, not only at sign-in. |
+| `AUTH_GOOGLE_ONLY` | `true` hides the password form. |
+| `CORS_ALLOWED_ORIGINS` | Must include the origin you registered as an authorised JavaScript origin. |
+
+See **Users and access** for the sign-in table, roles and how a removed address loses access at once.
+
+Google must have verified the email address. An unverified address is refused.
+
+## Microsoft (planned, not yet shipped)
+
+Microsoft sign-in accepts **work or school accounts** of the tenants you approve. Personal Microsoft
+accounts are not accepted. The person's identity is their **tenant ID and object ID** together; their
+email address is shown but never decides who they are, so renaming a mailbox or reusing an address
+cannot move an account.
+
+### 1. Register the app in Microsoft Entra
+
+In the Microsoft Entra admin center open **Entra ID > App registrations > New registration** and create
+**one registration per Runink application** (do not share one between PULSE and another app).
+
+| Field | Value |
+| --- | --- |
+| Name | Anything your users recognise, for example `PULSE` |
+| Supported account types | **Accounts in any organizational directory (Multitenant)**. Not "personal Microsoft accounts". |
+| Redirect URI | Leave empty at creation; add it in step 2. |
+
+### 2. Authentication
+
+Open **Manage > Authentication** and configure exactly this:
+
+| Setting | Value |
+| --- | --- |
+| Platform | **Single-page application** (not "Web"). Sign-in uses the authorization code flow with PKCE, which needs no client secret. |
+| Redirect URI | `https://pulse.runink.org/console/` (the console is served at `/console/`; `/console` redirects to it, so register the form with the trailing slash). Match scheme, host, path and trailing slash exactly. |
+| Mobile and desktop platform | Not in the first release. The PULSE mobile app keeps its current Google sign-in; no redirect scheme is published yet. |
+| Implicit grant and hybrid flow | **Leave both unticked.** |
+| Allow public client flows | Leave at the default unless Runink's release notes say otherwise. |
+
+### 3. Certificates and API permissions
+
+- **Certificates & secrets:** create nothing. PULSE does not use a client secret for sign-in.
+- **API permissions:** the default `User.Read` (delegated) is enough; sign-in asks only for `openid` and `profile`. Add no other permission.
+- **Token configuration:** change nothing. PULSE does not use the email or group claims to decide access.
+
+### 4. Copy two values
+
+From the registration's **Overview** page copy the **Application (client) ID** and, for single-tenant
+setups, the **Directory (tenant) ID**. Both are public identifiers, not secrets, and may be pasted into
+tickets. Never paste a client secret anywhere; there should not be one.
+
+### 5. Tell PULSE about it (planned names)
+
+| Setting | What it is |
+| --- | --- |
+| `MICROSOFT_CLIENT_ID` | The Application (client) ID. Public value. *Name proposed, not final.* |
+| `MICROSOFT_TENANT_ID` | Your home Directory (tenant) ID. *Name proposed, not final.* |
+| `MICROSOFT_ALLOWED_TENANTS` | Comma-separated tenant IDs that may sign in: yours plus each customer you approve. Empty turns Microsoft sign-in off. *Name proposed, not final.* |
+
+**Access:** a valid Microsoft token alone gets nobody in. An administrator first adds the member (the approved-accounts list on **Team members**, with the email on the row). The first Microsoft sign-in links only to that row and records the person's tenant ID and object ID; later sign-ins must match. PULSE never links an account by email address alone.
+
+### 6. Customers' tenants
+
+A person from another organisation can sign in only if that organisation's tenant ID is on your
+approved list **and** the person is approved as above. Depending on that organisation's Microsoft
+settings, its own administrator may first have to allow the app ("Need admin approval" in Microsoft's
+dialog). That is a decision in their tenant; you cannot grant it from yours.
+
+## When sign-in is refused
+
+| What the person sees | Usual cause | Who fixes it |
+| --- | --- | --- |
+| "This Microsoft account cannot sign in here. Ask your Runink administrator to add you." | Tenant not approved, person not added, or not the account recorded for them. | A PULSE administrator, on **Team members**. |
+| No Microsoft button | `MICROSOFT_CLIENT_ID` is unset or the approved tenants list is empty. | Whoever deploys PULSE. |
+| Microsoft's own "Need admin approval" dialog | The person's organisation restricts which apps its users may consent to. | That organisation's Microsoft administrator. |
+
+PULSE deliberately gives the same refusal for "tenant not approved", "person not approved" and
+"wrong account for this person", so the screen never reveals which tenants or people are on a list.
+
+## What this page does not cover
+
+- Username and password sign-in for the installer's break-glass administrator, described in the private install guide.
+- Connecting a mailbox or another data source. Those are separate connections with their own credentials, never a sign-in.
 
 ---
 
@@ -34610,7 +34915,7 @@ title: "PULSE — Privacy Policy"
 description: "Privacy policy of the PULSE app and its backend: who can use it, what is collected, how it is used and shared, AI phone calls, digital twins, deleting your account, children, your rights and how to contact Runink."
 tags: [pulse, admin, governance-privacy]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
@@ -34770,6 +35075,20 @@ as described above.
 ---
 
 ## Deleting your account
+
+> **Status, 2026-12-11.** Deleting your account and exporting your data do not yet cover everything PULSE keeps. Where the newer PULSE server (the separate server that serves the CRM and marketing package) is in service, it stores its records in the same storage as the app, but account deletion and the data export do not reach them, and that server has no delete or export of its own yet. Today, deleting an account in the app leaves these records in place, and the export leaves them out:
+>
+> - the sales pipeline;
+> - consent records and contact history;
+> - spend;
+> - autonomy settings and their logs;
+> - timelines;
+> - journeys;
+> - presence monitoring;
+> - experiments;
+> - reasoning records.
+>
+> What deletion and export do cover today is what the existing backend keeps and lists as described on this page. To ask for removal or a copy of the rest, email **contact@runink.org** from your account's address, name your organisation, and say which records you mean. We read that mailbox and answer within 30 days. Until deletion and export reach these records, treat the promises on this page as limited to what is listed here as covered.
 
 In the app: **Account › Privacy and your account › Delete my account**. This
 signs you out everywhere and deletes your account and what PULSE keeps under
@@ -50316,6 +50635,134 @@ See the **API reference**.
 
 ---
 
+<!-- OKF-CONCEPT: face/admin-guide/single-sign-on-google-and-microsoft | URL: /face/admin-guide/single-sign-on-google-and-microsoft | RAW: /raw/face/admin-guide/single-sign-on-google-and-microsoft.md -->
+---
+type: Guide
+title: "Single sign-on: Google and Microsoft"
+description: "Administrator page on setting up single sign-on for FACE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings FACE reads, who is allowed in, and what to check when sign-in is refused."
+tags: [face, admin, administration, sso, google, microsoft]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: face
+x-runink-guide: admin-guide
+x-runink-group: "Administration"
+x-runink-order: 11
+resource: "https://docs.runink.org/face/admin-guide/single-sign-on-google-and-microsoft/"
+---
+
+# Single sign-on: Google and Microsoft
+
+FACE verifies the identity token your identity provider issues. Runink runs no sign-in broker
+in between and holds no password of yours. This page covers both providers: **Google**, which is
+available today, and **Microsoft** (Microsoft Entra ID), which is **planned and not yet shipped**.
+The Microsoft steps are published now so the app registration can be prepared before the release.
+
+In both cases being signed in to the provider is **not** enough. An administrator must approve the
+person first, and the sign-in fails closed when nothing is configured.
+
+## Google (available)
+
+### 1. Create the OAuth client in Google Cloud
+
+1. In the Google Cloud console, pick or create a project, then open **APIs & Services > OAuth consent screen**.
+   Set the app name, the support email and your authorised domain. Choose **Internal** if only people in
+   your Google Workspace will sign in, otherwise **External**.
+2. Open **APIs & Services > Credentials > Create credentials > OAuth client ID** and choose
+   **Web application**. Under **Authorised JavaScript origins** add the origin of your FACE sign-in
+   page (scheme and host, no path, for example `https://your-host`). No redirect URI is needed.
+3. For the mobile app, create the matching client type (Android or iOS) in the same project, with the app's identifiers, and keep the Web client ID above as the one FACE verifies.
+4. Copy the **Client ID**. There is no secret to copy for sign-in.
+
+### 2. Tell FACE about it
+
+| Setting | What it is |
+| --- | --- |
+| `OIDC_ISSUER` | The issuer FACE verifies tokens against. For Google, `https://accounts.google.com`. |
+| `OIDC_CLIENT_ID` | The Web application client ID from step 1. When `OIDC_ISSUER` or this is unset, there is no single sign-on button. |
+| `AUTH_ALLOWED_EMAILS` | The people allowed to sign in through single sign-on. Empty admits nobody. Re-checked on every request. |
+
+See **Identity and access** for how a first-time allowed person gets the lowest role.
+
+Google must have verified the email address. An unverified address is refused.
+
+## Microsoft (planned, not yet shipped)
+
+Microsoft sign-in accepts **work or school accounts** of the tenants you approve. Personal Microsoft
+accounts are not accepted. The person's identity is their **tenant ID and object ID** together; their
+email address is shown but never decides who they are, so renaming a mailbox or reusing an address
+cannot move an account.
+
+### 1. Register the app in Microsoft Entra
+
+In the Microsoft Entra admin center open **Entra ID > App registrations > New registration** and create
+**one registration per Runink application** (do not share one between FACE and another app).
+
+| Field | Value |
+| --- | --- |
+| Name | Anything your users recognise, for example `FACE` |
+| Supported account types | **Accounts in any organizational directory (Multitenant)**. Not "personal Microsoft accounts". |
+| Redirect URI | Leave empty at creation; add it in step 2. |
+
+### 2. Authentication
+
+Open **Manage > Authentication** and configure exactly this:
+
+| Setting | Value |
+| --- | --- |
+| Platform | **Single-page application** (not "Web"). Sign-in uses the authorization code flow with PKCE, which needs no client secret. |
+| Redirect URI | The web sign-in page on your FACE instance host, **to be confirmed.** Register it only as platform *Single-page application* once the exact path is published with the Microsoft release. Match scheme, host, path and trailing slash exactly. |
+| Mobile and desktop platform | Not in the first release (recommendation: web first; the mobile build keeps its current sign-in). |
+| Implicit grant and hybrid flow | **Leave both unticked.** |
+| Allow public client flows | Leave at the default unless Runink's release notes say otherwise. |
+
+### 3. Certificates and API permissions
+
+- **Certificates & secrets:** create nothing. FACE does not use a client secret for sign-in.
+- **API permissions:** the default `User.Read` (delegated) is enough; sign-in asks only for `openid` and `profile`. Add no other permission.
+- **Token configuration:** change nothing. FACE does not use the email or group claims to decide access.
+
+### 4. Copy two values
+
+From the registration's **Overview** page copy the **Application (client) ID** and, for single-tenant
+setups, the **Directory (tenant) ID**. Both are public identifiers, not secrets, and may be pasted into
+tickets. Never paste a client secret anywhere; there should not be one.
+
+### 5. Tell FACE about it (planned names)
+
+| Setting | What it is |
+| --- | --- |
+| `FACE_MICROSOFT_CLIENT_ID` | The Application (client) ID. Public value; the app hides the Microsoft button when it is empty. *Name planned, not final.* |
+| `FACE_MICROSOFT_TENANTS` | Comma-separated approved tenant IDs. *Name planned, not final.* |
+
+The existing `OIDC_ISSUER` and `OIDC_CLIENT_ID` stay Google. They are one issuer and cannot also carry Microsoft, so Microsoft has its own settings.
+
+**Access:** an administrator first creates the user and binds their tenant ID and object ID; the Admin-page step for binding is planned and does not exist yet. An email address never grants access.
+
+### 6. Customers' tenants
+
+A person from another organisation can sign in only if that organisation's tenant ID is on your
+approved list **and** the person is approved as above. Depending on that organisation's Microsoft
+settings, its own administrator may first have to allow the app ("Need admin approval" in Microsoft's
+dialog). That is a decision in their tenant; you cannot grant it from yours.
+
+## When sign-in is refused
+
+| What the person sees | Usual cause | Who fixes it |
+| --- | --- | --- |
+| "Your organisation is not approved to sign in here. Ask your administrator." *(proposed text)* | Tenant not approved. | A FACE administrator. |
+| No Microsoft button | `FACE_MICROSOFT_CLIENT_ID` is empty. | Whoever deploys FACE. |
+| Microsoft's own "Need admin approval" dialog | The person's organisation restricts which apps its users may consent to. | That organisation's Microsoft administrator. |
+
+FACE deliberately gives the same refusal for "tenant not approved", "person not approved" and
+"wrong account for this person", so the screen never reveals which tenants or people are on a list.
+
+## What this page does not cover
+
+- Username and password sign-in for the installer's break-glass administrator, described in the private install guide.
+- Connecting a mailbox or another data source. Those are separate connections with their own credentials, never a sign-in.
+
+---
+
 <!-- OKF-CONCEPT: face/admin-guide/data-sources-cctv-video | URL: /face/admin-guide/data-sources-cctv-video | RAW: /raw/face/admin-guide/data-sources-cctv-video.md -->
 ---
 type: Guide
@@ -61869,7 +62316,7 @@ title: "Runink River overview"
 description: "Runink River is a Linux desktop operating system that boots from a USB stick, installs onto an encrypted disk, and uses its own kernel, package repository and s6 service manager."
 tags: [river, user, overview]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-11"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -61894,16 +62341,30 @@ Runink River is a Linux operating system for desktop and workstation computers, 
 
 The name is always "Runink River" in full: a bare "River" is the name of an unrelated Wayland compositor. Package and command names such as `runink-*` and `river-*` keep their spelling.
 
-## Not available
+## Status, 2026-12-11
 
-Unlocking the disk with a TPM (a security chip on the motherboard) is not available: the disk key is typed at every boot. Voice with the assistant is not available yet: it has not been shown to work end to end. Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
+What the current development build has:
+
+- **No systemd anywhere.** The image build checks every package and its dependencies; in the build of 2026-12-11, measured, none of the repository's packages links or loads systemd.
+- **Self-care programs in the image.** [The self-healing doctor](../admin-guide/self-healing-doctor.md) repairs problems from a fixed list and records what it did, and [the janitor](../admin-guide/janitor.md) tidies only what it can prove is unused. Both are tested by automated tests; we have not yet watched them on a real machine over weeks.
+- **Secure Boot with this machine's own keys** passed its virtual-machine tests on the build of 2026-12-11, including refusing a tampered boot file. It has not been tried on real hardware by us. See [Secure Boot](../admin-guide/secure-boot.md).
+- **Reading an answer aloud** works on its own in a test virtual machine.
+
+In progress, not available yet:
+
+- **Unlocking the disk with a TPM** (a security chip on the motherboard). It is being built, and has not yet been tried on a real or a software TPM. Until it is finished and tried on real hardware, the disk key is typed at every boot.
+- **Voice with the assistant.** Spoken answers through the assistant and dictation with a microphone have not been shown to work end to end.
+- **Answers that appear word by word** in the chat window. Today an answer appears in one piece.
+- **Updates installed as a new boot environment** for each release, with an automatic return to the old one if the new one fails. It is designed on ZFS boot environments but not built into the installer; today you [snapshot and roll back by hand](../admin-guide/boot-environments.md).
+
+Installs happen from a USB stick on x86-64 PCs with UEFI firmware.
 
 ## Where to go, by role
 
 | You want to | Read |
 |---|---|
 | Use it: get the image, install, everyday tasks | [Getting started](getting-started.md), [Download and verify](download-and-verify.md), [Write a USB stick](write-a-usb-stick.md), [Install](install.md), [First boot](first-boot.md), [The desktop](desktop.md), [Hardware support](hardware-support.md), [FAQ](faq.md), [Troubleshooting](troubleshooting.md) |
-| Administer a machine | [Boot environments](../admin-guide/boot-environments.md), [Keyboard and language](../admin-guide/keyboard-and-language.md), [Networking](../admin-guide/networking.md), [Services with s6](../admin-guide/services-s6.md), [Updates](../admin-guide/updates.md), [Firewall](../admin-guide/firewall.md), [Secure Boot](../admin-guide/secure-boot.md), [Verify a release](../admin-guide/verify-a-release.md) |
+| Administer a machine | [Boot environments](../admin-guide/boot-environments.md), [Keyboard and language](../admin-guide/keyboard-and-language.md), [Networking](../admin-guide/networking.md), [Services with s6](../admin-guide/services-s6.md), [Updates](../admin-guide/updates.md), [The janitor](../admin-guide/janitor.md), [The self-healing doctor](../admin-guide/self-healing-doctor.md), [Firewall](../admin-guide/firewall.md), [Secure Boot](../admin-guide/secure-boot.md), [Verify a release](../admin-guide/verify-a-release.md) |
 | Develop or contribute | [Architecture](../developer-guide/architecture.md), [Design principles](../developer-guide/design-principles.md), [Build from source](../developer-guide/build-from-source.md), [Contributing](../developer-guide/contributing.md), [Governance](../developer-guide/governance.md), [Licensing](../developer-guide/licensing.md) |
 
 ## Scope
@@ -62321,7 +62782,7 @@ title: "The Runink River desktop (DEsk)"
 description: "The Runink River desktop is DEsk, a Wayland desktop in Runink colours: how you sign in, the programs on the image, everyday tasks, and what the desktop does not have yet."
 tags: [river, user, desktop]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-11"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
@@ -62348,7 +62809,7 @@ The login screen is `greetd`, a small login manager, showing a graphical greeter
 | Terminal | Konsole, the only terminal on River |
 | Files, documents, images, archives | Dolphin, Okular, Gwenview, Ark (KDE applications that start only when opened) |
 | Screenshots | DEsk's own screenshot tool (the **Print** key) |
-| Ask Runink River | A chat window for the on-device assistant. Voice (dictation with a microphone button) is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
+| Ask Runink River | A chat window for the on-device assistant. Voice is not available yet: reading an answer aloud works on its own in a test virtual machine, but spoken answers through the assistant and dictation with a microphone button have not been shown to work end to end. Answers appear in one piece, not word by word. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
 
 The KDE applications come from the image's developer layer, so a build without that layer will not have them.
 
@@ -62896,7 +63357,7 @@ title: "Runink River image architecture and boot chain"
 description: "How a Runink River machine is put together: the two image layers, how an installed machine boots from GRUB to the login screen, and the s6 services involved."
 tags: [river, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-11"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -62918,6 +63379,7 @@ Runink River is a Linux workstation operating system. It is delivered as one ins
 | Desktop | DEsk, a Wayland desktop, with greetd and gtkgreet (run inside the cage kiosk compositor) as the login screen, PipeWire for sound and NetworkManager for networking. See [Using the desktop](../user-guide/desktop.md). |
 | Installer | a graphical installer, a text installer and a numbered series of install steps, with a hardware probe and planner. See [Install](../user-guide/install.md). |
 | Host policy | the `runink-fw` firewall, `river-perms` (secret-file permissions), `river-sandbox` for untrusted code, and sysctl and zram tuning. See [Firewall](../admin-guide/firewall.md) and [The river-sandbox](../admin-guide/sandbox.md). |
+| Self-care | `river-doctor`, the self-healing doctor, and `river-janitor`, the housekeeping program. See [The self-healing doctor](../admin-guide/self-healing-doctor.md) and [The janitor](../admin-guide/janitor.md). |
 
 Most other software on the image is an Arch Linux package taken from one pinned archive snapshot at build time, verified, and republished unchanged into Runink River's own signed `[runink]` repository. That repository is the only one an installed machine uses: see [The runink package repositories](../admin-guide/package-repository.md).
 
@@ -62946,7 +63408,7 @@ Image components written in Rust include the installer's backend and first-boot 
 
 ## Not available today
 
-The kernel is not booted as a signed unified image, there is no TPM unlock of the pool, and updates are not installed as one new boot environment per release. These are plans, not features.
+The kernel is not booted as a signed unified image, there is no TPM unlock of the pool, and updates are not installed as one new boot environment per release. TPM unlock is under construction and in-place upgrades on ZFS boot environments are at the design stage; neither is a feature yet.
 
 ---
 
@@ -63837,6 +64299,105 @@ For how the firewall is ordered at boot see [Services and s6](services-s6.md); f
 
 ---
 
+<!-- OKF-CONCEPT: river/admin-guide/janitor | URL: /river/admin-guide/janitor | RAW: /raw/river/admin-guide/janitor.md -->
+---
+type: Guide
+title: "The janitor: housekeeping that deletes only what it can prove is unused"
+description: "What river-janitor tidies on an installed Runink River machine, when it runs, the rules it never breaks, and the settings in /etc/river/janitor.conf."
+tags: [river, admin, janitor, housekeeping]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: river
+x-runink-guide: admin-guide
+x-runink-group: "System Configuration"
+x-runink-order: 7
+resource: "https://docs.runink.org/river/admin-guide/janitor/"
+---
+
+# The janitor: housekeeping that deletes only what it can prove is unused
+
+`river-janitor` is the small program that keeps an installed Runink River machine tidy. It removes old package downloads, old logs and similar clutter, but only what it can prove nobody is using. It never touches system configuration or your documents, and it writes down every decision it makes.
+
+> **Status, 2026-12-11.** The janitor is part of the image's package list, but no signed Runink River release exists yet, so nothing here is in a published release. This page describes the program as it is in the current source tree. It has been tested with automated tests; we have not yet watched it tidy a real machine over weeks.
+
+## When it runs
+
+The janitor runs as an s6 service (see [Services with s6](services-s6.md)) at the lowest priority. Runink River has no cron daemon, so the janitor keeps its own small schedule. It starts a run only when all of these hold:
+
+- the machine is not the live USB session (that runs in memory, so there is nothing to tidy);
+- the last run was at least 24 hours ago;
+- the machine is on AC power (a machine with no battery counts as on AC);
+- nothing is installing: no `pacman` database lock, and no installer, `pacman`, `makepkg` or `mkinitcpio` running;
+- the machine is idle: the load per CPU and the disk-wait pressure are both low.
+
+A run that fails is not retried in a loop. It is retried at the next daily slot.
+
+## What it tidies
+
+`river-janitor tasks` lists the tasks. Each one only proposes deletions; every proposal passes the rules below before anything is removed.
+
+| Task | What it tidies |
+|---|---|
+| `pkg-cache` | Old package downloads. The installed version of every package is always kept, plus a few of the newest. |
+| `partial-downloads` | Unfinished downloads, an hour old or more. |
+| `orphans` | Packages nothing needs any more. **Report only.** It prints the `pacman` command that would remove them and leaves the decision to you. |
+| `tmp` | Old temporary files in `/tmp` and `/var/tmp`. Other programs' session sockets and lock folders are never candidates. |
+| `logs` | Old rotated logs, oldest first, down to a size cap. The log being written is never touched. |
+| `coredumps` | Old crash dumps. |
+| `user-caches` | Picture previews and font caches in a person's home folder. |
+| `zfs-snapshots` | Old automatic snapshots that River made. Snapshots you made yourself are never candidates. |
+| `zfs-health` | Disk pool health. **Report only.** |
+| `live-leftovers` | Files left over from the install medium, removed only when the program that writes them is absent from this machine. |
+
+## The rules it never breaks
+
+- **Only what it can prove is unused.** Only root can prove a file is not open, so a real run needs root. Without root, only `--dry-run` works, and it deletes nothing.
+- **Never system configuration or the system itself.** `/etc`, `/usr`, `/boot`, the package database and similar places are never candidates, whatever a task computed.
+- **Never your documents.** Under `/home` and `/root`, the only places that can hold a candidate are the picture-preview and font caches.
+- **Your own data is a dry run by default.** Your caches and your files in `/tmp` are only reported, never deleted, until you turn on `apply_user` (below).
+- **Nothing while the machine is busy installing.** The tasks that touch packages skip themselves when `pacman` is running.
+- **A record of every decision.** Each decision, including what it skipped and why, goes to `/var/log/river-janitor/actions.log`.
+
+## Run it by hand
+
+```bash
+sudo river-janitor run --dry-run        # show what would go; delete nothing
+sudo river-janitor run                  # tidy now (your own data stays a dry run)
+sudo river-janitor run --task logs      # run one task only
+river-janitor summary                   # the last run's summary
+river-janitor tasks                     # the tasks and what each tidies
+```
+
+`--apply-user` on the `run` command (or `apply_user = yes` in the settings file) lets the janitor delete the caches and temporary files you own as well.
+
+## Settings
+
+The settings file is `/etc/river/janitor.conf`, one `key = value` per line, `#` for comments. Every key is optional. An unknown key or a bad value is an error, so a typo can never silently widen what is deleted.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `tmp_days` | 10 | Files in `/tmp` and `/var/tmp` untouched this many days (minimum 1). |
+| `core_days` | 3 | Crash dumps older than this many days (minimum 1). |
+| `log_cap_mib` | 50 | Each log folder is trimmed to this size. |
+| `thumbnail_cap_mib` | 200 | Each person's picture-preview cache is trimmed to this size. |
+| `fontcache_cap_mib` | 50 | Each person's font cache is trimmed to this size. |
+| `pkg_keep` | 2 | Versions kept per installed package, in the package cache (at least 1; the installed one is always kept). |
+| `snapshot_keep` | 10 | Automatic snapshots River made, kept per dataset (at least 1). |
+| `snapshot_min_age_hours` | 24 | Automatic snapshots younger than this are always kept. |
+| `apply_user` | no | `yes` lets the janitor delete data you own, not only report it. |
+| `interval_hours` | 24 | The least time between two runs. |
+| `check_minutes` | 15 | How often the scheduler checks its conditions. |
+| `idle_load` | 0.5 | "Idle" means the one-minute load per CPU is below this. |
+| `idle_io_pressure` | 10 | "Idle" also means disk-wait pressure is below this percent. |
+
+## Related pages
+
+- [Boot environments and rollback](boot-environments.md) explains the ZFS snapshots you take yourself, which the janitor never removes.
+- [Updating the system with pacman](updates.md) covers the package cache the janitor trims.
+- [The self-healing doctor](self-healing-doctor.md) can run the janitor as one of its fixed repairs.
+
+---
+
 <!-- OKF-CONCEPT: river/admin-guide/sandbox | URL: /river/admin-guide/sandbox | RAW: /raw/river/admin-guide/sandbox.md -->
 ---
 type: Guide
@@ -63899,6 +64460,76 @@ river-sandbox: --rw /etc: overlaps protected /etc/runink
 ## What it is not
 
 `river-sandbox` confines a process; it is not a virtual machine. The kernel is shared, and unprivileged user namespaces stay enabled on the host because bubblewrap needs them, which widens the kernel's attack surface for local users. For code you consider hostile, use a virtual machine. If you find a way out, report it privately ([Reporting vulnerabilities](reporting-vulnerabilities.md)).
+
+---
+
+<!-- OKF-CONCEPT: river/admin-guide/self-healing-doctor | URL: /river/admin-guide/self-healing-doctor | RAW: /raw/river/admin-guide/self-healing-doctor.md -->
+---
+type: Guide
+title: "The self-healing doctor"
+description: "What river-doctor watches on a Runink River machine, the fixed list of repairs it may make, its kill switch and its tamper-evident audit log."
+tags: [river, admin, doctor, self-healing]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: river
+x-runink-guide: admin-guide
+x-runink-group: "System Configuration"
+x-runink-order: 8
+resource: "https://docs.runink.org/river/admin-guide/self-healing-doctor/"
+---
+
+# The self-healing doctor
+
+`river-doctor` is the machine's own doctor. It watches the machine, works out what is wrong with fixed rules, repairs it with actions from a short fixed list, checks that the repair held, and writes down everything it did. The one thing it will not do without asking a person is suppress files.
+
+> **Status, 2026-12-11.** The doctor is part of the image's package list and runs as an s6 service (see [Services with s6](services-s6.md)), but no signed Runink River release exists yet, so nothing here is in a published release. This page describes the program as it is in the current source tree. It has been tested with automated scenarios. We have not yet watched it look after a real machine over weeks, and its exchange with Runink's cluster tooling has not been observed live.
+
+## What it watches
+
+It observes the machine's services, its ZFS pools, the network, certificates, the clock, the kernel log, memory and disk, the cluster daemon where the machine is part of a cluster, and whether the on-device model service still completes requests, not only answers health checks.
+
+It also keeps a picture of what is normal for this machine. It learns a baseline from measurements and notices when something changes regime.
+
+## How it decides
+
+- **Rules first.** Rules read the kind of problem, the subject and measured facts. They never read text from logs, so a hostile log line cannot steer a repair.
+- **The model only picks among options.** When a problem is ambiguous, the on-device model may choose among the options the rules offered, in strict JSON. It cannot invent an action or a command.
+- **The fixed list.** The doctor repairs only with actions written in its code: restarting a service, restarting the cluster daemon, running the [janitor](janitor.md), setting up the network again, reconciling the ingress rules, rotating a machine identity, and a few others. Four destructive actions are named so a finding can point at them but are never run and have no command line: destroying a pool, repartitioning a disk, wiping a disk and updating firmware. Anything else is refused.
+
+## What keeps it safe
+
+| Safeguard | What it does |
+|---|---|
+| Verify after acting | After a repair it looks again. A repair that did not hold is rolled back or escalated to a person. |
+| Rate limit and circuit breaker | A problem that keeps coming back is not being fixed. After the hourly maximum the breaker opens and a person is told. |
+| Quorum guard | On a cluster, it never takes down a member if the cluster would lose its majority. If it cannot tell, the answer is no. |
+| Kill switch | One file turns it off, and it survives a reboot. Anything other than a clearly absent file counts as off. |
+| Sealed audit log | Every observation, decision and action is appended to a log in which each record is encrypted and bound to its place in a hash chain, so removing or editing a record is detectable. |
+| Suppression needs a person | Suppressing files is the only action a person validates: the exact list is read back, bound to its hash, with an expiry. The files go to a sealed quarantine, not to deletion. |
+
+## Commands
+
+```bash
+sudo river-doctor status       # ask the running doctor how it is
+sudo river-doctor explain      # why it did what it did
+sudo river-doctor disable "reason"   # the kill switch: stop all repairs
+sudo river-doctor enable             # turn repairs back on
+sudo river-doctor verify       # check the sealed audit chain
+```
+
+The doctor keeps its state in `/var/lib/river-doctor`. The kill switch is a file named `disabled` in that folder. While it exists, the doctor makes no repair.
+
+## Limits
+
+- It heals only inside its fixed list. A problem that needs something else reaches a person.
+- Deleting or overwriting your own files is never an automatic repair.
+- It does not use the network itself: it reaches the model and the cluster daemon through local sockets.
+
+## Related pages
+
+- [The janitor](janitor.md) is the housekeeping program the doctor can run.
+- [Services with s6](services-s6.md) explains how the service is supervised.
+- [Design principles](../developer-guide/design-principles.md) lists the rules the image follows.
 
 ---
 
@@ -73938,7 +74569,7 @@ Defined in `tree/topk.go`.
 ---
 type: Guide
 title: "Runink BARN Documentation"
-description: "Runink BARN documentation: the application metastore engine, with the User and Developer guides."
+description: "Runink BARN documentation: the application metastore engine, with the User, Developer and Admin guides."
 tags: [barn, overview]
 okf_version: "0.3"
 updated: "2026-12-11"
@@ -73953,7 +74584,7 @@ resource: "https://docs.runink.org/barn/"
 
 # Runink BARN Documentation
 
-*Runink BARN documentation: the application metastore engine, with the User and Developer guides.*
+*Runink BARN documentation: the application metastore engine, with the User, Developer and Admin guides.*
 
 The Runink BARN documentation home page.
 
@@ -73961,6 +74592,7 @@ The Runink BARN documentation home page.
 
 - **User guide**: What BARN is, its concepts and the limits.
 - **Developer guide**: Tables and groups, and migrations.
+- **Admin guide**: Running a node, backup and restore, upgrading and verifying a release, and securing it.
 - **Migrating to BARN**: Moving data in from [PostgreSQL](user-guide/migrate-from-postgres/) (including pgvector), [DuckDB](user-guide/migrate-from-duckdb/) and [ClickHouse](user-guide/migrate-from-clickhouse/). Start with [Migrating to BARN](user-guide/migrating-to-barn/).
 
 ---
@@ -73974,8 +74606,9 @@ The Runink BARN documentation home page.
 ### User guide
 
 1. **[What is BARN](user-guide/what-is-barn/)**: the engine in plain words, who it is for, the two layers.
-2. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
-3. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
+2. **[Quickstart](user-guide/quickstart/)**: a single-node BARN on one Linux machine, and your first query.
+3. **[Concepts](user-guide/concepts/)**: tables, tenants, groups, sealing, tombstones, versions, retention.
+4. **[FAQ and limits](user-guide/faq-and-limits/)**: what BARN does not do.
 
 ### Developer guide
 
@@ -74125,6 +74758,201 @@ A **group** is a set of tables in one tenant that commit **atomically** together
 - Key rotation keeps older objects readable.
 
 Next: [FAQ and limits](../faq-and-limits/).
+
+---
+
+<!-- OKF-CONCEPT: barn/user-guide/quickstart | URL: /barn/user-guide/quickstart | RAW: /raw/barn/user-guide/quickstart.md -->
+---
+type: Guide
+title: "Quickstart: a single-node BARN"
+description: "Install a single-node BARN with a read-only SQL endpoint on one Linux machine, and run your first query."
+tags: [barn, user, quickstart, install]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: user-guide
+x-runink-group: "Getting started"
+x-runink-order: 20
+resource: "https://docs.runink.org/barn/user-guide/quickstart/"
+---
+
+# Quickstart: a single-node BARN
+
+This puts a working BARN on one Linux machine: an object server holding the data, a
+read-only SQL endpoint in front of it, and a sample table you can query. It takes a
+couple of minutes and touches nothing outside your home directory.
+
+If you want to know what BARN *is* first, read [What is BARN](../what-is-barn/).
+
+## Before you start
+
+- **Linux, x86_64.** That is the only build published today.
+- **No root.** Everything lands under `~/.local`. The installer refuses to run as root
+  unless you pass `--system`.
+- **Outbound HTTPS to `runink.org`** for the download. The installer sends nothing
+  anywhere else.
+- A PostgreSQL-protocol client such as `psql`, to run the query at the end.
+
+## 1. Look before you leap
+
+The installer supports a dry run. It prints the full plan — every path it would write,
+every port it would bind — and changes nothing:
+
+```sh
+curl -fsSL https://runink.org/barn/install.sh | sh -s -- --dry-run
+```
+
+Reading a script before piping it to a shell is a reasonable habit, and this one is
+written to be read: it is a single function invoked on the last line, so a download cut
+short can never run half of it.
+
+## 2. Install
+
+```sh
+curl -fsSL https://runink.org/barn/install.sh | sh
+```
+
+The installer downloads one archive plus `SHA256SUMS`, **verifies the checksum before
+running anything**, and then sets up:
+
+| What | Where |
+| --- | --- |
+| The installer itself | `~/.local/bin/runink-barn-install` |
+| Binaries for this version | `~/.local/share/runink-barn-dist/<version>/` |
+| Data, logs, secrets, TLS | `~/.local/share/runink-barn/` |
+| Service units, when using systemd | `~/.config/systemd/user/` |
+
+It generates its own credentials, an at-rest key and a local CA, seeds a sample table,
+starts both services, and then verifies its own work: that a token-authenticated query
+over TLS returns rows, that a write is refused, and that a wrong credential is refused.
+
+### Verifying the signature
+
+The checksum only catches a damaged download — it cannot tell you *who* published the
+file. To check that, verify the detached signature over `SHA256SUMS` against the Runink
+release key, whose fingerprint is pinned inside `install.sh` itself:
+
+```sh
+curl -fsSLO https://runink.org/barn/releases/latest/SHA256SUMS
+curl -fsSLO https://runink.org/barn/releases/latest/SHA256SUMS.asc
+curl -fsSL  https://runink.org/barn/runink-release.asc | gpg --import
+gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+A `Good signature` line carrying that fingerprint means the archive is ours. If the
+installer tells you no signature is published for a release, treat it as unverified.
+
+## 3. Check it is up
+
+```sh
+runink-barn-install status
+```
+
+You should see both services `running`, and `SQL port accepts connections`. Three ports
+are bound on loopback: `5433` for SQL, `5434` for health, `9000` for the object server.
+
+```sh
+curl -s http://127.0.0.1:5434/healthz     # -> ok
+```
+
+## 4. Query the sample table
+
+The install seeds `sample.customers` with 20 synthetic rows.
+
+Mint a credential. It prints **once**, is not stored, and expires:
+
+```sh
+runink-barn-install token
+```
+
+That gives you a `username:` and a `password:`. The username is itself the capability —
+it carries the tenants and tables you may read — and the password is its secret. Use the
+pair with any PostgreSQL-protocol client. The database is `barn`, and tables are
+addressed as `<tenant>.<table>`:
+
+```sh
+CA=~/.local/share/runink-barn/tls/ca.crt
+PGPASSWORD='<password>' psql \
+  "host=127.0.0.1 port=5433 user='<username>' dbname=barn sslmode=verify-full sslrootcert=$CA" \
+  -c "SELECT key, payload->>'name' AS name FROM sample.customers ORDER BY key LIMIT 3;"
+```
+
+```
+    key    |         name
+-----------+----------------------
+ cust-0000 | Sample Customer 0000
+ cust-0001 | Sample Customer 0001
+ cust-0002 | Sample Customer 0002
+(3 rows)
+```
+
+Because the installer issued the CA, `sslmode=verify-full` works as soon as you point
+`sslrootcert` at it — you are verifying the endpoint, not just encrypting to it.
+
+### Rows are key plus payload
+
+A BARN table is not a wide relational table. Each row is a key and a JSON payload, which
+the gateway exposes as:
+
+```
+key, op, ts, ver, ord, payload (jsonb), payload_raw (bytea)
+```
+
+So you reach into your data with JSON operators — `payload->>'name'`,
+`payload->'addr'->>'city'` — rather than with columns declared up front.
+[Concepts](../concepts/) explains why.
+
+## 5. Bring your own data
+
+To load something real, see [Migrating to BARN](../migrating-to-barn/), which covers the
+importer and has verified, runnable export recipes for
+[PostgreSQL](../migrate-from-postgres/) (with and without pgvector),
+[DuckDB](../migrate-from-duckdb/) and [ClickHouse](../migrate-from-clickhouse/).
+
+## Managing it
+
+```sh
+runink-barn-install status     # what is running
+runink-barn-install stop       # stop the services, keep the data
+runink-barn-install up         # start them again
+runink-barn-install verify     # re-run the post-install checks
+runink-barn-install down       # remove everything this installer created
+```
+
+`down` removes only what the installer made, and leaves anything else alone.
+
+Useful flags on `up`: `--listen ADDR` to bind somewhere other than loopback, `--home DIR`
+to install elsewhere, `--supervisor plain` to run without systemd, and `--wait SECONDS`
+to block until the services answer.
+
+## What this is not
+
+Worth being clear, so you do not design around something that is not there:
+
+- **The SQL endpoint is read-only.** It serves `SELECT`, `EXPLAIN`, `SHOW` and session
+  commands. A write comes back as `cannot execute this statement in a read-only gateway`.
+  Writes go through the application that owns the table, or through the importer.
+- **It listens on loopback.** Exposing it on a network means handling TLS trust and
+  credential distribution yourself.
+- **It is one node.** No replication, no failover.
+- **There is no vector search.** Embeddings round-trip fine as arrays, but there is no
+  distance function and no vector index. See [FAQ and limits](../faq-and-limits/).
+
+## If it does not come up
+
+The logs are JSON lines, one event per line:
+
+```sh
+tail ~/.local/share/runink-barn/log/gateway.log
+tail ~/.local/share/runink-barn/log/objectd.log
+```
+
+Every installer message carries a `BARN-INST-NNN` code, and the failing step names the
+log to read. If `status` shows the object server up and the gateway down, the gateway log
+says why on its last line.
+
+Ports already in use are the common cause; `--listen` moves the SQL endpoint. To start
+over, run `runink-barn-install down` and install again.
 
 ---
 
@@ -75088,3 +75916,390 @@ Defined as constants in `rust/appfs/src/migrate.rs`. The change has no `ERRORS.m
 
 - [Tables and groups API](../tables-and-groups-api/): groups, adopt, `expect_version`.
 - [Application metadata in BARN](../../../../tidde/docs/developer-guide/application-metadata-appmeta/): the console's seed importer and atomic multi-table publish.
+
+---
+
+<!-- OKF-CONCEPT: barn/admin-guide/operating | URL: /barn/admin-guide/operating | RAW: /raw/barn/admin-guide/operating.md -->
+---
+type: Guide
+title: "Operating BARN"
+description: "The six commands a BARN node answers to, what each one touches, and where to look when a service does not come up."
+tags: [barn, admin]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: admin-guide
+x-runink-group: "Running BARN"
+x-runink-order: 10
+resource: "https://docs.runink.org/barn/admin-guide/operating/"
+---
+
+# Operating BARN
+
+*The six commands a BARN node answers to, what each one touches, and where to look when a service does not come up.*
+
+A single-node BARN is two services: an object server holding the files, and a
+read-only SQL gateway in front of them. Both are managed by one command.
+
+## The six commands
+
+| Command | What it does |
+| --- | --- |
+| `up` | install, start, seed the sample table, verify |
+| `status` | report each service, and whether the SQL port accepts connections |
+| `stop` | stop both services; **data and credentials stay** |
+| `down --yes` | remove everything this installer created, and nothing else |
+| `verify` | read over TLS, confirm a write is refused, confirm a bad credential is refused |
+| `token` | mint a credential for a client |
+| `version` | print the installed version |
+
+`stop` then `up` is a clean restart. Verified on a live node: after a stop and a
+fresh `up`, `sample.customers` still answered with its twenty rows.
+
+## What `status` tells you
+
+```
+BARN-INST-030  running  service=objectd  supervisor="systemd --user"
+BARN-INST-030  running  service=gateway  supervisor="systemd --user"
+BARN-INST-032  127.0.0.1:5433  SQL port accepts connections
+```
+
+Stopped, the same command reports `BARN-INST-031 stopped` for each service and
+`SQL port not reachable`. The port check is separate from the service check on
+purpose: a running unit that is not listening is the failure worth catching.
+
+## Ports
+
+| Port | Service | Bound to |
+| --- | --- | --- |
+| 5433 | SQL gateway (PostgreSQL wire, TLS) | `127.0.0.1` |
+| 5434 | health | `127.0.0.1` |
+| 9000 | object server | `127.0.0.1` |
+
+All three are loopback by default. `curl http://127.0.0.1:5434/healthz` returns
+`ok`. Use `--listen ADDR:PORT` to bind elsewhere, and read
+[Security](../security/) first: binding off loopback changes who can reach the
+gateway.
+
+## Supervisors
+
+`--supervisor auto` is the default and picks systemd user units when they are
+available. On a machine without systemd, pass `--supervisor plain`. Both are
+supported; the install verifies itself the same way under either.
+
+Under systemd the units are `runink-barn-objectd.service` and
+`runink-barn-gateway.service` in the user manager, so `systemctl --user status
+runink-barn-gateway` works as you would expect.
+
+## Logs
+
+```
+~/.local/share/runink-barn/log/gateway.log
+~/.local/share/runink-barn/log/objectd.log
+```
+
+When a service does not come up, read the log for that service before anything
+else. A gateway that exits immediately and leaves nothing but a usage line in
+`gateway.log` is being started with the wrong arguments, not failing to bind.
+
+## Useful flags
+
+`--home DIR` installs elsewhere, `--wait SECONDS` blocks until the services
+answer, `--dry-run` prints what would happen and changes nothing, `--yes`
+skips the prompt. `--system` installs system-wide rather than for one user.
+
+---
+
+<!-- OKF-CONCEPT: barn/admin-guide/backup-and-restore | URL: /barn/admin-guide/backup-and-restore | RAW: /raw/barn/admin-guide/backup-and-restore.md -->
+---
+type: Guide
+title: "Backup and restore"
+description: "What to copy to back up a BARN node, what is useless without it, and why stopping first matters."
+tags: [barn, admin]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: admin-guide
+x-runink-group: "Running BARN"
+x-runink-order: 20
+resource: "https://docs.runink.org/barn/admin-guide/backup-and-restore/"
+---
+
+# Backup and restore
+
+*What to copy to back up a BARN node, what is useless without it, and why stopping first matters.*
+
+Everything a BARN node owns lives under one directory, `~/.local/share/runink-barn`
+by default, or wherever `--home` put it.
+
+## What is in there
+
+| Path | What it holds | Back it up |
+| --- | --- | --- |
+| `data/` | the tables themselves, as files | **yes** |
+| `secrets/` | the object-store credentials and the key that seals the data | **yes** |
+| `tls/` | the local CA and the gateway certificate and key | yes |
+| `config.json` | ports, supervisor, advertise addresses | yes |
+| `manifest.json` | every path this installer created | yes |
+| `bin/` | the binaries | no, they come from the release |
+| `log/`, `run/` | logs and runtime state | no |
+
+## The part people get wrong
+
+**`data/` alone is not a backup.** The data is sealed, and the key that unseals
+it lives in `secrets/`. A copy of `data/` without `secrets/` is a directory of
+files nobody can read, including you. Back up both or neither.
+
+The reverse is also true and less obvious: `secrets/` contains the object-store
+access credentials, so a leaked backup of it is a leaked database. Treat the
+backup with the same care as the directory, which the installer creates as
+`drwx------` for exactly this reason.
+
+This was tested rather than assumed. Restoring `data/` without `secrets/` and
+starting the node fails with:
+
+```
+BARN-INST-051  envelope: sealed under a KEK that is not configured (id 87ec9e4b3283b2d0)
+```
+
+Two things about that failure are worth knowing before it happens to you.
+
+**It fails late, and the start looks healthy until it does.** `up` generates
+fresh credentials and a new key first (`BARN-INST-024`), writes `config.json`
+and starts the processes. Only when it reads the table log does it find data
+sealed under a key it does not have. A run that gets several steps in is not
+evidence that the backup was complete.
+
+**Your data is not lost.** The failure is closed, not destructive: the sealed
+files are untouched. Put the original `secrets/` back beside the same `data/`
+and the node starts and serves every row. Confirmed on a node taken through
+exactly that sequence.
+
+## Taking a backup
+
+Stop first. The object server holds a lock and writes in place, so a copy taken
+while it is running can catch a half-written commit.
+
+```sh
+runink-barn-install stop
+tar -czf barn-backup-$(date +%F).tar.gz -C ~/.local/share runink-barn
+runink-barn-install up --yes
+```
+
+A stop is not a `down`: `stop` leaves data and credentials alone, and the
+restart brings the same tables back.
+
+The whole cycle has been drilled, not just the restart: a node was stopped,
+archived, **deleted entirely**, restored from the archive and started again. It
+came back with every row, and `up` reported `sample table already present:
+nothing written`, which is how you can tell the rows came from the backup and
+were not quietly re-seeded. `verify` passed afterwards.
+
+## Restoring
+
+Stop the node, replace the directory with the backup, and start it again. The
+paths inside are absolute in `manifest.json`, so restore to the same `--home`
+you backed up from, or reinstall with `--home` pointing at the new location.
+
+After a restore, run `runink-barn-install verify`. It reads over TLS, confirms a
+write is refused and confirms a wrong credential is refused, which is a better
+check than looking at `status` alone.
+
+## What BARN does not do for you
+
+There is no scheduled backup, no replication and no point-in-time restore in a
+single-node install. Versioned tables mean you can read a table as it was at a
+retained version, which covers "someone overwrote a row", but it is not a
+substitute for copying the directory somewhere else. If the disk dies, the
+versions die with it.
+
+---
+
+<!-- OKF-CONCEPT: barn/admin-guide/upgrading | URL: /barn/admin-guide/upgrading | RAW: /raw/barn/admin-guide/upgrading.md -->
+---
+type: Guide
+title: "Upgrading and verifying a release"
+description: "How to check a BARN release is ours before installing it, and how to move an existing node to a new version."
+tags: [barn, admin]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: admin-guide
+x-runink-group: "Running BARN"
+x-runink-order: 30
+resource: "https://docs.runink.org/barn/admin-guide/upgrading/"
+---
+
+# Upgrading and verifying a release
+
+*How to check a BARN release is ours before installing it, and how to move an existing node to a new version.*
+
+## Verify before you install
+
+The installer checks the signature itself and refuses a release whose signature
+does not match the key fingerprint pinned inside `install.sh`. A successful run
+says so:
+
+```
+==> signature on SHA256SUMS verified
+BARN-INST-022  bundle verified against SHA256SUMS
+```
+
+To check by hand before running anything:
+
+```sh
+curl -fsSLO https://runink.org/barn/releases/latest/SHA256SUMS
+curl -fsSLO https://runink.org/barn/releases/latest/SHA256SUMS.asc
+curl -fsSL  https://runink.org/barn/runink-release.asc | gpg --import
+gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+A `Good signature` line carrying fingerprint
+`95C0 A7B9 7D54 7413 E426 60DD B06F E756 26F1 5BF3` means the archive is ours.
+
+**If the installer says no signature is published for a release, treat that
+release as unverified.** The checksum on its own only catches a damaged
+download; it cannot tell you who published the file.
+
+## Upgrading a node
+
+```sh
+runink-barn-install version          # what you have now
+curl -fsSL https://runink.org/barn/install.sh | sh
+runink-barn-install verify
+```
+
+Re-running the installer over an existing home keeps `data/`, `secrets/`,
+`tls/` and `config.json`, and replaces the binaries. Back up first anyway: see
+[Backup and restore](../backup-and-restore/). The whole point of a backup is the
+upgrade that does not go as described.
+
+`verify` after the upgrade is the step worth not skipping. It proves the
+gateway answers over TLS, still refuses writes, and still refuses a wrong
+credential, which is more than "the service started".
+
+## Pinning a version
+
+`install.sh` takes `--version`:
+
+```sh
+curl -fsSL https://runink.org/barn/install.sh | sh -s -- --version 0.1.1
+```
+
+Released versions stay published at `releases/<version>/` and are not replaced,
+so a pinned install keeps working after `latest` moves on.
+
+## Before 1.0
+
+No API or on-disk format is stable before a release says so. Read the release
+notes before upgrading a node that holds data you care about, and keep the
+backup until the new version has run `verify` on your own machine.
+
+---
+
+<!-- OKF-CONCEPT: barn/admin-guide/security | URL: /barn/admin-guide/security | RAW: /raw/barn/admin-guide/security.md -->
+---
+type: Guide
+title: "Securing a BARN node"
+description: "What a single-node BARN protects by default, what it does not, and what changes the moment you bind off loopback."
+tags: [barn, admin]
+okf_version: "0.3"
+updated: "2026-12-11"
+x-runink-product: barn
+x-runink-guide: admin-guide
+x-runink-group: "Security"
+x-runink-order: 40
+resource: "https://docs.runink.org/barn/admin-guide/security/"
+---
+# Securing a BARN node
+
+*What a single-node BARN protects by default, and the decisions that are yours to make.*
+
+## What you get without configuring anything
+
+- **All three ports bind to `127.0.0.1`.** Nothing is reachable from another
+  machine until you ask for it.
+- **The SQL gateway is TLS-only**, with a CA generated for this install. Clients
+  connect with `sslmode=verify-full` against `tls/ca.crt`.
+- **The gateway is read-only.** A write is refused by the gateway, not by a
+  permission that someone can grant later.
+- **Credentials are capabilities, not users.** A credential carries the tenants
+  and tables it may read and an expiry; there is no account to escalate.
+- **Data is sealed at rest.** The key lives in `secrets/`, which the installer
+  creates as `drwx------`, as it does for `tls/` and `data/`.
+
+## Issue one credential per client
+
+`runink-barn-install token` mints a credential and prints a username and a
+password. The username *is* the capability.
+
+```sh
+runink-barn-install token --user reporting
+```
+
+**Each call mints a new credential** — it does not print an existing one. Treat
+every call as issuing access, and issue one per client rather than sharing a
+single pair, so that withdrawing access from one consumer does not disturb the
+others.
+
+Give each credential the shortest expiry that suits the job. Expiry is the
+mechanism that withdraws access on a schedule, so a short one is worth more than
+a long one you intend to clean up later.
+
+If a credential leaks and you need it to stop working sooner than its expiry,
+replace the gateway signing material and reissue. That takes effect at once and
+applies to every credential outstanding, so plan to reissue to every client in
+the same maintenance window.
+
+## Protect the key material
+
+The CA and the gateway certificate are generated per install and never leave the
+machine. Their private keys sit in `drwx------` directories, and **that file
+permission is the protection**. Anyone who can read those directories can
+impersonate the gateway.
+
+Three habits follow:
+
+- Treat `tls/` and `secrets/` with the care you would give any private key.
+- Do not copy them between hosts. A second node with the same key is a second
+  machine that can impersonate the first.
+- Keep them with the backup, not beside it. `data/` restored without `secrets/`
+  is unreadable; see [Backup and restore](../backup-and-restore/).
+
+Rotate on a schedule you choose, and whenever someone who had access to the host
+no longer should. The reissue path above is the same one you use for rotation.
+
+## Decide what sits in front of it
+
+`--listen ADDR:PORT` and `--advertise HOST` make the gateway reachable from
+elsewhere. Make these decisions before you use them:
+
+- **Keep the network boundary as the first control.** Reach the node over a
+  private network, a VPN or an SSH tunnel, and leave the port itself on
+  loopback wherever you can. Loopback does a great deal of the work in the
+  default install, and routing the port moves that work onto you.
+- **Front it with your own rate limiting and connection controls**, as you would
+  any database you expose. BARN expects to sit behind the controls your estate
+  already has rather than to replace them.
+- **Extend the certificate to the name clients will use.** It covers
+  `localhost`, `127.0.0.1` and `::1`; reaching it by another name means clients
+  cannot use `verify-full` until the certificate covers that name.
+- **Plan certificate renewal as part of the rotation habit above**, so a change
+  of name or host is a scheduled task rather than an outage.
+
+## Match the install to the requirement
+
+A single-node install is one machine holding one copy of the data, reached
+through a read-only gateway. Where your requirements go beyond that shape, meet
+them deliberately:
+
+- **A record of what was read or changed.** Collect it where you already collect
+  such records, in front of the gateway or in the client, where it can carry the
+  identity your organisation recognises.
+- **Durability beyond one disk.** Take backups off the machine, on a schedule.
+  Versioned tables let you read a table as it was at a retained version, which
+  covers an overwritten row, but it is one disk; see
+  [Backup and restore](../backup-and-restore/).
+- **Identity from your existing provider.** Map your identities to capability
+  credentials in the service that fronts BARN, and issue one credential per
+  consumer as above.

@@ -1,12 +1,12 @@
 # Runink Documentation (docs.runink.org)
 
-> Complete OKF v0.3 documentation corpus (440 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
+> Complete OKF v0.3 documentation corpus (494 pages) for Runink TIDDE, PULSE, FACE, LUNA, RIVER, Runi, and BARN.
 
 ## AI Endpoints
 - Full corpus bundle: /llms-full.txt
 - Individual page raw OKF Markdown: /raw/{product}/{guide}/{slug}.md
 
-## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (86 pages)
+## Runink TIDDE — Trusted Intelligence for Developer & Data Experience (112 pages)
 
 ### User Guide
 - [Overview](/raw/tidde/user-guide/overview-ref.md): Runink TIDDE (Trusted Intelligence for Developer & Data Experience) is the console and platform that runs the Runink applications and governs the work around them: the clusters and.
@@ -69,6 +69,14 @@
 - [Knowledge graph](/raw/tidde/user-guide/intelligence-knowledge-graph.md): The Graph tab of Intelligence overview is TIDDE's knowledge graph of the estate: the sources, datasets, documents, rules, agents and runs TIDDE knows about, and how they relate.
 - [Troubleshooting](/raw/tidde/user-guide/intelligence-troubleshooting.md): Each entry below quotes a message exactly as the console returns it, then gives the cause and the fix. The pages draw these messages verbatim, so what you see on screen is the text.
 - [FAQ](/raw/tidde/user-guide/faq.md): Questions that cut across the sections. Each answer links to the page with the detail.
+- [Autonomous Doctor](/raw/tidde/user-guide/agent-autonomous-doctor.md): The Autonomous Doctor turns every security and supply-chain scan into one finding format, opens a pull request only for a known-safe fix class, and files an approval card for everything else.
+- [Barn in the console](/raw/tidde/user-guide/barn-console.md): The Barn page in the console: check the storage layer is healthy, browse its tables and commit log, trace one request, and get a short-lived SQL login.
+- [Birdseye: all instances](/raw/tidde/user-guide/birdseye-instances.md): One page that lists every instance and app control plane you may see, with its health, readiness, version, plan, agent runs and open findings, each measured or marked unmeasured with the reason.
+- [Console rail: groups and account footer](/raw/tidde/user-guide/console-rail-and-new-ia.md): The TIDDE console rail has eight groups (Overview, Fleet, Intelligence, Swarm, Improve, Build, Govern, Observe); Settings is a gear beside the account in the footer.
+- [Data sources and Test SQL access](/raw/tidde/user-guide/data-sources-and-test-sql-access.md): Add a data source, then press Test SQL access to prove the SQL gateway can read it, read-only, before anyone points a SQL client at it.
+- [Self-improvement memory](/raw/tidde/user-guide/self-improvement-memory.md): How TIDDE records what it changed about its own agents and whether the change helped: the memory store, the observations door, consolidation, the casebook, promotion and how you are told.
+- [Swarm run reports](/raw/tidde/user-guide/swarm-run-reports.md): How FACE, PULSE and LUNA tell TIDDE what their agents did: one metadata-only record per run, or hourly counts, that the console reads, judges and scores.
+- [Tenant agents](/raw/tidde/user-guide/tenant-agents.md): Agents that run inside a customer instance, on that instance's own namespace and credential: what runs today, how to switch one on, set its schedule and press Run now.
 
 ### Developer Guide
 - [Architecture](/raw/tidde/developer-guide/architecture.md): This page explains how Runink TIDDE is built: what runs on the cluster, and how trust, data and traffic move through it.
@@ -83,6 +91,11 @@
 - [CLI reference](/raw/tidde/developer-guide/cli-reference.md): The tidde binary is the single control surface for the platform. Everything on this page was taken from its --help output. Run tidde <command> --help for the authoritative text on.
 - [HTTP route reference](/raw/tidde/developer-guide/http-api.md): Every HTTP route the Runink TIDDE console registers. All routes are served by the TIDDE operator process on the console's own origin. There is no separate API host and no bearer-to.
 - [Knowledge Graph & App Entitlements Architecture](/raw/tidde/developer-guide/knowledge-graph-and-entitlements.md): Deep architectural specifications for the TIDDE Knowledge Graph data model, app entitlements, and purchase verification.
+- [Application metadata in Barn](/raw/tidde/developer-guide/application-metadata-appmeta.md): Business content, catalogs and config values live in Barn, not in code: typed reads with a cache and ETags, atomic multi-table publish, a seed importer and an export.
+- [Conscience rules engine](/raw/tidde/developer-guide/conscience-rules-engine.md): The rule schema, the action and verdict contract, and the shared engine behind TIDDE's conscience: how a door asks, how a twin in another app answers the same way.
+- [TIDDE data model](/raw/tidde/developer-guide/data-model.md): Every table TIDDE keeps on Barn: name, key, columns, who writes and reads it, what is sealed, and how the app-metadata tables are seeded, published and read.
+- [Model selection](/raw/tidde/developer-guide/model-selection.md): Which model serves which tier (general, coder, vision, guard, reranker, embedding, speech, image generation), where the pins live, how each file is checksummed, and how adapters fit in.
+- [Repo guardrails and the merge gate](/raw/tidde/developer-guide/repo-guardrails-and-merge-gate.md): The pre-commit and CI guardrails every TIDDE change passes, the hardcode ratchet, and the merge gate that merges a labelled pull request only when every check on its exact head commit has passed.
 
 ### Admin Guide
 - [Admin guide](/raw/tidde/admin-guide/implementation.md): The Admin guide is for a customer's TIDDE administrators: who may use TIDDE, what it connects to, and how it is set up. The rail footer holds the rows it covers: Admin (only for an.
@@ -99,8 +112,21 @@
 - [Troubleshooting](/raw/tidde/admin-guide/troubleshooting.md): Problems with signing in, with refused changes, and with reading the Overview. Messages are quoted as the console shows them, so you can search for them. For other areas see the tr.
 - [Connectors, Console Voice & Control Plane Deployment](/raw/tidde/admin-guide/connectors-voice-and-controlplane.md): Technical reference for TIDDE external connectors, console voice interaction architecture, and control plane deployment.
 - [Remote Host Install & Agent Connection Inference Audit](/raw/tidde/admin-guide/remote-host-and-inference-audit.md): Design and operational audit for remote host installation, agent connections, and sovereign inference routing across TIDDE.
+- [Account deletion and erase](/raw/tidde/admin-guide/account-deletion-and-erase.md): How a person deletes their own account from the console, who is refused, what is deleted, what stays and why, and what erasure of storage means.
+- [Connection manifests and first connections](/raw/tidde/admin-guide/connection-manifests-and-quickstart-connections.md): Describe a tenant's data-source connections in a reviewable TOML manifest and apply it with the CLI or the console's own reconcile, without a credential ever entering the file.
+- [Data runners](/raw/tidde/admin-guide/data-runners.md): How TIDDE reaches a tenant's data through a runner: the built-in Runink managed runner, self-hosted runners, how a connection is bound to one, and what leaves the runner.
+- [Identity and the sign-in log](/raw/tidde/admin-guide/identity-and-sign-in-log.md): How people sign in to the console, the per-person key that stands in for an e-mail address, and the one sign-in log every Runink app writes to.
+- [Machine enrolment](/raw/tidde/admin-guide/machine-enrolment.md): Enrol a River machine with TIDDE: mint a one-time bundle, let the installer redeem it for a short-lived mesh identity, list, renew and revoke nodes.
+- [MQTT device broker](/raw/tidde/admin-guide/mqtt-device-broker.md): Issue certificates for devices and gateways that connect to the Runink Server's MQTT broker, understand the per-device topic rule, and watch the broker's backlog.
+- [Node disk and registry care](/raw/tidde/admin-guide/node-disk-and-registry-care.md): The two loops that keep an on-premises node's disk from filling: the zfs-janitor disk steward and the registry keeper's retention.
+- [Public edge ingress](/raw/tidde/admin-guide/public-edge-ingress.md): How the public HTTPS edge works: a reverse proxy in front, a small Rust auth service that signs short-lived tokens, a layer-4 relay, certificate renewal and dynamic DNS.
+- [Release evidence](/raw/tidde/admin-guide/release-evidence.md): The runink.release-evidence/1 contract: what a harness must write, how TIDDE decodes, recomputes, lints and admits it, and what it may publish.
+- [Release notes](/raw/tidde/admin-guide/release-notes.md): How release notes are produced from merged changes: the curator's grounded notes in each repository, and the release question that shows the merged list to the accountable person.
+- [CI runner pools and cloud runners](/raw/tidde/admin-guide/rust-runners-and-runner-pools.md): How the CI runner pools work: how the pool controller decides replica counts, the slot loop, just-in-time runners on cloud platforms, and what is and is not live.
+- [Security listeners (Pentester persona)](/raw/tidde/admin-guide/security-listeners-pentester.md): How TIDDE's Pentester persona is meant to turn public security advisories into a local answer to 'are we in danger?': the feeds, the local match, and the Alarm, Digest and Ignore decisions.
+- [Single sign-on: Google and Microsoft](/raw/tidde/admin-guide/single-sign-on-google-and-microsoft.md): Administrator page on setting up single sign-on for the TIDDE console: how to create the Google OAuth client and the Microsoft Entra app registration, which settings the TIDDE console reads, who is allowed in, and what to check when sign-in is refused.
 
-## Runink PULSE — Prescriptive Unified Lead & Social Engine (103 pages)
+## Runink PULSE — Prescriptive Unified Lead & Social Engine (113 pages)
 
 ### User Guide
 - [PULSE Documentation](/raw/pulse/user-guide/overview.md): Runink PULSE: Prescriptive Unified Lead & Social Engine is a marketing agency in an app: it checks how your business looks online, plans campaigns, writes and makes the posts, and.
@@ -166,6 +192,10 @@
 - [Sales and voice agent](/raw/pulse/user-guide/tool-sales-and-voice-agent.md): Status: Built. Scripts and call plans are drafted for leads; AI calls are off by default and need an administrator to arm them, the account's switch, the lead's recorded consent an.
 - [Self-healing operations agent](/raw/pulse/user-guide/tool-self-healing.md): Status: Built. It acts only on PULSE's own services, never on your accounts, and an operator can turn it off.
 - [Strategy planner](/raw/pulse/user-guide/tool-strategy-planner.md): It kept your 30-day plan realistic: when you ask, it recalculates the route from how your weekly check-ins have moved.
+- [Autonomy, kill switch and weekly owner report](/raw/pulse/user-guide/autonomy-and-kill-switch.md): User page on Settings › Autonomy: how much PULSE may do on its own per channel and kind of act, the kill switch, daily caps, a spending cap, the audit trail and the weekly owner report.
+- [Calendar: what goes out when](/raw/pulse/user-guide/calendar.md): How to use the month Calendar: see your scheduled posts, emails and blogs by day in your account's time zone, what each item's status means, and how to open or reschedule one.
+- [Spend: import ad spend and review proposed moves](/raw/pulse/user-guide/spend.md): How to use the Spend page: import the spend your ad platform exported as a CSV, see it by channel and campaign against your caps, and approve or reject the pause and scale moves PULSE proposes.
+- [Weekly recap: one honest summary of the week](/raw/pulse/user-guide/weekly-recap.md): How to read the Weekly recap, opened from Reports: one summary of the marketing week (what ran, what was held, what waits for approval, what worked, posts, leads, loops and spend), with the source and period of every figure and a clear Not measured wherever PULSE could not read a source.
 
 ### Developer Guide
 - [Architecture](/raw/pulse/developer-guide/architecture.md): For administrators and developers: the parts of PULSE and how they fit.
@@ -181,6 +211,8 @@
 - [Leads, tenders and accounts](/raw/pulse/developer-guide/api-leads-and-accounts.md): The services behind Leads (people and public tenders), AI calls, agency clients and Settings › Integrations. Package pulse.v1; the least role of each method is in its table. See Le.
 - [Shared components](/raw/pulse/developer-guide/api-shared-components.md): These services are defined in Runink's shared component library, not in PULSE, and PULSE serves them with its own behaviour. This page covers what PULSE does with each service.
 - [Studio and content](/raw/pulse/developer-guide/api-content.md): The services behind Studio (formats, skills, the library) and the content records that Campaigns show and publish. Package pulse.v1; the least role of each method is in its table..
+- [CRM services: pipeline, triage and spend](/raw/pulse/developer-guide/api-crm.md): Developer reference for the pulse.crm.v1 CRM services: the deal pipeline and weekly touch list, inbound triage and vendor pitches, spend control and spend import, attribution and lead scoring.
+- [Marketing services: channels, journeys, autonomy, experiments and presence](/raw/pulse/developer-guide/api-marketing.md): Developer reference for the pulse.crm.v1 marketing services: email deliverability and the SMS channel, journeys, autonomy with the kill switch, the weekly owner report and recap, the month calendar, experiments and presence.
 
 ### Admin Guide
 - [Admin guide](/raw/pulse/admin-guide/implementation.md): This guide is for the administrator of a PULSE deployment: who may sign in and with which role, the settings, the connections to outside accounts, and the switches that decide what.
@@ -210,8 +242,12 @@
 - [Website repository](/raw/pulse/admin-guide/setup-website-repository.md): The customer's own website repository on GitHub. When a site audit finds something PULSE can fix in the site's files, Propose as pull request opens one branch and one pull request.
 - [Troubleshooting](/raw/pulse/admin-guide/troubleshooting.md): Find the message you see, then read the cause and the fix. Messages are quoted from the source; ... marks a part that varies.
 - [PULSE — Privacy Policy](/raw/pulse/admin-guide/privacy-policy.md): This policy covers the PULSE app published by Runink (Android application id org.runink.pulse, and the web app) and the PULSE backend it talks to. For the rest of the Runink platfo.
+- [Autonomy levels and the kill switch](/raw/pulse/admin-guide/autonomy-and-kill-switch.md): Administrator page for Settings › Autonomy: how an account sets how much PULSE may do on its own, what it may never do, and how to stop everything at once.
+- [Channels, deliverability, consent and quiet hours](/raw/pulse/admin-guide/channels-deliverability-and-consent.md): Administrator page for the four Settings › Integrations cards that control email deliverability, SMS templates and messages, journeys, and consent with quiet hours.
+- [Spend control](/raw/pulse/admin-guide/spend-control.md): Administrator page on spend control: caps per channel, pacing, spend imported from a CSV, the stop switch and pause or scale proposals.
+- [Single sign-on: Google and Microsoft](/raw/pulse/admin-guide/single-sign-on-google-and-microsoft.md): Administrator page on setting up single sign-on for PULSE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings PULSE reads, who is allowed in, and what to check when sign-in is refused.
 
-## Runink FACE — Fulfilment Autonomous Claims Engine (149 pages)
+## Runink FACE — Fulfilment Autonomous Claims Engine (154 pages)
 
 ### User Guide
 - [FACE Documentation](/raw/face/user-guide/overview.md): FACE by Runink (Fulfilment Autonomous Claims Engine) is Runink's sovereign operational-intelligence product: it connects to your warehouses, ERPs, telematics, sensors and cameras.
@@ -293,6 +329,10 @@
 - [Schedules (and the deprecated metering service)](/raw/face/developer-guide/api-metering-schedules.md): SchedulesService keeps the recurring fetches that the FACE app shows as Briefs (Fetch section). In the protos a brief is a Schedule. MeteringService is deprecated: FACE does not ch.
 - [Twins, simulation & claims](/raw/face/developer-guide/api-twins.md): - TwinsService is the 'actionable twin'. It reasons over the fetched estate, proposes action cards (outreach, claims, documents, route changes), and records the human decision on e.
 - [Local Development Setup](/raw/face/developer-guide/local-development-setup.md): Setting up a local FACE development environment with Go services, gRPC codegen, Flutter console, and test fixtures.
+- [Ask attachments](/raw/face/developer-guide/api-ask-attachments.md): AskAttachmentService uploads a file attached on the Ask input (spreadsheet, image, video or document) in chunks, and can save a workbook as a spreadsheet data source.
+- [Factory model and application metadata](/raw/face/developer-guide/api-factory-model-and-metadata.md): BimService generates a proposed factory information model (IFC4) from a tenant's own twin data; FaceMetadataService serves the app's text, menus and labels to a device before sign-in.
+- [Store interest](/raw/face/developer-guide/api-store-interest.md): StoreInterestService counts what customers wear per store zone and hour, aggregate only, and turns it into store-layout suggestions and market-signal cards a person approves.
+- [Supplier portal](/raw/face/developer-guide/api-supplier-portal.md): SupplierPortalService lets a customer link a contact to a supplier party, and lets that supplier see its own purchase orders and propose changes that the customer approves.
 
 ### Admin Guide
 - [Admin guide](/raw/face/admin-guide/implementation.md): This guide is for your organisation's FACE administrators: the people who connect your systems, set FACE's own policies, and decide who works with FACE. Infrastructure is not part.
@@ -367,8 +407,9 @@
 - [Política de privacidad de la app FACE (ES)](/raw/face/admin-guide/privacy-es.md): SPDX-FileCopyrightText: 2026 Runink
 - [Politique de confidentialité de l'application FACE (FR-CA)](/raw/face/admin-guide/privacy-fr-ca.md): SPDX-FileCopyrightText: 2026 Runink
 - [Política de privacidade do app FACE (PT-BR)](/raw/face/admin-guide/privacy-pt-br.md): SPDX-FileCopyrightText: 2026 Runink
+- [Single sign-on: Google and Microsoft](/raw/face/admin-guide/single-sign-on-google-and-microsoft.md): Administrator page on setting up single sign-on for FACE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings FACE reads, who is allowed in, and what to check when sign-in is refused.
 
-## Runink LUNA — Sovereign Personal Companion App (33 pages)
+## Runink LUNA — Sovereign Personal Companion App (37 pages)
 
 ### User Guide
 - [LUNA](/raw/luna/user-guide/index.md): The landing page of the LUNA docs. A book needs a README; Hugo tolerated its absence. Keep it short and honest: what the docs cover and where each audience starts. No prices (they.
@@ -399,6 +440,10 @@
 - [Safety](/raw/luna/user-guide/concepts-models-safety.md): Model card for LUNA's safety behaviour: refusals and referrals.
 - [Trainer](/raw/luna/user-guide/concepts-models-trainer.md): Model card for the trainer aspect.
 - [Troubleshooting](/raw/luna/user-guide/guide-troubleshooting.md): Messages a person may see in the app, and what they mean. Operator log lines live in the repository's docs/operators/troubleshooting.md.
+- [The butler: food and table bookings](/raw/luna/user-guide/guide-butler.md): Finding places to eat or order from, and the optional call to book a table.
+- [Erase my data](/raw/luna/user-guide/guide-erase-data.md): Ask Runink's storage to erase what LUNA keeps for your account.
+- [What Luna remembers](/raw/luna/user-guide/guide-knowledge.md): See, change and forget the facts Luna keeps about you.
+- [Set log, records and export](/raw/luna/user-guide/guide-set-log.md): The session runner, what is worked out from your logged sets, exercise cues and exporting your sets.
 
 ### Developer Guide
 - [Architecture](/raw/luna/developer-guide/architecture.md): Public-safe architecture: components and how they fit. Operator detail lives in the repository's docs/ folder, not here.
@@ -409,7 +454,7 @@
 ### Admin Guide
 - [Admin guide](/raw/luna/admin-guide/admin.md): What an approved-account admin does in LUNA. Operator runbooks for Runink staff live in the repository's docs/operators/.
 
-## Runink River — Hardened Workstation OS (Open Source) (32 pages)
+## Runink River — Hardened Workstation OS (Open Source) (35 pages)
 
 ### User Guide
 - [Runink River](/raw/river/user-guide/overview.md): Runink River is a fun desktop and home to the Runink puppy. Try it straight from a USB stick, then install it if you like it. It runs on its own kernel and its own signed package r.
@@ -417,7 +462,7 @@
 - [Create a USB stick](/raw/river/user-guide/write-a-usb-stick.md): Runink River lives happily on a USB stick. Write the ISO to the whole stick, not to a partition. 16 GB or more is enough (the image, with its on-device models, is about 7.
 - [Download & verify](/raw/river/user-guide/download-and-verify.md): Download the Runink River ISO and check it: the one-line install.sh and its flags, development builds, and the gpg and sha256sum checks by hand.
 - [Install with the graphical installer](/raw/river/user-guide/install.md): The installer is made for people who have never installed an operating system. Click Next, answer a few plain questions, and confirm once which disks get erased. It needs no networ.
-- [Using the desktop](/raw/river/user-guide/desktop.md): The desktop is KDE Plasma on Wayland, dressed in Runink River's own theme. That means the River colours, the puppy on the start-up splash and on the application launcher, and a pas.
+- [The Runink River desktop (DEsk)](/raw/river/user-guide/desktop.md): The Runink River desktop is DEsk, a lightweight desktop that runs on Wayland (the modern Linux display system) and is dressed in Runink's colours: the Runink puppy on the boot menu and sign-in screen, and a pasture wallpaper behind it. DEsk replaced KDE Plasma as River's desktop in December 2026.
 - [Offline install guide](/raw/river/user-guide/install-guide-assistant.md): A patient helper for the install that works with no network. It answers from the guide, shows where each answer comes from, and never touches your disks.
 - [FAQ & troubleshooting](/raw/river/user-guide/faq.md): Quick answers to the questions people ask most. Something not here? The troubleshooting page goes deeper.
 - [Getting started](/raw/river/user-guide/getting-started.md): Runink River fits on a USB stick. Boot it, play with the desktop, and install it when you like it. Four short steps get you there, and a fifth page shows you around. The install ne.
@@ -432,6 +477,7 @@
 - [Contributing](/raw/river/developer-guide/contributing.md): Contributions are welcome: issues, reviews, documentation and code. Everyone taking part follows the Code of Conduct. Security problems go through the private process, never a publ.
 - [Runink River licensing](/raw/river/developer-guide/licensing.md): Which licence covers which part of Runink River: MIT for the operating system tooling and documentation, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, CC-BY-4.0 artwork and the reserved marks.
 - [Design principles](/raw/river/developer-guide/design-principles.md): The invariants every change to Runink River keeps, what each one means on your machine, and where it is enforced.
+- [How Runink River is governed](/raw/river/developer-guide/governance.md): Who decides what in the Runink River project: the roles, how decisions are made by lazy consensus and votes, how to become a maintainer, the neutrality rules and how conduct reports are handled.
 
 ### Admin Guide
 - [Boot environments & rollback](/raw/river/admin-guide/boot-environments.md): Made a change you regret? Take a snapshot before a big change, and you can go back to it if things go wrong.
@@ -448,8 +494,10 @@
 - [The linux-runink kernel](/raw/river/admin-guide/kernel.md): One kernel, tuned for data work. Every source is pinned and its signature checked before it is built.
 - [ZFS & encryption](/raw/river/admin-guide/zfs-encryption.md): Everything on the disk is locked with your passphrase, so a lost laptop does not mean lost files.
 - [river-sandbox](/raw/river/admin-guide/sandbox.md): Got code you are not sure about? Run it in river-sandbox. It gets a small room of its own, and your secrets stay out of reach.
+- [The janitor: housekeeping that deletes only what it can prove is unused](/raw/river/admin-guide/janitor.md): What river-janitor tidies on an installed Runink River machine, when it runs, the rules it never breaks, and the settings in /etc/river/janitor.conf.
+- [The self-healing doctor](/raw/river/admin-guide/self-healing-doctor.md): What river-doctor watches on a Runink River machine, the fixed list of repairs it may make, its kill switch and its tamper-evident audit log.
 
-## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (27 pages)
+## Runi — Eighteen Zero-Dependency Go Packages (Open Source) (28 pages)
 
 ### User Guide
 - [Runi](/raw/runi/user-guide/overview.md): BSD-3-Clause · zero dependencies
@@ -481,8 +529,9 @@
 - [runi/toml](/raw/runi/developer-guide/pkg-toml.md): Package toml reads TOML v1.0.0, the configuration format of model sampling files, tool manifests and frontmatter, into Go values.
 - [runi/toon](/raw/runi/developer-guide/pkg-toon.md): Package toon reads and writes TOON, a token-oriented object notation that models emit instead of JSON when the point is to spend fewer tokens.
 - [runi/tree](/raw/runi/developer-guide/pkg-tree.md): Package tree attributes a quantity measured per node of a hierarchy to the subtrees that cause it, and keeps that attribution current as single nodes change.
+- [runi/ingress](/raw/runi/developer-guide/pkg-ingress.md): Reference for the runi/ingress Go package, which records defensible evidence about who connected, for a service behind a TLS-terminating proxy: it believes the proxy's headers only from the proxy, says why when it does not, and keeps the records in a hash chain.
 
-## Runink BARN — The Application Metastore Engine (Open Source) (10 pages)
+## Runink BARN — The Application Metastore Engine (Open Source) (15 pages)
 
 ### User Guide
 - [Runink BARN Documentation](/raw/barn/user-guide/index.md): Runink BARN documentation: the application metastore engine, with the User and Developer guides.
@@ -493,7 +542,14 @@
 - [Migrating from PostgreSQL](/raw/barn/user-guide/migrate-from-postgres.md): Export, key choice, type mapping and what vector embeddings can and cannot do in BARN.
 - [Migrating from DuckDB](/raw/barn/user-guide/migrate-from-duckdb.md): Export from a columnar analytics database, Parquet and CSV into BARN, and what a columnar workload gives up.
 - [Migrating from ClickHouse](/raw/barn/user-guide/migrate-from-clickhouse.md): Chunked export, the non-unique sorting-key trap, 64-bit integers, and workload fit.
+- [Quickstart: a single-node BARN](/raw/barn/user-guide/quickstart.md): Install a single-node BARN with a read-only SQL endpoint on one Linux machine, and run your first query.
 
 ### Developer Guide
 - [Tables and groups API (Fs, Table, TableGroup)](/raw/barn/developer-guide/tables-and-groups-api.md): Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes.
 - [Migrations on BARN](/raw/barn/developer-guide/migrations-on-barn.md): Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes.
+
+### Admin Guide
+- [Operating BARN](/raw/barn/admin-guide/operating.md): The six commands a BARN node answers to, what each one touches, and where to look when a service does not come up.
+- [Backup and restore](/raw/barn/admin-guide/backup-and-restore.md): What to copy to back up a BARN node, what is useless without it, and why stopping first matters.
+- [Upgrading and verifying a release](/raw/barn/admin-guide/upgrading.md): How to check a BARN release is ours before installing it, and how to move an existing node to a new version.
+- [Securing a BARN node](/raw/barn/admin-guide/security.md): What a single-node BARN protects by default, what it does not, and what changes the moment you bind off loopback.
