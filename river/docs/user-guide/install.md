@@ -125,7 +125,7 @@ Compare the fingerprint with the target's screen before you go on. The target's 
 
 - **No boot on real hardware has been proven.** The installer and the installed system have been exercised in virtual machines, not shown to work on a range of real machines.
 - **Secure Boot must be off to start the stick.** There is no signed boot shim, so the stick does not start with Secure Boot on. An installed system can use Secure Boot with its own keys ([Secure Boot](../admin-guide/secure-boot.md)), but that is also not proven on real hardware.
-- **TPM unlock is opt-in and not proven on hardware.** Unlocking the disk with a TPM is not on by default and has not been shown to work on a real machine ([Secure Boot](../admin-guide/secure-boot.md#firmware-and-tpm-notes)).
+- **TPM unlock is opt-in and not proven on hardware.** It is an install step that seals the disk key to the TPM after the first boot and keeps the passphrase and recovery key working. It has not been shown to work on a real machine ([Secure Boot](../admin-guide/secure-boot.md#firmware-and-tpm-notes)).
 - **UEFI only.** BIOS-only machines are not supported.
 - **No signed release exists yet**, so there is nothing signed to download ([Releases and versions](releases-and-versions.md)).
 - **The first Plasma image is not built yet.** KDE Plasma (Wayland only) is chosen as the desktop, but the last image anyone started still has DEsk ([The desktop](desktop.md)).

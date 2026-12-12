@@ -14,6 +14,9 @@ resource: "https://docs.runink.org/river/developer-guide/contributing/"
 
 # Contributing to Runink River
 
+
+> **The river-rs source tree is private**, so there is no public place to send a change to it. Contributions to the open parts (Barn, Runi and, once published, the Runink River ISO sources) follow the rules of that repository. The rest of this page describes the intended rules ([Licensing](licensing.md), [Governance](governance.md)).
+
 Runink River is a developer workstation operating system built on s6, a small init and service supervisor. This page tells you how to propose a change: what to read first, how to sign off your commits, how new files declare their licence and which checks to run. Contributions of every kind are welcome (issues, reviews, documentation, testing on real hardware, code), and everyone taking part follows the project's Code of Conduct, the Contributor Covenant 2.1. Only the project's maintainers can merge ([Governance](governance.md)).
 
 Security problems are never reported in a public issue or pull request: use [Reporting a vulnerability](../admin-guide/reporting-vulnerabilities.md).
