@@ -4,7 +4,7 @@ title: "Autonomy, kill switch and weekly owner report"
 description: "User page on Settings › Autonomy: how much PULSE may do on its own per channel and kind of act, the kill switch, daily caps, a spending cap, the audit trail and the weekly owner report."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -15,9 +15,18 @@ resource: "https://docs.runink.org/pulse/user-guide/autonomy-and-kill-switch/"
 # Autonomy, kill switch and weekly owner report
 
 **Settings › Autonomy** ("Autonomy and approvals") says how much PULSE may do on
-its own, what it may never do, and how to stop it. Every outward act (send,
-post, call, spend) still passes the kill switch, the guardrails, consent and
-your approval first.
+its own, what it may never do, and how to stop it. The kill switch, the levels
+and the caps on this screen are enforced by the newer CRM and marketing service
+only: its journeys, its channels (messages) and spend. Each of those acts still
+passes the kill switch, the guardrails, consent and your approval first.
+
+> **Warning:** **This screen does not govern every outward act.** Posts, mail
+> and calls that the existing PULSE backend sends are governed by their own
+> switches, not by **Stop outward acts**: the publishing switches your
+> administrator sets (`PULSE_APPLY_ENABLED` and the per-channel
+> `PULSE_PUBLISH_*` switches), the loop's pause, and your approval. To stop
+> posts, mail and calls, ask your administrator to switch off publishing for the
+> whole PULSE or for that channel. See **Drafts, approval and publishing**.
 
 > **Warning:** **Built, but not served everywhere yet.** The screen is in the
 > app. When the server you are connected to does not serve it, the screen says
@@ -26,8 +35,11 @@ your approval first.
 
 ## Kill switch
 
-**Stop outward acts** halts every send, post, call and spend at once, for the
-whole account or for one channel, with a reason in your own words.
+**Stop outward acts** halts the acts the CRM and marketing service governs
+(journeys, channel messages and spend) at once, for the whole account or for one
+channel, with a reason in your own words. It does not halt posts, mail or calls
+sent by the existing backend; those follow the publishing switches described
+above.
 
 - Editors and administrators can stop.
 - Only an administrator can **Let acts resume**. Resuming is recorded in the audit trail, and acts still go out only behind approval, guardrails and consent.

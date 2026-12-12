@@ -4,7 +4,7 @@ title: "Glossary"
 description: "Glossary of the words the PULSE app uses, in alphabetical order, each defined in one or two sentences."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -39,7 +39,7 @@ The words the app uses, in alphabetical order.
 | **Dry run** | Running an automation to see what it would do, without doing it. |
 | **Held back (withheld)** | A post, reply or proposal that was stopped on purpose: by a publishing switch, a missing connection, or the plan gate. It is never sent later without you. |
 | **Integrations** | The **Settings** tab where you connect accounts and switch channels on. |
-| **Kill switch** | On **Settings → Autonomy**: stops every outward act at once, for the whole account or one channel. Editors and administrators can stop; only an administrator lets acts resume. |
+| **Kill switch** | On **Settings → Autonomy**: stops the acts of the CRM and marketing service (journeys, channel messages, spend) at once, for the whole account or one channel. It does not stop posts, mail or calls sent by the existing backend; those follow the publishing switches. Editors and administrators can stop; only an administrator lets acts resume. |
 | **Lead** | A person or business that could buy from you, on the **Leads** board. |
 | **Measured / Not measured** | Measured: a real source answered. Not measured: no source did, so no figure is shown. Never a 0. See **Measured and not measured**. |
 | **Missed** | A post whose time passed while it waited for approval. It is never sent late. |

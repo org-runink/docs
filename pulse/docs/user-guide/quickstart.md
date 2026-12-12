@@ -4,7 +4,7 @@ title: "Sign in and first check-up"
 description: "Getting started with PULSE: sign in, answer a few questions and start your first check-up."
 tags: [pulse, user, getting-started]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -25,7 +25,10 @@ you from the sign-in screen to that first check-up. It assumes your
 organisation already has PULSE and that Runink approved your Google account.
 
 > **Warning:** **Availability.** PULSE is not on Google Play yet; Runink
-> installs it for approved organisations. There is no open sign-up.
+> installs it for approved organisations. There is no open sign-up. Calendar,
+> Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral Hunter are
+> not available on every server: this package is served by a separate server
+> that is not yet in service.
 
 1. **Sign in** Open PULSE. Until you sign in, every page sends you to the sign-in screen. Choose **Sign in with Google** with the Google account your organisation registered. Only approved addresses can sign in. See **Signing in**. PULSE opens on **Home**: the assistant, and one card each for Brand Analysis, the 90-day plan, Leads, Campaigns and Studio. Choose **Brand Analysis**.
 2. **Start your first check-up** Before the first check-up, Brand Analysis says **No check-up yet** and what a check-up shows: your site score, whether AI answers and Google searches name you, and the leads and competitors PULSE finds. Choose **New site audit**. The check-up asks one question per screen. Only the first one is required; every other screen has **Skip**. Choose **Start my check-up**. It takes a few minutes. You can close the screen and carry on: the check-up keeps running, and the title line of every page shows how far it got. **See what we found** opens the result. You can also start a check-up by typing one line to the assistant: `Audit example.com`. See **Audit a domain**.

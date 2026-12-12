@@ -4,7 +4,7 @@ title: "Developer guide"
 description: "Start page of the developer guide: what you can build on PULSE (the gRPC API, the CRM and marketing services, agent-to-agent calls, a website form, a website chat, connections) and the rules every client can rely on."
 tags: [pulse, developer, developer-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: developer-guide
 x-runink-group: "Developer Guide"
@@ -34,7 +34,7 @@ Runink's TIDDE platform deploys and runs the instance. See
 | Extension point | What it is | Where |
 | --- | --- | --- |
 | The gRPC API | Every service the app uses, with each method's least role. Native gRPC, or gRPC-Web from an allowed origin. | **Calling the API**, **API reference** |
-| CRM and marketing services | Pipeline and the weekly touch list, inbound triage, channels and deliverability, journeys, autonomy and the kill switch, spend, attribution, experiments and presence, in package `pulse.crm.v1`. A deployment that does not serve a service answers `Unimplemented` or `Unavailable`. | **CRM services**, **Marketing services** |
+| CRM and marketing services | Pipeline and the weekly touch list, inbound triage, channels and deliverability, journeys, autonomy and the kill switch, spend, attribution, experiments and presence, in package `pulse.crm.v1`. A deployment that does not serve a service answers `Unimplemented` or `Unavailable`. Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral Hunter are not available on every server: this package is served by a separate server that is not yet in service. | **CRM services**, **Marketing services** |
 | Agent-to-agent (A2A) | Another agent calls PULSE's skills over the platform's agent protocol. | **A2A** |
 | Website form endpoint | Your site posts contact-form enquiries straight to Leads. | **Website form**, **HTTP endpoints** |
 | Website chat widget | One script tag on your site; a public, origin-pinned site key. | **Website chat** |

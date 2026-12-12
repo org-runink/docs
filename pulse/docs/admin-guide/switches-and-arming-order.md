@@ -4,7 +4,7 @@ title: "Switches and arming order"
 description: "Administrator reference: every switch that gates an outward action in PULSE (publishing, email, SMS, calls, automations), its default, what it does and the order in which to turn them on safely."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -198,10 +198,13 @@ The marketing and CRM work on `main` adds controls that live in the app, not in
 an environment variable: **Settings › Autonomy** (levels, daily caps, the
 spending cap and an account kill switch), the spend stop switch and caps on the
 **Ad budget and spend** card, and the domain cap and consent settings under
-**Settings › Integrations**. They sit **after** the environment switches on this
-page: the gate reads the master switch `PULSE_APPLY_ENABLED` first (it is the first
-check of the autonomy gate), so the master switch stays the final word on
-whether anything is armed. They are served only by servers that implement `pulse.crm.v1` (on others the
+**Settings › Integrations**. They are enforced by the newer CRM and marketing
+service only (journeys, channel messages and spend). They do **not** govern the
+posts, mail and calls sent by the existing backend workers: those are governed
+by the environment switches on this page (`PULSE_APPLY_ENABLED`, the
+`PULSE_PUBLISH_<CHANNEL>` switches and the loop's pause) and by approvals. To
+stop posts, mail and calls, turn off `PULSE_APPLY_ENABLED` or the channel's
+`PULSE_PUBLISH_<CHANNEL>` switch, not the account kill switch. They are served only by servers that implement `pulse.crm.v1` (on others the
 app shows "Not available on this server yet"), so on those none of them is a switch you
 can rely on yet. See **Autonomy levels and the kill switch**,
 **Channels, deliverability, consent and quiet hours** and **Spend control**.

@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Autonomy levels and the kill switch"
-description: "Administrator page for Settings › Autonomy: how an account sets how much PULSE may do on its own, what it may never do, and how to stop everything at once. Needs a server that serves pulse.crm.v1."
+description: "Administrator page for Settings › Autonomy: how an account sets how much PULSE may do on its own, what it may never do, and how to stop the acts of the CRM and marketing service at once. Needs a server that serves pulse.crm.v1."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -17,9 +17,19 @@ resource: "https://docs.runink.org/pulse/admin-guide/autonomy-and-kill-switch/"
 **Settings › Autonomy** (`/settings?tab=autonomy`, titled **Autonomy and
 approvals**) is where an account decides how much PULSE may do on its own, what
 it may never do, and how to stop it. "Autonomous" means PULSE decides and
-prepares. Every outward act (send, post, call, spend) still passes the same
-gate, in this order: the kill switch, the level, the brand and legal
-guardrails, consent, the daily caps, and an audit record.
+prepares. Every act the newer CRM and marketing service governs (journeys,
+channel messages and spend) still passes the same gate, in this order: the kill
+switch, the level, the brand and legal guardrails, consent, the daily caps, and
+an audit record.
+
+> **Warning:** **Scope.** The account kill switch, the levels L0 to L3 and the
+> caps are enforced by that CRM and marketing service only. Posts, mail and
+> calls sent by the existing backend workers are **not** halted by **Stop
+> outward acts**. They are governed by `PULSE_APPLY_ENABLED`, the
+> `PULSE_PUBLISH_<CHANNEL>` switches, the loop's pause and approvals. To stop
+> posts, mail and calls, turn off `PULSE_APPLY_ENABLED` (everything) or the
+> channel's `PULSE_PUBLISH_<CHANNEL>` switch (one channel). See **Switches and
+> arming order**.
 
 > **Status: built in the app; it needs a server that serves package `pulse.crm.v1`.** The
 > Autonomy tab and the service behind it (`pulse.crm.v1.AutonomyService`) are on
@@ -73,8 +83,10 @@ always waits for a person.
 
 ## The kill switch
 
-The **Kill switch** card stops every outward act at once, for the whole account
-or for one channel. It lists what is halted, since when, and who stopped it.
+The **Kill switch** card stops the acts of the CRM and marketing service
+(journeys, channel messages and spend) at once, for the whole account or for one
+channel. It does not stop posts, mail or calls sent by the existing backend
+workers (see the scope note above). It lists what is halted, since when, and who stopped it.
 
 - **Stop outward acts** asks for a reason in words and, optionally, a channel
   name (empty means the whole account).

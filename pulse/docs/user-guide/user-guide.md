@@ -4,7 +4,7 @@ title: "User guide"
 description: "Start page of the PULSE user guide: every feature you use, one page each, with whether it is built, off by default or not yet available, and a map of the app's navigation."
 tags: [pulse, user, overview]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-11"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -65,6 +65,10 @@ installs it for approved organisations, and you sign in with Google.
 | Assistant and voice | **Assistant and voice** | Built |
 | Questions from PULSE | **Agents that reach the user** (administrator guide) | Built; phone delivery off by default |
 | Delete your account | **Delete your account** | Built |
+
+Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral
+Hunter are not available on every server. This package is served by a separate
+server that is not yet in service.
 
 The AI behind each feature has its own card: what it does, what it reads and
 where it stops. See **The AI tools**.
