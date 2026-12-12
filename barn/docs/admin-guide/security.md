@@ -11,10 +11,9 @@ x-runink-group: "Security"
 x-runink-order: 40
 resource: "https://docs.runink.org/barn/admin-guide/security/"
 ---
-
 # Securing a BARN node
 
-*What a single-node BARN protects by default, what it does not, and what changes the moment you bind off loopback.*
+*What a single-node BARN protects by default, and the decisions that are yours to make.*
 
 ## What you get without configuring anything
 
@@ -29,51 +28,78 @@ resource: "https://docs.runink.org/barn/admin-guide/security/"
 - **Data is sealed at rest.** The key lives in `secrets/`, which the installer
   creates as `drwx------`, as it does for `tls/` and `data/`.
 
-## Credentials
+## Issue one credential per client
 
 `runink-barn-install token` mints a credential and prints a username and a
-password. The username *is* the capability. **Each call mints a new one** — it
-does not print an existing credential, so treat every call as issuing access,
-and issue one per client rather than sharing a single pair.
+password. The username *is* the capability.
 
-There is no revocation list in a single-node install. A credential stops working
-when it expires. If one leaks and you cannot wait for the expiry, the lever you
-have is replacing the gateway signing material and reissuing, which invalidates
-every outstanding credential at once.
+```sh
+runink-barn-install token --user reporting
+```
 
-## Certificates
+**Each call mints a new credential** — it does not print an existing one. Treat
+every call as issuing access, and issue one per client rather than sharing a
+single pair, so that withdrawing access from one consumer does not disturb the
+others.
 
-The CA and the gateway certificate are generated per install, never leave the
-machine, and **do not expire** — they are issued with a validity window that
-runs past any plausible life of the node. That is deliberate for a local CA: it
-removes a renewal task that would otherwise take a node down with no security
-benefit, because the certificate is only ever trusted by clients you point at
-`tls/ca.crt` yourself.
+Give each credential the shortest expiry that suits the job. Expiry is the
+mechanism that withdraws access on a schedule, so a short one is worth more than
+a long one you intend to clean up later.
 
-It also means the certificate's lifetime is not protecting you. The protection
-is that the private key sits in a `drwx------` directory on one machine. Anyone
-who can read that directory can impersonate the gateway, so back it up with the
-same care you would give a private key, and do not copy it between hosts.
+If a credential leaks and you need it to stop working sooner than its expiry,
+replace the gateway signing material and reissue. That takes effect at once and
+applies to every credential outstanding, so plan to reissue to every client in
+the same maintenance window.
 
-## Binding off loopback
+## Protect the key material
+
+The CA and the gateway certificate are generated per install and never leave the
+machine. Their private keys sit in `drwx------` directories, and **that file
+permission is the protection**. Anyone who can read those directories can
+impersonate the gateway.
+
+Three habits follow:
+
+- Treat `tls/` and `secrets/` with the care you would give any private key.
+- Do not copy them between hosts. A second node with the same key is a second
+  machine that can impersonate the first.
+- Keep them with the backup, not beside it. `data/` restored without `secrets/`
+  is unreadable; see [Backup and restore](../backup-and-restore/).
+
+Rotate on a schedule you choose, and whenever someone who had access to the host
+no longer should. The reissue path above is the same one you use for rotation.
+
+## Decide what sits in front of it
 
 `--listen ADDR:PORT` and `--advertise HOST` make the gateway reachable from
-elsewhere. Before you do that, understand what changes:
+elsewhere. Make these decisions before you use them:
 
-- The gateway certificate covers `localhost`, `127.0.0.1` and `::1`. Reaching it
-  by any other name means clients cannot verify it with `verify-full` until the
-  certificate covers that name.
-- Loopback was doing a lot of the work. Once the port is routable, the only
-  things between a stranger and your data are TLS and a capability credential.
-- Nothing in BARN rate-limits authentication attempts. Put it behind something
-  that does, or keep it on a network where that is not a concern.
+- **Keep the network boundary as the first control.** Reach the node over a
+  private network, a VPN or an SSH tunnel, and leave the port itself on
+  loopback wherever you can. Loopback does a great deal of the work in the
+  default install, and routing the port moves that work onto you.
+- **Front it with your own rate limiting and connection controls**, as you would
+  any database you expose. BARN expects to sit behind the controls your estate
+  already has rather than to replace them.
+- **Extend the certificate to the name clients will use.** It covers
+  `localhost`, `127.0.0.1` and `::1`; reaching it by another name means clients
+  cannot use `verify-full` until the certificate covers that name.
+- **Plan certificate renewal as part of the rotation habit above**, so a change
+  of name or host is a scheduled task rather than an outage.
 
-## What a single-node BARN does not have
+## Match the install to the requirement
 
-Worth stating plainly so nobody designs around a feature that is not there:
-no user accounts or roles, no audit log of queries, no revocation list, no
-rate limiting, no replication or failover, and no sign-in flow — the PostgreSQL
-wire protocol has nowhere to put a browser redirect, so there is no identity
-provider to connect.
+A single-node install is one machine holding one copy of the data, reached
+through a read-only gateway. Where your requirements go beyond that shape, meet
+them deliberately:
 
-If you need those, a single-node install is the wrong shape for the job.
+- **A record of what was read or changed.** Collect it where you already collect
+  such records, in front of the gateway or in the client, where it can carry the
+  identity your organisation recognises.
+- **Durability beyond one disk.** Take backups off the machine, on a schedule.
+  Versioned tables let you read a table as it was at a retained version, which
+  covers an overwritten row, but it is one disk; see
+  [Backup and restore](../backup-and-restore/).
+- **Identity from your existing provider.** Map your identities to capability
+  credentials in the service that fronts BARN, and issue one credential per
+  consumer as above.
