@@ -33,6 +33,7 @@ const APPLICATION_FOCUS: Record<ProductId, string> = {
   luna: "Personal routines, habits, nutrition, and training.",
   river: "Workstation installation, security, and system administration.",
   runi: "Go packages, integration examples, and library reference.",
+  barn: "Application metadata tables, the SQL gateway, migrations, and operating a BARN server.",
 };
 
 export function defaultPersona(product: ProductId, name: string): ApplicationPersona {

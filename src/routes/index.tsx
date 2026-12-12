@@ -5,6 +5,7 @@ import {
   BookOpen,
   Code2,
   Cpu,
+  Database,
   FileCode2,
   Heart,
   Layers,
@@ -65,6 +66,7 @@ const PRODUCT_ICONS: Record<ProductId, ReactNode> = {
   luna: <Heart className="h-5 w-5 text-primary" />,
   river: <Terminal className="h-5 w-5 text-primary" />,
   runi: <Package className="h-5 w-5 text-primary" />,
+  barn: <Database className="h-5 w-5 text-primary" />,
 };
 
 function Index() {
