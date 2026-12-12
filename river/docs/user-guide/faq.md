@@ -4,7 +4,7 @@ title: "Runink River frequently asked questions"
 description: "Short answers about what Runink River is, whether you can download it yet, which hardware it needs, how its disk encryption and s6 init behave, and what to do after an install."
 tags: [river, user, faq]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-12"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
@@ -72,7 +72,7 @@ Pick the stick's UEFI entry in the boot menu, write the image to the whole devic
 
 ### I forgot my disk passphrase.
 
-There is no back door. The data is encrypted and nobody can reset the passphrase for you. The graphical installer asks you to choose a passphrase of at least 12 characters; the text installer can instead generate a recovery key and show it once. Either secret is the only way to unlock the disk.
+There is no back door. The data is encrypted and nobody can reset the passphrase for you. You chose it in the installer (at least 12 characters), and it is the only way to unlock the disk. There is no recovery key and no escrow: lose it and the data is gone. Details: [ZFS and disk encryption](../admin-guide/zfs-encryption.md#the-key).
 
 ### Why does it ask for a passphrase at every boot?
 

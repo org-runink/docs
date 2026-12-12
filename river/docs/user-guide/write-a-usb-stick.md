@@ -102,4 +102,4 @@ Plug the stick in, open your firmware's boot menu (often F12, F11, F8 or Esc at 
 
 ## Reuse the stick afterwards
 
-The installer never installs onto the stick and never saves the recovery key to it. To use the stick for files again, give it a new partition table and file system with `parted`, `gdisk` or any partitioning tool.
+The installer never installs onto the stick and never saves anything of yours to it. To use the stick for files again, give it a new partition table and file system with `parted`, `gdisk` or any partitioning tool.

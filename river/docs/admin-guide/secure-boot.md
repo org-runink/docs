@@ -51,5 +51,5 @@ Already installed? Put the firmware in Setup Mode and run `sudo river-secureboot
 
 - **UEFI only.** The image starts in UEFI mode on 64-bit x86. A BIOS-only machine, or the firmware's legacy (CSM) mode, is not supported.
 - **No signed shim.** There is no boot shim signed by a key that stock firmware trusts, so the live stick cannot start with Secure Boot on. Turn it off (or use Setup Mode), install, then enrol this machine's own keys as above.
-- **TPM unlock** is an opt-in install step. If you tick it, the disk key is sealed to the TPM after the first boot, tied to the Secure Boot state, and the passphrase or recovery key keeps working. It is not on by default and has not been shown to work on real hardware: keep the passphrase or recovery key whatever you choose ([ZFS and disk encryption](zfs-encryption.md)).
+- **TPM unlock** is an opt-in install step. If you tick it, the disk passphrase is sealed to the TPM after the first boot, tied to the Secure Boot state, and the passphrase stays valid as the fallback ([how it works](zfs-encryption.md#tpm-unlock-opt-in)). It is not on by default and has not been shown to work on real hardware: keep the passphrase whatever you choose ([ZFS and disk encryption](zfs-encryption.md)).
 - Hardware coverage and what the image ships for graphics, firmware and drivers: [Hardware support](../user-guide/hardware-support.md).

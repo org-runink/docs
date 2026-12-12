@@ -117,14 +117,14 @@ Commands that change the system need root; they are written with `sudo`.
 ## 6. The disk will not unlock at boot
 
 - **Symptom:** the boot prompt rejects the passphrase.
-- **Check:** you are typing the passphrase you chose, or the recovery key shown once at install: 64 lowercase hexadecimal characters, typed without the spaces ([Troubleshooting](../user-guide/troubleshooting.md)). Check the keyboard layout.
+- **Check:** you are typing the passphrase you chose at install, exactly ([Troubleshooting](../user-guide/troubleshooting.md)). Check the keyboard layout.
 - **Action:** from the live USB stick, import the pool without mounting and try the key: `sudo zpool import -N zriver` then `sudo zfs load-key zriver`, and always `sudo zpool export zriver` before rebooting.
 - **Verify:** the key loads and the machine starts.
-- **Escalate:** there is **no other way in**. Without the passphrase or the recovery key the data cannot be read, and Runink cannot recover it. Do not reinstall over the disk if the data matters.
+- **Escalate:** there is **no other way in**. Without the passphrase the data cannot be read, and Runink cannot recover it: no escrow exists. Do not reinstall over the disk if the data matters.
 
 ## 7. TPM unlock stopped working (opt-in feature)
 
-TPM unlock is opt-in and not shown to work on real hardware. The passphrase or recovery key always keeps working.
+TPM unlock is opt-in and not shown to work on real hardware. The passphrase always keeps working.
 
 - **Symptom:** the machine asks for the passphrase when it used not to.
 - **Check:** `sudo river-tpm status`. Exit code 0 means sealed and current, 1 not enrolled, 2 stale (seal again), 3 no TPM.
