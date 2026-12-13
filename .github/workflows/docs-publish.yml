@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 Daniel Paes
+# SPDX-License-Identifier: Apache-2.0
+#
+# Publish docs.runink.org when main changes. PROPOSAL: it is OFF until the owner turns it on.
+#
+# WHAT IT DOES TO gh-pages
+#   Nothing, unless the repository variable DOCS_AUTOPUBLISH is exactly "true".
+#   When it is: it replaces the gh-pages tree with a fresh build of main and pushes one commit.
+#   It never edits gh-pages in place and never touches any other branch.
+#
+# HOW TO TURN IT OFF
+#   Delete the DOCS_AUTOPUBLISH variable, or set it to anything but "true". The build job keeps
+#   running as a check; only the publish job stops. Disabling needs no code change and no merge.
+#
+# WHY DOCS_BASE=/ IS NOT OPTIONAL
+#   vite.config defaults to /docs/, which targets the github.io subpath. docs.runink.org serves at
+#   the ROOT, so a default build points every asset at /docs/assets and 404s them on all ~800
+#   pages: the site renders blank. This was caught on 12 Dec by diffing a build against the live
+#   HTML before pushing. The build job asserts it rather than trusting the variable.
+#
+# IT FAILS CLOSED
+#   check-links, the asset-base assertion and the three root files are all hard failures. A build
+#   that is not provably correct does not reach the publish job.
+name: docs publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build and verify
+    runs-on: [self-hosted, public-ci]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: stage, check links, build
+        env:
+          DOCS_BASE: /
+        run: npm run build
+      - name: the build must target the ROOT, not the subpath
+        run: |
+          set -eu
+          f=dist/client/barn/user-guide/quickstart/index.html
+          test -s "$f" || { echo "::error::$f missing: the build produced no pages"; exit 1; }
+          if grep -q 'href="/docs/assets/' "$f"; then
+            echo "::error::assets point at /docs/assets: built for the github.io subpath, every asset would 404 on docs.runink.org"
+            exit 1
+          fi
+          grep -q 'href="/assets/' "$f" || { echo "::error::no /assets/ reference found; the base is neither root nor subpath"; exit 1; }
+      - name: assemble the three files the build does not emit
+        run: |
+          set -eu
+          printf 'docs.runink.org\n' > dist/client/CNAME
+          : > dist/client/.nojekyll
+          cp dist/client/_shell.html dist/client/404.html
+          cp dist/client/_shell.html dist/client/index.html
+          for f in CNAME .nojekyll 404.html index.html; do
+            test -e "dist/client/$f" || { echo "::error::dist/client/$f missing"; exit 1; }
+          done
+          echo "pages built: $(find dist/client -name index.html | wc -l)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site
+          path: dist/client
+          retention-days: 3
+
+  publish:
+    name: publish to gh-pages
+    needs: build
+    # OFF by default. The owner turns it on by setting the repository variable DOCS_AUTOPUBLISH
+    # to "true", and off again by deleting it. Merging this PR publishes nothing.
+    if: ${{ vars.DOCS_AUTOPUBLISH == 'true' }}
+    runs-on: [self-hosted, public-ci]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site
+          path: /tmp/site
+      - name: replace the tree and push one commit
+        run: |
+          set -eu
+          test -s /tmp/site/CNAME || { echo "::error::artifact has no CNAME; refusing to publish"; exit 1; }
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -q -m "publish docs.runink.org from docs main ${GITHUB_SHA:0:8}"
+          git push origin gh-pages
