@@ -46,7 +46,7 @@ export const Route = createFileRoute("/apps/face")({
       {
         name: "description",
         content:
-          "Interactive Runink FACE Console preview for zero-trust supply chain intelligence: claims recovery, digital twins, live sensors, customs documents, and voice dispatch.",
+          "Interactive Runink FACE Console preview for supply chain intelligence: claims recovery, digital twins, live sensors, customs documents, and voice dispatch.",
       },
       { property: "og:title", content: "FACE Console — Runink Applications" },
       {
