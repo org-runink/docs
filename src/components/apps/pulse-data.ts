@@ -21,7 +21,7 @@ export const INITIAL_OUTREACH: OutreachApproval[] = [
     recipient: "Marcus Vance · Partner, Baltic Logistics Weekly",
     channel: "Podcast Pitch",
     campaign: "Founder Thought Leadership",
-    summary: "Guest episode proposal on zero-trust claims automation and digital twins.",
+    summary: "Guest episode proposal on claims automation and digital twins.",
     status: "pending",
   },
   {
@@ -35,7 +35,7 @@ export const INITIAL_OUTREACH: OutreachApproval[] = [
 ];
 
 export const PULSE_STUDIO_ASSETS = [
-  { title: "Zero-Trust Logistics Whitepaper (24 pp)", format: "Whitepaper", agent: "Long-Form Studio", stage: "Ready for Review" },
+  { title: "Logistics Data Security Whitepaper (24 pp)", format: "Whitepaper", agent: "Long-Form Studio", stage: "Ready for Review" },
   { title: "Cold-Chain Telemetry Breakdown Carousel", format: "Infographic", agent: "Channel Content Creator", stage: "Scheduled · Thu 10:00" },
   { title: "Ep. 14: Sovereign AI vs Cloud Lock-in", format: "Podcast", agent: "Long-Form Studio", stage: "Audio Mastered" },
   { title: "Runink TIDDE Product Launch Thread", format: "Social Post", agent: "Channel Content Creator", stage: "Published" },

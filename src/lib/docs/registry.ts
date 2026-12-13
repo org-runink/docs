@@ -46,7 +46,7 @@ export const PRODUCTS: ProductMeta[] = [
     fullName: "Runink FACE",
     tagline: "Fulfilment Autonomous Claims Engine",
     summary:
-      "Zero-trust supply chain and operational intelligence: Direct Corpus Interaction, TOON inference, digital twins, live MQTT sensors, OCR forms, and voice agents.",
+      "Supply chain and operational intelligence: Direct Corpus Interaction, TOON inference, digital twins, live MQTT sensors, OCR forms, and voice agents.",
     badge: "Supply Chain & Twins",
     category: "product",
     logoUrl: brand(faceLogo.url),
