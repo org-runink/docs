@@ -88,12 +88,11 @@ or shared views.
 - [Admin guide](/luna/admin-guide/admin): Approved accounts, plan state, removing access and deletion.
 - [Developer guide](/luna/developer-guide/developers-index): The API concepts, the services and the data model.
 - [Model cards](/luna/user-guide/concepts-models-index): What each part of Luna's AI reads, produces and refuses, including the on-device model.
-- [Legal and store pages](/luna/user-guide/legal-privacy-policy): the pages an app store listing points to.
 
 ## Legal and store
 
-- [Luna Privacy Policy](/luna/user-guide/legal-privacy-policy): what Luna collects, where it goes, how long it is kept.
-- [Luna Terms of Service (draft)](/luna/user-guide/legal-terms): the terms for using Luna. A draft, not yet reviewed by counsel.
-- [Delete your account and data](/luna/user-guide/legal-delete-account): the web address for deletion requests.
-- [Health Connect: what Luna reads and why](/luna/user-guide/legal-health-connect): the nine permissions and what each is for.
-- [Luna support and contact](/luna/user-guide/legal-support): how to reach Runink about Luna.
+The privacy policy and the account-deletion steps for every Runink app are kept in one place, on runink.org:
+
+- [Luna privacy policy](https://runink.org/luna-privacy/)
+- [Delete your account](https://runink.org/account-deletion/)
+- [Contact](https://runink.org/contact/)
