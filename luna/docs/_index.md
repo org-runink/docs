@@ -71,7 +71,7 @@ or shared views.
 | Meal targets, pantry, barcode scanner | Built; the barcode scanner reads the code but looks nothing up yet |
 | Steps, body, sleep and heart rate from Health Connect | Built (Android) |
 | Pets, gentle reminders, weather, home-screen widget | Built |
-| App languages: English, Spanish, French, Portuguese | Built; the Spanish, French and Portuguese text is model-drafted and not yet reviewed by native speakers |
+| App languages: English, Spanish, French, Portuguese, Italian | Built; the Spanish, French, Portuguese and Italian text is machine-translated and not yet reviewed by native speakers |
 | Places for food orders and reservations (the butler) | Built; Luna lists places and you open them yourself. Booking by phone call works only where the operator has switched calls on. |
 | Eleven illustrated cartoon companions | Built; each is animated from one picture. The pictures for the later growth stages do not exist yet, so a companion keeps its base picture at every level. |
 | Crisis reviewer | Built; a first layer, not a safety guarantee |
@@ -88,3 +88,12 @@ or shared views.
 - [Admin guide](/luna/admin-guide/admin): Approved accounts, plan state, removing access and deletion.
 - [Developer guide](/luna/developer-guide/developers-index): The API concepts, the services and the data model.
 - [Model cards](/luna/user-guide/concepts-models-index): What each part of Luna's AI reads, produces and refuses, including the on-device model.
+- [Legal and store pages](/luna/user-guide/legal-privacy-policy): the pages an app store listing points to.
+
+## Legal and store
+
+- [Luna Privacy Policy](/luna/user-guide/legal-privacy-policy): what Luna collects, where it goes, how long it is kept.
+- [Luna Terms of Service (draft)](/luna/user-guide/legal-terms): the terms for using Luna. A draft, not yet reviewed by counsel.
+- [Delete your account and data](/luna/user-guide/legal-delete-account): the web address for deletion requests.
+- [Health Connect: what Luna reads and why](/luna/user-guide/legal-health-connect): the nine permissions and what each is for.
+- [Luna support and contact](/luna/user-guide/legal-support): how to reach Runink about Luna.
