@@ -207,7 +207,7 @@ Signing out deletes the session record.
   app's permissions, as built, are: internet access, network state,
   microphone, keeping the screen awake, precise and approximate location, the
   camera, a Bluetooth headset's microphone, notifications (only if you switch
-  reminders on) and reading from Health Connect the data listed above.
+  reminders on), vibration, starting your reminders again after the phone restarts, Google Play billing (for a paid plan, which is not on sale yet) and reading from Health Connect the data listed above.
 * **No other health data.** Luna's Health Connect access is read-only and covers
   steps, weight, body fat, lean body mass, body water, basal metabolic rate, sleep,
   heart rate and resting heart rate, as listed under "Health Connect, on Android"
