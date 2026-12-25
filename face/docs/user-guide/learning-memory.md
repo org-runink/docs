@@ -1,3 +1,17 @@
+---
+type: Guide
+title: "What FACE has learned"
+description: "The notes FACE keeps from finalised decisions, one persona at a time: read them, correct or delete them, and withdraw them from training."
+tags: [face, user, user-guide]
+okf_version: "0.3"
+updated: "2026-12-25"
+x-runink-product: face
+x-runink-guide: user-guide
+x-runink-group: "User Guide"
+x-runink-order: 20
+resource: "https://docs.runink.org/face/user-guide/learning-memory/"
+---
+
 # LearnedService — FACE's learning memory
 
 ## What it is
