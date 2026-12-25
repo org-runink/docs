@@ -1,3 +1,17 @@
+---
+type: Guide
+title: "The judgement ladder"
+description: "The shared library that judges a claim against its evidence and returns concur, dissent or unable-to-judge with a reason code; the plan gate runs it over every step a planner proposes."
+tags: [face, developer, architecture]
+okf_version: "0.3"
+updated: "2026-12-25"
+x-runink-product: face
+x-runink-guide: developer-guide
+x-runink-group: "Architecture"
+x-runink-order: 2
+resource: "https://docs.runink.org/face/developer-guide/judgement-ladder/"
+---
+
 # The judgement ladder
 
 ## What it is

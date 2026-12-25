@@ -1,3 +1,17 @@
+---
+type: Guide
+title: "Ralph, the agent loop behind FACE's agents"
+description: "Ralph is the server-side loop behind every FACE agent: it reasons, calls the tools it is given and observes the results until it reaches an answer."
+tags: [face, admin, administration]
+okf_version: "0.3"
+updated: "2026-12-25"
+x-runink-product: face
+x-runink-guide: admin-guide
+x-runink-group: "Administration"
+x-runink-order: 12
+resource: "https://docs.runink.org/face/admin-guide/ralph-agent-loop/"
+---
+
 # Ralph — the agent loop behind FACE's agents
 
 ## What it is
