@@ -45,7 +45,7 @@ Terms used on this page:
 - **Show Luna something.** On Luna Plus, photograph a meal for a macro estimate, a nutrition label, a movement clip for form notes, or a coach's sheet that Luna rebuilds as your plan. See [Chat, photos and documents](/luna/user-guide/guide-chat-and-photos).
 - **A memory you control.** Luna keeps what you confirm, and you can see, change or forget any of it. See [What Luna remembers](/luna/user-guide/guide-knowledge).
 - **Your pets, your weather, your pace.** Keep a record and a vet sheet for each pet, let the sky behind Luna follow your local weather, and set gentle reminders only if you want them.
-- **On your Meta glasses.** Pair Meta Ray-Ban Display glasses from Settings to see today's plan, log sets with a rest countdown, check your streaks and ask Luna.
+- **On your Meta glasses.** Pair Meta Ray-Ban Display glasses from Settings to see today's plan, log sets with a rest countdown, check your streaks and, with Luna Plus, ask Luna.
 - **Pick who keeps you company.** Eleven hand-drawn companions: an Australian Shepherd, a husky, a fox, a cat, an owl, a ferret, a bear, a monkey, a crow, a hummingbird or a mockingbird. Each one is the same Luna, with the same memory. See [The companion](/luna/user-guide/guide-companion).
 - **In your language.** English, Spanish, French, Portuguese and Italian.
 

@@ -44,7 +44,7 @@ removes everything.
 
 - **Only you, through your own session.** Every request is checked against your session, and nothing is ever shared between accounts.
 - **Only the aspect that needs it.** Before the model runs, the server decides which of your data goes into the prompt. Your health journal, body records and plans go only to the trainer and the nutritionist. The keeper sees your streak counts, never the values behind them. Your inner context (the baseline, stressors and strategies you write yourself) goes only to counsel, the trainer and the nutritionist.
-- **Runink's own models.** Server chat, photo reading and server speech recognition run on Runink's own services. Free-trial chat runs on your phone.
+- **Runink's own models.** Server chat, photo reading, server speech recognition and Luna's server voice run on Runink's own services. Free-trial chat runs on your phone.
 - **No message text in the logs.** Server logs carry counts and fixed words, not what you wrote.
 
 ## Outside services the app contacts
@@ -56,7 +56,7 @@ The models are Runink's own. The app reaches a few outside services, each for on
 | Google Sign-In | Your identity | When you sign in |
 | Google Play | The purchase | Only if you buy Luna Plus |
 | Your phone's speech recogniser (usually Google's) | Your voice | Only when Runink's speech service cannot take that turn |
-| Your phone's text-to-speech engine | The text of Luna's replies | When Luna speaks aloud |
+| Your phone's text-to-speech engine | The text of a sentence Luna speaks | Only when a sentence cannot come from Runink's server voice (offline, busy, or after the free trial) |
 | OpenStreetMap | Your IP address and the map area you view | While you track an activity |
 | GitHub (raw content) | Your IP address and which exercise image | When exercise images load |
 | MET Norway | Your location, coarsened to about 1 km | For the local weather behind Luna |

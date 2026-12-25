@@ -28,7 +28,8 @@ Terms used on this page:
 - [Getting started](/luna/user-guide/guide-getting-started): Install from Google Play, sign in, choose your companion and learn the one screen.
 - [The companion](/luna/user-guide/guide-companion): Eleven hand-drawn companions, six aspects and how Luna grows.
 - [Chat, photos and documents](/luna/user-guide/guide-chat-and-photos): Talking with Luna, and everything Luna can look at.
-- [Voice](/luna/user-guide/guide-voice): Talk with Luna and hear the replies.
+- [Voice](/luna/user-guide/guide-voice): Talk with Luna and hear the replies in Runink's own voice.
+- [Coaching on Meta glasses](/luna/user-guide/guide-glasses): Today's plan, every set and rest, your streaks and quick answers on Meta Ray-Ban Display glasses.
 - [Habits and streaks](/luna/user-guide/guide-habits-and-streaks): The three daily cards, kept days and Health Connect steps.
 - [Levels, traits and skills](/luna/user-guide/guide-level-economy): Points, permanent levels, walking traits and persona skills.
 - [Training plans](/luna/user-guide/guide-training): Plans built from real movements, revisions and form review.
@@ -36,7 +37,7 @@ Terms used on this page:
 - [Nutrition and pantry](/luna/user-guide/guide-meals): Targets from your training week, the meal checklist, the pantry and the barcode scanner.
 - [Body, activity and weather](/luna/user-guide/guide-body-and-activity): Profile, scale, sleep, tracked activities and local weather.
 - [Pets](/luna/user-guide/guide-pets): Your pets' records, weights, vet visits and the vet sheet.
-- [The butler: food and table bookings](/luna/user-guide/guide-butler): Places to eat or order from, found for you.
+- [The butler: places to eat and order from](/luna/user-guide/guide-butler): A short, checked list of real places, with links to their own pages.
 - [Reminders, tone and languages](/luna/user-guide/guide-preferences): Gentle reminders, how Luna sounds, the five languages and the widget.
 - [What Luna remembers](/luna/user-guide/guide-knowledge): See, change and forget what Luna keeps about you.
 - [Free trial and Luna Plus](/luna/user-guide/guide-free-tier): The 14-day free trial, Luna Plus, streak tiers and the daily budget.

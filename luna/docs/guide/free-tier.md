@@ -29,7 +29,7 @@ Terms used on this page:
 The free trial starts the day LUNA first sees your account and runs for 14 days. During it you get:
 
 - **One training plan and one meal plan.** Luna drafts them with you, you follow them, and you change them as often as you like. A fresh draft replaces the plan you keep, and the app says so: "this one replaced your previous plan".
-- **Chat on your phone.** Luna answers with a small model that comes with the app, with no conversation cap. Spoken replies work too.
+- **Chat on your phone.** Luna answers with a small model that comes with the app, with no conversation cap, and its replies can be spoken in Runink's own server voice.
 - **The daily cards and your streaks.** Training, Meals and Steps, with Health Connect steps. Every kept day is recorded, and your points build up for later.
 - **Everything around them:** pets, gentle reminders, the pantry, your session history, [What Luna remembers](/luna/user-guide/guide-knowledge) and the **Why** panel.
 
