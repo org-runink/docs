@@ -11,6 +11,10 @@ export interface ProductMeta {
   badge: string;
   category: "product" | "open-source";
   logoUrl?: string;
+  /** schema.org operatingSystem; products without one keep the site default. */
+  operatingSystem?: string;
+  /** Where a person installs the product (schema.org installUrl). */
+  installUrl?: string;
   defaultPath: { product: ProductId; guide: GuideId; slug: string };
 }
 

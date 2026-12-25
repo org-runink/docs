@@ -1,10 +1,10 @@
 ---
 type: Security
 title: "Erase my data"
-description: "Ask Runink's storage to erase what LUNA keeps for your account."
+description: "Erase everything LUNA keeps for your account from inside the app, see what would go before you confirm, and get a clear result."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,32 +14,37 @@ resource: "https://docs.runink.org/luna/user-guide/guide-erase-data/"
 
 # Erase my data
 
-A self-service entry that asks Runink's storage to erase what LUNA keeps for your account.
+You can erase your LUNA account's data yourself, from inside the app, at any time. You see what
+would go before anything changes, you confirm with a typed phrase, and the result tells you
+exactly what is left. No email, no waiting for someone to act on a request.
 
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
-
-**⋯ → Profile & connections → Erase my data.** The entry appears only when the server can
-carry out an erase. If you do not see it, ask Runink to erase your data, as the privacy policy
-describes (see [Privacy and data](/luna/user-guide/guide-privacy)).
+**Profile → Settings → Your data → Erase my data.** You can also start from
+[runink.org/account-deletion](https://runink.org/account-deletion/).
 
 ## What it erases
 
-Your companion, plans, meals, journal, pets and settings: what LUNA keeps for your account.
+What LUNA keeps for your account: your companion, plans, meals, journal, pets and settings.
 
 ## Steps
 
-1. **See what would be erased.** This shows how many files in how many areas would go. It changes nothing.
-2. **Type the phrase** shown on the screen to continue. A wrong phrase touches nothing, not even your sessions.
-3. **Erase my data now.** You are signed out first, on every device, so nothing signed in can write while the erase runs. Then the storage erases your area. It can take a minute.
+1. **See what would be erased.** The app shows how many files in how many areas would go. Nothing changes yet.
+2. **Type ERASE MY DATA** to continue. A wrong phrase touches nothing, not even your sessions.
+3. **Erase my data now.** You are signed out first, on every device, so nothing signed in can write while the erase runs. Then Runink's storage erases your area. It can take a minute.
 
-If the server cannot be reached, the screen says nothing was changed. If signing you out
-fails, nothing is erased and you can try again. A repeat after a complete erase answers with
-the first result.
+If the server cannot be reached, the screen says nothing was changed, and you can try again. If
+signing you out fails, nothing is erased. Asking again after a complete erase gives you the first
+result.
 
-## What may be left
+## What the result tells you
 
-The result tells you exactly what is left ("Still stored: N items"), or that it could not
-check. Some records stay by design: commit records that hold only file paths, row counts and
-sizes, and LUNA's own audit and usage counts. They hold none of what you wrote.
+The result shows what is still stored ("Still stored: N items"), or says that the check could not
+run. A few records stay by design: commit records that hold only file paths, row counts and sizes,
+and LUNA's own audit and usage counts. They hold none of what you wrote.
 
-To forget only what Luna has learned about you, use [What Luna remembers](/luna/user-guide/guide-knowledge) instead.
+If you have Luna Plus, cancel it in Google Play as well: **Settings → Manage subscription**
+opens Google Play's subscriptions page.
+
+To forget only what Luna has learned about you and keep your plans and history, use
+[What Luna remembers](/luna/user-guide/guide-knowledge) instead.
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).
