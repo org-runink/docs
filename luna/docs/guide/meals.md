@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Nutrition and pantry"
-description: "Meal targets, example meals, the meal checklist, meal photos and the pantry."
+description: "Daily calorie and macro targets computed from your body and your training week, a one-tap meal checklist, and a pantry of the products you really buy."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,123 +14,97 @@ resource: "https://docs.runink.org/luna/user-guide/guide-meals/"
 
 # Nutrition and pantry
 
-Luna works out calorie and macro targets from your body mass and training week, and tracks the meals you eat against them.
-
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+Runink LUNA works out your calorie and macro targets from your body mass and your training week, so a hard leg day gets more food than a rest day. The arithmetic is plain code, never a model's guess. Every morning the Meals card turns the plan into a checklist: tick what you ate, and 80% keeps your streak. Add the products you buy again and again to your pantry, and Luna plans with the numbers printed on their labels.
 
 Terms used on this page:
 
-- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
-- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
-- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
-- **Not verified**: the label on a proposal that Luna's check could not confirm.
-- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist); one Luna, one memory.
+- **Free trial**: the first 14 days, with one training plan and one meal plan you can follow and change.
+- **Luna Plus**: the subscription through Google Play that adds Runink's server model, photos, server speech and Luna's growth.
 
-> **Note:** Drafting a meal plan and reading meal photos run on the LUNA backend, so on the
-> free tier they are part of the paid plan, Luna Plus, which is not on sale yet. The pantry, the
-> meal checklist and the barcode scanner work on the free tier, within its
-> 14-day rule.
+Meals are the nutritionist aspect's domain. During the free trial you can build one meal plan, save it, follow it and change it, and you can use the pantry and the barcode scan. Luna Plus lets you keep several meal plans and adds meal photos and label reading.
 
-Meals are the nutritionist aspect's domain. Luna never invents a nutrition
-number.
+## Your targets follow your training
 
-## Targets follow the training week
+Your meal targets are built on your training plan, so the two always agree: "harder days eat more". Each day's target comes from three things:
 
-Meal targets are **derived from your active training plan**, so a hard leg
-day and a rest day don't carry the same number. You need a training plan and
-a body mass first:
+- your **body mass**,
+- your **direction**: lose, maintain or gain,
+- the **training in that day's session**.
 
-- With no training plan: "design a training plan first — meal targets are derived from the training week, so the two agree."
-- With no body mass (on the request or in your profile): "I need your body mass in kg first — …". Tell Luna your weight and ask again.
+The calories and macros are computed, not written by a model. If a scale reading gives Luna your measured BMR, your maintenance level starts from that; otherwise it is estimated from your body mass, and the plan says so. A saved plan shows the body mass it was computed at ("Computed at 76.4 kg"), so you know when it is time to rebuild.
 
-A day's target follows your **body mass**, your **direction** (lose, maintain
-or gain; maintain is the default) and the **training in that day's session**,
-so a hard day and a rest day differ. The calories and macros are computed, not
-written by a model.
+Two things come first. With no training plan, Luna says: "design a training plan first — meal targets are derived from the training week, so the two agree." With no body mass, Luna asks for it, because "guessing would give you numbers computed for someone else."
 
-A saved meal plan records the body mass it was computed from, so the app can say "computed at 76.4 kg" if you have changed since. It also says whether your maintenance level was **estimated from body mass** or came from a **measured BMR** from a scale reading, so an estimate is marked as an estimate.
+## Build your meal plan, step by step
 
-## Getting a meal plan
+1. On the home screen, tap the **Meals** card. With no targets yet it opens **Build your meal targets**. (You can also open **Training plan**, then the **Meals** tab, then **Build my targets**, or ask Luna in chat: "make me a meal plan, 82 kg".)
+2. Check your **Body mass**. It is filled in from your profile. "Every target anchors to this."
+3. Pick a direction: **Lose**, **Maintain** or **Gain**.
+4. Under **Anything to avoid**, write what matters: "no shellfish, vegetarian, lactose intolerant".
+5. Tap **Work out my targets**. Luna reads your training week, computes each day, then chooses foods for an example day, sized to fit each meal. By default the example is your heaviest training day, the hardest one to hit. Choosing the food takes a few minutes; a meal that runs out of time keeps its targets.
+6. Review **Your targets**: the days of targets, the example day and why the numbers are what they are. The sheet reminds you: "Not saved yet — nothing changes until you bind these."
+7. Tap **Bind these targets** to make them yours, or **Change something** to adjust and work them out again.
 
-- **From the Meals card:** with no targets yet, tapping **Meals** on the home screen opens the meal-plan screen. **⋯ → Training plan → Meals → Build my targets** opens the same screen.
-- **From chat:** type a request for a meal plan ("make me a meal plan, 82 kg"). In English, Spanish, French and Portuguese the app opens the same meal-plan screen and adds your words to its preferences field, where you can read and edit them before anything is drafted.
+Luna checks the food choices before you see them, and targets that clash with a limit you have told Luna, such as an allergy, are not offered. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience).
 
-The meal-plan screen asks for body mass (pre-filled from your profile), a direction (Lose, Maintain or Gain) and anything to avoid ("no shellfish, vegetarian, lactose intolerant"). Tap **Work out my targets**. Drafting shows its progress as it goes, takes a few minutes, and a meal that times out keeps its targets. Luna proposes foods for an example day (the heaviest training day by default, the hardest one to hit), and the portions are sized to fit each meal. The food choices are **judged**. On a dissent the foods are withheld and the targets stand. Targets that conflict with a limit you have told Luna (for example an allergy) are not offered. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience).
+On the free trial, a new meal plan replaces the one you had ("this one replaced your previous meal plan"). On Luna Plus you keep as many as you like and switch between them under **My targets**.
 
-**Nothing is live until you save it**: tap **Bind these targets**. **Change something** lets you adjust and work it out again. As with training, you can keep several meal plans and switch between them under **My targets**.
+When Luna works out targets inside a chat reply, it shows them and saves nothing until you say so: tap **Confirm**, or answer "yes" as your very next message. **Not now**, any other message, or 10 minutes without an answer drops them.
 
-The meal-plan screen also lets you choose meals per day and which day to build example meals for.
+## The Meals tab
 
-Where chat computes meal targets from a message, it shows them but **saves nothing until you confirm**: tap **Confirm**, or answer "yes" (typed or spoken) as your very next message. "No", **Not now**, any other message, or 10 minutes without an answer drops it with nothing saved.
+Open **Training plan**, then **Meals**, to see:
 
-### Unlocked nutritionist skills
+- **The week**: each day's calories and macros, harder days higher.
+- **Today**: today's target split into meal slots.
+- **Why these numbers**: the reasoning, and the body mass it was computed at.
+- **Pantry**: how many of your own products Luna uses instead of an estimate.
+- **Work these out again** when your weight or training changes.
 
-- **Meal Timing**: each day's target is split into per-meal portions.
-- **Fuel Cycling**: training days get an extra "training fuel" meal; rest days stay lean.
+Until the Meal Timing skill is reached, the slots are an even split of the day. With **Meal Timing**, each day's target splits into real per-meal portions. With **Fuel Cycling**, training days get an extra fuelling meal and rest days stay lean. See [Levels, traits and skills](/luna/user-guide/guide-level-economy).
 
-## The meal checklist
+## The daily checklist
 
-The **Meals** card opens "Today's plan — *N* kcal" as a checklist of meal
-slots. Tick what you actually ate. The card shows the percentage checked, and
-**80% checked keeps the streak**. Each tick journals the day's checked
-fraction, and the server keeps the day's highest value. Ticks are remembered
-on the device for that calendar day, but the journal on the server is the
-source of truth for streaks and score.
-
-## Meal photos
-
-Attach → **Divine a meal's macros**. This sends a JPEG or PNG
-(optionally with a note like "lunch") to Luna. The reply is a
-**photo-based estimate**: prose plus a per-ingredient breakdown and a total.
-The estimate is journaled, so it shows up in later
-"how did I eat?" conversations. If it couldn't be journaled, the result says
-so.
-
-Photo estimates are usually "not verified", because the judge is text-only and
-can't see the image. Treat them as estimates.
-
-## Nutrition labels
-
-Attach → **Read a nutrition label** reads a photographed nutrition-facts table
-into an editable card. The numbers are read from what is printed, never worked
-out by the model, and anything Luna cannot read is left blank for you to type
-("I won't guess"). The card also shows ingredients and allergen lines when they
-are in the photo. Check the numbers, then tap **Save to pantry**. Nothing is
-saved until you do.
-
-**Check products on the web** is an optional setting on the profile page, off
-by default, and part of the paid plan. When it is on, the card offers **Check this on the web**, which
-sends only the product name, brand and barcode shown on the card, never the
-photo, and returns an honest status if it is offline or unavailable.
+Tap the **Meals** card and you see "Today's plan" with its calories, as a checklist of meal slots. "Check off what you actually ate." The card shows the percentage checked, and **80% checked keeps the streak**. Each tick is saved, and the day keeps its highest value. See [Habits and streaks](/luna/user-guide/guide-habits-and-streaks).
 
 ## The pantry
 
-The pantry holds the handful of specific products you buy again and again,
-with the macros **printed on the label**: the protein tub, the creatine, a
-particular yoghurt. Luna uses those numbers when a meal includes the product.
+The pantry holds the products you buy again and again, with the numbers printed on their labels: the protein tub, the creatine, a particular yoghurt. "Luna reaches for these when it plans a meal, and uses the numbers here rather than its own estimate of the product."
 
-- Open it from the **Pantry** link on the plan console's Meals view.
-- Each item holds what its label states: a serving note ("1 scoop"), serving grams, protein, carbs and fat. Calories are worked out from the three macros, not typed. The name you give it is what gets matched when a plan names that food.
-- The pantry list marks items whose numbers a vision model read off a label photo ("Read off a photo of the label, not typed.").
-- Luna keeps up to **60** items: "your pantry holds 60 items, which is as many as Luna keeps — remove one you no longer buy".
-- **Remove** takes an item off the list. Meals already drafted keep their numbers.
-- With an empty pantry, every ingredient in a meal plan uses an estimate, and the Meals view says so.
+**Add an item:**
 
-The pantry is deliberately **not a food database**. No nutrient table is
-bundled.
+1. Open **Training plan**, then **Meals**, then **Pantry**, and tap **Add an item**.
+2. **Name** it the way a meal would name it, for example "whey isolate". The name is what Luna matches, so plain words work best.
+3. Add a **Brand** if you want to tell two tubs apart.
+4. Enter the **Serving** exactly as the label prints it ("1 scoop") and its weight in grams.
+5. Enter the protein, carbs and fat in that serving. Calories are worked out from the three, never typed, so you can check them against the label.
+6. Tap **Save**.
 
-> **Warning:** The nutritionist is not a clinician. The prompt rules out diagnosis,
-> supplement or medication advice, extreme restriction and rapid-loss
-> protocols, and assisting disordered eating, and points you to a dietitian or
-> doctor instead. These are prompt guardrails, not medical safeguards.
+The pantry holds up to 60 items. **Remove** takes one off the shelf, and meals already drafted keep their numbers.
 
-## The barcode scanner
+## Scan a barcode, then type the label
 
-Attach → **Scan a barcode** opens the camera. It reads EAN-13, EAN-8, UPC-A and
-UPC-E codes. When a code is read and passes its check digit, the app shows the
-digits and opens the nutrition-label card with every figure empty, marked to
-type in from the pack. **Nothing is looked up**: no product database is
-connected, and no nutrition number is ever filled in for you. You type the
-numbers from the label, and you can save the product to the pantry. If the
-camera is denied or missing, the app falls back to the photo flow. The web test
-build does not scan.
+The fastest way to add a packaged food:
+
+1. In the chat, tap the camera button, then **Scan a barcode**.
+2. Point the camera at the barcode on the pack. LUNA reads EAN-13, EAN-8, UPC-A and UPC-E codes and checks the check digit, so a misread is caught on the spot ("Hold steady and try again").
+3. The app shows "Scanned" with the digits and opens the nutrition-label card.
+4. Type the numbers from the pack into the card: serving, serving weight, protein, carbs and fat.
+5. Tap **Save to pantry**. Nothing is saved until you do.
+
+Every number comes from the pack in your hand, so your pantry matches what you actually eat. If the camera is off or missing, the app offers **Use a photo of the label** instead.
+
+## Read a label from a photo (Luna Plus)
+
+In the chat, tap the camera button, then **Read a nutrition label**, and photograph the nutrition table. Luna copies the printed numbers into the same editable card, along with ingredients and allergen lines when they are in the photo. Anything Luna cannot read is left blank for you to type: "I won't guess." Check the card, then tap **Save to pantry**.
+
+With the optional **Check products on the web** setting on (off unless you switch it on), the card also offers **Check this on the web**. It sends only the product name, brand and barcode shown on the card, never the photo.
+
+## Meal photos (Luna Plus)
+
+Tap the camera button, then **Divine a meal's macros**, and photograph your plate, with a note like "lunch" if you want. Luna replies with a photo-based estimate: a per-ingredient breakdown and a total. The estimate is kept in your journal, so it shows up when you later ask "how did I eat this week?". Treat it as an estimate: a photo can't show everything on the plate.
+
+> **Warning:** The nutritionist is a coaching aspect, not a clinician. Luna does not diagnose, does not advise on supplements or medicines, and does not support extreme restriction or rapid weight loss. It points you to a dietitian or doctor instead.
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).

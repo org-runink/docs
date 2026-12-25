@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Training plans"
-description: "Training plans, revisions, photo import, set logging and form review."
+description: "Tell Luna your goal, days and equipment and get a real training plan from 868 catalogued movements, coached set by set with loads that come from what you actually lift."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,135 +14,100 @@ resource: "https://docs.runink.org/luna/user-guide/guide-training/"
 
 # Training plans
 
-Luna builds, revises and tracks training plans from a fixed catalogue of movements.
-
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+Say "make me a 4 day workout plan" and Runink LUNA builds it: real movements from a catalogue of 868, fitted to the days, time and equipment you actually have. You review it, save it, and from then on the Training card hands you today's session every morning. Loads come from what you really lift, never from a guess, so the plan gets more accurate every time you train.
 
 Terms used on this page:
 
-- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
-- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
-- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
-- **Not verified**: the label on a proposal that Luna's check could not confirm.
-- **Why panel**: opens from the **Why** link under a checked reply and shows what was checked.
-- **Judging ladder**: the check every model-made proposal goes through before you see it: concur (shown), dissent (withheld) or unable to judge (shown as not verified).
-- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist); one Luna, one memory.
+- **Free trial**: the first 14 days, with one training plan and one meal plan you can follow and change.
+- **Luna Plus**: the subscription through Google Play that adds Runink's server model, photos, server speech and Luna's growth.
 
-> **Note:** Building, revising and reading plans runs on the LUNA backend, so on the free
-> tier it is part of the paid plan, Luna Plus, which is not on sale yet. A plan you already saved
-> stays readable, and logging sets follows the free tier's 14-day rule.
+Training is the trainer aspect's domain. During the free trial you can draft one training plan, save it, follow it and change it. Luna Plus lets you keep several and adds revisions by conversation, plans rebuilt from photos and form reviews.
 
-Training is the trainer aspect's domain. A plan is built *with* you, reviewed
-before anything is live, and then followed on the Training card every day.
+## Get your plan in two minutes
 
-## Plans use real exercises
+### Option 1: ask in chat
 
-Plans are built from a catalogue of real exercises (public-domain, with the
-source credited in the app), each with its target muscles, equipment and
-step-by-step instructions. A movement that is not in the catalogue is dropped
-and reported, never invented.
+1. Open the chat and say what you want: "make me a 4 day workout plan with dumbbells, 45 min".
+2. Luna reads the days ("4 days", "3x") and the session length ("45 min") from your words.
+3. A **draft deck** appears: the week at the top, then one card per training day with its focus, its movements and "sets × reps · rest" for each.
+4. Tap a day for the full card. Happy with it? Tap **Bind this plan**. The plan is now yours and the Training card follows it.
 
-Each plan also shows:
+### Option 2: design it on the plan screen
 
-- **Weekly hard sets per body part**.
-- **How the plan progresses**, in one line.
-- The **rationale** and a **status note** that echoes any constraint you gave ("left shoulder injury — pressing suspended").
+1. Open the menu, then **Training plan**.
+2. Fill in what shapes the plan:
+   - **Goal**: "get back into lifting", "stronger overhead press", "half marathon".
+   - **Days per week** and **Session length**.
+   - **Experience**: beginner, intermediate or advanced.
+   - **Equipment you actually have**: body weight, dumbbell, barbell, kettlebell, cable, resistance band, smith machine, ez barbell, stability ball, medicine ball, stationary bike. This is the biggest constraint on a plan you can follow, so tick only what you have.
+   - **Anything to design around**: "bad left knee", "no jumping", "short on time on Fridays".
+3. Tap **Design my plan**.
+4. Read it through, then tap **Save as my plan**. You see "Plan saved. Luna will coach against it."
 
-Luna checks a plan against the limits you have told it (an injury, for
-instance) before proposing it. A movement that conflicts is left out, and the
-reply says so. A **Why** link opens what was checked. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience).
+**Nothing is live until you save it.** Every draft comes back unsaved, so you always get the last word.
 
-## Four ways to get a plan
+## What a plan shows you
 
-| Route | How | Model involved? |
-| --- | --- | --- |
-| **Ask in chat** | "make me a 4 day workout plan". Days ("4 days", "3x") and session length ("45 min") are taken from what you wrote. | No. The plan is shown as a **draft deck** to approve. |
-| **Design it on the plan screen** | **⋯ → Training plan**, then fill in the goal, days per week, session length, experience, equipment you actually have, and anything to design around. Tap **Design my plan**. | No. |
-| **Revise it** | the button to ask Luna for a change, for example "swap the deadlifts, my back is sore". On the draft deck this is **Change something**. | Yes. The result is judged before you see it, and it takes a few minutes. |
-| **Rebuild from photos** | Attach → **Rebuild my plan from a document** (a PDF on the phone app, or photos of a coach's sheet, a whiteboard, a screenshot). | Yes. The result is a draft to review. |
+- **Every training day**, with each movement's sets, reps, load and rest.
+- **Weekly hard sets per body part**, counted from the plan, so you can see the balance at a glance.
+- **How this progresses**, in one line.
+- **Why**: the reasoning, and a note that echoes any limit you gave ("left shoulder injury — pressing suspended").
 
-**Nothing is live until you save it.** Drafts, revisions and photo readings
-all come back unsaved. On the draft deck, **Bind this plan** makes it yours; on
-the plan screen it is **Save as my plan** (or **Save revision**). Saving
-makes the plan active. You can keep several saved plans (a winter block, a travel week) and
-switch between them under **My plans** without rewriting them.
+Every movement comes from the catalogue, with its target muscles, equipment and step-by-step instructions. A movement that is not in the catalogue is dropped and reported, never invented. Luna checks each plan against the limits you have told it, such as an injury, and leaves out a movement that conflicts. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience).
 
-### Changing one movement without asking Luna
+## Change it your way
 
-To change a single movement (three sets instead of four, the weight you
-actually use, dropping an exercise your shoulder dislikes), open **Edit** on
-it in the plan. Edits save straight away and Luna is not consulted, so nothing
-else in the plan changes. The saved plan is re-checked against the catalogue.
-Removing a movement takes it out of that day only.
+- **One movement, instantly.** Tap **Edit** on a movement to change its sets, reps ("8-12", "10" or "30s"), load per set or rest. "Edits here save straight away. Luna is not consulted." Nothing else in the plan moves. **Remove** takes the movement out of that day only.
+- **Add a movement.** Tap **Add exercise** and search the catalogue ("row", "squat"), filtered by body part and equipment.
+- **Ask Luna for a change** (Luna Plus). Tap **Ask Luna for a change** and write it: "swap the deadlifts, my back is sore", "make Wednesday shorter". Luna revises the plan in a few minutes and checks the result before you see it. Tap **Save revision** to keep it. On the draft deck the same button is **Change something**.
+- **Start over.** **Start over with a new plan** designs a fresh one. On the free trial, saving it replaces the plan you had ("this one replaced your previous plan"). On Luna Plus you keep both and switch under **My plans**: a winter block, a travel week, a home routine.
 
-To swap one movement by hand, search from the plan screen
-("Search movements — "row", "squat"…"). The
-source attribution is shown with the results.
+## Rebuild a plan from a photo (Luna Plus)
 
-## The plan screen
+Got a coach's sheet, a whiteboard or a screenshot? In the chat, open the attach menu, then **Rebuild my plan from a document**, and pick a PDF or photos. Luna reads it and matches every movement against the catalogue, with nothing invented. The result comes back as a draft for you to check and save.
 
-**⋯ → Training plan** has three tabs:
+## Loads: always from you
 
-- **Overview**: weekly volume, your weight trend and last night's sleep. See [Body, activity and weather](/luna/user-guide/guide-body-and-activity).
-- **Training**: the next session and why, suggested next targets, records, the muscle map and the plan's days. See [Set log, records and export](/luna/user-guide/guide-set-log).
-- **Meals**: your meal targets and the pantry. See [Nutrition and pantry](/luna/user-guide/guide-meals).
+LUNA never invents a weight from your body mass, experience or goal. Each prescribed set says where its load came from:
 
-## Loads: a dash until you lift
-
-LUNA **never invents a weight** from body mass, experience or goal. Each
-prescribed set says where its load came from:
-
-| Source | Meaning |
+| What the set shows | Where it came from |
 | --- | --- |
-| unspecified | Luna has never been told what you lift for this movement. The app shows a dash, never a number. |
-| bodyweight | The movement is a bodyweight movement. |
-| user entered | You typed it. |
-| last session | Carried forward from what you actually lifted last time. |
-| derived from 1RM | Computed from a one-rep max you stated. |
+| "not set yet" | You have not lifted or entered it yet |
+| bodyweight | A bodyweight movement |
+| "you set this" | You typed it |
+| "from your last session" | What you actually lifted last time |
+| "from your stated one-rep max" | Worked out from a one-rep max you gave |
 
-If you gave your barbell and plate sizes in your profile, barbell loads are
-rounded to weights your rack can make.
+If your profile has your barbell and plate sizes, barbell loads are rounded to weights your rack can make.
 
-The **session runner** in the plan console is the only way a load enters the
-system. You work through the session one set at a time, and each set is saved
-to the server **the moment you mark it done**. It isn't buffered
-until the end, so a phone that kills the app mid-workout loses nothing. See
-[Set log, records and export](/luna/user-guide/guide-set-log) for what a logged set holds and what is
-worked out from it.
+## Train: the session runner
 
-## Unlocked trainer skills
+1. On the home screen, tap the **Training** card. Or open **Training plan**, then the **Training** tab, then **Start session**.
+2. Work through the session one set at a time. Each movement shows "Last time" with what you logged and when.
+3. Type your reps and load, then tick the set. It is saved the moment you tick it, so a phone that closes the app mid-workout loses nothing.
+4. The rest timer starts on its own, using the rest your plan gives that movement (90 seconds if none). Tap **+15 s** or **Skip**.
+5. When you are done, tap **Finish session**. The day counts toward your training streak.
 
-With **Periodization** unlocked, plans gain week-by-week progression and a
-deload week. With **Conditioning** unlocked, training days end with a finisher. A locked skill produces exactly the plan you'd get without
-the feature. See [Levels, traits and skills](/luna/user-guide/guide-level-economy).
+The [set log page](/luna/user-guide/guide-set-log) covers set types, records, cues and exporting your sets.
 
-## Form review
+## Train with Meta smart glasses
 
-Two items in the attach menu review how you move. Both send **still frames**,
-not a video stream, and one request looks at up to **3 images**. If you pick
-more frames, the app uses the first three and says so.
+If you have Meta Ray-Ban Display glasses, open **luna.runink.org/glasses** on them. The glasses show a 6-character code. On your phone, open **⋯ → Profile & connections → Settings**, then **Meta glasses**, tap **Pair**, enter the code and tap **Pair glasses**. The glasses then show today's plan, let you log each set with a rest countdown, show your streaks and, with Luna Plus, let you ask Luna a quick question, all hands-free while you train.
 
-- **Judge my exercise form** sends your frames with the exercise name.
-- **Review my form on video** takes a short clip and samples frames from it. The review says whether the form looks good or needs work, covers execution and range of motion, lists faults each with a correction, and says whether the movement works the muscles the catalogue expects for that exercise. It states that a few frames can miss things, and asks you to pick the exercise if it cannot tell.
+## Form review (Luna Plus)
 
-The critique goes through the judging ladder (below). If the judge dissents,
-you get Luna's non-recommendation instead of the model's critique.
+Two items behind the chat's camera button look at how you move:
 
-## The judging ladder
+- **Judge my exercise form** sends up to 3 photo frames with the exercise name.
+- **Review my form on video** takes a short clip and samples frames from it.
 
-Every proposal the model makes that you might act on is checked before it is
-shown: plan revisions, plans read from photos, meal food choices, meal-photo
-estimates and form reviews. The verdict travels with the result:
+The review says whether your form looks good or needs work, covers execution and range of motion, lists each fault with its correction, and says whether the movement works the muscles the catalogue expects. A few frames can miss things, and the review says so.
 
-- **Concur**: shown as is.
-- **Dissent**: withheld. For a revision you get your unchanged plan back, and Luna says why.
-- **Unable to judge**: shown but marked "not verified". This is common for photos, because a text judge can't see the image.
+## Skills that sharpen your plans
 
-Plans from chat and from the plan screen, and your streaks, points and targets, aren't
-judged, because no model proposed them.
-Free chat replies aren't judged either: they stream token by token, so there
-is no finished proposal to check.
+As Luna grows, two trainer skills change the plans you get. **Periodization** adds week-by-week progression and a deload week. **Conditioning** ends training days with a finisher from the catalogue. See [Levels, traits and skills](/luna/user-guide/guide-level-economy).
 
-> **Warning:** The trainer is not a doctor or physio. For pain, numbness or a suspected
-> injury, the prompt instructs Luna to tell you to stop and see a professional
-> before any programming. This is prompt guidance, not a medical safeguard.
+> **Warning:** The trainer is a coaching aspect, not a doctor or physiotherapist. For pain, numbness or a suspected injury, Luna tells you to stop and see a professional before any programming.
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).

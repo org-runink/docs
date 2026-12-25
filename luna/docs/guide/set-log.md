@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Set log, records and export"
-description: "The session runner, what is worked out from your logged sets, exercise cues and exporting your sets."
+description: "Log each set as you lift it and LUNA turns your sets into next targets, personal records, a muscle map and form cues, all yours to export."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,57 +14,49 @@ resource: "https://docs.runink.org/luna/user-guide/guide-set-log/"
 
 # Set log, records and export
 
-The set log is where you record each set as you lift it, and where LUNA works out records and cues from it.
-
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
-
-The set log is the record of what you **actually lifted**, set by set. It is the
-only way a load enters LUNA: nothing is guessed from your body mass,
-experience or goal. Everything on this page is worked out from your own sets,
-and recalculated from the raw sets each time, so a corrected or added set
-changes the answer.
+Every set you tick in Runink LUNA is saved on the spot, and every number LUNA shows you is worked out from those sets: what to lift next time, your personal records, your estimated one-rep max and which muscles are still recovering. Correct or add a set and the answers update. Your sets are yours to copy out at any time.
 
 ## The session runner
 
-Open today's session from the Training card (or **⋯ → Training plan →
-Training → Start session**). You work through it one set at a time:
+Open today's session from the **Training** card, or open **Training plan**, then the **Training** tab, then **Start session**. Then work through it one set at a time:
 
-- **Tick a set** when it is done. It is saved to the server at that moment. If the save fails, the tick comes back off, so a set that shows as logged is a set that was saved.
-- **Set type.** Tap the label at the left of a set to cycle **working**, **warm-up**, **drop** or **timed** (a hold, where the result is seconds). The type is stored with the set.
-- **Rest timer.** Rest starts when you tick a set, using the rest time the plan prescribes for that movement (90 seconds when it gives none). A warm-up does not start the timer.
-- **Last time.** Each movement shows what you logged last time, with the day.
-- **Finish session.** The button reads "Log a set to finish" until you have logged at least one set. Finishing records the day as a workout, so it counts toward the training streak (see [Habits and streaks](/luna/user-guide/guide-habits-and-streaks)).
+- **Tick a set** when it is done. It is saved at that moment. If the save fails, the tick comes back off and the app says "That set was not saved", so a set that shows as logged is a set that was saved.
+- **Pick the set type.** Tap the label at the left of a set to cycle **working**, **warm-up**, **drop** or **timed**. A timed set is a hold, and you type the seconds held.
+- **Rest.** The rest timer starts when you tick a set, using the rest your plan gives that movement (90 seconds if none). Tap **+15 s** for more or **Skip** to move on. A warm-up does not start the timer.
+- **Last time.** Each movement shows what you logged last time, and when.
+- **Finish session.** The button reads "Log a set to finish" until you have logged at least one set. Finishing records the day as a workout, so it counts toward your training streak (see [Habits and streaks](/luna/user-guide/guide-habits-and-streaks)).
 
-A logged set holds the movement, its position in the session, the reps, the
-load in kg (0 is a valid bodyweight set), and the type. A set can also carry an
-effort rating from 1 to 10 and a note. The server stamps the time itself, so a
-set is recorded when it is logged and cannot be backdated.
+A logged set holds the movement, the reps (or seconds), the load in kg and the set type. A load of 0 is a valid bodyweight set. The server stamps the time itself, so your log is an honest record.
 
-## What Luna works out from your sets
+The session runner is the way loads enter LUNA. Nothing is guessed from your body mass, experience or goal, so each session you log makes your next one more precise. See [Training plans](/luna/user-guide/guide-training).
 
-On **⋯ → Training plan → Training** the app shows, in three pills:
+## What your sets turn into
 
-- **Targets**: the session that is next and why. A plan on named weekdays follows today; a plan written as an ordered rotation (A, B, C) offers the next unfinished session. A deload week is called out ("Deload week: lighter volume, same weights."). **Suggested next targets** lists, for each movement, the next prescription and the reason for it: a first time (no load suggested), progress, hold or deload. A movement you have never logged gets no load.
-- **Records**: an **estimated one-rep max** and personal records per movement, **lifted so far** (load times reps, counting working and drop sets only; warm-ups and bodyweight reps add nothing), and records broken in your latest session. The estimate uses the Epley formula, needs a loaded set of 1 to 12 reps, and says it is an estimate. A first-ever session sets a baseline and never counts as a record.
-- **Muscles**: for the last 7 days, whether each muscle is **recovering** (worked in the last 48 hours), **trained** (worked 2 to 7 days ago), or **untrained**. This is a rule-of-thumb window, not a reading of your body. With no sets logged it says "Not measured". A set for a supporting muscle counts half.
+Open **Training plan**, then the **Training** tab. Three pills show what LUNA has worked out:
 
-Nothing here is a verdict or a medical statement.
+### Targets
 
-## Exercise cues
+- **Next up**: the session that comes next. A plan on named weekdays follows today; a plan written as a rotation (A, B, C) offers the next one you haven't done. In a deload week it says "Deload week: lighter volume, same weights."
+- **Suggested next targets**: for each movement, the next prescription and why: progress, hold or deload. A movement you have never logged gets "no weight suggested yet", never a guess.
 
-Long-press a movement under **Suggested next targets**, or tap its book icon
-("Form cues for ..."), to see Luna's own written setup, execution cues,
-the muscles it works and its common faults, each with a fix. The cues are
-written ahead of time and stored with the app's catalogue, so reading them
-needs no model and no web request. A movement without written cues says so
-instead of showing filler. The cues are not medical advice.
+### Records
+
+- An **estimated one-rep max** per movement ("e1RM"), from a loaded set of 1 to 12 reps, using the Epley formula and recomputed every time.
+- **Personal records**: weight PRs, e1RM PRs and rep PRs, including those broken in your latest session. Your first session sets a baseline and never counts as a record.
+- **Lifted so far**: the total load across your sets and sessions. Working and drop sets count; warm-ups and bodyweight reps add nothing.
+
+### Muscles
+
+For the last 7 days, each muscle shows as **recovering** (worked in the last 48 hours), **trained** (2 to 7 days ago) or **untrained**. A set for a supporting muscle counts half. This is a rule-of-thumb window from your log, not a reading of your body. With no sets logged it says "Not measured".
+
+## Form cues for every movement
+
+Long-press a movement under **Suggested next targets**, or tap its book icon ("Form cues for …"). You get Luna's written **Set up** and **Do it** cues, the muscles it works, and its **Common faults**, each with a fix. The cues are written ahead of time and come with the catalogue, so they open instantly. Some movements also offer a link to watch how it is done. The cues are coaching, not medical advice.
 
 ## Export your sets
 
-Under the Training tab, **Copy my sets (CSV)** and **JSON** copy all of your
-logged sets to the clipboard, ready to paste into a notes app or a
-spreadsheet. The app tells you how many sets were copied and the file name it
-would have had, or that there was nothing to copy. It is your own data, and
-nothing leaves your phone except the one request to fetch it.
+On the **Training** tab, tap **Copy my sets (CSV)** or **JSON**. All your logged sets are copied to the clipboard, ready to paste into a spreadsheet or a notes app. The app tells you how many sets it copied.
 
-The export is available as CSV or JSON.
+For a fuller file covering your training log and plans, meals, habits and more, use **Export my data for a review** in your profile.
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).
