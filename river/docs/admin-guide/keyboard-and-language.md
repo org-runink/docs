@@ -4,7 +4,7 @@ title: "Keyboard layout and system language"
 description: "Where Runink River stores the language and keyboard settings the installer applied, and how to change the console, login screen, desktop layout and language afterwards."
 tags: [river, admin, locale]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/river/admin-guide/keyboard-and-language/"
 
 # Keyboard layout and system language
 
-You choose a language and keyboard layout on the installer's first screen, and the installer applies them to the console, the login screen and the desktop so the password you typed during install works at first boot. The installer offers English (US), Spanish (Spain), French (France) and Portuguese (Brazil) as system languages, plus a list of keyboard layouts. This page lists the files that hold those settings and how to change them later.
+You choose a language and keyboard layout on the installer's first screen, and the installer applies them to the console, the login screen and the desktop so the password you typed during install works at first boot. The installer offers English (US), Spanish (Spain), French (France), Italian (Italy) and Portuguese (Brazil) as system languages, plus a list of keyboard layouts. This page lists the files that hold those settings and how to change them later.
 
 ## Where the settings live
 

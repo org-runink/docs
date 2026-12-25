@@ -4,7 +4,7 @@ title: "Hardware support and the installer's disk plan"
 description: "The minimum machine Runink River accepts, how the installer plans disks (single, mirror, RAID-Z), which disks it refuses, and the graphics, firmware and codecs on the image."
 tags: [river, user, hardware]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
@@ -26,7 +26,7 @@ Runink River does not ask whether your machine is suitable: the installer measur
 | RAM | 7168 MiB as the kernel reports it (`MemTotal`), which is what 8 GB installed shows | `... the minimum is 7168 MiB (8 GB installed)` |
 | Disk | One eligible disk of 64 GiB or more | `no eligible target disk (need a non-removable, non-USB, unused disk of at least 64 GiB)` |
 
-The numbers in the example messages are illustrations; the planner prints yours. A workstation has no minimum pool size beyond that one disk, so a single-disk install is fine (the plan warns that it has no redundancy). The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
+The numbers in the example messages are illustrations; the planner prints yours. A workstation has no minimum pool size beyond that one disk, so a single-disk install is fine (the plan warns that it has no redundancy). The on-device assistant needs 16 GB of RAM installed (the kernel reports about 14 GiB); with less, the operating system runs but the on-device model service does not start. An image that carries the large general model needs a 64 GB stick and uses that model from about 48 GB of RAM.
 
 ### Trying anyway
 

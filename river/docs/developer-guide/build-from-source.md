@@ -4,7 +4,7 @@ title: "Build the Runink River ISO from source"
 description: "Prerequisites, the local build with one root step, the make targets, VM tests and what is reproducible when building the Runink River installer ISO."
 tags: [river, developer, build-from-source]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -16,7 +16,7 @@ resource: "https://docs.runink.org/river/developer-guide/build-from-source/"
 
 Runink River is a Linux workstation operating system delivered as an installer ISO named `runink-river-<date>-x86_64.iso`. This page is the short path to building that ISO yourself on a Linux machine and testing it in a virtual machine. The build compiles the kernel and ZFS from source, installs the image from a local signed `[runink]` package repository, and runs in a pinned Arch Linux container.
 
-> The river-rs source tree is private; only the ISO is downloadable ([Licensing](licensing.md)). This page is for maintainers and people given access to the tree.
+> The source tree of River's native components is private; only the ISO is downloadable ([Licensing](licensing.md)). This page is for maintainers and people given access to the tree.
 
 ## What you need
 
@@ -25,7 +25,8 @@ Runink River is a Linux workstation operating system delivered as an installer I
 - Time: the kernel and ZFS are compiled on every build.
 - Root once, for the last step, which needs mounts and loop devices.
 - For VM tests: QEMU with KVM and OVMF firmware.
-- A `go` binary on the host: the build script's prerequisite check still asks for it, although nothing in the build uses Go.
+- The native components' source tree, which the build packages before it assembles the image.
+- Access to Runink's weights store: every model file is fetched from it by the pinned lock, and the build stops when a model cannot be fetched. There is no fallback download site.
 
 ## Build
 
@@ -78,4 +79,4 @@ New files carry an SPDX header; see [Licensing](licensing.md#new-files). To cont
 
 ## Implementation languages
 
-Native components are written in Rust (see [Architecture](architecture.md)); parts of the build tooling are Go and shell. Check what your checkout contains rather than assuming.
+Native components and the build tools are written in Rust (see [Architecture](architecture.md)); the rest of the build is shell. No Go remains in the tree.

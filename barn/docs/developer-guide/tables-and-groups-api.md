@@ -4,7 +4,7 @@ title: "Tables and groups API (Fs, Table, TableGroup)"
 description: "Mount an app root, read and write tables, and commit to several tables atomically with a TableGroup: adopt rules, idempotency keys, expect_version, group views and the BARN-MT error codes."
 tags: [barn, developer]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
@@ -18,7 +18,7 @@ This page is for developers who store application data in BARN, the application 
 
 For the words used here (tenant, version, tombstone, put-if-absent) read [BARN concepts](../../user-guide/concepts/) first.
 
-**What runs today.** The group commit API below is in the `runink-appfs` crate (`rust/appfs/src/group.rs`). Items marked **next release** are in open changes, not on the main branch.
+**What runs today.** The group commit API below is in the `runink-appfs` crate. Items marked **next release** are not on the main branch yet.
 
 ## The shape of a root
 
@@ -33,7 +33,7 @@ An `Fs` is one app's root, optionally narrowed to one tenant. Everything under i
 | `var/log/<stream>` | an append-only log; file calls refuse it |
 | `var/cache/<key>` | memory only; never written to the store |
 
-Rules (`rust/appfs/src/path.rs`):
+Rules:
 
 - An app name matches `[a-z0-9][a-z0-9-]{1,61}[a-z0-9]` (3 to 63 characters), so it is also a valid bucket name.
 - Every path segment is 1 to 128 characters of `[a-z0-9._-]`; no empty, `.` or `..` segment, no leading `/`.
@@ -41,7 +41,7 @@ Rules (`rust/appfs/src/path.rs`):
 
 ## Mount a root
 
-Three ways, all in `rust/appfs/src/barn.rs` and `src/objectstore.rs`:
+Three ways:
 
 | Call | Backend |
 | --- | --- |
@@ -98,7 +98,7 @@ let done = tx.commit(&ctx)?;                        // both visible, or neither
 let view = g.snapshot(&ctx, done.seq)?;             // one consistent cut
 ```
 
-`Row` is `runink_appfs::runi_barn::Row`. Member tables are the same `var/lib/<name>` tables as before, so a table that was never adopted is untouched. The group's own commit records live under `var/groups/<group>/` of the root, a path no file call can reach (`rust/appfs/src/group.rs`).
+`Row` is `runink_appfs::runi_barn::Row`. Member tables are the same `var/lib/<name>` tables as before, so a table that was never adopted is untouched. The group's own commit records live under `var/groups/<group>/` of the root, a path no file call can reach.
 
 ### Adopt: the rules
 
@@ -112,7 +112,7 @@ let view = g.snapshot(&ctx, done.seq)?;             // one consistent cut
 - **After adopt, write through the group.** A direct `write_file` or `Table::put` on a member fails with `BARN-MT-004`. Read members through the group (`latest`, `snapshot`), not through `Fs::table`: that handle cannot see the group's records.
 - **Existing history stays readable.** Rows written before the adopt, read identically through the group, and time travel to a cut before a group commit still shows the old rows.
 
-The one-way rule and the `BARN-MT-017` check are in the main branch (`rust/appfs/src/group.rs`, `rust/vendor/runi-barn/MULTITABLE.md`).
+The one-way rule and the `BARN-MT-017` check are on the main branch.
 
 A fork is detected, not prevented: it is reported as `BARN-MT-006`, and `maintain` lists the table in `faulted_tables` instead of failing. Other tables keep rolling forward (`MULTITABLE.md`).
 
@@ -167,7 +167,7 @@ A transaction may name at most 1,024 tables (`MAX_PARTICIPANTS`, `runi-barn`); m
 
 ## Error codes
 
-Group errors keep the text of the underlying library, so the code stays in the message. Use `e.barn_code()` for the `BARN-MT-NNN` string, `e.barn_kind()` for the error kind and `e.barn_error()` for the library error (`rust/appfs/src/group.rs`).
+Group errors keep the text of the underlying library, so the code stays in the message. Use `e.barn_code()` for the `BARN-MT-NNN` string, `e.barn_kind()` for the error kind and `e.barn_error()` for the library error.
 
 | Code | Raised when you |
 | --- | --- |
@@ -184,5 +184,5 @@ Cause and fix for every code, including the ones not listed here, are in the err
 
 ## Related pages
 
-- [Migrations on BARN](../migrations-on-barn/): versioned, forward-only migrations that run on a group (**next release**).
+- [Migrations on BARN](../migrations-on-barn/): versioned, forward-only migrations that run on a group.
 - [Application metadata in BARN](../../../../tidde/docs/developer-guide/application-metadata-appmeta/): a consumer of group commits.

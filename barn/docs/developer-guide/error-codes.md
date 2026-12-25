@@ -4,7 +4,7 @@ title: "BARN error code registry"
 description: "A BARN error code looks like BARN-<FAMILY>-<NNN>. The family says which part of the system raised it. This page lists every code found in the error lists of the store and of the TIDDE source, plus the migration codes of an open"
 tags: [barn, developer]
 okf_version: "0.3"
-updated: "2026-12-07"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Reference"
@@ -15,7 +15,7 @@ resource: "https://docs.runink.org/barn/developer-guide/error-codes"
 
 # BARN error code registry
 
-A BARN error code looks like `BARN-<FAMILY>-<NNN>`. The family says which part of the system raised it. This page lists every code found in the error lists of the store and of the TIDDE source, plus the migration codes of an open change. The runi libraries carry no `BARN-*` codes of their own: the group-commit codes (`BARN-MT`) live in the `runi-barn` crate, whose copy is vendored in the store repository, and the river-rs copy is identical.
+A BARN error code looks like `BARN-<FAMILY>-<NNN>`. The family says which part of the system raised it. This page lists every code found in the error lists of the store and of the TIDDE source, plus the migration codes of the migration runner. The runi libraries carry no `BARN-*` codes of their own: the group-commit codes (`BARN-MT`) live in the `runi-barn` crate.
 
 The tables below are the sources' own tables, copied with their columns. They were generated from the files on 2026-12-06. The column layout differs between families because the source files differ. Where a source says "defined once, here", that is true inside that file only: see the collisions below.
 
@@ -30,7 +30,7 @@ The tables below are the sources' own tables, copied with their columns. They we
 | Family | Raised by | Status |
 | --- | --- | --- |
 | `BARN-MT` | multi-table commit groups (`runi-barn`), seen through `runink-appfs` | in the main branch of the store repository; a gateway SQLSTATE mapping is documented, but no gateway in the TIDDE source was found to surface these codes (not verified) |
-| `BARN-APPMIG` | the migration runner of `runink-appfs` | **next release**; defined only as constants in the code |
+| `BARN-APPMIG` | the migration runner of `runink-appfs` | in the main branch of the store repository; defined as constants in the code, with no separate error list |
 | `BARN-STORE` | three different components (see collisions) | object store client, object server, SQL gateway |
 | `BARN-HA`, `BARN-HA-MP`, `BARN-HA-SNAP` | the apply machine of the replicated object store | the same file also lists codes reserved for the production crate and not emitted |
 | `BARN-HA-NODE`, `BARN-VOL` | the replicated node and its multi-volume chunk store | see the topology page for what is deployed |
@@ -95,9 +95,9 @@ Raised by group commits (see [Tables and groups API](/barn/developer-guide/table
 | BARN-MT-017 | `adopt` called without the `writers_upgraded` acknowledgement | error | caller has not confirmed every writer is marker-aware | Upgrade every writer of the member tables first (see MULTITABLE.md, rolling deploy), then pass `true`. |
 | BARN-MT-016 | The table already belongs to another commit group | error | two groups claiming one table | A table has one group. Adopt it only where it already belongs. |
 
-### BARN-APPMIG: migration runner (next release)
+### BARN-APPMIG: migration runner
 
-Raised by the migration runner (see [Migrations on BARN](/barn/developer-guide/migrations-on-barn)). Defined as constants in an open change; there is no error list, so the cause and fix columns are read from the code and its tests.
+Raised by the migration runner (see [Migrations on BARN](/barn/developer-guide/migrations-on-barn)). Defined as constants in the code; there is no error list, so the cause and fix columns are read from the code and its tests.
 
 | Code | Meaning | Likely causes | What to do |
 |---|---|---|---|
@@ -141,7 +141,7 @@ Raised by the migration runner (see [Migrations on BARN](/barn/developer-guide/m
 | BARN-STORE-008 | A sealed (seal_at_rest) object could not be opened or failed mid-read. | error | The KEK is missing or different, the payload was altered or truncated. | Check `OBJECTD_KEK_FILE`; compare with the KEK the bucket was written under. |
 | BARN-STORE-009 | A deferred fsync of a relaxed-sync prefix failed. | error | Disk failure, full disk. | Check the disk; the last 2 s of relaxed-prefix writes may not be durable. |
 | BARN-STORE-010 | `reseal-bucket` could not reseal an object. | error | Payload md5 does not match its ETag; disk error. | Read `cause`; re-run (sealed objects are skipped). |
-| BARN-STORE-011 | The process stopped on a fatal error (the same text is printed as `objectd: <message>` and exit code 1, as the Go server does). A `flight_recorder_dump` precedes it. | error | A refusal at start (no credentials, bad KEK, port in use, bad TLS pair, locked data dir). | Read the message; it names the setting. |
+| BARN-STORE-011 | The process stopped on a fatal error (the same text is printed as `objectd: <message>` and exit code 1). A `flight_recorder_dump` precedes it. | error | A refusal at start (no credentials, bad KEK, port in use, bad TLS pair, locked data dir). | Read the message; it names the setting. |
 | BARN-STORE-012 | An HTTP/2 connection was closed on a protocol error or a limit (`reason` is the RFC 9113 error code: header list over 64 KiB, too many client resets, frame size, compression). The `h2_conn_close` event carries `conn_id`, `peer_hash`, `streams`, `duration_ms`. | warn | A scanner or broken proxy; a client ignoring SETTINGS; a reset flood (rapid reset). | Find the `peer_hash`; if the reasons recur from one peer, block it. `objectd_h2_resets_total{origin,reason}` counts them. |
 | BARN-STORE-013 | An HTTP/2 stream ended abnormally: the client broke it mid-request with a reason other than CANCEL (`h2_stream_error`, warn), or the server reset a response stream because the object could not be read to its end (`h2_stream_aborted`, error, INTERNAL_ERROR; the client sees a reset, never a short 200). | warn/error | A flaky network or proxy; a disk or sealed-object read failure mid-stream. | For `h2_stream_aborted` read the disk or BARN-STORE-008 event just before it. A client CANCEL is routine and logs at debug without a code. |
 

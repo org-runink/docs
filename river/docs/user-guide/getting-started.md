@@ -4,7 +4,7 @@ title: "Getting started with Runink River"
 description: "The five steps from download to a working desktop, plus the minimum computer you need: UEFI firmware, an x86-64-v3 CPU, 2 cores, 8 GB of RAM and a 64 GiB disk."
 tags: [river, user, getting-started]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -40,4 +40,4 @@ The installer measures the machine first. Below these minimums it refuses and na
 | RAM | 8 GB installed (the kernel reports at least 7168 MiB); this is the minimum for the operating system only |
 | Disk | One internal disk of 64 GiB or more. USB, removable and read-only disks, disks in use and the boot stick itself are never offered as targets. |
 
-With several eligible disks the installer combines them into one pool with redundancy. [Hardware support](hardware-support.md) has the details, including which disks are used and the graphics and firmware on the image. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
+With several eligible disks the installer combines them into one pool with redundancy. [Hardware support](hardware-support.md) has the details, including which disks are used and the graphics and firmware on the image. The on-device assistant needs 16 GB of RAM installed (the kernel reports about 14 GiB); with less, the operating system runs but the on-device model service does not start. An image that carries the large general model needs a 64 GB stick and uses that model from about 48 GB of RAM.

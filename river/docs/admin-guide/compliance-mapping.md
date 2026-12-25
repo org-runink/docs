@@ -4,7 +4,7 @@ title: "Compliance mapping: CIS, SOC 2 and ISO 27001"
 description: "Which Runink River mechanism covers which control family of the CIS Linux benchmarks, SOC 2 and ISO 27001 Annex A, where the evidence is, and what is not covered. A mapping, not a certification."
 tags: [river, admin, security, compliance]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "Security and Trust"
@@ -34,22 +34,22 @@ The CIS benchmarks are written for a particular distribution and version. Runink
 | Area | Runink River mechanism | Evidence | Status |
 |---|---|---|---|
 | Filesystem: encryption and layout | ZFS root with native `aes-256-gcm` encryption inherited by every dataset; only the EFI partition is unencrypted and holds boot files. Swap is compressed RAM, never disk. See [ZFS and encryption](zfs-encryption.md). | `river lint at-rest` (build-time lint); installer checks the pool is encrypted after creating it; installer run in a test virtual machine | Implemented, unrun on ISO |
-| Filesystem: secret file modes | The `river-perms` s6 oneshot re-asserts owners and modes of secret files at every boot. | s6 service `river-perms`; `river-acl` crate (declared ACLs, read-only drift check) | Implemented, unrun on ISO |
+| Filesystem: secret file modes | The `river-perms` s6 oneshot re-asserts owners and modes of secret files at every boot. | s6 service `river-perms`; `river-acl` (declared ACLs, read-only drift check) | Implemented, unrun on ISO |
 | Filesystem: per-directory mount options (`nodev`, `nosuid`, `noexec`) | Not mapped. | none | Not implemented |
-| Services: no unneeded services | No systemd; a small s6 service tree; the package set is closure-linted. See [Services with s6](services-s6.md). | `river lint closure`; the `s6` service directories in the image profile; `crates/riverd/tests/s6.rs` | Implemented and tested |
+| Services: no unneeded services | No systemd; a small s6 service tree; the package set is closure-linted. See [Services with s6](services-s6.md). | `river lint closure`; the `s6` service directories in the image profile; `riverd` s6 tests | Implemented and tested |
 | Services: remote access | `sshd` is supervised but port 22 stays closed until the owner lists it. | `runink-fw` rules; `river lint firewall` | Implemented and tested |
-| Network: host firewall | One default-deny nftables table (`inet runink_fw`), loaded before the network starts, dropped packets logged. See [Firewall](firewall.md). | `river lint firewall` (also loads the ruleset into a throwaway network namespace where the host allows); `crates/river-ingress` tests for the ingress rules | Implemented and tested |
+| Network: host firewall | One default-deny nftables table (`inet runink_fw`), loaded before the network starts, dropped packets logged. See [Firewall](firewall.md). | `river lint firewall` (also loads the ruleset into a throwaway network namespace where the host allows); `river-ingress` tests for the ingress rules | Implemented and tested |
 | Network: kernel parameters | Pointer hiding, `dmesg` restriction, kexec disabled, ptrace scope, BPF JIT hardening, in a separate `sysctl.d` file. | `etc/sysctl.d/10-runink-hardening.conf` in the image profile | Implemented, unrun on ISO |
-| Network: internal traffic | Cluster traffic between River nodes is IPv6 only. The riverd A2A and Raft peer plane is mutual TLS 1.3 with short-lived certificates and a SPIFFE allowlist. | `crates/riverd/tests/mtls.rs`, `ipv6_only.rs`; `river lint ipv6-internal` | Implemented and tested |
-| Logging and auditing: tamper-evident record | The doctor's audit log is sealed at rest and hash-chained; `river-doctor verify` checks it. See [The self-healing doctor](self-healing-doctor.md). | `crates/river-doctor` (`audit.rs`, `scenarios.rs`); `runi-chain` and `runi-seal` crates | Implemented and tested |
+| Network: internal traffic | Cluster traffic between River nodes is IPv6 only. The riverd A2A and Raft peer plane is mutual TLS 1.3 with short-lived certificates and a SPIFFE allowlist. | `riverd` mutual-TLS and IPv6-only tests; `river lint ipv6-internal` | Implemented and tested |
+| Logging and auditing: tamper-evident record | The doctor's audit log is sealed at rest and hash-chained; `river-doctor verify` checks it. See [The self-healing doctor](self-healing-doctor.md). | `river-doctor` audit and scenario tests; `runi-chain` and `runi-seal` crates | Implemented and tested |
 | Logging and auditing: other records | Firewall drops go to the kernel log; the janitor writes its own action log. | [Firewall](firewall.md), [The janitor](janitor.md) | Implemented, unrun on ISO |
 | Logging and auditing: system-call audit, central log shipping | Not mapped. | none | Not implemented |
-| Access and authentication: disk | Passphrase at every boot; opt-in TPM unlock keeps the passphrase valid. See [Secure Boot](secure-boot.md). | `crates/river-tpm` tests with a software TPM; `tpm-guest.sh` | Implemented, unrun on ISO |
+| Access and authentication: disk | Passphrase at every boot; opt-in TPM unlock keeps the passphrase valid. See [Secure Boot](secure-boot.md). | `river-tpm` tests with a software TPM, in a test virtual machine | Implemented, unrun on ISO |
 | Access and authentication: accounts | Password policy, lockout and multi-factor sign-in are not mapped. | none | Not implemented |
-| Access and authentication: confined code | `river-sandbox` runs untrusted code with no capabilities and a deny-list of paths. See [river-sandbox](sandbox.md). | `crates/riverd/tests/sandbox-confinement.sh` (skips, and says so, where the host lacks bubblewrap) | Implemented and tested |
+| Access and authentication: confined code | `river-sandbox` runs untrusted code with no capabilities and a deny-list of paths. See [river-sandbox](sandbox.md). | `river-sandbox` confinement test (skips, and says so, where the host lacks bubblewrap) | Implemented and tested |
 | System maintenance: signed updates | Every package and database must carry a valid signature from the one release key. See [The package repositories](package-repository.md). | pacman `SigLevel = Required DatabaseRequired`; `river repo verify` (publisher side) | Implemented, unrun on ISO |
-| System maintenance: rollback | A boot environment is taken before every package transaction and the transaction stops if that fails. | `crates/river-be` tests; test virtual machine with real ZFS. See [Boot environments](boot-environments.md) | Implemented and tested |
-| System maintenance: whole-release upgrade | `river-upgrade` stages a release into a new boot environment. | `crates/river-upgrade` tests against stand-ins; **not run on a real disk** | Implemented, unrun on ISO |
+| System maintenance: rollback | A boot environment is taken before every package transaction and the transaction stops if that fails. | `river-be` tests; test virtual machine with real ZFS. See [Boot environments](boot-environments.md) | Implemented and tested |
+| System maintenance: whole-release upgrade | `river-upgrade` stages a release into a new boot environment. | `river-upgrade` tests against stand-ins; **not run on a real disk** | Implemented, unrun on ISO |
 | System maintenance: pinned inputs | Upstream sources and package snapshots are pinned and checked at build time. | `seed.lock`, `sources.lock`; `river lint k0s-pin`, `river lint rust-lock` | Implemented and tested |
 
 ## SOC 2 trust services criteria
@@ -58,19 +58,19 @@ SOC 2 is an attestation by an auditor about an organisation's controls over a pe
 
 | Criterion | Runink River mechanism | Evidence | Status |
 |---|---|---|---|
-| CC6.1 Logical access security | Encrypted pool; default-deny firewall; mutual TLS between nodes; ACL manifest for service accounts. | See the CIS rows above; `crates/river-acl` | Implemented and tested |
+| CC6.1 Logical access security | Encrypted pool; default-deny firewall; mutual TLS between nodes; ACL manifest for service accounts. | See the CIS rows above; `river-acl` tests | Implemented and tested |
 | CC6.2, CC6.3 Registering users, granting and removing access | Who may have an account and what they may do is the operator's decision. | none | Owner process |
 | CC6.6 Boundary protection | `runink-fw` inbound default-deny; forwarding dropped unless an interface is named. | `river lint firewall` | Implemented and tested |
-| CC6.7 Transmission of data | The riverd A2A and Raft peer plane is mutual TLS 1.3 over IPv6 with a SPIFFE allowlist; release downloads are verified by signature and checksum ([Verify a release](verify-a-release.md)). | `crates/riverd/tests/mtls.rs` | Implemented and tested |
-| CC6.8 Prevention of unauthorised or malicious software | Signed packages; optional own-key Secure Boot with kernel module signature enforcement; sandbox for untrusted code. | `crates/river-secureboot` tests (`modsig.sh`, `ovmf.sh` in a virtual machine); not run on real firmware | Implemented, unrun on ISO |
-| CC7.1 Detection of configuration changes and vulnerabilities | The doctor watches services, pools, network, certificates, clock, kernel log and resources; lints check the build. | `crates/river-doctor` (`scenarios.rs`, `observers.rs`) | Implemented and tested |
-| CC7.2 Monitoring for anomalies | The doctor learns a baseline per machine and flags a change of regime; every decision is audited. | `crates/river-doctor` | Implemented and tested (not watched on a real machine over weeks) |
+| CC6.7 Transmission of data | The riverd A2A and Raft peer plane is mutual TLS 1.3 over IPv6 with a SPIFFE allowlist; release downloads are verified by signature and checksum ([Verify a release](verify-a-release.md)). | `riverd` mutual-TLS tests | Implemented and tested |
+| CC6.8 Prevention of unauthorised or malicious software | Signed packages; optional own-key Secure Boot with kernel module signature enforcement; sandbox for untrusted code. | `river-secureboot` tests in a virtual machine; not run on real firmware | Implemented, unrun on ISO |
+| CC7.1 Detection of configuration changes and vulnerabilities | The doctor watches services, pools, network, certificates, clock, kernel log and resources; lints check the build. | `river-doctor` scenario and observer tests | Implemented and tested |
+| CC7.2 Monitoring for anomalies | The doctor learns a baseline per machine and flags a change of regime; every decision is audited. | `river-doctor` tests | Implemented and tested (not watched on a real machine over weeks) |
 | CC7.3, CC7.4 Evaluating and responding to incidents | Project-side process in [Incident response and vulnerability disclosure](incident-response.md); machine-side steps in [Runbooks](runbooks.md). | those pages | Owner process |
-| CC7.5 Recovery from incidents | Boot-environment rollback; the disk has no recovery key or escrow: the passphrase is the only way in. | `crates/river-be` tests | Implemented and tested |
-| CC8.1 Change management | Boot environment before every update; signed releases; pinned inputs; project review rules ([Contributing](../developer-guide/contributing.md)). No independent reviewer exists today. | `crates/river-be`; [Governance](../developer-guide/governance.md) | Implemented and tested for the update path; independent review is a gap (owner process) |
-| A1.1 Capacity | The doctor watches memory and disk; the janitor removes only what it can prove unused. | `crates/river-doctor`, `crates/river-janitor` | Implemented and tested |
+| CC7.5 Recovery from incidents | Boot-environment rollback; the disk has no recovery key or escrow: the passphrase is the only way in. | `river-be` tests | Implemented and tested |
+| CC8.1 Change management | Boot environment before every update; signed releases; pinned inputs; project review rules ([Contributing](../developer-guide/contributing.md)). No independent reviewer exists today. | `river-be` tests; [Governance](../developer-guide/governance.md) | Implemented and tested for the update path; independent review is a gap (owner process) |
+| A1.1 Capacity | The doctor watches memory and disk; the janitor removes only what it can prove unused. | `river-doctor` tests, `river-janitor` tests | Implemented and tested |
 | A1.2 Recovery infrastructure, backups | Boot-environment snapshots are on the same pool; they are not a backup. No backup product is shipped. | none | Not implemented |
-| A1.3 Testing of recovery | Rollback tested in a test virtual machine; never on real hardware. | `crates/river-be` | Implemented, unrun on ISO |
+| A1.3 Testing of recovery | Rollback tested in a test virtual machine; never on real hardware. | `river-be` tests | Implemented, unrun on ISO |
 
 ## ISO/IEC 27001 Annex A themes
 
@@ -81,14 +81,14 @@ The standard certifies an organisation's management system. Annex A lists contro
 | A.5 Organisational: policies, roles, supplier relationships, incident management | Security policy and disclosure process; the licence map. The package set includes third-party software under its own licences. | [Incident response and vulnerability disclosure](incident-response.md), [Licensing](../developer-guide/licensing.md) | Owner process |
 | A.6 People | Not a software matter. | none | Owner process |
 | A.7 Physical | Disk encryption protects a lost or stolen machine at rest. The rest is the operator's. | [ZFS and encryption](zfs-encryption.md) | Implemented, unrun on ISO (the rest is owner process) |
-| A.8.5 Secure authentication | Boot passphrase; opt-in TPM unlock. Account policy not mapped. | `crates/river-tpm` | Implemented, unrun on ISO |
+| A.8.5 Secure authentication | Boot passphrase; opt-in TPM unlock. Account policy not mapped. | `river-tpm` tests | Implemented, unrun on ISO |
 | A.8.7 Protection against malware | Signed packages; Secure Boot opt-in; sandbox. No malware scanner is shipped. | see CC6.8 | Implemented, unrun on ISO |
 | A.8.8 Management of technical vulnerabilities | Pinned upstreams so a fixed version is a deliberate bump; private reporting channel. | `seed.lock`, `sources.lock`; [Report a vulnerability](reporting-vulnerabilities.md) | Implemented and tested (pins); owner process (response) |
 | A.8.9 Configuration management | Image profile in source control; the lints check it at build time. | `river lint` | Implemented and tested |
 | A.8.13 Information backup | Not shipped. Boot environments are snapshots on the same pool. | none | Not implemented |
-| A.8.15, A.8.16 Logging, monitoring | See the CIS logging rows and CC7.1 and CC7.2. | `crates/river-doctor` | Implemented and tested (the doctor's log only) |
+| A.8.15, A.8.16 Logging, monitoring | See the CIS logging rows and CC7.1 and CC7.2. | `river-doctor` tests | Implemented and tested (the doctor's log only) |
 | A.8.20 to A.8.22 Network security | Default-deny firewall; IPv6-only mutual TLS between nodes. | see CIS network rows | Implemented and tested |
-| A.8.24 Use of cryptography | ZFS `aes-256-gcm`; OpenPGP P-384 release signatures; sealed state at rest for the doctor and `riverd`. | `crates/riverd/tests/encryption.rs`; `runi-seal` | Implemented and tested |
+| A.8.24 Use of cryptography | ZFS `aes-256-gcm`; OpenPGP P-384 release signatures; sealed state at rest for the doctor and `riverd`. | `riverd` encryption tests; `runi-seal` | Implemented and tested |
 | A.8.25 to A.8.29 Secure development and testing | Lints and automated tests run on changes; no external security review has been done. | [Contributing](../developer-guide/contributing.md) | Implemented, unrun on ISO |
 | A.8.32 Change management | See CC8.1. | see CC8.1 | Implemented, unrun on ISO |
 

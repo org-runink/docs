@@ -1,10 +1,10 @@
 ---
 type: Guide
-title: "The Runink River desktop (KDE Plasma)"
-description: "The Runink River desktop is KDE Plasma on Wayland, in Runink colours: how you sign in, the programs on the image, everyday tasks, what the desktop does not have, and what has not been tried yet."
+title: "The Runink River desktop (DEsk)"
+description: "The Runink River desktop is DEsk, a light Wayland desktop in Runink River's colours: how you sign in, the programs on the image, the chat window, everyday tasks, what the desktop does not have, and what has not been tried yet."
 tags: [river, user, desktop]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Using Runink River"
@@ -12,52 +12,56 @@ x-runink-order: 7
 resource: "https://docs.runink.org/river/user-guide/desktop/"
 ---
 
-# The Runink River desktop (KDE Plasma)
+# The Runink River desktop (DEsk)
 
-The Runink River desktop is **KDE Plasma**, running on Wayland (the modern Linux display system) and dressed in Runink's colours: the Runink puppy on the boot menu and sign-in screen, a pasture wallpaper, and a River panel layout. The system adds its own theme on top of Plasma and changes nothing else about it. Plasma was River's desktop first, was replaced by a lighter desktop called DEsk in early December 2026, and was chosen again on 2026-12-11 because Plasma has a much larger community behind it. Notes written about DEsk no longer apply.
+The Runink River desktop is **DEsk**, a small Wayland desktop (MIT-licensed, built from source) dressed in Runink River's own palette: a dark ground with one sage accent, the Runink puppy on the boot menu, and the Pasture wallpaper behind the login screen. Wherever DEsk shows its own name, River shows "River" instead.
 
-> **Status, 2026-12-12: chosen, not built or tried yet.** The desktop change is in the source tree, but no image has been built with it and nothing has booted it. The last image that anyone started (2026-12-11) still has DEsk. How fast Plasma starts and runs next to DEsk, on the same machine, has not been measured, and the slowness that led to DEsk in the first place has not been shown to be fixed. The first signed release has not been cut either ([Releases and versions](releases-and-versions.md)). Everything below describes what the packages and settings in the source tree are set up to provide.
+River tried KDE Plasma as its desktop for a while in December 2026 and went back to DEsk on 2026-12-20, because Plasma was slower on the images built with it. Pages or notes that describe a Plasma desktop on River no longer apply. Several KDE applications are still on the image (see below); they run on DEsk without the Plasma shell.
+
+> **Status, 2026-12-25.** DEsk is the desktop in the source tree, but no image built since the switch back has been booted and checked by us, and nothing has been tried on real hardware. No signed Runink River release exists yet ([Releases and versions](releases-and-versions.md)). Everything below describes what the packages and settings in the source tree are set up to provide.
 
 ## Wayland only
 
-Plasma runs only as a Wayland session. There is no X server and no X session to choose at the login screen. Programs that can only draw through X will not run. The packages that would let X programs run inside the Wayland session are not part of River by the owner's decision, and the change that lets Plasma install without them is still being built and has not been tried.
+DEsk is built without Xwayland, and there is no X server and no X session. Programs that can only draw through X will not run. Xwayland is on the image's forbidden list, so it cannot come back with an update.
 
 ## Signing in
 
-The login screen is `greetd`, a small login manager, showing a graphical greeter (`gtkgreet`) in a minimal compositor called `cage`. After you sign in it starts the Plasma session. Sign in with the account the installer made. It uses the keyboard layout you picked in the installer. The login is handled with `elogind` and `dbus`, not systemd ([Services with s6](../admin-guide/services-s6.md)). The KDE wallet is set up to unlock with your login password. "Switch User" is not available, because it needs a login manager that offers a second login screen and `greetd` does not.
+The login screen is `greetd`, a small login manager, showing a graphical greeter (`gtkgreet`) inside a minimal compositor called `cage`. After you sign in it starts the DEsk session. Sign in with the account the installer made; the login screen uses the keyboard layout you picked in the installer ([Keyboard and language](../admin-guide/keyboard-and-language.md)). The session is opened through PAM with `elogind` and `dbus`, not systemd ([Services with s6](../admin-guide/services-s6.md)). "Switch User" is not available, because `greetd` does not open a second login screen beside a running session.
 
 ## What you get
 
 | Job | Program |
 |---|---|
-| Desktop, panel, launcher and settings | KDE Plasma, with System Settings |
-| Web | Firefox, with policies set by the system |
-| Terminal | Konsole, the only terminal on River |
-| Files, documents, images, archives | Dolphin, Okular, Gwenview, Ark (KDE applications that start only when opened) |
-| Screenshots | Spectacle |
-| Ask Runink River | A panel widget for the on-device assistant. Voice is not available yet: reading an answer aloud works on its own in a test virtual machine, but spoken answers through the assistant and dictation with a microphone have not been shown to work end to end. Answers appear in one piece, not word by word. How fast the assistant answers on a computer with no GPU has not been measured on real hardware. See [The install-guide assistant](install-guide-assistant.md). |
+| Desktop, launcher and settings | DEsk, with its Control Panel |
+| Web | Firefox, with telemetry and studies turned off by system policy |
+| Terminal | Konsole, the only terminal on River; DEsk finds it by itself |
+| Files, documents, images, archives | Dolphin, Okular, Gwenview, Ark |
+| Editor | Pulsar |
+| Screenshots | DEsk's own screenshot tool (**Print** and **Alt+Print**) |
+| Ask Runink River | The chat window for the on-device assistant, with a microphone button for dictation. See [Voice, dictation and reading screenshots](voice-and-dictation.md). |
 
-The KDE applications come from the image's developer layer, so a build without that layer will not have them.
+The KDE applications and settings pages, Pulsar and the developer tools come from the image's developer layer, so a build without that layer does not have them. They start only when you open them and run nothing in the background.
 
 ## Common tasks
 
-- **Connect to a network.** Plasma's network applet and System Settings use NetworkManager. From a terminal, `nmcli` and `nmtui` do the same: [Networking](../admin-guide/networking.md).
-- **Sound.** PipeWire (the audio system) runs as your own user services under s6. Plasma's volume applet sets the volume and the devices.
-- **Displays.** System Settings has the display page.
-- **Memory sticks and external disks.** `udisks2` handles mounting, and the Plasma password prompt asks for your password when it is needed.
-- **Bluetooth.** The `bluetoothd` service runs, and Plasma's Bluetooth applet pairs devices. `bluetoothctl` does the same from a terminal.
-- **Printers.** The `cupsd` print service runs, and `avahi` finds network printers on the local link. System Settings has a printers page. Printers that need no driver, such as modern network printers, work without extra software.
-- **Shut down, restart, sleep.** `elogind` handles the power key, the lid and the desktop's power actions.
+- **Connect to a network.** The network applet and its connection editor use NetworkManager. From a terminal, `nmcli` and `nmtui` do the same: [Networking](../admin-guide/networking.md).
+- **Sound.** PipeWire (the audio system) runs as your own user services under s6. The Control Panel's Sound row opens the volume control (`pavucontrol`). DEsk itself plays no sounds yet.
+- **Displays.** The Control Panel's Displays row opens `wdisplays`.
+- **Memory sticks and external disks.** `udisks2` handles mounting, and a small password prompt (`polkit-gnome`) asks for your password when it is needed. The Disks row opens GNOME Disks.
+- **Bluetooth and printers.** The `bluetoothd` and `cupsd` services run. The Control Panel opens KDE's Bluetooth and printer pages; `bluetoothctl` works from a terminal. `avahi` finds printers on the local link only, and the machine announces nothing about itself.
+- **All settings in detail.** The Control Panel's "All settings, in detail" row opens KDE System Settings. Pages that need Plasma's own services (power management, notifications, shortcuts) are not installed.
+- **Shut down, restart, sleep.** DEsk asks `elogind` (`loginctl`), which also handles the power key and the lid.
 - **Keyboard layout and language.** See [Keyboard and language](../admin-guide/keyboard-and-language.md).
 
 ## What is not here
 
 - No X11 and no Xwayland: only the Wayland session.
-- No SDDM and no Plasma login manager: `greetd` is the login screen.
+- No SDDM and no Plasma: `greetd` is the login screen and DEsk is the desktop.
 - No app store and no Flatpak: software comes from `pacman` ([Updates](../admin-guide/updates.md)).
 - No "Switch User".
+- No notification box or tray yet: DEsk's notification area needs parts of systemd and is built without it.
 - No screen reader has been set up or tried.
 
 ## Under the hood
 
-The session runs on s6 through elogind and dbus. KWin, Plasma's compositor, takes the screen and input through logind, and portals (`xdg-desktop-portal` with the KDE backend) provide screen sharing and file pickers. Plasma's own polkit agent shows password prompts for actions such as mounting a disk, and KDE applications ask through it. The Runink theme package styles the login screen, the splash, the wallpaper, the panel and the assistant widget. More: [Architecture](../developer-guide/architecture.md).
+The session runs on s6 through elogind and dbus. DEsk takes the screen and input devices through `libseat` (logind on an installed machine, `seatd` on the live stick). The portals (`xdg-desktop-portal` with the wlr and GTK backends) provide screen sharing and file pickers. The Runink theme package styles the login screen and its wallpaper. More: [Architecture](../developer-guide/architecture.md).

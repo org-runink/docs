@@ -4,7 +4,7 @@ title: "Contributing to Runink River"
 description: "How to propose a change to Runink River: the rules every change keeps, the Developer Certificate of Origin sign-off on every commit, licence headers on new files, the checks to run and the test expected with each behaviour change."
 tags: [river, developer, contributing]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -15,7 +15,7 @@ resource: "https://docs.runink.org/river/developer-guide/contributing/"
 # Contributing to Runink River
 
 
-> **The river-rs source tree is private**, so there is no public place to send a change to it. Contributions to the open parts (Barn, Runi and, once published, the Runink River ISO sources) follow the rules of that repository. The rest of this page describes the intended rules ([Licensing](licensing.md), [Governance](governance.md)).
+> **The source tree of River's native components is private**, so there is no public place to send a change to it. Contributions to the open parts (Barn, Runi and, once published, the Runink River ISO sources) follow the rules of that repository. The rest of this page describes the intended rules ([Licensing](licensing.md), [Governance](governance.md)).
 
 Runink River is a developer workstation operating system built on s6, a small init and service supervisor. This page tells you how to propose a change: what to read first, how to sign off your commits, how new files declare their licence and which checks to run. Contributions of every kind are welcome (issues, reviews, documentation, testing on real hardware, code), and everyone taking part follows the project's Code of Conduct, the Contributor Covenant 2.1. Only the project's maintainers can merge ([Governance](governance.md)).
 
