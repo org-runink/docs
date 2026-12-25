@@ -44,14 +44,14 @@ Terms used on this page:
 ## What every card has in common
 
 **One Luna.** The six aspects are one companion with one memory: the aspect that fits your message answers (see
-[The companion](/luna/user-guide/guide-companion)). Each aspect has its own colour and icon on the reply and sounds slightly
-different when read aloud. Luna picks the aspect from what you say, or you choose one in the chat; your choice stays
+[The companion](/luna/user-guide/guide-companion)). Each aspect has its own colour and icon on the reply and, in the phone's own
+voice, sounds slightly different when read aloud. Luna picks the aspect from what you say, or you choose one in the chat; your choice stays
 until you change it or go back to automatic.
 
-**Runink's own models.** Server chat, plans, photo reads and speech recognition run on open-weights models that Runink
-operates on its own servers (llama.cpp for text, whisper.cpp for speech). The phone carries its own small
+**Runink's own models.** Server chat, plans, photo reads, speech recognition and Luna's server voice run on open-weights models that Runink
+operates on its own servers. The phone carries its own small
 model, Qwen3-0.6B. No third-party AI API is ever called. The app does contact a few outside services, such as Google
-Sign-In and the phone's own voice, which reads replies aloud; the full list is on
+Sign-In and the phone's own voice, which says any sentence Runink's server voice cannot voice in time; the full list is on
 [Privacy and data](/luna/user-guide/guide-privacy).
 
 **Where it runs.** During the free trial, chat runs on the [on-device model](/luna/user-guide/concepts-models-on-device), and you can draft

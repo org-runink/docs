@@ -61,7 +61,7 @@ reads commonly show as "not verified".
 
 ## Model
 
-Open-weights models that Runink runs on its own servers with llama.cpp. No third-party AI API is used. **Rebuild my plan from photos** reads the photo with a separate vision model on Runink's servers.
+Open-weights models that Runink runs on its own servers. No third-party AI API is used. **Rebuild my plan from photos** reads the photo with a separate vision model on Runink's servers.
 
 ## Where it runs and data handling
 

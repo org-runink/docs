@@ -110,7 +110,7 @@ and expire.
 | Call | Notes |
 | --- | --- |
 | `Transcribe(pcm, sample_rate)` | Streams. Raw 16 kHz mono PCM, up to 16 MiB; the text arrives on the final chunk. Runs on Runink's speech recognition. |
-| `SynthesizeSpeech(text, voice, language)` | Unary. Returns WAV audio (`audio/wav`) and the text spoken. `language` picks the voice (en, es, fr, pt, it; anything else is English). The Android app reads replies with the phone's own voice. |
+| `SynthesizeSpeech(text, voice, language)` | Unary. Returns WAV audio (`audio/wav`) and the text spoken. `language` picks the voice (en, es, fr, pt, it; anything else is English). The Android app speaks each sentence of a reply through this call; a sentence the server declines (offline, no session, rate limit, a spent trial, too slow) is said by the phone's own voice. |
 
 ## VisionService
 
@@ -221,7 +221,7 @@ The plan is checked on the server before any handler runs.
 
 | Account | What the API does |
 | --- | --- |
-| Free trial | Calls that run a server model are refused with `FailedPrecondition` and a plain reason: chat, `Transcribe`, every `VisionService` call, `RevisePlan` and `PlanFromImages`. Chat is answered by the on-device model in the app. `DraftPlan` and `DraftMealPlan` work, and the account keeps one plan of each kind: saving a new plan replaces the kept one under its id. `LevelUp` is refused. |
+| Free trial | Calls that run a server model are refused with `FailedPrecondition` and a plain reason: chat, `Transcribe`, every `VisionService` call, `RevisePlan` and `PlanFromImages`. Chat is answered by the on-device model in the app. `SynthesizeSpeech` works, so replies are spoken in the server voice. `DraftPlan` and `DraftMealPlan` work, and the account keeps one plan of each kind: saving a new plan replaces the kept one under its id. `LevelUp` is refused. |
 | Read-only (after the 14 days, or Luna Plus suspended or cancelled) | Every write and every model call is refused with the day the period ended. Lists, gets, history, saved plans, the catalogue, insights and exports keep working, and so do forgetting what Luna remembers, buying Luna Plus and erasing the account. |
 | Luna Plus | Server models, levels and forms, as many plans as the person likes. Chat has a daily budget of deeper conversations; when it is used, `server_budget_spent` is set and the app answers from the phone. |
 

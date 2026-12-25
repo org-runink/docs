@@ -41,7 +41,8 @@ phone: no server model is asked to answer.
 
 ## What it produces
 
-A short chat reply, as text or read aloud by the phone's own voice, in Luna's default voice.
+A short chat reply, as text or read aloud. On Android, Runink's own server voice speaks it; when the server cannot (for
+example offline), the phone's own voice says it.
 
 ## Care first
 

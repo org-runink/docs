@@ -56,15 +56,15 @@ arithmetic (see [Nutrition and pantry](/luna/user-guide/guide-meals)). When it e
 
 ## Model
 
-Open-weights models that Runink runs on its own servers with llama.cpp. No third-party AI API is used. Meal-photo estimates and nutrition-label reads use a separate vision model on Runink's servers (Luna
+Open-weights models that Runink runs on its own servers. No third-party AI API is used. Meal-photo estimates and nutrition-label reads use a separate vision model on Runink's servers (Luna
 Plus). The food choices in a meal plan use the text model (see [Plan drafting model card](/luna/user-guide/concepts-models-plan-drafting)).
 
 ## Where it runs and data handling
 
 On Luna Plus, this aspect answers from Runink's server model, on Runink's own servers. During the free trial, Luna
 answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone, with shorter replies. No third-party AI
-service is called. Your records are encrypted and private to your account. On Android, Luna's spoken replies are read
-aloud by the phone's own voice. See [Privacy and data](/luna/user-guide/guide-privacy).
+service is called. Your records are encrypted and private to your account. On Android, Luna's spoken replies come from Runink's own server voice;
+any sentence the server cannot voice in time is said by the phone's own voice. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 

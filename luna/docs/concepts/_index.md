@@ -44,7 +44,8 @@ memory and the same coaching. See [The companion](/luna/user-guide/guide-compani
 ## Talk or type
 
 Ask out loud or type, in English, Spanish, French, Portuguese or Italian. With Luna Plus, Runink's own speech
-recognition turns your voice into text; the phone's own voice reads Luna's replies aloud. See [Voice](/luna/user-guide/guide-voice).
+recognition turns your voice into text. On Android, Luna answers aloud in Runink's own server voice, and the phone's own voice
+says any sentence the server cannot voice in time. See [Voice](/luna/user-guide/guide-voice).
 
 ## Luna checks what it proposes
 

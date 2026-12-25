@@ -54,14 +54,14 @@ it. A document read is a plain-words summary in the chat.
 
 ## Model
 
-Open-weights models that Runink runs on its own servers with llama.cpp. No third-party AI API is used. Document reads use a separate vision model on Runink's servers (Luna Plus).
+Open-weights models that Runink runs on its own servers. No third-party AI API is used. Document reads use a separate vision model on Runink's servers (Luna Plus).
 
 ## Where it runs and data handling
 
 On Luna Plus, this aspect answers from Runink's server model, on Runink's own servers. During the free trial, Luna
 answers from the [on-device model](/luna/user-guide/concepts-models-on-device) on your phone, with shorter replies, and document reads come with Luna Plus. No third-party AI
-service is called. Your records are encrypted and private to your account. On Android, Luna's spoken replies are read
-aloud by the phone's own voice. See [Privacy and data](/luna/user-guide/guide-privacy).
+service is called. Your records are encrypted and private to your account. On Android, Luna's spoken replies come from Runink's own server voice;
+any sentence the server cannot voice in time is said by the phone's own voice. See [Privacy and data](/luna/user-guide/guide-privacy).
 
 ## Guardrails
 

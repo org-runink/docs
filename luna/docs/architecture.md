@@ -21,7 +21,7 @@ before it reaches you. This page shows how the parts fit.
 
 | Where | Part | Talks to |
 | --- | --- | --- |
-| Your phone | The LUNA app (Android, from Google Play) | The on-device model, the phone's voice and speech recogniser, Health Connect (read-only), a public weather service, map tiles, and the LUNA server over TLS |
+| Your phone | The LUNA app (Android, from Google Play) | The on-device model, the phone's own voice and speech recogniser as a fallback, Health Connect (read-only), MET Norway's weather service, map tiles, and the LUNA server over TLS |
 | Your phone | The on-device model | Nothing outside the phone |
 | Meta smart glasses | LUNA's glasses pages | The LUNA server, through the pages at luna.runink.org/glasses/ |
 | Runink | The LUNA server | Runink inference (text, vision, speech) and encrypted BARN storage |
@@ -38,7 +38,7 @@ from there. The app:
 - keeps no app state on the phone: settings are a record in the account, read at sign-in;
 - draws the companion on the device, with no model involved;
 - reads steps, body and sleep from Health Connect, read-only, with your permission;
-- reads Luna's replies aloud with the phone's own voice, and sends your voice to Runink's speech recognition on Luna Plus;
+- speaks Luna's replies in Runink's own server voice, with the phone's own voice for any sentence the server cannot voice in time, and sends your voice to Runink's speech recognition on Luna Plus;
 - scans EAN and UPC barcodes to open the nutrition-label card, ready for the figures from the pack;
 - shows its text in English, Spanish, French, Portuguese or Italian.
 
@@ -84,8 +84,8 @@ These apply to everything Luna says and proposes. Detection details are not publ
 
 ## Inference
 
-Text, vision and speech recognition run on Runink's own inference: open-weights models served with llama.cpp and
-whisper.cpp on Runink's servers. No third-party AI API is called. On Luna Plus, a longer streak gives chat more
+Text, vision, speech recognition and Luna's server voice run on Runink's own inference: open-weights models served on
+Runink's servers. No third-party AI API is called. On Luna Plus, a longer streak gives chat more
 context, longer answers and, at 30 days, the faster lane. See the [Model cards](/luna/user-guide/concepts-models-index).
 
 ## Storage
