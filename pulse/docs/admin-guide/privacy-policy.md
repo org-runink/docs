@@ -4,7 +4,7 @@ title: "PULSE — Privacy Policy"
 description: "Privacy policy of the PULSE app and its backend: who can use it, what is collected, how it is used and shared, AI phone calls, digital twins, deleting your account, children, your rights and how to contact Runink."
 tags: [pulse, admin, governance-privacy]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Governance & Privacy"
@@ -15,7 +15,7 @@ resource: "https://docs.runink.org/pulse/admin-guide/privacy-policy/"
 # PULSE — Privacy Policy
 
 This policy covers the **PULSE** app published by Runink (Android application
-id `org.runink.pulse`, and the other builds of the same app) and the PULSE backend it talks to. For
+id `org.runink.pulse`, and the web app at pulse.runink.org) and the PULSE backend it talks to. For
 the rest of the Runink platform, see the [general privacy policy](https://runink.org/privacy/).
 
 PULSE is a marketing workspace sold to organisations per seat. You use it
