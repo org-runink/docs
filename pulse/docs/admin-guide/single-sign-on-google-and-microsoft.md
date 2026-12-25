@@ -4,7 +4,7 @@ title: "Single sign-on: Google and Microsoft"
 description: "Administrator page on setting up single sign-on for PULSE: how to create the Google OAuth client and the Microsoft Entra app registration, which settings PULSE reads, who is allowed in, and what to check when sign-in is refused."
 tags: [pulse, admin, administration, sso, google, microsoft]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -73,7 +73,7 @@ Open **Manage > Authentication** and configure exactly this:
 | Setting | Value |
 | --- | --- |
 | Platform | **Single-page application** (not "Web"). Sign-in uses the authorization code flow with PKCE, which needs no client secret. |
-| Redirect URI | `https://pulse.runink.org/console/` (the console is served at `/console/`; `/console` redirects to it, so register the form with the trailing slash). Match scheme, host, path and trailing slash exactly. |
+| Redirect URI | `https://pulse.runink.org/` (the web console is served at the root of its host since 25 Dec 2026; the old `/console/` address is no longer served). Register it with the trailing slash. Match scheme, host, path and trailing slash exactly. |
 | Mobile and desktop platform | Not in the first release. The PULSE mobile app keeps its current Google sign-in; no redirect scheme is published yet. |
 | Implicit grant and hybrid flow | **Leave both unticked.** |
 | Allow public client flows | Leave at the default unless Runink's release notes say otherwise. |
@@ -90,15 +90,18 @@ From the registration's **Overview** page copy the **Application (client) ID** a
 setups, the **Directory (tenant) ID**. Both are public identifiers, not secrets, and may be pasted into
 tickets. Never paste a client secret anywhere; there should not be one.
 
-### 5. Tell PULSE about it (planned names)
+### 5. Tell PULSE about it
+
+The server on PULSE main already reads these three names. The Microsoft sign-in route itself is not
+switched on in this release: until it is, the sign-in screen shows no Microsoft button whatever is set.
 
 | Setting | What it is |
 | --- | --- |
-| `MICROSOFT_CLIENT_ID` | The Application (client) ID. Public value. *Name proposed, not final.* |
-| `MICROSOFT_TENANT_ID` | Your home Directory (tenant) ID. *Name proposed, not final.* |
-| `MICROSOFT_ALLOWED_TENANTS` | Comma-separated tenant IDs that may sign in: yours plus each customer you approve. Empty turns Microsoft sign-in off. *Name proposed, not final.* |
+| `MICROSOFT_CLIENT_ID` | The Application (client) ID. Public value. |
+| `MICROSOFT_TENANT_ID` | `organizations` (any work or school tenant; the approved list below decides) or your home Directory (tenant) ID. `common` and `consumers` are refused, because they admit personal accounts. |
+| `MICROSOFT_ALLOWED_TENANTS` | Comma-separated tenant IDs that may sign in: yours plus each customer you approve. Empty turns Microsoft sign-in off. |
 
-**Access:** a valid Microsoft token alone gets nobody in. An administrator first adds the member (the approved-accounts list on **Team members**, with the email on the row). The first Microsoft sign-in links only to that row and records the person's tenant ID and object ID; later sign-ins must match. PULSE never links an account by email address alone.
+**Access:** a valid Microsoft token alone gets nobody in. An administrator first adds the person with their tenant ID and object ID. PULSE signs a Microsoft identity in only to the account made for exactly that pair. Nothing is created on a first sign-in, and no account is ever linked by email address.
 
 ### 6. Customers' tenants
 

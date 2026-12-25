@@ -4,7 +4,7 @@ title: "What PULSE is and where to start"
 description: "Overview of PULSE, an app that does a small business's weekly marketing work with its own models and your approval on everything that goes out: what it does, who each guide is for, and what is available today."
 tags: [pulse, user, overview]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -87,8 +87,7 @@ the platform's own models; PULSE calls no outside AI service.
 > built in the app but need server services that some servers do not provide
 > yet. There they say **Not available on this server yet**.
 > - **Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and
-> Viral Hunter** are also not available on every server. This package is served
-> by a separate server that is not yet in service.
+> Viral Hunter** are also not available on every server. On PULSE main the Rust server serves this package.
 > - **Google Business Profile and reviews** need Google to have granted API
 > access to your PULSE's Google project.
 >

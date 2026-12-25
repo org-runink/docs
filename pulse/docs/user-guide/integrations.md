@@ -4,7 +4,7 @@ title: "Connect your accounts"
 description: "User page on Settings › Integrations: the grid of cards, one per account or channel, in two sections (Publish to; Measure and CRM), what you click on each and what you get."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -173,6 +173,13 @@ assistant, and for whom; no setting turns that off.
 **Link tagging** (on by default) adds UTM tags to links PULSE publishes or
 sends to your own site, so a lead and the deal it brings can be traced to the
 post, email or campaign. Links to other sites are never changed.
+
+## Salesforce, Pipedrive, SAP Sales Cloud and Shopify
+
+The **Customers and CRM** group has cards for Salesforce, Pipedrive and SAP Sales Cloud; see
+**Salesforce, Pipedrive and SAP Sales Cloud**. The **Website and shop** group has the Shopify card;
+see **Shopify and abandoned-cart reminders**. The **Website repository** card also opens the
+**Website editor**.
 
 ## HubSpot
 

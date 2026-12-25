@@ -4,7 +4,7 @@ title: "AI calls to leads"
 description: "How an AI call to a lead works: PULSE phones one lead, follows the lead's drafted call script toward the goal you pick, says it is an AI, and writes the outcome back to the lead."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -50,7 +50,6 @@ PULSE checks every call and refuses, listing the reasons, for example when:
 - it is outside the allowed calling hours for the lead;
 - the lead has had too many AI calls recently, or a call to them is still in progress;
 - an administrator paused all AI calls on this instance (**Pause all AI calls now**, below);
-- an administrator has limited calls to a list of test numbers and this number is not on it;
 - the lead has no drafted call script, Twilio has no caller number, or speech is not configured.
 
 **Check** runs the same checks without calling.

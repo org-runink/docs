@@ -36,6 +36,7 @@ configure on it.
 - **Knowledge probe**: An on-demand report of what the model knows in PULSE's own domains: how to run it and what it writes.
 - **Web reading**: How PULSE reads the public web: one identity, robots.txt obeyed.
 - **Billing**: The Subscription tab and where its figures come from.
+- **Payments: Stripe and Google Play**: Connecting the services that take payment, checking them, and going live.
 - **Plans and the trial**: What an administrator must know: approved accounts, the 14-day trial, roles.
 - **Operations**: Health, self-healing, TLS, logging, rate limits, and the licence gate.
 

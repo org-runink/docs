@@ -40,6 +40,9 @@ export default defineConfig({
       // Broken internal links are caught before this step by `npm run check-links` (part of
       // `npm run build`), so a missing page is not left to the prerender crawl to discover.
       prerender: { enabled: true, crawlLinks: true, failOnError: false },
+      // The sitemap is linked from robots.txt only, which the crawl does not follow, so it is
+      // named here; without it docs.runink.org/sitemap.xml was a 404 on the static host.
+      pages: [{ path: "/sitemap.xml", prerender: { enabled: true } }],
       spa: { enabled: true },
     }),
     viteReact(),
