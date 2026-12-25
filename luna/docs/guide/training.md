@@ -93,7 +93,7 @@ The [set log page](/luna/user-guide/guide-set-log) covers set types, records, cu
 
 ## Train with Meta smart glasses
 
-If you have Meta Ray-Ban Display glasses, open **luna.runink.org/glasses** on them. The glasses show a 6-character code. On your phone, open **Settings**, then **Meta glasses**, enter the code and tap **Pair glasses**. The glasses then show today's plan, let you log each set with a rest countdown, show your streaks, and let you ask Luna a quick question, all hands-free while you train.
+If you have Meta Ray-Ban Display glasses, open **luna.runink.org/glasses** on them. The glasses show a 6-character code. On your phone, open **⋯ → Profile & connections → Settings**, then **Meta glasses**, tap **Pair**, enter the code and tap **Pair glasses**. The glasses then show today's plan, let you log each set with a rest countdown, show your streaks and, with Luna Plus, let you ask Luna a quick question, all hands-free while you train.
 
 ## Form review (Luna Plus)
 

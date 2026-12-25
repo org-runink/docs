@@ -66,7 +66,7 @@ On Luna Plus, your longest current streak sets how much Luna brings to each chat
 
 | Your longest current streak | What Luna does in chat |
 | --- | --- |
-| Under 7 days | Reads your last 10 turns and 5 remembered facts, with the standard reply length |
+| Under 7 days | Reads your last 10 turns and 5 remembered facts, with the usual reply length |
 | **7 days or more** | Reads your last 20 turns and 8 remembered facts, and can answer up to 50% longer |
 | **30 days or more** | Reads your last 30 turns and 12 remembered facts, can answer up to twice as long, and your replies get priority on Runink's servers |
 
