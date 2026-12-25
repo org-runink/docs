@@ -4,7 +4,7 @@ title: "How Runink River is governed"
 description: "Who decides what in the Runink River project: the roles, how decisions are made by lazy consensus and votes, how to become a maintainer, the neutrality rules and how conduct reports are handled."
 tags: [river, developer, governance]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -15,7 +15,7 @@ resource: "https://docs.runink.org/river/developer-guide/governance/"
 # How Runink River is governed
 
 
-> **The river-rs source tree is private.** Only the ISO is downloadable, and the parts that are open source (Barn, Runi and, once published, the Runink River ISO sources) are Apache-2.0 ([Licensing](licensing.md)). A contribution to an open part follows the rules of that part's own repository. This page describes the intended project structure and is not a process you can use against river-rs today.
+> **The source tree of River's native components is private.** Only the ISO is downloadable, and the parts that are open source (Barn, Runi and, once published, the Runink River ISO sources) are Apache-2.0 ([Licensing](licensing.md)). A contribution to an open part follows the rules of that part's own repository. This page describes the intended project structure and is not a process you can use against that private tree today.
 
 Runink River is stewarded by Runink, with a single maintainer at the time of writing, and has written rules for how decisions are made and how anyone can come to share in them. This page explains the roles, the decision process, the path to becoming a maintainer and the rules that keep the project neutral toward everyone who builds on it.
 

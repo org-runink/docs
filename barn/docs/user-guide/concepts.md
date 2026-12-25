@@ -4,7 +4,7 @@ title: "BARN concepts"
 description: "The words used in every BARN page: tables, tenants, groups, sealing, tombstones, versions, put-if-absent, retention and vacuum, and the naming rule."
 tags: [barn, user]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
@@ -14,11 +14,11 @@ resource: "https://docs.runink.org/barn/user-guide/concepts/"
 
 # BARN concepts
 
-Short definitions, in the order you meet them. Each one is checked against the table engine (`river-rs/crates/runi-barn`).
+Short definitions, in the order you meet them. Each one is checked against the table engine.
 
 ## Table
 
-A **table** is a versioned key/value table kept entirely on an object store. It is a set of immutable data files plus a log of commits. The only coordination between writers is the store's atomic create (`src/lib.rs`).
+A **table** is a versioned key/value table kept entirely on an object store. It is a set of immutable data files plus a log of commits. The only coordination between writers is the store's atomic create.
 
 - A **row** is a key (never empty) and a value (bytes).
 - Reading a key gives the value, the version that wrote it and the time it was written.
@@ -36,11 +36,11 @@ Tenant and table names must match:
 ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$
 ```
 
-Letters, digits, `.`, `_` and `-`. The first character must be a letter or digit, so **no leading underscore** and no leading dot or dash. At most 128 characters. Anything else is refused as invalid (`src/table.rs`, `valid_name`; the same rule is applied to table names in a group, `src/group.rs`, `BARN-MT-012`).
+Letters, digits, `.`, `_` and `-`. The first character must be a letter or digit, so **no leading underscore** and no leading dot or dash. At most 128 characters. Anything else is refused as invalid. The same rule applies to table names in a group (`BARN-MT-012`).
 
 Names starting with `_` never collide with a table: `_log`, `_checkpoint` and `_tx` are BARN's own object folders.
 
-An **app name** in the app file layer is stricter: lowercase letters, digits and `-`, 3 to 63 characters, starting and ending with a letter or digit (`store/rust/appfs/src/lib.rs`).
+An **app name** in the app file layer is stricter: lowercase letters, digits and `-`, 3 to 63 characters, starting and ending with a letter or digit.
 
 ## Version
 
@@ -50,11 +50,11 @@ Every commit to a table gets the next version: 1, 2, 3, and so on, with no gaps.
 
 To commit, a writer writes its data file, then creates the log entry for the next version **only if it does not exist yet**. If another writer got there first, the create fails, the writer reads the new head and tries again. Appends never conflict. Retries use jittered backoff and stop after 32 attempts by default. A commit must finish within 5 minutes of writing its data files, or it fails as stale (`MAX_COMMIT_AGE`).
 
-The object server must support this atomic create (`If-None-Match: *` on a write, `rust/objectd/src/objects.rs`). BARN's correctness rests on it.
+The object server must support this atomic create (`If-None-Match: *` on a write). BARN's correctness rests on it.
 
 ## Tombstone
 
-Deleting a key does not remove a row. It writes a **tombstone**: a row marked `del`. The key reads as absent from that version on. Older snapshots still see the value. Compaction drops tombstones only when it merges every live file, so nothing older can come back (`src/maintain.rs`).
+Deleting a key does not remove a row. It writes a **tombstone**: a row marked `del`. The key reads as absent from that version on. Older snapshots still see the value. Compaction drops tombstones only when it merges every live file, so nothing older can come back.
 
 ## Checkpoint
 
@@ -73,7 +73,7 @@ A **group** is a set of tables in one tenant that commit **atomically** together
 
 ## Sealing
 
-**Sealing** is encryption at rest, applied to every object: data files, log entries and checkpoints. There is no plaintext mode (`src/lib.rs`, "Every object is sealed").
+**Sealing** is encryption at rest, applied to every object: data files, log entries and checkpoints. There is no plaintext mode.
 
 - An object is bound to its own address. Copy it to another tenant, table or path and it fails to open rather than being served.
 - Tampering or the wrong key also fails to open.

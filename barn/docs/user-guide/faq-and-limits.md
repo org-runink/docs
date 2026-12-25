@@ -4,7 +4,7 @@ title: "BARN FAQ and limits"
 description: "What BARN does not do, from the code: no joins, no cross-app transactions, history that vacuum removes, and more."
 tags: [barn, user]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
@@ -20,9 +20,9 @@ Every limit below is stated in the code or its docs. Where a number is not measu
 
 | Question | Answer |
 | --- | --- |
-| Can I join two tables? | No. The table layer has no joins, no secondary indexes, no uniqueness beyond the key and no SQL (`river-rs/crates/runi-barn/src/lib.rs`, "What it is not"). |
+| Can I join two tables? | No. The table layer has no joins, no secondary indexes, no uniqueness beyond the key and no SQL. |
 | Can I run a transaction across tables? | Only inside one **group**, in one tenant: a transaction commits to several member tables atomically. A group is one-way (there is no un-adopt) and adopting needs every writer of the member tables to be upgraded first (`BARN-MT-017`). |
-| Across apps? | No. Each app has its own sealed root, and nothing commits across apps (`store/rust/appfs/src/lib.rs`). |
+| Across apps? | No. Each app has its own sealed root, and nothing commits across apps. |
 | Can a group's tables be compacted? | Not in the first version. Grouped tables refuse direct compaction and vacuum; use the group's maintenance (`MULTITABLE.md`, limits). |
 | Is read-modify-write safe? | Only if every writer uses the table-version check (`expect_version`). It covers the tables the transaction writes. A table that is only read cannot be asserted, so write skew is possible. A writer that skips the check can overwrite. |
 | How long can a commit take? | 5 minutes from writing its data files; after that it fails as stale (`BARN-MT-010` in a group). |
@@ -37,7 +37,7 @@ Every limit below is stated in the code or its docs. Where a number is not measu
 
 ## Operating limits
 
-- **App migrations on BARN** (a forward-only step runner using a group commit, error family `BARN-APPMIG-*`) are in the next release. See the developer guide page on migrations.
+- **App migrations on BARN** (a forward-only step runner using a group commit, error family `BARN-APPMIG-*`) are in the `runink-appfs` crate. See the developer guide page on migrations.
 
 ## Related
 

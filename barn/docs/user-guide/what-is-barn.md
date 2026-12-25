@@ -4,7 +4,7 @@ title: "What is BARN"
 description: "BARN is the application metastore engine: apps keep their data in sealed BARN tables, no app owns a database."
 tags: [barn, user]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: user-guide
 x-runink-group: "Start here"
@@ -19,7 +19,7 @@ BARN is the **application metastore engine** of the Runink platform. It is where
 ## In plain words
 
 - **No app owns a database.** An app does not run Postgres or SQLite for its own state. It writes rows to BARN tables. The platform's storage rule is that an app gets no transactional database of its own (the store repository's engineering guide, section 1).
-- **Sealed at rest.** There is no switch that turns encryption off. A store without a key refuses to open (`store/rust/appfs/src/lib.rs`).
+- **Sealed at rest.** There is no switch that turns encryption off. A store without a key refuses to open.
 - **SQL is a view, not the way in.** You can look at BARN with a SQL client, read-only. You cannot write to it through SQL. Writes go through the app that owns the data.
 - **History is kept.** A table is versioned. You can read it as it was at an earlier version, until that history is vacuumed.
 
@@ -37,7 +37,7 @@ BARN is the **application metastore engine** of the Runink platform. It is where
 | **Storage** | An S3-compatible **object server** (`objectd`). It holds the sealed objects. It supports an atomic "create only if absent" write, and BARN relies on that for all coordination. | Developer guide: tables and groups API |
 | **Tables and groups** | A **table** is a versioned key/value table made of immutable data files and a commit log. A **group** commits several tables atomically. Both are sealed. | [Concepts](../concepts/); developer guide: tables and groups API |
 
-There is no database process between the layers. A table is plain objects: `tables/<tenant>/<table>/` holds `data/` files (Avro), a `_log/` of JSON commit entries, and `_checkpoint/` files (`river-rs/crates/runi-barn/src/lib.rs`).
+There is no database process between the layers. A table is plain objects: `tables/<tenant>/<table>/` holds `data/` files (Avro), a `_log/` of JSON commit entries, and `_checkpoint/` files.
 
 ## What BARN is not
 

@@ -4,7 +4,7 @@ title: "Runink River frequently asked questions"
 description: "Short answers about what Runink River is, whether you can download it yet, which hardware it needs, how its disk encryption and s6 init behave, and what to do after an install."
 tags: [river, user, faq]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Help"
@@ -24,11 +24,11 @@ Not a signed one yet. The release-signing key exists and its fingerprint is publ
 
 ### Which desktop do I get?
 
-The desktop is KDE Plasma, on Wayland (the modern Linux display protocol), in Runink River's colours. That choice was made on 2026-12-11 and has not been built into an image or tried yet; the images built so far have the previous desktop, DEsk. There is no X11 server and no X session, so programs that can only draw through X will not run. The login screen is greetd, a minimal login manager, running a greeter in a kiosk compositor. [The desktop](desktop.md) lists what is included.
+The desktop is DEsk, a light desktop on Wayland (the modern Linux display protocol), in Runink River's colours. River tried KDE Plasma for a short while in December 2026 and went back to DEsk on 2026-12-20; no image built since then has been booted and checked by us. Several KDE applications, such as Konsole and Dolphin, are on the image and run on DEsk. There is no X11 server and no X session, so programs that can only draw through X will not run. The login screen is greetd, a minimal login manager, running a greeter in a kiosk compositor. [The desktop](desktop.md) lists what is included.
 
 ### Is there an assistant?
 
-The live medium carries an offline install guide assistant that answers questions about the install from the guide, with citations. It is described in [The offline install guide assistant](install-guide-assistant.md). Voice input is not available yet: it has not been shown to work end to end. How fast the assistant answers on a computer with no GPU has not been measured on real hardware.
+Yes, on the live medium and on the installed machine, and it works offline. On the live medium it answers questions about the install from the guide, with citations ([The offline install guide assistant](install-guide-assistant.md)). On the desktop, the chat window can also take dictation, read its answers aloud and read the text in a screenshot ([Voice, dictation and reading screenshots](voice-and-dictation.md)); voice has not yet been shown to work end to end. Every model runs on your own computer, comes with the image and was fetched at build time from Runink's own weights store. If an inference server is already running on your network, the installer can point the machine at it instead. How fast the assistant answers on a computer with no GPU has not been measured on real hardware.
 
 ### Why always the full name, "Runink River"?
 
@@ -48,13 +48,13 @@ Runink River does not include telemetry components, and the Firefox policy shipp
 
 ### What is the licence?
 
-The sources the ISO is built from, and the open-source parts of Barn and Runi, are Apache-2.0, copyright Daniel Paes. The river-rs source tree is private and only the ISO is downloadable. [Licensing](../developer-guide/licensing.md) lists which licence covers which part.
+The sources the ISO is built from, and the open-source parts of Barn and Runi, are Apache-2.0, copyright Daniel Paes. The source tree of River's native components is private, and only the ISO is downloadable. [Licensing](../developer-guide/licensing.md) lists which licence covers which part.
 
 ## Installing
 
 ### Will it run on my computer?
 
-The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list. The on-device assistant needs a machine or virtual machine with at least 14 GiB of RAM; 16 GiB is what has been tested. It answers there, but a full chat reply on a CPU-only guest with 4 virtual cores did not finish in 10 minutes.
+The installer measures the machine and refuses below these minimums for the workstation: UEFI firmware, a 64-bit x86 CPU with the x86-64-v3 instruction level (AVX2, FMA, F16C, BMI2: Intel Haswell or AMD Excavator and newer), 2 physical cores, 8 GB of installed RAM, and one internal disk of 64 GiB or more. [Hardware support](hardware-support.md) has the full list. The on-device assistant needs 16 GB of RAM installed (the kernel reports about 14 GiB); on such a machine it uses the image's fast model. A large general model, in a package of its own, is used only from about 48 GB of RAM. Below that the model service does not start, and the install guide falls back to quoting the matching guide sections.
 
 ### The installer says my computer is not supported.
 

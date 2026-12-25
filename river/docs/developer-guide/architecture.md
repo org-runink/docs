@@ -4,7 +4,7 @@ title: "Runink River image architecture and boot chain"
 description: "How a Runink River machine is put together: the two image layers, how an installed machine boots from GRUB to the login screen, and the s6 services involved."
 tags: [river, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -23,10 +23,11 @@ Runink River is a Linux workstation operating system. It is delivered as one ins
 | Kernel | `linux-runink`, a single kernel built from the zen kernel's stable series; the only kernel on the image. See [The kernel](../admin-guide/kernel.md). |
 | Root filesystem | OpenZFS with native encryption, built as a separate kernel-module package so it is never merged into the kernel. See [ZFS and encryption](../admin-guide/zfs-encryption.md). |
 | Init | s6, s6-rc and s6-linux-init (a small supervision suite) instead of systemd. See [Services and s6](../admin-guide/services-s6.md). |
-| Desktop | KDE Plasma, Wayland only, in Runink's theme (chosen 2026-12-11; not yet built into an image or tried), with greetd and gtkgreet (run inside the cage kiosk compositor) as the login screen, elogind for the session, PipeWire for sound and NetworkManager for networking. See [Using the desktop](../user-guide/desktop.md). |
+| Desktop | DEsk, Wayland only and built without Xwayland, in Runink River's palette, with greetd and gtkgreet (run inside the cage kiosk compositor) as the login screen, elogind for the session, PipeWire for sound and NetworkManager for networking. See [Using the desktop](../user-guide/desktop.md). |
 | Installer | a graphical installer, a text installer and a numbered series of install steps, with a hardware probe and planner. See [Install](../user-guide/install.md). |
 | Host policy | the `runink-fw` firewall, `river-perms` (secret-file permissions), `river-sandbox` for untrusted code, and sysctl and zram tuning. See [Firewall](../admin-guide/firewall.md) and [The river-sandbox](../admin-guide/sandbox.md). |
 | Self-care | `river-doctor`, the self-healing doctor, and `river-janitor`, the housekeeping program. See [The self-healing doctor](../admin-guide/self-healing-doctor.md) and [The janitor](../admin-guide/janitor.md). |
+| On-device models | `llama-server` (ggml) and whisper.cpp's `whisper-server`, the only model runtimes on the image, serving the small models of `river-guide-model` (assistant, guard, embedding, reranker, screenshot reader, speech to text, text to speech); the large general model is a separate package. Every model is pinned in a lock, fetched at build time from Runink's own weights store, and re-checked before each start. A machine can use a shared inference server instead. See [The offline install guide assistant](../user-guide/install-guide-assistant.md) and [Voice, dictation and reading screenshots](../user-guide/voice-and-dictation.md). |
 
 Most other software on the image is an Arch Linux package taken from one pinned archive snapshot at build time, verified, and republished unchanged into Runink River's own signed `[runink]` repository. That repository is the only one an installed machine uses: see [The runink package repositories](../admin-guide/package-repository.md).
 
@@ -55,4 +56,4 @@ Image components written in Rust include the installer's backend and first-boot 
 
 ## Not available today
 
-The kernel is not booted as a signed unified image, the pool is not unlocked by a TPM, and releases are not installed as one new boot environment each. Two tools exist and are tested but are not wired into the installed system: a TPM unlock tool, which passes 18 of 18 steps in a virtual machine with a software TPM and has not met a real TPM, and `river-upgrade`, which stages a release into a new ZFS boot environment and, in a test virtual machine, cleans up after a failed upgrade; a finished upgrade followed by a restart is not shown yet. The boot-environment command `river-be` and its pre-update hook are in the image (see [Boot environments and rollback](../admin-guide/boot-environments.md)).
+The kernel is not booted as a signed unified image. Two tools are in the image and tested but not proven on a real machine: the TPM unlock tool (`river-tpm`), an opt-in install step that passes 18 of 18 steps in a virtual machine with a software TPM and has not met a real TPM, and `river-upgrade`, which installs a release into a new ZFS boot environment, boots it once and keeps it only when the machine comes up healthy (its check runs at every boot). In a test virtual machine a failed upgrade cleans up after itself; a finished upgrade followed by a restart is not shown yet. The boot-environment command `river-be` and its pre-update hook are in the image (see [Boot environments and rollback](../admin-guide/boot-environments.md)).

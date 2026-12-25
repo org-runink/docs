@@ -4,7 +4,7 @@ title: "The runink-* package repositories"
 description: "The signed pacman repositories a Runink River machine uses, what each carries, the signature policy and the release key that pacman trusts."
 tags: [river, admin, package-repository]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: admin-guide
 x-runink-group: "System Configuration"
@@ -23,13 +23,15 @@ A Runink River machine installs and updates every package from its own signed pa
 | `[runink-base]` | the kernel and OpenZFS, the s6 layer, the installer and Runink River's own tools |
 | `[runink-core]` | the rest of the base system (browser, media, fonts, tools) |
 | `[runink-desktop]` | the desktop and its applications |
-| `[runink-river]` | further packages of the Runink River image, listed after the three above |
+| `[runink-river]` | what you may install after the image, such as the kernel headers and build tools; not needed to boot or install |
+| `[runink-dev]` | the packages of the workstation's developer layer that Runink River builds itself |
+| `[runink-workstation]` | the rest of the developer layer (developer and administrator tools, KDE applications, Tailscale) |
 
-The image's `/etc/pacman.conf` lists these four and nothing else; each has a mirror list at `/etc/pacman.d/mirrorlist-<name>`. pacman tries the `Server` lines of a mirror list in order and moves to the next on any failure, so a machine keeps updating while one host is unreachable.
+The image's `/etc/pacman.conf` lists these six and nothing else; each has a mirror list at `/etc/pacman.d/mirrorlist-<name>`. pacman tries the `Server` lines of a mirror list in order and moves to the next on any failure, so a machine keeps updating while one host is unreachable.
 
 > **Publication.** Repositories are published with signed releases. Until the first signed release exists, a machine installed from an unreleased image may find the databases missing and `pacman -Syu` can fail. See [Updates](updates.md).
 
-The on-device models are not in a repository: they ship on the image.
+The on-device models are never repository packages: they ship on the image, in `river-guide-model` (and `river-model-general` on an image that carries the large general model), pinned by checksum and fetched at build time from Runink's own weights store.
 
 ## The signature policy
 

@@ -4,7 +4,7 @@ title: "Runink River licensing"
 description: "Which licence covers which part of Runink River: Apache-2.0 for the open-source parts Runink writes, GPL-2.0-only kernel packaging, CDDL-1.0 OpenZFS as a separate module package, third-party licences and the reserved marks."
 tags: [river, developer, licensing]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: developer-guide
 x-runink-group: "Contributing"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/river/developer-guide/licensing/"
 
 # Runink River licensing
 
-Runink River is a name, not an abbreviation. The sources the Runink River ISO is built from, and the open-source parts of Barn and Runi, are licensed under the **Apache-2.0** licence, copyright Daniel Paes. The full river-rs source tree is private: the ISO is the only part of Runink River you can download. Two packaging trees are deliberately not Apache-2.0 because of what they package. This page lists which licence covers which part, so you know what you may reuse and what stays reserved. The authoritative per-path mapping is a licence map kept with the sources; where this summary and that map disagree, the map wins.
+Runink River is a name, not an abbreviation. The sources the Runink River ISO is built from, and the open-source parts of Barn and Runi, are licensed under the **Apache-2.0** licence, copyright Daniel Paes. The source tree of River's native components is private: the ISO is the only part of Runink River you can download. Two packaging trees are deliberately not Apache-2.0 because of what they package. This page lists which licence covers which part, so you know what you may reuse and what stays reserved. The authoritative per-path mapping is a licence map kept with the sources; where this summary and that map disagree, the map wins.
 
 ## The licence map
 

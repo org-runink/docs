@@ -4,7 +4,7 @@ title: "Install Runink River from the live USB stick"
 description: "Boot the stick, try the live desktop, then install with the graphical or text installer: how the installer measures your machine, confirms disks by serial, asks for your disk passphrase and what it sets up."
 tags: [river, user, install]
 okf_version: "0.3"
-updated: "2026-12-12"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -52,12 +52,12 @@ The graphical entries show the Runink River splash with a progress bar while the
 
 ## The graphical installer, screen by screen
 
-1. **Welcome.** Pick the language (English, Spanish, French or Portuguese) and keyboard layout. The layout carries over to the installed system, including the console where you type the disk passphrase at boot.
+1. **Welcome.** Pick the language (English, Spanish, French, Italian or Portuguese; the Italian text is machine-translated) and keyboard layout. The layout carries over to the installed system, including the console where you type the disk passphrase at boot.
 2. **What to install.** Pick the image to install; the one this USB stick started is already selected. If the stick carries more than one, a choice may also ask what the computer will be.
 3. **Network.** A wired network connects by itself; for Wi-Fi, pick a network and type its password. Every outcome continues, including "Continue without internet", because the install needs nothing from the internet.
 4. **Your computer.** The installer has already measured the machine and made a plan: the processor, the memory, which disks it will use and how. Each disk to be erased is shown with its model, size and **serial number**; disks it will not use are listed with the reason. A machine below the [minimums](hardware-support.md#minimums) stops here with "This computer is not supported" and the reason. On a test machine or virtual machine, **Details**, then **Try anyway (lab)** waives the minimums.
    **Erase and install.** On the same screen, the one safety question. A confirmation says what will be deleted and asks you to type `ERASE` (the word in the screen's language). It confirms exactly the disks shown, by serial. The stick you started from is never offered.
-5. **Name and administrator.** Choose a computer name (lowercase letters, numbers and dashes; default `runink`), an administrator user name and a password typed twice, and optionally paste an SSH public key to sign in over the network later. SSH also needs port 22 opened in the [firewall](../admin-guide/firewall.md). Your account uses `sudo` with its own password; the root account stays locked. On this screen you can also tick the optional Secure Boot box (offered only when the firmware is in Setup Mode) and, on a machine with a TPM 2.0, the optional TPM unlock box ([TPM unlock](../admin-guide/zfs-encryption.md#tpm-unlock-opt-in)).
+5. **Name and administrator.** Choose a computer name (lowercase letters, numbers and dashes; default `runink`), an administrator user name and a password typed twice, and optionally paste an SSH public key to sign in over the network later. SSH also needs port 22 opened in the [firewall](../admin-guide/firewall.md). Two more optional sections are here: [Tailscale remote access](#tailscale-remote-access-developer-add-on), off unless you tick it, and a [shared inference server](#using-a-shared-inference-server), empty unless you fill it in. Your account uses `sudo` with its own password; the root account stays locked. On this screen you can also tick the optional Secure Boot box (offered only when the firmware is in Setup Mode) and, on a machine with a TPM 2.0, the optional TPM unlock box ([TPM unlock](../admin-guide/zfs-encryption.md#tpm-unlock-opt-in)).
 6. **Your disk passphrase.** The disk is encrypted. Choose a passphrase of at least 12 characters and type it twice. Nothing is generated: the installer makes no key for you. The install starts when you confirm it. The details are in [the disk passphrase](#the-disk-passphrase).
 7. **Installing.** A progress bar and one plain-words line per step. If a step fails the screen names it, with the log and **Retry**.
 8. **Finished.** Take out the stick and restart. Continue with [First boot](first-boot.md).
@@ -111,6 +111,27 @@ The installed disk is encrypted with ZFS native encryption ([ZFS and disk encryp
 
 To change it later, see [First boot](first-boot.md#next-steps).
 
+## Tailscale remote access (developer add-on)
+
+Tailscale lets you reach the machine from your own devices through your tailnet. It belongs to the workstation's developer add-on and is **off unless you choose it**: a base install has no Tailscale package, service or boot script. Because it connects to Tailscale's coordination service once chosen, it is opt-in.
+
+- **Graphical installer:** on **Name and administrator**, open **Tailscale remote access (developer add-on)** and tick **Install Tailscale remote access**. A **One-time auth key** is optional.
+- **Text installer:** answer `yes` to *Install Tailscale remote access (developer add-on)?*, then give the path of an auth key file or leave it blank.
+
+With an auth key from your Tailscale admin console, the first boot logs the machine in and then deletes the key; the key is kept root-only until then and is never printed. Without a key, the first boot shows a login link on the text console (**Ctrl+Alt+F2**) and in the message after every login; open it on any device to add the machine. `sudo tailscale status` shows the state. To remove it later:
+
+```bash
+sudo s6 set disable tailscaled river-tailscale-up
+sudo s6 set commit
+sudo pacman -Rns tailscale
+```
+
+## Using a shared inference server
+
+By default an installed machine runs the on-device models that come with the image. If an inference server is already running on your network, the machine can ask it instead and start no models of its own. On **Name and administrator**, fill in **Shared inference server (optional)**: the server's address (starting with `https://` and ending in `/v1`), the caller key its administrator gave you, and, only if the server's certificate is signed by your own authority, that authority's certificate. The text installer asks the same questions.
+
+The settings and the key are stored on the installed machine readable by the system only. The connection is HTTPS with the certificate checked, and only to that one server. Leave the section empty and nothing is written.
+
 ## Installing over the local network (LAN pairing)
 
 One machine can install another on the same network. Both start the live stick and run `sudo runink-install`, then choose a role:
@@ -129,4 +150,4 @@ Compare the fingerprint with the target's screen before you go on. The target's 
 - **TPM unlock is opt-in and not proven on hardware.** It is an install step that seals the disk key to the TPM after the first boot and keeps the passphrase working as the fallback. It has not been shown to work on a real machine ([Secure Boot](../admin-guide/secure-boot.md#firmware-and-tpm-notes)).
 - **UEFI only.** BIOS-only machines are not supported.
 - **No signed release exists yet**, so there is nothing signed to download ([Releases and versions](releases-and-versions.md)).
-- **The first Plasma image is not built yet.** KDE Plasma (Wayland only) is chosen as the desktop, but the last image anyone started still has DEsk ([The desktop](desktop.md)).
+- **No image built since the return to DEsk has been booted and checked by us** ([The desktop](desktop.md)).

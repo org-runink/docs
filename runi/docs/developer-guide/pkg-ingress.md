@@ -4,7 +4,7 @@ title: "runi/ingress"
 description: "Reference for the runi/ingress Go package, which records defensible evidence about who connected, for a service behind a TLS-terminating proxy: it believes the proxy's headers only from the proxy, says why when it does not, and keeps the records in a hash chain."
 tags: [runi, developer, go-package]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: runi
 x-runink-guide: developer-guide
 x-runink-group: "Go Packages (API)"
@@ -20,7 +20,7 @@ resource: "https://docs.runink.org/runi/developer-guide/pkg-ingress/"
 import "github.com/org-runink/runi/ingress"
 ```
 
-The `ingress` package is on the main branch and is not in a tagged release yet, so pkg.go.dev does not list it; use the repository until the next tag.
+The `ingress` package is in runi v1.2.0 and later; find it on [pkg.go.dev](https://pkg.go.dev/github.com/org-runink/runi/ingress).
 
 Package ingress records defensible evidence about who connected, for a service that sits behind a
 TLS-terminating proxy such as HAProxy.

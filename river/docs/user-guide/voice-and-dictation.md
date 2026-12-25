@@ -1,38 +1,75 @@
-# The River voice crates
+---
+type: Guide
+title: "Voice, dictation and reading screenshots"
+description: "How the Runink River desktop chatbot hears you, speaks to you and reads the text in a screenshot: river-dictate, river-listen, river-voice and river-vision, all offline on the ggml engines, with their commands, limits, what they keep and what they do not do."
+tags: [river, user, voice, dictation]
+okf_version: "0.3"
+updated: "2026-12-25"
+x-runink-product: river
+x-runink-guide: user-guide
+x-runink-group: "Using Runink River"
+x-runink-order: 8
+resource: "https://docs.runink.org/river/user-guide/voice-and-dictation/"
+---
 
-## What they are
+# Voice, dictation and reading screenshots
 
-River ships three crates that let the desktop chatbot hear and speak, plus one that reads text
-out of an image. All four run on this computer, offline, and all four are built as plain Unix
-programs rather than a service you reach over the network.
+Runink River has four small programs that let the desktop chatbot hear and speak, and read the text in a screenshot. All four run on your own computer, with no network, and keep no audio on disk.
 
-| Crate | What it is |
-|---|---|
-| `river-listen` | The speech-to-text **engine**: Whisper-tiny on ONNX Runtime, one-shot `transcribe` over raw PCM on stdin. No daemon, no capture. |
-| `river-dictate` | The speech-to-text **daemon**: owns the microphone, end-of-speech detection and the push-to-talk state machine, and uses `river-listen` as its engine. |
-| `river-voice` | Local **text-to-speech**: a per-user daemon that speaks for the desktop chatbot only (Kokoro-82M through ONNX Runtime, espeak-ng as phonemizer, audio out through PipeWire). |
-| `river-vision` | Reads the **text in a screenshot** (PP-OCR on ONNX Runtime). Not voice, and not image understanding — it is listed here only because it is often grouped with them. |
+| Program | Package | What it does |
+|---|---|---|
+| `river-dictate` | `river-dictate` | Speech to text, the **daemon**: owns the microphone, notices when you stop speaking, handles push-to-talk, and hands the recording to the engine. |
+| `river-listen` | (part of `river-dictate`) | Speech to text, the **engine**: one transcript from raw audio, through whisper.cpp. No microphone and no daemon. |
+| `river-voice` | `runink-voice-rs` | Text to speech: a per-user daemon that speaks **for the desktop chatbot only**, through `llama-server`. |
+| `river-vision` | `river-vision` | Reads the **text in a screenshot** for the chatbot, through `llama-server`. It does not describe pictures. |
 
-All four crate names are confirmed to exist in the River workspace. There is no separate
-"river-speech" or "river-tts" crate.
+> **Status, 2026-12-25.** These programs are in the image's package list and their automated tests pass, including runs of the real engines on recorded speech. Not shown yet: a real microphone, the image booting with the voice services running, and voice end to end through the chatbot. No signed Runink River release exists yet ([Releases and versions](releases-and-versions.md)).
 
-## When you would use them, and when you would not
+## The engines and models
 
-Use them when you want dictation or spoken replies on a River desktop with nothing leaving the
-machine. `river-dictate` is what you want for interactive dictation; `river-listen` on its own is
-for a caller that already has 16 kHz mono PCM and wants one transcript.
+River runs every on-device model on the ggml engines, `llama-server` and whisper.cpp's `whisper-server`; there is no second model runtime. The models come with the image in the `river-guide-model` package, are fetched at build time from Runink's own weights store, and each program checks its model files' size and SHA-256 against the image's model lock before every start. A missing or changed file is refused; nothing is downloaded on your computer.
 
-Do not use `river-vision` to describe a picture: it finds and reads lines of text and nothing
-else — a chart, a drawing or a photograph yields little or nothing, and only English letters,
-digits and punctuation are recognised (the recogniser has 95 characters). Do not use `river-voice`
-to make arbitrary programs talk: only the desktop chatbot may make River speak.
+| Job | Model | Engine |
+|---|---|---|
+| Speech to text | whisper.cpp `ggml-base` | whisper.cpp's `whisper-server` |
+| Speech, English | Kokoro-82M (GGUF) | `llama-server` (ggml) |
+| Speech, Spanish, French, Portuguese | Chatterbox multilingual (GGUF) | `llama-server` (ggml) |
+| Text in a screenshot | Qwen3-VL-2B-Instruct (GGUF) | `llama-server` (ggml) |
 
-## Turning them on and off
+Each engine runs as a child of its program on a Unix socket in a private directory, never on a network port.
 
-### river-voice (text to speech)
+## Dictation: river-dictate
+
+The chat window has a microphone button that uses `river-dictate`. It runs as your own s6 user service (`/etc/s6/user-sv/river-dictate`).
 
 ```
-river-voice serve [-chatbot PATH]   run the daemon (the river-voice s6 user service runs this)
+river-dictate serve [--model-dir DIR] [--socket PATH] [--threads N] [--allow-network]
+                    [--whisper-server PATH] [--engine-dir DIR]
+river-dictate ctl listen|start|stop|cancel|status [--lang CODE] [--no-speech-ms N] [--socket PATH]
+```
+
+- **Nothing records until asked.** `listen` (records until you stop speaking) and `start`/`stop` (push-to-talk) are the only ways in, one recording at a time; a second is answered `busy`.
+- **Languages:** `en`, `fr`, `es`, `pt`. Only English and one Spanish sample have been run against real speech.
+- **Model directory:** `/usr/share/river-guide/stt` by default.
+- **Socket:** `$XDG_RUNTIME_DIR/river-listen.sock`, mode `0600` inside a `0700` directory. With `XDG_RUNTIME_DIR` unset there is no default and `serve` refuses.
+- **No network:** `serve` refuses to start unless it is in an empty network namespace, which is how the packaged service runs it. `--allow-network` skips that check; the service does not use it.
+- **End of speech** is energy-based: the noise floor is learned from the first 200 ms, 0.8 s of silence ends speech, and 30 s is the limit of one recording. A push-to-talk recording nobody collects is dropped after 30 s.
+- **Voice commands.** When the words are one of the shared Runink voice commands (fetch, notify, call, read, stop, help), the transcript also carries the command. The transcript is always treated as untrusted text.
+
+`river-listen` on its own is for a program that already has audio:
+
+```
+river-listen transcribe [--model-dir DIR] [--server PATH] [--socket-dir DIR] [--lang L] [--threads N] < audio.raw
+```
+
+Input is s16le 16 kHz mono PCM on stdin, up to 30 s; output is one JSON line. It does not resample, so audio at another rate must be converted first.
+
+## Spoken replies: river-voice
+
+`river-voice` runs as your own s6 user service (`/etc/s6/user-sv/river-voice`) and speaks only what the desktop chatbot sends it, after the chatbot's guard passed the text.
+
+```
+river-voice serve [-chatbot PATH]   run the daemon (the s6 user service runs this)
 river-voice stop | skip             stop and clear the queue | stop only what is playing
 river-voice mute | unmute           silence speech for this session
 river-voice off | on                the one switch, remembered for this user
@@ -40,97 +77,43 @@ river-voice volume <0-100>          the volume, remembered for this user
 river-voice hold [seconds]          quiet while a secret is typed; release ends it
 river-voice release
 river-voice status                  state, voices, engine
-river-voice check                   verify the installed model against the lock
+river-voice check                   verify the installed models and the engine
 river-voice version
 ```
 
-- **Default: off.** Voice stays off for a new user until they turn it on (`river-voice on`), and a
-  settings file that does not say `enabled` is off too. Default volume **80**.
-- Socket: `$RIVER_VOICE_SOCKET` if set and non-empty, else `$XDG_RUNTIME_DIR/river-voice.sock`,
-  else `/run/user/<uid>/river-voice.sock`; mode `0600`.
-- Models are installed at `/usr/share/runink-voice/kokoro`.
-- Protocol limits: request at most **64 KiB**, text at most **4000** characters, queue at most
-  **16** items, `hold` at most **600 seconds**.
-- `RIVER_VOICE_NS=1` is set by the program on its own re-executed inner process. It is not an
-  operator setting; do not set it yourself.
+- **Default: off.** Voice stays off for a new user until they run `river-voice on`. Default volume **80**.
+- **Voices.** English: `af_heart`, `am_michael`, `bf_emma`, `bm_george` (Kokoro). Spanish `ef_dora`, French `ff_siwis` and Portuguese `pf_dora` speak through Chatterbox, which has one voice per language; the speed setting applies to English only.
+- **Engines start on first use** and stop after 5 minutes without speech, so an idle desktop holds no speech model in memory.
+- **Socket:** `$RIVER_VOICE_SOCKET` if set, else `$XDG_RUNTIME_DIR/river-voice.sock`, else `/run/user/<uid>/river-voice.sock`; mode `0600`.
+- **Models:** `/usr/share/river-guide/tts`.
+- **Limits:** a request of at most 64 KiB, text of at most 4000 characters, a queue of at most 16 items, `hold` of at most 600 seconds. Long text is spoken in sentence-sized pieces, each played as soon as it is ready.
+- **Redaction.** Before anything is spoken, private keys, secret assignments, tokens, key material, e-mail addresses, MAC addresses and serial numbers are replaced with `[redacted]`, with the same rules as every other River text surface.
 
-### river-dictate (speech to text daemon)
+## Reading a screenshot: river-vision
 
 ```
-river-dictate serve [--model-dir DIR] [--socket PATH] [--threads N] [--allow-network]
-river-dictate ctl listen|start|stop|cancel|status [--lang CODE] [--no-speech-ms N] [--socket PATH]
-```
-
-- Model directory default: `/usr/share/river-listen/whisper-tiny`.
-- Socket default: `$XDG_RUNTIME_DIR/river-listen.sock`, mode `0600` inside a `0700` directory.
-  With `XDG_RUNTIME_DIR` unset there is no default and `serve` refuses.
-- `serve` refuses to start unless it is in an empty network namespace. `--allow-network` skips
-  that check; the packaged service does not use it.
-- Languages: `en`, `fr`, `es`, `pt`.
-- Nothing records until asked: `listen` and `start` are the only ways in, and one recording at a
-  time — a second is `busy`.
-- Non-configurable defaults of the capture/VAD state machine: 15 pre-roll frames, 10 tail frames,
-  a recording under 1600 samples is not sent to the engine, an uncollected push-to-talk recording
-  is dropped after **30 s**, noise floor learned from the first 200 ms, 0.8 s of silence ends
-  speech, and the model's 30 s is the hard limit.
-- `--threads N` and `--no-speech-ms N`: NOT DOCUMENTED - needs an owner decision (no default is
-  stated in the source for either; `no_speech_ms` appears as `6000` in the protocol example only).
-
-### river-listen (engine, standalone)
-
-```
-river-listen transcribe --model-dir DIR [--lang CODE] [--threads N] [--rate HZ] < audio.raw
-```
-
-Input is s16le 16 kHz mono PCM on stdin, up to 30 s; output is one JSON line. Exit code 0 on
-success (text may be empty for silence), 1 on error, 2 on usage. There is no resampling: a caller
-recording at another rate must convert first. `--model-dir` is required.
-
-### river-vision (text in an image)
-
-```
-river-vision read [--model-dir DIR] [--threads N] [--seconds N]    the image on stdin
-river-vision check [--model-dir DIR]                               models match the lock
+river-vision read [--model-dir DIR] [--engine PATH] [--threads N] [--seconds N]    the image on stdin
+river-vision check [--model-dir DIR] [--engine PATH]                               files match the lock
 river-vision version
 ```
 
-- Model directory default: `/usr/share/river-vision/ocr`.
-- Input is a PNG or JPEG on **stdin, never a path**; output is one JSON object on stdout
-  (`{"ok":true,"width":…,"height":…,"format":…,"lines":…,"truncated":…,"text":…}` or
-  `{"ok":false,"error":…}`). Exit 0, or 1 on refusal/failure, or 2 on a bad command line.
-- Built-in refusal limits: at most **8 MiB**, **12 megapixels**, longest side **8192** px,
-  shortest side **16** px, **30 s** deadline, **200** lines, **6000** characters of text.
-- Built without the model feature, the crate reads nothing and answers
-  `reading images is not available in this build or install`.
+The chatbot runs it inside [river-sandbox](../admin-guide/sandbox.md), with no network and no files. The image arrives on stdin, **never as a path**, and only text leaves on stdout as one JSON object (`{"ok":true,"width":…,"height":…,"format":…,"lines":…,"truncated":…,"text":…}` or `{"ok":false,"error":…}`). Exit code 0, or 1 on a refusal or failure, or 2 on a bad command line.
 
-### Packaging
-
-`river-dictate`, `runink-voice-rs` (which ships `river-voice` and its s6 service) and
-`river-vision` are Arch-style packages listed in the River ISO profile's root package list, and
-the per-user s6 services (`/etc/s6/user-sv/river-dictate`, `/etc/s6/user-sv/river-voice`) are
-enabled through the profile's user-services list. `river-listen`'s own model is **not** in the
-image and no package builds it yet.
+- The model is asked to write out the text it sees, word for word, not to describe the picture. The chatbot then reasons over that text.
+- The image is treated as hostile: it is checked on its header alone before a pixel is decoded, decoded by River's own PNG and JPEG code, and the engine only ever sees a re-encoded, scaled-down copy.
+- **Limits:** at most **8 MiB**, **12 megapixels**, longest side **8192** px, shortest side **16** px, a **60 s** deadline, **200** lines and **6000** characters of text. Reading a full screenshot takes tens of seconds on a laptop processor without a GPU.
+- **Model directory:** `/usr/share/river-guide/vision`.
 
 ## What they store, and where
 
-- **river-voice** writes exactly one file: `$XDG_CONFIG_HOME/river-voice/settings.json` (or
-  `$HOME/.config/...`), mode `0600` in a `0700` directory, holding the on/off switch, the volume
-  and the default voice. **No text and no history.** It is a plain JSON file — not encrypted.
-- **river-dictate** keeps audio **in memory only**, and overwrites it with zeros once transcribed
-  or discarded (best effort — safe Rust cannot prove the optimiser kept the writes). No audio file
-  is written. Its log carries states, lengths and reasons, **never what was said**. The package
-  creates a per-user state directory `~/.local/state/river-dictate` for the service's own log.
+- **river-voice** writes one file: `~/.config/river-voice/settings.json` (mode `0600` in a `0700` directory, checked at every boot), holding the on/off switch, the volume and the default voice. **No text and no history.** It writes no core dump, because one would hold spoken text.
+- **river-dictate** keeps audio **in memory only** and overwrites it with zeros once it is transcribed or thrown away. No audio file is written. Its log carries states, lengths and reasons, **never what was said**.
 - **river-listen** logs neither audio nor text.
-- **river-vision** takes the image on stdin and writes only text to stdout; nothing read from the
-  image goes to stderr.
-- Before anything is spoken, `river-voice` applies the same redaction rules, in the same order, as
-  every other River text surface: private keys, secret assignments, tokens, key material,
-  e-mail addresses, MAC addresses and serials are replaced with `[redacted]`.
+- **river-vision** writes only the text it read, to stdout; nothing read from the image goes to its log.
 
-## Failure modes you will actually hit
+## Failure messages you may see
 
-**river-dictate** answers errors as codes: `busy`, `not_capturing`, `capture_failed`,
-`engine_failed`, `cancelled`, `bad_request: ...`. Startup refusals you will see:
+**river-dictate** answers errors as codes: `busy`, `not_capturing`, `capture_failed`, `engine_failed`, `cancelled`, `bad_request: ...`. When it cannot start:
 
 ```
 refusing to serve with a network (<detail>): run it in its own network namespace
@@ -139,91 +122,21 @@ XDG_RUNTIME_DIR is not set: there is no private directory for the socket
 <path> exists and is not a socket
 ```
 
-On success it prints `river-dictate: ready on <socket>` to stderr.
+A missing or changed model, or no `whisper-server`, is an error; there is no fallback.
 
-**river-voice** prints `river-voice: <error>` and exits 1, except that "nothing is listening on
-the socket" exits **3** with:
+**river-voice** prints `river-voice: <error>` and exits 1, except when nothing is listening on the socket, which exits **3** with `river-voice is not running`. An unknown voice name is `unknown voice "<name>"`. A request to speak from any program other than the chatbot, from another user or from root is refused before it is read. `river-voice check` confirms that the installed models and engine still match the lock.
 
-```
-river-voice is not running
-```
+**river-vision** reports `refused: <detail>`, `image: <detail>`, `model file <path>: <why>`, `model lock: <detail>` or `engine: <detail>`.
 
-Other messages: `unknown voice "<name>"`. A `say` from any program other than the chatbot is
-refused before a byte of the request is read, as is any caller that is another user or root.
-`river-voice check` is how you confirm the installed model still matches the lock.
+## What they do not do
 
-**river-listen / river-vision** model problems: `river-vision` reports `model file <path>:
-<why>`, `model lock: <detail>`, `onnxruntime: <detail>`, `image: <detail>` or `refused: <detail>`.
-`Whisper::open_verified` re-hashes every model file before loading and refuses on any difference,
-so a tampered or partially downloaded model fails at load rather than producing bad transcripts.
-
-**Expected quality limits.** On the published 11-second English sample, whisper-tiny int8 with 4
-threads measured 0 of 22 words wrong, 0.62 s from end of audio to text, 325 MB peak RSS. Only
-English has been run against real speech; French, Spanish and Portuguese go through the same code
-with no recorded sample.
-
-## What they do NOT do
-
-- They do **not** use the network. `river-dictate serve` refuses to start outside an empty network
-  namespace; `river-voice` runs the daemon in its own network namespace with only a downed
-  loopback; `river-vision` is run inside the sandbox by its caller.
-- `river-listen` does **not** capture audio, does **not** run as a daemon, has **no** push-to-talk
-  and **no** neural VAD, and does **not** resample. Each `transcribe` call loads the model afresh.
+- They do **not** use the network, and none of them sends anything to a server.
 - `river-dictate` does **not** record until asked and does **not** record two things at once.
-- `river-voice` does **not** speak for any program except the desktop chatbot. The control
-  commands (`stop`, `mute`, `volume`, `off`/`on`, `hold`) cannot make it speak.
-- `river-voice` does **not** keep what it said, and does **not** write a core dump (a core file
-  would hold spoken text).
-- `river-vision` does **not** understand images — no icons, colours or layout — and reads only
-  English characters. It does **not** open a file path.
-- None of them sends anything to a server, and none of them keeps audio on disk.
+- `river-voice` does **not** speak for any program but the desktop chatbot. Its control commands (`stop`, `mute`, `volume`, `off`/`on`, `hold`) cannot make it speak.
+- `river-vision` does **not** describe images, icons, colours or layout, and does **not** open a file path.
+- None of them keeps audio on disk.
 
-<!--
-Sources (file:line), all read on 2026-12-13:
-- river-rs/crates/ (directory listing: river-dictate, river-listen, river-voice, river-vision all
-  exist; no other voice-named crate)
-- river-rs/crates/river-dictate/README.md:7-10 (what it is; per-user daemon, offline, audio never
-  kept), :12-15 (the two command lines), :17-30 (socket path, modes, request/reply table, error
-  codes, languages), :32-45 (what it promises: nothing records until asked, busy, memory-only audio
-  zeroed, 30 s abandon, log has no content, no-network refusal, VAD parameters)
-- river-rs/crates/river-dictate/src/main.rs:24 (USAGE), :25 (MODEL_DIR
-  /usr/share/river-listen/whisper-tiny), :71-91 (serve: network refusal text, ready line)
-- river-rs/crates/river-dictate/src/server.rs:25-30 (default_socket and the XDG_RUNTIME_DIR error),
-  :32-45 (bind: 0700 directory and non-socket errors)
-- river-rs/crates/river-dictate/src/daemon.rs:29-55 (Settings defaults: 15 pre-roll, 10 tail,
-  1600 min samples, 30 s abandon, log on)
-- river-rs/crates/river-listen/README.md:7 (what it is), :11-24 (what is built and proven, incl.
-  open_verified re-hashing), :26-29 (the measurement), :38-45 (what is NOT built: no daemon, no
-  capture, no resampling, English only, model not in the image)
-- river-rs/crates/river-listen/src/main.rs:15 (exit codes), :24 (USAGE), :25-26 (languages)
-- river-rs/crates/river-voice/src/lib.rs:4-7 (what it is, chatbot only), :29-37 and :46-53
-  (error values and their text: "river-voice is not running", unknown voice)
-- river-rs/crates/river-voice/src/main.rs:4-8 (what it is), :26-29 (version), :31-43 (USAGE),
-  :45-47 (MODEL_DIR /usr/share/runink-voice/kokoro), :58-64 (exit 3 on NoDaemon)
-- river-rs/crates/river-voice/src/proto.rs:4-12 (socket, one JSON object per line), :22-44 (ops and
-  the caps: 64 KiB request, 4000 runes, queue 16, hold 600 s), :277-290 (socket resolution order)
-- river-rs/crates/river-voice/src/daemon/settings.rs:5-7 (settings.json, 0600 in 0700, nothing else
-  written), :24-33 (off by default, volume 80), :36-51 (path resolution)
-- river-rs/crates/river-voice/src/daemon/guard.rs:4-12 (no network, namespaces, low priority, no
-  core dumps), :29-38 (NICE 10, IOPRIO 7, 3 GiB address space, 256 files, RIVER_VOICE_NS)
-- river-rs/crates/river-voice/src/daemon/gate.rs:1-21 (chatbot may say; control may not; root and
-  other users refused before a byte is read)
-- river-rs/crates/river-voice/src/redact.rs:5-25 (redaction before speech, MARK "[redacted]", the
-  seven rule kinds)
-- river-rs/crates/river-vision/src/lib.rs:4-21 (what it does and does not; hostile-input handling),
-  :38 (DEFAULT_MODEL_DIR /usr/share/river-vision/ocr)
-- river-rs/crates/river-vision/src/main.rs:4-16 (commands, stdin-only, output shape, exit codes)
-- river-rs/crates/river-vision/src/limits.rs:31-44 (8 MiB, 12 Mpx, 8192/16 px, 30 s, 200 lines,
-  6000 chars)
-- river-rs/crates/river-vision/src/error.rs:11-25 (error texts, incl. "reading images is not
-  available in this build or install")
-- river-rs/README.md:29 (river-voice = local TTS, Kokoro-82M via ONNX Runtime)
-- river-rs/os/iso-profiles/river/Packages-Root:316-337 (river-dictate, runink-voice-rs and
-  river-vision in the profile's package list; the s6 user services)
-- river-rs/os/installer/lib/80-enable-s6.sh:175 (per-user services include river-dictate and
-  river-voice)
-- river-rs/packaging/river-dictate/PKGBUILD:16, :19, :27-28, :59-86 (what the package installs,
-  the s6 service and ~/.local/state/river-dictate)
-Not verified: that any of these run on a current image — nothing here was built or executed. The
-referenced docs/VOICE.md does not exist in this river-rs checkout.
--->
+## Related pages
+
+- [The desktop](desktop.md) has the chat window and its microphone button.
+- [The offline install guide assistant](install-guide-assistant.md) describes the on-device models the image carries.

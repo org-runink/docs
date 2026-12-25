@@ -4,7 +4,7 @@ title: "Migrations on BARN"
 description: "Run versioned, forward-only migrations on the tables of a commit group: Step and Migrator, the marker table, one commit per step, copy-verify-tombstone, seed_applied, per-tenant failure and the BARN-APPMIG codes."
 tags: [barn, developer]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/barn/developer-guide/migrations-on-barn/"
 
 # Migrations on BARN
 
-> **Next release.** The migration runner is in an open change to the store repository (the `migrate` module of `runink-appfs`). It is not on the main branch yet. Everything on this page is read from that change's code and tests (`rust/appfs/src/migrate.rs`, `rust/appfs/tests/migrate.rs`). Names may still change before it ships.
+> **On the main branch.** The migration runner is the `migrate` module of the `runink-appfs` crate, exported as `Migrator`, `Step`, `MigrateTx`, `Report` and `MigrateError`. Everything on this page is read from its code and tests.
 
 When the shape of your data changes, you migrate it: split a field, copy rows into a new table, retire an old one. The runner applies an ordered list of steps to the tables of one [commit group](../tables-and-groups-api/), records each step as done, and never applies a step twice.
 
@@ -146,7 +146,7 @@ Events never carry row payloads or keys. A refused step logs both a `refused` an
 
 ## Error codes
 
-Defined as constants in `rust/appfs/src/migrate.rs`. The change has no `ERRORS.md` for this family, so the meaning is the constant's own documentation and the cause is read from where the code raises it. `MigrateError` has `code()`, `scope()` and `step()`; its text starts with the code.
+Defined as constants in the `migrate` module. There is no separate error list for this family, so the meaning is the constant's own documentation and the cause is read from where the code raises it. `MigrateError` has `code()`, `scope()` and `step()`; its text starts with the code.
 
 | Code | Meaning | Raised when | What to do |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ title: "Sealing and keys"
 description: "Everything BARN stores is encrypted before it reaches the disk or the object store. There is no switch to turn this off. This page says what is sealed, how a sealed object is tied to its place, how to rotate a key, and what an"
 tags: [barn, developer]
 okf_version: "0.3"
-updated: "2026-12-07"
+updated: "2026-12-25"
 x-runink-product: barn
 x-runink-guide: developer-guide
 x-runink-group: "Tables and Storage"
@@ -37,7 +37,7 @@ Each object is sealed with envelope encryption, format version 2:
 2. The data key is wrapped by the key-encrypting key (the KEK). The wrapped key is stored with the ciphertext, so the object is self-contained.
 3. The blob records which KEK wrapped it, so the right key is chosen on read, including during a rotation.
 
-The KEK is 32 bytes, supplied base64-encoded (`docs/admin-guide.md`, section 3, in the store repository). For data sealed by the client (appfs and the object store client), the object server never sees a plaintext data key or the KEK: it stores sealed bytes.
+The KEK is 32 bytes, supplied base64-encoded. For data sealed by the client (appfs and the object store client), the object server never sees a plaintext data key or the KEK: it stores sealed bytes.
 
 ## One key per app
 
@@ -51,8 +51,8 @@ Sealing also authenticates where the object lives. The authenticated data (AAD) 
 
 | Layer | Bound to |
 | --- | --- |
-| appfs (`store/appfs`) | the app and the full key, which starts with `<app>/` and includes `tenants/<t>/` for a tenant root |
-| object store client (`store/objectstore`) | the bucket and the key |
+| appfs | the app and the full key, which starts with `<app>/` and includes `tenants/<t>/` for a tenant root |
+| object store client | the bucket and the key |
 
 The result: an object copied to another path, another tenant, another table or another app does not open. It fails instead of being served. So copying sealed objects between tenants or tables does not work.
 
@@ -94,19 +94,19 @@ The object server has its own setting for buckets marked `seal_at_rest`: a KEK f
 
 ## Rotate a KEK
 
-Because the KEK only wraps data keys, rotation re-wraps them. It does not re-encrypt bulk data. The order matters (`docs/admin-guide.md`, "Rotating the KEK"):
+Because the KEK only wraps data keys, rotation re-wraps them. It does not re-encrypt bulk data. The order matters:
 
 1. Put the **new** key in `TIDDE_ENVELOPE_KEK` and move the **old** key to `TIDDE_ENVELOPE_KEK_RETIRED`. Restart the workloads. Everything still reads, because the blob names the key that wrapped it. New writes use the new key only. For an app root, the retired KEKs derive retired app keys, so every app's tree stays readable.
 2. Re-wrap what is still under the old key. Run the reseal tool as a dry run first, then for real. It rewrites only objects that need it: format version 1 objects and objects wrapped by a retired key.
 3. Only when the tool reports no failures, remove `TIDDE_ENVELOPE_KEK_RETIRED`. Removing it earlier makes every object not yet re-wrapped permanently unreadable.
 
-What runs today: the reseal tool is the Go `cmd/reseal` (`-mode objects` and `-mode credentials`, `-n` for a dry run). The Rust object store client can report why an object needs resealing. A Rust reseal command is not verified in code.
+What runs today: the reseal tool is `reseal`, written in Rust. `reseal -mode objects` rewrites only the objects that are plaintext, in the older envelope format, or wrapped by a retired KEK, and is safe to run again after an interruption; `-n` is a dry run that prints the same counts and writes nothing, and `-force` rewrites everything. `reseal -mode credentials -dir DIR` only reports which credential bundles still need it and never writes, because a live process owns that directory. A failure is one `reseal: <why>` line and exit code 1.
 
 For a replicated object store node the equivalent is to mount the old KEK file as a retired file (`OBJECTD_KEK_RETIRED_FILES`) until the objects are re-wrapped.
 
 ## Objects from before encryption was unconditional
 
-The Go object store client still reads objects that have no envelope prefix and credential bundles marked unsealed. That lets a deployment start over a store that was plaintext. It does not encrypt them. Count and rewrite them with the reseal tool (`docs/admin-guide.md`, "Migrating data written before encryption was unconditional"). The Rust appfs backend does not read unsealed files at all.
+The Go object store client still reads objects that have no envelope prefix and credential bundles marked unsealed. That lets a deployment start over a store that was plaintext. It does not encrypt them. Count and rewrite them with the reseal tool. The Rust appfs backend does not read unsealed files at all.
 
 ## Failure modes
 

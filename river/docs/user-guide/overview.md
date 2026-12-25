@@ -4,7 +4,7 @@ title: "Runink River overview"
 description: "Runink River is a Linux desktop operating system that boots from a USB stick, installs onto an encrypted disk, and uses its own kernel, package repository and s6 service manager."
 tags: [river, user, overview]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-25"
 x-runink-product: river
 x-runink-guide: user-guide
 x-runink-group: "Getting Started"
@@ -25,13 +25,16 @@ Runink River is a Linux operating system for desktop and workstation computers, 
 - **An encrypted disk.** The installer puts the system on ZFS (a file system with built-in snapshots and redundancy) with native encryption, and the disk is unlocked by a passphrase you choose in the installer. Boot environments, which are bootable snapshots, let you roll back a bad update. See [ZFS and disk encryption](../admin-guide/zfs-encryption.md) and [Boot environments and rollback](../admin-guide/boot-environments.md).
 - **A firewall that starts closed**, and `river-sandbox`, a tool that runs code you do not trust in a box. See [Firewall](../admin-guide/firewall.md) and [river-sandbox](../admin-guide/sandbox.md).
 - **An installer that checks first.** It measures the machine, refuses hardware below the minimums, asks before it erases any disk, and asks you to choose the disk passphrase. See [Install](install.md).
-- **KDE Plasma, the desktop.** Plasma on Wayland only, in Runink's colours, with the Runink puppy on the boot menu and the wallpaper. It was chosen on 2026-12-11 and has not been built into an image or tried yet. See [The desktop](desktop.md).
+- **DEsk, the desktop.** A light desktop on Wayland only, in Runink River's colours, with the Runink puppy on the boot menu. See [The desktop](desktop.md).
+- **An on-device assistant that works offline.** The image carries small language, speech and vision models that run on your own computer with the ggml engines `llama-server` and `whisper-server`. Every model is fetched at build time from Runink's own weights store and checked against a pinned lock; nothing is downloaded on your computer. See [The offline install guide assistant](install-guide-assistant.md) and [Voice, dictation and reading screenshots](voice-and-dictation.md).
 
 The name is always "Runink River" in full: a bare "River" is the name of an unrelated Wayland compositor. Package and command names such as `runink-*` and `river-*` keep their spelling.
 
-## Status, 2026-12-12
+## Status, 2026-12-25
 
-**The desktop.** The desktop is now KDE Plasma on Wayland only ([The desktop](desktop.md)). The change is in the source tree, but no image has been built with it, so every desktop statement on these pages about Plasma is untried. The measurements below come from the build of 2026-12-11, which still had the previous desktop (DEsk): it started a live desktop in a virtual machine with as little as 4 GiB of memory, reaching the sign-in screen in 28 to 91 seconds. The spread comes mostly from whether the host machine had the image cached already, not from the memory size, so treat these as rough. Plasma's start time has not been measured.
+**The desktop.** The desktop is DEsk on Wayland only ([The desktop](desktop.md)). River tried KDE Plasma for a short while in December 2026 and went back to DEsk on 2026-12-20; no image built since then has been booted and checked by us. The build of 2026-12-11, which had DEsk, started a live desktop in a virtual machine with as little as 4 GiB of memory, reaching the sign-in screen in 28 to 91 seconds. The spread comes mostly from whether the host machine had the image cached already, not from the memory size, so treat these as rough.
+
+**The on-device models.** Every installer image (ISO) carries the same small models: a fast assistant model, a safety guard, embedding and reranking models, a screenshot reader, speech to text and text to speech. A large general model comes in a package of its own and is used only on machines with enough memory (about 48 GB). River with the assistant runs on a 16 GB machine. A machine can also use an inference server that is already running on its network instead of its own models; the installer asks.
 
 ### What is in place today
 
@@ -45,10 +48,10 @@ Everything below was run in a virtual machine or by automated tests unless it sa
 | Updates as a new boot environment | A failed upgrade cleans up and leaves the old system untouched, on a real ZFS pool | A completed upgrade followed by a restart; the installer does not use it |
 | Self-care programs | The doctor and the janitor are in the image and pass their automated tests | Weeks of use on a real machine |
 | Cluster agent | Three nodes with mutual TLS agree on a plan and refuse one that would lose a quorum, in tests on one machine | Separate machines |
-| Cloud image | A smaller cloud and headless install that leaves out the model files and fetches them at first boot | A published cloud image |
-| Build and checks | The installer's package tools and the build lints now run as Rust programs; the older Go programs are still in the source tree | Removal of the Go programs |
+| Cloud image | A smaller cloud and headless install that carries no assistant, no agents and no model files, and can use a shared inference server | A published cloud image |
+| Build and checks | The installer's package tools, the build lints and the build tools run as Rust programs; the older Go programs have been removed from the source tree | A full image build and boot with every Rust replacement |
 
-**Not in place:** a signed release, a boot on real hardware, an image with the new KDE Plasma desktop, spoken dictation working in a test machine, signed build provenance (SLSA), and the benchmark runs.
+**Not in place:** a signed release, a boot on real hardware, a checked boot of an image built since the return to DEsk, spoken dictation working in a test machine, signed build provenance (SLSA), and the benchmark runs.
 
 ### Detail
 

@@ -4,7 +4,7 @@ title: "Choosing a package"
 description: "Find the runi package for the job you are doing: statistics, forecasting, change detection, language-model output, storage, configuration and caching."
 tags: [runi, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -61,6 +61,7 @@ only one you take.
 | Keep append-only versioned tables with time travel, no database | [`barn`](../developer-guide/pkg-barn.md) |
 | Make records nobody can quietly rewrite | [`chain`](../developer-guide/pkg-chain.md) |
 | Record who connected, behind a TLS-terminating proxy, defensibly | [`ingress`](../developer-guide/pkg-ingress.md) |
+| Send logs and metrics to an OpenTelemetry collector, with no dependencies | [`otlp`](../developer-guide/pkg-otlp.md) |
 
 ## Reading configuration
 
