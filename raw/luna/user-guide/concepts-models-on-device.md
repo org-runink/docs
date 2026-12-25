@@ -1,10 +1,10 @@
 ---
 type: Concepts
 title: "On-device model card"
-description: "Model card for the on-device model (free tier and offline chat). User behaviour only."
+description: "The on-device model keeps Luna answering on your phone, during the free trial, offline, and after the day's deeper conversations are used."
 tags: [luna, user, model-cards]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Model Cards"
@@ -14,56 +14,53 @@ resource: "https://docs.runink.org/luna/user-guide/concepts-models-on-device/"
 
 # On-device model card
 
-The on-device model is the small model that runs on your phone and answers when the server model is not used; this card says what it does and cannot do.
-
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+The on-device model means Luna is always there. It is a small model that comes with the Runink LUNA app from Google Play and runs
+entirely on your phone, so a conversation does not need a connection. It is how Luna chats during the free trial, and
+it keeps Luna answering when you are offline or when your deeper conversations on Luna Plus are used for the day. This card says
+what it does, what it reads and where it stops.
 
 Terms used on this page:
 
-- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
-- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
-- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
-
-> **Note:** **Status: built, not yet available in a store.** The model comes with the Android
-> app: it is installed together with it, about 392 MB. If it is missing (a test build made
-> without it), the app says the on-device model is not available rather than answering.
+- **Free trial**: the first 14 days, with one training plan and one meal plan you can follow and change.
+- **Luna Plus**: the subscription through Google Play that adds Runink's server model, photos, server speech and Luna's growth.
 
 ## What it does
 
 The on-device model gives Luna's chat replies on your phone:
 
-- On the **free tier**, it is how Luna chats. Replies are shorter than on the server model.
-- When the **connection is lost**, the app uses it so the conversation can go on.
-- On the paid plan, when the **day's deeper server conversations are used up**, it keeps Luna answering for the rest of the day. Luna never stops answering and never scolds; the app shows a calm note near the message box only when one conversation is left or none.
+- During the **free trial**, it is how Luna chats.
+- When the **connection drops**, the conversation goes on from the phone.
+- On **Luna Plus**, when the day's deeper server conversations are used, it keeps Luna answering for the rest of the day. Luna never stops answering and never scolds; a calm note near the message box appears only when one conversation is left or none.
 
 Replies from the phone are labelled as such in the chat.
 
 ## What it reads
 
-Your message, the last couple of turns of the conversation (shortened), and your tone setting. If the phone has not reached the server, it uses the last tone it saw. The model runs entirely on the phone, and no server model is
-asked to answer it. It does not read your journal, plans or memory.
+Your message, the last couple of turns of the conversation (shortened), and your tone setting. Everything stays on the
+phone: no server model is asked to answer.
 
 ## What it produces
 
-A short chat reply, as text or read aloud by the phone's own voice. It uses Luna's default voice: the on-device model has no aspect of its own.
+A short chat reply, as text or read aloud. On Android, Runink's own server voice speaks it; when the server cannot (for
+example offline), the phone's own voice says it.
 
-## What it will not do
+## Care first
 
-- **No health answers.** Health questions wait for a connection. Luna says so ("On the free plan I answer from this phone, and I don't answer health questions from it. Please ask a professional."; offline: "Ask me again when you are back online."). The phone treats a wide range of health words this way on purpose: a false alarm costs one "ask me again", a wrong answer could cost more.
-- **Care first.** If a message suggests you may be in danger, the app shows its fixed supportive message, which points to emergency services and a crisis line, instead of a model answer. This runs before the model and does not need it. A reply that would help someone harm themselves, push an eating disorder or state a lethal dose is replaced by the same message.
-- **No actions.** It only writes a reply. It does not save plans, change your data or act outside the phone.
-- **No photos, documents, speech-to-text or plans.** Those need the server model (Luna Plus, the paid plan, not on sale yet).
+- **Health questions wait for Runink's server model.** Luna says so ("On the free plan I answer from this phone, and I don't answer health questions from it. Please ask a professional."; offline: "Ask me again when you are back online."). The phone treats a wide range of health words this way on purpose: a false alarm costs one "ask me again", a wrong answer could cost more.
+- **Danger gets a fixed, caring reply.** If a message suggests you may be in danger, the app shows its fixed supportive message, which points to emergency services and a crisis line. This runs before the model and works with no connection. A reply that would help someone harm themselves, push an eating disorder or state a lethal dose is replaced by the same message.
+- **It only writes a reply.** It saves no plans and changes none of your data.
+- Photos, documents, server speech recognition and plan changes by conversation run on Runink's server model with Luna Plus.
 
 ## Model
 
-A small open model (Apache-2.0 licensed), compressed to run on a phone. It is far smaller than the server model.
+Qwen3-0.6B, an open model under the Apache-2.0 licence, in a compressed form of about 640 MB. It is installed together
+with the Android app from Google Play. Its licence is listed in the app under Open-source licences.
 
 ## Where it runs
 
-On your phone (Android). It is not
-available in the web test build.
+On your Android phone.
 
-## Scope
+Like every part of Luna, it is a coaching companion, not a medical, mental-health or emergency service. See the
+[Safety model card](/luna/user-guide/concepts-models-safety).
 
-- It is a smaller model than the server model: expect shorter and simpler answers, and less memory of the conversation.
-- Like every part of Luna, it is not a medical, mental-health or emergency service. See [Safety model card](/luna/user-guide/concepts-models-safety).
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).

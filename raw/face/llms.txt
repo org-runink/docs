@@ -1,6 +1,6 @@
 # Runink FACE Documentation
 
-> Zero-trust supply chain and operational intelligence: Direct Corpus Interaction, TOON inference, digital twins, live MQTT sensors, OCR forms, and voice agents.
+> Supply chain and operational intelligence: Direct Corpus Interaction, TOON inference, digital twins, live MQTT sensors, OCR forms, and voice agents.
 
 Product hub: https://docs.runink.org/face
 Full site index: https://docs.runink.org/llms.txt
@@ -65,6 +65,7 @@ Full site index: https://docs.runink.org/llms.txt
 - [Stock & demand](https://docs.runink.org/raw/face/user-guide/agent-stock-and-demand.md): Agent: the fulfilment agent (fulfilment in ExecuteLoop), working with FACE's statistics engine.
 - [Voice dispatch](https://docs.runink.org/raw/face/user-guide/agent-voice-dispatch.md): Agent: the voice dispatcher (voice), behind the phone line and the calling screen. The FACE app's navigation has no calling page today: the calling screen is not one of its routes.
 - [Yard & transport](https://docs.runink.org/raw/face/user-guide/agent-yard-and-transport.md): Agents: the twins orchestrator (twins), the route twin (route_twin) and the common operational picture (cop), with the yard, border, custody and disruption cards.
+- [learning-memory](https://docs.runink.org/raw/face/user-guide/learning-memory.md)
 
 ## Developer Guide
 
@@ -91,6 +92,7 @@ Full site index: https://docs.runink.org/llms.txt
 - [Store interest](https://docs.runink.org/raw/face/developer-guide/api-store-interest.md): StoreInterestService counts what customers wear per store zone and hour, aggregate only, and turns it into store-layout suggestions and market-signal cards a person approves.
 - [Factory model and application metadata](https://docs.runink.org/raw/face/developer-guide/api-factory-model-and-metadata.md): BimService generates a proposed factory information model (IFC4) from a tenant's own twin data; FaceMetadataService serves the app's text, menus and labels to a device before sign-in.
 - [Local Development Setup](https://docs.runink.org/raw/face/developer-guide/local-development-setup.md): Set up a workstation to build and run FACE: the variables the backend refuses to start without, the tidde dev stack, Go and protobuf codegen, and the Flutter cockpit.
+- [judgement-ladder](https://docs.runink.org/raw/face/developer-guide/judgement-ladder.md)
 
 ## Admin Guide
 
@@ -167,3 +169,4 @@ Full site index: https://docs.runink.org/llms.txt
 - [Política de privacidad de la app FACE (ES)](https://docs.runink.org/raw/face/admin-guide/privacy-es.md): Política de privacidad de la app FACE para Android: qué recopila, qué no, quién recibe los datos, cuánto tiempo se conservan y cómo eliminar tu cuenta.
 - [Politique de confidentialité de l'application FACE (FR-CA)](https://docs.runink.org/raw/face/admin-guide/privacy-fr-ca.md): Politique de confidentialité de l'application FACE pour Android : ce qui est recueilli, ce qui ne l'est pas, qui reçoit les données, la durée de conservation et la suppression de votre compte.
 - [Política de privacidade do app FACE (PT-BR)](https://docs.runink.org/raw/face/admin-guide/privacy-pt-br.md): Política de privacidade do app FACE para Android: o que é coletado, o que não é, quem recebe os dados, por quanto tempo são mantidos e como excluir sua conta.
+- [ralph-agent-loop](https://docs.runink.org/raw/face/admin-guide/ralph-agent-loop.md)

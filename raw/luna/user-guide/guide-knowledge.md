@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "What Luna remembers"
-description: "See, change and forget the facts Luna keeps about you."
+description: "Luna remembers your goals, limits and routines only after you say yes, and you can see, change or forget every fact in one screen."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,16 +14,13 @@ resource: "https://docs.runink.org/luna/user-guide/guide-knowledge/"
 
 # What Luna remembers
 
-A screen that lists the facts Luna keeps about you and lets you change or forget them.
+Luna remembers what matters about you, such as an injury to work around, a rest day or a goal, so
+you never have to repeat yourself. You stay in charge of it: nothing you state is saved without your
+yes, and one screen shows everything Luna keeps, where each fact came from and how sure Luna is.
+Change any fact, forget it, or forget everything at once.
 
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
-
-Terms used on this page:
-
-- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
-
-**⋯ → Profile & connections → What Luna remembers.** The screen lists everything Luna keeps
-about you as short facts. The link is always there; if Luna holds nothing, the list says so.
+**Profile → Settings → Your data → What Luna remembers.** If Luna keeps nothing yet, the screen
+says so.
 
 ## What is listed
 
@@ -31,37 +28,45 @@ Facts are grouped by kind:
 
 | Kind | What it holds |
 | --- | --- |
-| Your goals | What you said you are working toward |
+| Your goals | What you are working toward |
 | Your preferences | What you like and dislike |
 | Your limits | An injury or pain, an allergy, anything Luna must work around |
 | Your routines | Rest days and habits |
 | What helped | Things that worked for you |
+| Other things Luna keeps | Anything else you confirmed |
 
 Each fact shows:
 
 - **Where it came from:** "You said this" or "Luna noticed this".
 - **How sure Luna is:** "Luna is fairly sure", "Luna thinks so" or "Luna is not sure".
-- **When** it was last seen.
-- A note when Luna has **two versions** of the same fact, or has not seen it for a long time and so **holds it loosely**.
+- **When** Luna last saw it.
+- A note when Luna has **two versions** of the same fact, or has not seen it in a long time and **holds it loosely**.
 
 ## Change or forget
 
-- **Change** replaces the words of a fact with your own. Your edit decides: Luna treats it as what you said.
-- **Forget** removes one fact, after you confirm. Luna will not keep it.
-- **Forget everything** forgets every fact on this screen. You must type the phrase shown on the screen to continue. It does not touch your plans, meals or chat history.
+- **Change** puts the fact in your own words. Your edit decides: Luna treats it as what you said.
+- **Forget** removes one fact after you confirm. Luna will not keep it.
+- **Forget everything** clears every fact on this screen after you type FORGET EVERYTHING. Your plans, meals and chat history stay as they are.
 
 If the server cannot be reached, the screen says nothing was changed. Reading, changing and
-forgetting stay available on a free account that has become read-only.
+forgetting keep working after the free trial's 14 days, too.
 
 ## How facts get here
 
-- **You say it.** When you state an allergy, an injury or pain, a rest day or a goal about yourself in the first person, Luna offers to remember it. Nothing is saved until you say yes. This works in English and only on turns the model answers. Someone else's allergy, a question or a denial is never offered.
-- **Luna notices it.** Luna may note something from how you use the app. It never records an injury, pain or allergy that way; those come only from you.
+- **You say it, Luna asks.** When you state an allergy, an injury or pain, a rest day or a goal about yourself in English, in a chat that Runink's server model answers, Luna offers to remember it with a Confirm or Not now card. Only Confirm saves it, in your own words. Someone else's allergy, a question or a denial is never offered.
+- **Only from you.** An injury, pain, allergy, goal or preference is never guessed; it is on this screen because you confirmed it.
 
-## What the facts are used for
+## How Luna uses them
 
-Luna checks the training plans and meal targets it proposes against your limits (see
-[How Luna checks a proposal](/luna/user-guide/concepts-conscience)). In chat, your facts are given to the model as background data
-for that turn, never as instructions.
+Luna checks the training plans and meal targets it proposes against your limits before you see
+them (see [How Luna checks a proposal](/luna/user-guide/concepts-conscience)). In chat, your facts
+reach the model as background for that turn, never as instructions.
 
-See also [Privacy and data](/luna/user-guide/guide-privacy) and [Erase my data](/luna/user-guide/guide-erase-data).
+## Long-term memory of your chats
+
+Beyond these facts, Luna remembers your earlier conversations. Raw chat is kept for 90 days; after
+that, each day is condensed into a digest of your own words that stays in Luna's long-term memory.
+Deleting a turn in **Session history** means Luna will not recall it any more, and clearing your
+history removes the digests too. See [Privacy and data](/luna/user-guide/guide-privacy).
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).

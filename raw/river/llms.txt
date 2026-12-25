@@ -20,6 +20,7 @@ Full site index: https://docs.runink.org/llms.txt
 - [Runink River frequently asked questions](https://docs.runink.org/raw/river/user-guide/faq.md): Short answers about what Runink River is, whether you can download it yet, which hardware it needs, how its disk encryption and s6 init behave, and what to do after an install.
 - [Troubleshooting Runink River](https://docs.runink.org/raw/river/user-guide/troubleshooting.md): Error messages from the USB stick, installer, passphrase prompt, desktop login, kernel updates, firewall and sandbox, what each means and how to fix it, plus a rescue procedure from the live medium.
 - [Runink River releases and versions](https://docs.runink.org/raw/river/user-guide/releases-and-versions.md): How Runink River releases are named, what a release contains, the checks a release must pass before it is published, which versions are supported, and why no signed release exists yet.
+- [voice-and-dictation](https://docs.runink.org/raw/river/user-guide/voice-and-dictation.md)
 
 ## Developer Guide
 

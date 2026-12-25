@@ -1,10 +1,10 @@
 ---
 type: Architecture
 title: "LUNA architecture"
-description: "Public-safe architecture: the app, the on-device model, the backend and the safety layers, and how they fit."
+description: "How Runink LUNA is built: an Android app with its own on-device model, a Rust server on Runink's own infrastructure, Runink's own inference, encrypted BARN storage, and a safety layer on every reply."
 tags: [luna, developer, architecture]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: developer-guide
 x-runink-group: "Architecture"
@@ -14,113 +14,100 @@ resource: "https://docs.runink.org/luna/developer-guide/architecture/"
 
 # LUNA architecture
 
-How LUNA is put together, from the phone to Runink's servers, and where each safety check sits.
-
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
-
-Terms used on this page:
-
-- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
-- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
-- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
-- **Not verified**: the label on a proposal that Luna's check could not confirm.
-
-LUNA has three parts: the **app** on your phone, the **on-device model** inside
-it, and the **LUNA backend** that runs on Runink's own servers next to Runink's
-own inference.
+Runink LUNA runs on Runink's own stack from end to end. The Android app carries a small model of its own, the server is
+a single Rust service on Runink's infrastructure, every model runs on Runink's own inference, and every record is
+encrypted in Runink's BARN storage. No third-party AI API is in the path, and every reply passes the safety layer
+before it reaches you. This page shows how the parts fit.
 
 | Where | Part | Talks to |
 | --- | --- | --- |
-| Your phone | The LUNA app | The on-device model, the phone's voice and speech recogniser, Health Connect (read-only, Android), a public weather service (only if you switch weather on), the LUNA backend over TLS |
+| Your phone | The LUNA app (Android, from Google Play) | The on-device model, the phone's own voice and speech recogniser as a fallback, Health Connect (read-only), MET Norway's weather service, map tiles, and the LUNA server over TLS |
 | Your phone | The on-device model | Nothing outside the phone |
-| Runink | The LUNA backend | Runink inference (text, vision, speech-to-text) and your encrypted data |
-| Runink | App metadata | The app's labels, strings, menus and value sentences, stored as tables in BARN and read by the app, per area and language. See App text and labels below. |
+| Meta smart glasses | LUNA's glasses pages | The LUNA server, through the pages at luna.runink.org/glasses/ |
+| Runink | The LUNA server | Runink inference (text, vision, speech) and encrypted BARN storage |
+| Runink | App text | Labels, menus and fixed sentences in five languages, stored as tables in BARN and read by the app |
 
 ## The app
 
-One Flutter code base builds the Android and iOS apps, plus a web build used
-only for testing. The home is Luna, the daily cards and the chat card. The other screens (plans,
-pantry, body, activity, pets, memory, history, reminders, settings, the
-companion picker) open from there. The app:
+One Flutter code base builds the Android app, published on
+[Google Play](https://play.google.com/store/apps/details?id=org.runink.luna) as `org.runink.luna`. The home is Luna,
+the daily cards and the chat card; plans, pantry, body, activity, pets, memory, history, reminders and settings open
+from there. The app:
 
-- keeps the session in the phone's secure keystore (the web test build keeps it in memory only);
+- signs in with Google, and keeps the session in the phone's secure keystore;
+- keeps no app state on the phone: settings are a record in the account, read at sign-in;
 - draws the companion on the device, with no model involved;
-- reads steps, body and sleep from Health Connect (Android, read-only), and never lets you type steps;
-- speaks replies with the phone's own text-to-speech only (no server voice is used for replies);
-- scans EAN and UPC barcodes with the camera to open the nutrition-label card with empty figures; no product lookup is done, so no nutrition number is filled in for you;
-- fetches local weather itself, straight from a public weather service, only when you switch it on. The backend never sees it;
-- shows its own text in English, Spanish, French and Portuguese, following the phone's language.
+- reads steps, body and sleep from Health Connect, read-only, with your permission;
+- speaks Luna's replies in Runink's own server voice, with the phone's own voice for any sentence the server cannot voice in time, and sends your voice to Runink's speech recognition on Luna Plus;
+- scans EAN and UPC barcodes to open the nutrition-label card, ready for the figures from the pack;
+- shows its text in English, Spanish, French, Portuguese or Italian.
 
 ## The on-device model
 
-The free plan chats with a small open model that runs on the phone. The app
-also uses it when the connection is lost, and for a paid account whose daily
-server allowance is used up. Health questions asked of the on-device model are
-declined with a pointer to a professional, and a message that suggests you may
-be in danger gets a fixed supportive reply and a pointer to emergency and
-crisis lines. See the [On-device model card](/luna/user-guide/concepts-models-on-device).
+The app ships with Qwen3-0.6B, a small open model that runs entirely on the phone. It carries chat during the free
+trial, when the connection drops, and on Luna Plus after the day's deeper conversations are used. Health questions
+wait for the server model, and a message that suggests danger gets a fixed supportive reply with a pointer to
+emergency and crisis lines, even offline. See the [On-device model card](/luna/user-guide/concepts-models-on-device).
 
-## The backend
+## The server
 
-The backend is a gRPC service (package `luna.v1`; gRPC-Web for the test web
-build). It holds no model itself. It serves app text (see below). For every request it:
+The LUNA server is one Rust binary that speaks gRPC (package `luna.v1`) over TLS. It holds no model itself. For
+every request it:
 
-1. checks that the session belongs to an approved account (the gate runs before any handler);
-2. checks what the account's plan allows;
-3. runs the service (chat, voice, photos, training, nutrition, habits, profile, pets);
-4. runs the safety layers below before a reply is shown, spoken or saved.
+1. checks the session (deny by default: no valid session, no handler);
+2. checks what the account's plan allows (free trial, read-only, or Luna Plus);
+3. runs the service: chat, voice, photos, training, nutrition, habits, profile, pets, app text;
+4. runs the safety layer before a reply is shown, spoken or saved.
 
-## Safety layers
+The same server serves the Meta smart glasses pages: plain web pages that show today's plan, log sets with a rest
+countdown, list streaks and let the wearer ask Luna. The glasses are paired from the phone under Settings > Meta
+glasses with a 6-character code, and every glasses page goes through the same checks as the app.
 
-These apply to what Luna says and proposes. Detection details are not published.
+## The safety layer
+
+These apply to everything Luna says and proposes. Detection details are not published.
 
 | Layer | What it does for you |
 | --- | --- |
-| Input rules | Some messages are stopped before any model is called. |
-| Crisis handling | A message that suggests you may be in danger gets a fixed supportive reply and a pointer to a hotline, not a model's improvisation. Replies are reviewed for the same before they are shown, spoken or saved. |
-| No diagnosis | A sentence that names a condition as what you have, or tells you to take a medicine or supplement, is replaced by a fixed sentence. Repeating a condition you named yourself is allowed. |
-| Grounding | A sentence that states a figure about your own record (steps, weight, days) must match what the request held; a mismatch is replaced. General coaching figures are not checked. Plan commentary and meal descriptions lose any sentence with a figure or date the call was not given. |
-| Catalogue only | A training plan can use only movements from the movement catalogue. Invented movements are dropped and reported. |
-| Computed nutrition | Calorie and macro targets are computed by the server and refused without a real body mass. A model never produces them. |
-| Conscience | A training draft or meal targets are checked against the limits, body mass and age you stated. A blocked movement is left out and the reply says so. Six aspects review a training draft or meal targets and vote; any block stops it, and a split goes to you. The check can hold a proposal; it never turns a stop into an offer. Each check leaves a trace you can reopen. |
-| Verdicts | A proposal that could not be confirmed is marked "not verified". |
-| Untrusted content | Photos, transcripts, documents and model output are fenced as data and never obeyed. |
+| Message screening | A message that tries to change Luna's instructions is stopped before any model acts on it. |
+| Crisis layer | Fixed rules review every reply. On the server, a crisis model also reads what you type and reviews complete replies. A reply that could harm someone in crisis is replaced by a fixed supportive message with a pointer to emergency and crisis lines. |
+| No diagnosis | In English replies, a sentence that names a condition as what you have, or tells you to take a medicine or supplement, is replaced by a fixed sentence. |
+| Grounding | A sentence that states a figure about your own record must match what Luna holds. Plan commentary and meal descriptions lose any figure or date the request did not contain. |
+| Catalogue only | Training plans use only movements from the catalogue of 868. Invented movements are dropped and reported. |
+| Computed nutrition | Calorie and macro targets are computed by the server from a real body mass. |
+| Conscience | Training drafts and meal targets are checked against your stated limits, body mass and age, and reviewed by Luna's aspects. A blocked item is left out and the reply says so. See [How Luna checks a proposal](/luna/user-guide/concepts-conscience). |
+| Verdicts | Each model proposal you might act on is judged before you see it; one that could not be confirmed is marked "not verified". |
+| Untrusted content | Photos, transcripts and documents are treated as data, never as instructions. |
 | Confirm first | A model never writes your data. A change proposed in chat is applied only when you confirm it. |
 | Honest saving | A reply that could not be saved is marked "not saved". |
-| Caps | Hourly caps on shared model use, and at most 3 images per request. |
-
-## App text and labels
-
-LUNA keeps the text a person reads (labels, strings, menus and value sentences, in English, Spanish, French and Portuguese) as **app metadata in BARN**, the platform's storage engine, instead of only in the app's code. Each area of the app has its own tables, named `meta_<area>_<name>`, and each row is keyed by the localisation key, with one value per language. App metadata is product text only: no user data is ever in it.
-
-How it is built:
-
-1. **Seeds**: the text is written into one seed file per area, generated from the app's translation files and from the text in the backend.
-2. **Loading**: each seed is applied by an ordered migration step (a Migrator Step) that runs once. One table group is committed per area, with a marker table, `appfs-migrations`, that records which steps have run, so a change is applied whole or not at all.
-3. **Reading**: the app reads one area at a time through a read-only service method. The reply carries a version tag, so the app can cache and revalidate, and the app keeps the last text it received on the device. A tiny baked bootstrap set of about ten strings stays in the app so it can always show an error or offline state.
-4. **Safety floors stay in code**: fixed safety text, such as the supportive crisis reply, stays baked in the code on purpose. It never depends on a table or a connection.
-5. **Hardcode ratchet**: a check counts the user-facing text still baked into the app and fails if the count rises, so it can only go down.
-
-The seeds, the inventory of text, the ratchet check and the Dart client are in place, and so are the loader, the read service and the screen swap. The loader and the metadata read live in the server (`luna_data::appmeta`), and the read service, `MetaService`, has two calls: list the rows of the areas you ask for in one language, and read only their version. Screens read their text through it. If `MetaService` answers "unimplemented", this deployment does not serve it and the app stays on its bundled text.
-
-The app's own data is stored on BARN as well. The server keeps ten record families (chat turns, habit events, avatars, plans, body, training log, pets, judgements, server turns and conscience traces) in a BARN data group named `luna`, and the app text above in a separate metadata group named `luna-appmeta`. Storage, reset, erase and a one-shot migration tool are in place. See the [LUNA data model](/luna/developer-guide/developers-data-model) for what each family holds.
+| Fair use | Hourly limits per account on shared model use, so one account never slows the others. |
 
 ## Inference
 
-Text, vision and speech-to-text run on Runink-operated inference. No
-third-party AI API is called. The base text model is an open-weights model (see
-the **model cards**).
+Text, vision, speech recognition and Luna's server voice run on Runink's own inference: open-weights models served on
+Runink's servers. No third-party AI API is called. On Luna Plus, a longer streak gives chat more
+context, longer answers and, at 30 days, the faster lane. See the [Model cards](/luna/user-guide/concepts-models-index).
 
 ## Storage
 
-Your data is encrypted, private to your account, and kept on Runink's own BARN
-storage. Nothing is shared between accounts. Memory of earlier conversations
-is kept with it and recalled by keyword match, not by embeddings. See the
-[LUNA data model](/luna/developer-guide/developers-data-model).
+All application state lives in **BARN**, Runink's storage engine. Each account's records are encrypted at rest and
+private to that account; nothing is shared between accounts. Memory of earlier conversations is recalled by keyword
+match. Conversations are kept for 90 days and then condensed into a short summary of what the person said. App text
+lives in its own BARN group and holds no personal data. See the [LUNA data model](/luna/developer-guide/developers-data-model).
+
+## App text and labels
+
+The words a person reads (labels, menus and fixed sentences, in five languages) are app metadata in BARN, one table
+group per area of the app, each row keyed by its localisation key with one value per language. The server loads the
+text from seeds at start-up, and the app reads one area at a time through the read-only `MetaService`, with a
+version tag so it can cache and revalidate. Fixed safety text, such as the supportive crisis reply, stays in the code on
+purpose, so it never depends on a table or a connection.
 
 ## What never happens
 
 - No third-party AI API is called.
 - Conversation text is not routinely written to server logs.
-- No health number is invented: steps are counted by the phone, loads come only from sets you logged, and body figures carry where they came from.
+- No health number is invented: steps come from Health Connect or are marked as typed, loads come only from sets you logged, and body figures carry where they came from.
 - Luna does not diagnose.
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).

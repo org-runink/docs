@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Levels, traits and skills"
-description: "Levels, step traits and persona skill paths, as a person sees them."
+description: "Streak days earn points, points buy permanent levels, and walking earns traits that give Luna new coaching skills."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-25"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -14,101 +14,71 @@ resource: "https://docs.runink.org/luna/user-guide/guide-level-economy/"
 
 # Levels, traits and skills
 
-Your streaks earn points, points buy levels, and walking earns traits that unlock persona skills.
-
-LUNA is Runink's personal companion app for habits, training and meals, and **Luna** is the one named companion you talk to. LUNA is in development and not yet in any app store; access is for approved accounts only.
+In Runink LUNA, the days you keep turn into growth you can see. Streak days earn points, points buy levels, and levels never go down. Walking earns traits, and traits with levels give each aspect new skills, such as training plans with week-by-week progression. A bad week never costs you a level.
 
 Terms used on this page:
 
-- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist). There is one Luna with one memory; the aspect only says which expertise answers.
-- **Free tier**: the plan every approved account starts on. Chat runs on the phone's own small model, features that need Runink's server model are not included, and the account turns read-only 14 days after LUNA first sees it.
-- **Luna Plus**: the paid plan. It is not on sale yet. It adds Runink's server model and Luna's growth (levels, forms and skills).
-- **Persona skill**: an optional ability of one aspect (for example Day Shape for the keeper) that unlocks as Luna grows.
+- **Aspect**: one of Luna's six areas of expertise (counsel, trainer, nutritionist, keeper, muse, naturalist); one Luna, one memory.
+- **Luna Plus**: the subscription through Google Play that adds Runink's server model, photos, server speech and Luna's growth.
 
-Luna grows as your streaks hold. Your streaks earn points, points buy **levels**, and the
-walking you do earns **traits** that unlock persona skills. All of it is worked out from what
-you actually logged; there is no separate points account that can drift.
+## Points
 
-## Points and levels
+Every kept day in a current streak earns points (see [Habits and streaks](/luna/user-guide/guide-habits-and-streaks) for what counts as a kept day). Training, meals and steps each earn on their own.
 
-Training, meals and steps each keep a streak. A day counts toward a streak when:
-
-| Streak | A day counts when |
+| Day of the streak | Points per day |
 | --- | --- |
-| Training | You logged a session that day |
-| Meals | You kept at least four fifths of that day's meals |
-| Steps | You reached at least four fifths of your daily step goal |
+| Days 1 to 7 | 1 |
+| Days 8 to 14 | 2 |
+| Day 15 onward | 3 |
 
-Only the **current, unbroken run** of each streak earns points. Day 1 to 7 of a run earn 1
-point each, day 8 to 14 earn 2, and day 15 onward earn 3. A run is broken by a missed local
-day; today being unfinished does not break it. When a run breaks, its unspent points stop
-existing.
+Only the current, unbroken run earns. When a run breaks, its unspent points expire and the next run starts at 1 point a day again.
 
-Points buy Luna **levels**, from level 0 up to a maximum of **10**. Reaching level *N* costs
-*N* x 10 points, so level 1 costs 10 and level 10 costs 100.
+A steps day reached only with typed steps keeps the streak going but earns no points. Points for steps come from what your phone counts.
 
-**Levels never go down.** A broken streak can leave your balance at zero, but a bought level
-stays bought. Luna never gets worse because of a bad week, and there is no shaming.
+## Levels
 
-The level ring on the home screen reads "Lv" and the level, and its arc shows points toward the
-next level. Its tooltip shows the points you have and what the next level costs, your habit score, and a
-tier name (baseline, standard or priority; standard starts at level 4 and priority at level 7).
-When you can afford the next level, the ring turns gold and reads "Level *N* is ready — tap to
-level up! (*X* pts)". Tapping it buys the level. At level 10 it reads "Luna is at the highest
-level".
+Points buy Luna **levels**, from 1 up to 10. Level *N* costs *N* × 10 points: level 1 costs 10, level 5 costs 50, level 10 costs 100.
 
-If a level cannot be bought, Luna says so: for example "level 4 costs 30 points — you have 12. Keep the streaks alive.", or that Luna is already at its highest level.
+**Levels never go down.** A broken streak can empty your points, but a level you bought stays yours.
 
-### What a level changes
+The **level ring** on the home screen reads "Lv" with your level, and its arc fills toward the next one. Its tooltip shows your points, what the next level costs, your habit score, your tier and your live streak. When you can afford the next level, the ring turns gold and reads "Level *N* is ready — tap to level up!". Tap it and Luna reaches that level. At level 10 it reads "Luna is at the highest level".
 
-- **How the companion looks.** From level 2, the companion wears one more accessory per level, and keeps everything from the levels before. Level 1 is always the plain form.
-- **Growth stages.** The companion has growth stages at levels 3, 6, 9 and 10. The pictures for these stages have not been drawn yet, so for now a companion shows its base picture at every level.
-- **Skills.** Levels help unlock the persona skills below.
+### What a level gives you
 
-### On the free tier
+- **Better answers.** Level 4 reaches the standard tier and level 7 the priority tier: Luna reads more of your conversation and memory and can answer at greater length (see [Longer streaks, better answers](/luna/user-guide/guide-habits-and-streaks)).
+- **A brighter companion.** Luna grows brighter and quicker as levels rise.
+- **Skills.** Levels open the skills below.
 
-On the free tier Luna does not evolve: your progress is recorded, but nothing advances, and
-Luna says so rather than going quiet. Tapping the ring answers "Levels, forms and steps on
-better hardware are not part of the free plan."
+Buying levels is part of Luna Plus. On the free trial your streaks, points and traits are recorded exactly as you earn them, so when Luna Plus starts, your progress is already there to spend. See [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).
 
-Your streaks, points and traits are recorded exactly as you earned them, so on the paid plan
-Luna picks up from what is already there. Fourteen days after LUNA first sees your account, a
-free account becomes read-only. See [Free tier and Luna Plus](/luna/user-guide/guide-free-tier).
+## Traits: what your walking earns
 
-## Traits: what the walking earns
+Traits are permanent milestones from the steps your phone counts. They never go down, and they don't use up your points.
 
-Traits are permanent milestones that grow with the steps you walk. They never go down. Steps
-come from the phone; for each day the highest reading counts, so syncing several times does
-not add the same walk twice.
-
-| Trait | What it reflects | Levels reached at |
+| Trait | What it counts | Its five levels |
 | --- | --- | --- |
-| **Wayfarer**: "Shows up and walks the day out, day after day." | Days you reached the step-goal bar above | 3, 10, 25, 60 and 120 days |
-| **Strider**: "Ground covered — every step ever counted." | Steps walked over time | 100 thousand, 300 thousand, 1 million, 3 million and 10 million steps |
+| **Wayfarer**: "Shows up and walks the day out, day after day." | Days you reached the step-goal bar | 3, 10, 25, 60 and 120 days |
+| **Strider**: "Ground covered — every step ever counted." | All the steps you have walked | 100 thousand, 300 thousand, 1 million, 3 million and 10 million steps |
 
-Traits keep their own count and do not touch your points. The Steps card shows the cheapest
-missing step requirement toward the next form, in your own units ("N good step days" or "N
-steps").
+For each day the highest reading counts, so syncing often never adds the same walk twice. The Steps card shows what you still need for the next skill, in your own units: "4 good step days" or "120k steps".
 
 ## Skills: one path per aspect
 
-Every aspect has a skill path. A skill unlocks as your traits and Luna's level grow, and some
-are labelled "(advisory)", which means they adjust how Luna advises.
+Every aspect has its own skill. A skill switches on when your traits and level reach it.
 
-| Aspect | Skill | Effect | Unlocks at |
+| Aspect | Skill | What it changes | Reached at |
 | --- | --- | --- | --- |
 | Trainer | **Periodization** | Training plans gain week-by-week progression and a deload week | Wayfarer 2 and level 4 |
-| Trainer | **Conditioning** | Training days end with a conditioning finisher | Strider 2 |
-| Nutritionist | **Meal Timing** | Daily targets split into per-meal portions | Wayfarer 2 and level 4 |
+| Trainer | **Conditioning** | Training days end with a conditioning finisher from the catalogue | Strider 2 |
+| Nutritionist | **Meal Timing** | Daily targets split into per-meal portions instead of one day total | Wayfarer 2 and level 4 |
 | Nutritionist | **Fuel Cycling** | Training days get an extra fuelling meal; rest days stay lean | Strider 3 and level 7 |
-| Counsel | **Long Memory** | Recalls further back before advising (advisory) | Level 4 |
-| Keeper | **Day Shape** | Structures advice as a concrete day plan, not a list (advisory) | Level 4 |
-| Muse | **Wilder Palette** | Offers stranger, more divergent directions first (advisory) | Level 4 |
-| Naturalist | **Field Notes** | Adds behavioural context and comparisons between species (advisory) | Level 4 |
+| Counsel | **Long Memory** | Recalls further back before advising | Level 4 |
+| Keeper | **Day Shape** | Shapes advice as a concrete day plan, not a list | Level 4 |
+| Muse | **Wilder Palette** | Offers stranger, more divergent directions first | Level 4 |
+| Naturalist | **Field Notes** | Adds behavioural context and comparisons between species | Level 4 |
 
-Only the trainer and nutritionist paths depend on your steps, because only those aspects read
-your health data. The other four depend on level alone.
+The trainer and nutritionist skills also need walking, because those two aspects read your health data. The other four need a level alone.
 
-A **locked** coaching skill produces exactly the plan you'd get without the feature, not a
-worse one. Skills appear on the profile page's "Good to know" list and on the Steps card, which
-lists the next few with what is still missing.
+Before a coaching skill is reached, you get exactly the plan you would get without it, never a worse one. The Steps card lists the next few skills with what is still missing ("Meal Timing — 3 good step days to go").
+
+Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).
