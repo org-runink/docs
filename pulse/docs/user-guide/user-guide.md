@@ -4,7 +4,7 @@ title: "User guide"
 description: "Start page of the PULSE user guide: every feature you use, one page each, with whether it is built, off by default or not yet available, and a map of the app's navigation."
 tags: [pulse, user, overview]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -24,7 +24,7 @@ installs it for approved organisations, and you sign in with Google.
 
 - **Sign in and first check-up**: Sign in, answer a few questions, and start your first check-up.
 - **Signing in**: Google sign-in for approved accounts, and what your role lets you do.
-- **The web console**: PULSE in your browser at pulse.runink.org/console, how its session works and what is not the same as the app yet.
+- **The web console**: PULSE in your browser at pulse.runink.org, how its session works and what is not the same as the app yet.
 - **The 90-day plan**: Fix, publish, convert: weekly actions from your check-up.
 
 ## Every feature
@@ -53,6 +53,9 @@ installs it for approved organisations, and you sign in with Google.
 | Campaigns, approval and scheduling | **Campaigns** | Built; publishing off until armed |
 | Marketing and content studio | **Studio**, **AI tools** | Built |
 | Short videos from a script | **Short videos** | Built |
+| Explainer videos | **Explainer videos** | Built; needs the platform's video worker |
+| Online courses: video classes and audio books | **Online courses** | Built; every lesson is a draft |
+| Short links and QR codes | **Links and QR codes** | Built; short addresses off until your administrator switches them on |
 | Digital twins and presenter videos | **Digital twins** | Built |
 | Lip-synced presenter videos | **Lip-synced presenter videos** | Built; off until your administrator switches it on |
 | Create an image | **Create an image** | Built; off until your administrator and you switch it on |
@@ -62,13 +65,16 @@ installs it for approved organisations, and you sign in with Google.
 | What goes out when | **Calendar** | Built; read only |
 | Ad spend from a CSV and proposed moves | **Spend** | Built; nothing is spent from it |
 | Connect your accounts | **Integrations** | Built |
+| Salesforce, Pipedrive and SAP Sales Cloud | **Salesforce, Pipedrive and SAP Sales Cloud** | Built; each off until it is set up |
+| Shopify and abandoned-cart reminders | **Shopify** | Built; reminders off until you switch them on |
+| Change your website in plain words | **Website editor** | Built; opens a pull request only after an administrator approves |
+| The lead pipeline and content flow as a process | **Process view** (a view of Leads) | Built; read only |
 | Assistant and voice | **Assistant and voice** | Built |
 | Questions from PULSE | **Agents that reach the user** (administrator guide) | Built; phone delivery off by default |
 | Delete your account | **Delete your account** | Built |
 
 Calendar, Spend, Weekly recap, Experiments, Presence, Geo readiness and Viral
-Hunter are not available on every server. This package is served by a separate
-server that is not yet in service.
+Hunter are not available on every server. On PULSE main the Rust server serves this package.
 
 The AI behind each feature has its own card: what it does, what it reads and
 where it stops. See **The AI tools**.

@@ -4,7 +4,7 @@ title: "Billing"
 description: "Administrator page: what the Settings › Subscription tab shows (plan, seats, usage), where the subscription values come from, and how several purchasers can share one instance."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -62,3 +62,5 @@ the instance's `SUBSCRIPTION_*` variables.
 | Seats (`ListSeats`, `AssignSeat`, `RevokeSeat`) | Seats come from the subscription; the page shows no seats section. |
 
 Billing actions are logged to the process log as `billing audit` lines.
+
+To take payment for PULSE through Stripe or Google Play, an administrator connects them under **Settings › Account › Billing › Payments**. See **Payments: Stripe and Google Play**.

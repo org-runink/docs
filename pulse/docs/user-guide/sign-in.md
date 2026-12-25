@@ -4,7 +4,7 @@ title: "Signing in"
 description: "How signing in to PULSE works: Sign in with Google for approved accounts only, what your role (viewer, editor or admin) lets you do, how long you stay signed in and where the session lives."
 tags: [pulse, user, user-guide]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -58,7 +58,7 @@ are added by Runink, never by the subscription. The server checks your role on
 every action, so a button you can see is not a promise that the action is
 allowed. Administrators: see **Users and access**.
 
-In a browser, at pulse.runink.org/console, the sign-in works the same way, with a shorter session: see **The web console**.
+In a browser, at pulse.runink.org, the sign-in works the same way, with a shorter session: see **The web console**.
 
 ## How long you stay signed in
 

@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "The web console"
-description: "PULSE in your browser at pulse.runink.org/console: how to sign in with Google or with a username and password, how long the session lasts, how to sign out, and what works the same as the app and what does not yet."
+description: "PULSE in your browser at pulse.runink.org: how to sign in with Google or with a username and password, how long the session lasts, how to sign out, and what works the same as the app and what does not yet."
 tags: [pulse, user, user-guide, web]
 okf_version: "0.3"
-updated: "2026-12-11"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -15,7 +15,7 @@ resource: "https://docs.runink.org/pulse/user-guide/web-console/"
 # The web console
 
 The **web console** is PULSE in your browser. It is the same app as the Android
-app, built once and served at **https://pulse.runink.org/console/**, so the
+app, built once and served at **https://pulse.runink.org/**, so the
 screens, the roles and your account are the same. Use it on a computer when
 you do not want to open the phone.
 
@@ -66,7 +66,7 @@ removes the cookie. Sign out on a computer that other people use.
 | Pictures and files PULSE made for you | You can view and download them. One file can be up to **512 MiB** |
 | Dictating to the assistant with the microphone | Works: the recording is uploaded for transcription, up to **32 MiB** per recording. The browser asks your permission for the microphone first |
 | Other requests | Each request body is limited (8 MiB by default) |
-| Live voice calls with the assistant (WebRTC) | **Not available in the console yet**: the call's audio is not routed through the console host. Use the app |
+| Live voice calls with the assistant | Work in the browser too. The browser asks your permission for the microphone first. The call uses a short-lived ticket tied to the console address, so it cannot be reused from another site |
 | Signing in | Google or username and password (above). The app keeps you signed in for up to 30 days; the console uses the shorter session above |
 
 Everything that is switched off for your PULSE is switched off in the browser
@@ -79,5 +79,6 @@ the app, holds each session and passes your calls to the backend with your
 token added on the server. The session limits and size limits above are
 settings of that server (idle and maximum session length, the largest media
 file, the largest voice upload and the largest request body). Sign-in
-configuration is public: the console's `/console/auth/config` tells the
-browser the Google client and whether password sign-in is on.
+configuration is public: the console's `/auth/config` tells the browser
+the sign-in clients and whether password sign-in is on. The old address
+`pulse.runink.org/console/` is no longer served: use `https://pulse.runink.org/`.

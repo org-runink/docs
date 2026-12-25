@@ -4,7 +4,7 @@ title: "Operations"
 description: "Administrator page on running PULSE: the health check, self-healing, the log lines worth watching, the production gate, TLS, rate limiting, the licence gate, and where the data is and how to back it up."
 tags: [pulse, admin, administration]
 okf_version: "0.3"
-updated: "2026-12-06"
+updated: "2026-12-25"
 x-runink-product: pulse
 x-runink-guide: admin-guide
 x-runink-group: "Administration"
@@ -72,8 +72,8 @@ problem stops it too.
 
 > **Warning:** Runink sets `PULSE_ENV=production` on production deployments, so a
 > deployment refuses to start on an insecure configuration.
-> Before applying it to a running instance, confirm the current pod logs
-> `security config validated`; otherwise the new pod will not start. `PULSE_ENV`
+> Before applying it to a running instance, confirm the running server logs
+> `security config validated`; otherwise the restarted server will not start. `PULSE_ENV`
 > has no other effect: it does not touch billing or plans, and reflection has its
 > own opt-in, `PULSE_GRPC_REFLECTION`.
 
