@@ -58,10 +58,12 @@ export const PRODUCTS: ProductMeta[] = [
     fullName: "Runink LUNA",
     tagline: "Sovereign Personal Companion App",
     summary:
-      "Personal companion for habits, streaks, nutrition, training plans, voice coaching, and on-device models governed by Conscience.",
+      "An Android companion on Google Play that builds your training plan from 868 real movements, works out meal targets from your training week, keeps your streaks and talks with you by voice or text. Start with a 14-day free trial.",
     badge: "Personal Companion",
     category: "product",
     logoUrl: brand(lunaLogo.url),
+    operatingSystem: "Android",
+    installUrl: "https://play.google.com/store/apps/details?id=org.runink.luna",
     defaultPath: { product: "luna", guide: "user-guide", slug: "index" },
   },
   {

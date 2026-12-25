@@ -109,7 +109,8 @@ export function buildProductJsonLd(product: ProductMeta, docCount: number) {
     applicationCategory: product.badge,
     description: product.summary,
     url: `${SITE_URL}/${product.id}`,
-    operatingSystem: "Linux, macOS, Web",
+    operatingSystem: product.operatingSystem ?? "Linux, macOS, Web",
+    ...(product.installUrl ? { installUrl: product.installUrl } : {}),
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
   if (product.logoUrl?.startsWith("https://")) {
