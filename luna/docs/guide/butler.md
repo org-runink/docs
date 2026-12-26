@@ -4,7 +4,7 @@ title: "The butler: places to eat and order from"
 description: "Ask Luna for a place to eat or order from and get a short, checked list of real places with links to their own pages."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-25"
+updated: "2026-12-26"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -38,5 +38,17 @@ Under the reply, a list of up to five places shows each one by name and website.
 From there you order or book on the place's own page, in your own name.
 
 Butler results are not saved to your history.
+
+## Let Luna call to book
+
+On Luna Plus, Luna can phone a restaurant or venue and book for you. Tap **Call to book** on a place, or give Luna a
+number in chat. A call card opens: your first name (the name the table is booked under), the number of people, the day,
+the time and the place's time zone, and what Luna may do if that time is not free (**Only that time**, **Within 30
+minutes**, **Within an hour** or **Ask me first**). The card reads it all back before anything happens. Nothing is
+dialled until you tap **Call now**.
+
+On the call Luna says it is an automated assistant booking for you, and says only your first name, the party size, the
+day and the time. The call is not recorded; its outcome appears in the chat. See
+[Privacy and data](/luna/user-guide/guide-privacy) for who carries the call.
 
 Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).

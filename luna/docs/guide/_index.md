@@ -4,7 +4,7 @@ title: "User guide"
 description: "Every LUNA feature a person touches, one page each: plans, meals, streaks, voice, photos, memory, the free trial and Luna Plus."
 tags: [luna, user, overview]
 okf_version: "0.3"
-updated: "2026-12-25"
+updated: "2026-12-26"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Overview"
@@ -37,6 +37,7 @@ Terms used on this page:
 - [Nutrition and pantry](/luna/user-guide/guide-meals): Targets from your training week, the meal checklist, the pantry and the barcode scanner.
 - [Body, activity and weather](/luna/user-guide/guide-body-and-activity): Profile, scale, sleep, tracked activities and local weather.
 - [Pets](/luna/user-guide/guide-pets): Your pets' records, weights, vet visits and the vet sheet.
+- [Your cameras](/luna/user-guide/guide-cameras): Watch your own cameras live, or turn an old phone into one; never recorded.
 - [The butler: places to eat and order from](/luna/user-guide/guide-butler): A short, checked list of real places, with links to their own pages.
 - [Reminders, tone and languages](/luna/user-guide/guide-preferences): Gentle reminders, how Luna sounds, the five languages and the widget.
 - [What Luna remembers](/luna/user-guide/guide-knowledge): See, change and forget what Luna keeps about you.
