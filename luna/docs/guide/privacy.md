@@ -4,7 +4,7 @@ title: "Privacy and data"
 description: "Your LUNA journal and memory are encrypted on Runink's own servers, private to your account, and read by Runink's own models: here is exactly what is kept and who sees it."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-25"
+updated: "2026-12-26"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -59,12 +59,26 @@ The models are Runink's own. The app reaches a few outside services, each for on
 | Your phone's text-to-speech engine | The text of a sentence Luna speaks | Only when a sentence cannot come from Runink's server voice (offline, busy, or after the free trial) |
 | OpenStreetMap | Your IP address and the map area you view | While you track an activity |
 | GitHub (raw content) | Your IP address and which exercise image | When exercise images load |
+| Twilio (a phone carrier) | The number Luna dials, and the call's audio both ways: Luna says your first name, the party size, the day and the time | Only when you confirm a call Luna places for you on Luna Plus (below) |
 | MET Norway | Your location, coarsened to about 1 km | For the local weather behind Luna |
 | A web search run by LUNA's server | The product name, brand and barcode on a nutrition-label card, never the photo | Only if you turn on **Check products on the web** in Settings |
 
 Health Connect is not on this list: it lives on your phone, and Luna only reads from it. Gentle
 reminders and the home-screen widget stay on the phone too. The widget shows two numbers, your
 longest streak and your level, and no text, meals or health readings.
+
+## Calls Luna places for you
+
+On Luna Plus, Luna can phone a restaurant or venue to book for you
+([The butler](/luna/user-guide/guide-butler)). Nothing is dialled until you fill in the call card and tap **Call now**.
+
+- **The number** comes from the venue's own web page, found by Luna's search, or is a number you typed in chat.
+- **What the venue hears**: your first name, the party size, the day and the time. Nothing else from your account is said.
+- **Who carries it**: Twilio, a phone carrier, connects the call and carries its audio. Luna's side of the call is spoken
+  by Runink's own voice service.
+- **Limits**: an operator switch can stop every call at once, and daily caps, a do-not-call list and a minimum gap per
+  venue apply.
+- **What is kept**: the call's outcome and status in your account, like a chat turn. The call is not recorded.
 
 ## Markers that keep Luna honest
 

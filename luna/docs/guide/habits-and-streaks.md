@@ -4,7 +4,7 @@ title: "Habits and streaks"
 description: "Three daily cards for training, meals and steps, one-tap check-ins, and streaks that earn Luna Plus members longer, sharper answers."
 tags: [luna, user, companion-guide]
 okf_version: "0.3"
-updated: "2026-12-25"
+updated: "2026-12-26"
 x-runink-product: luna
 x-runink-guide: user-guide
 x-runink-group: "Companion Guide"
@@ -87,5 +87,10 @@ The trainer and nutritionist aspects read your streaks and score, so their coach
 ## Home-screen widget
 
 On Android you can add a small Luna widget to your home screen. It shows your longest current streak and your level, and a tap opens the app. It never shows chat, meals, health data or names, so it is safe on a screen others can see.
+
+The app is the only thing that writes the widget, so the widget cannot know about a streak you broke while the app was
+closed. It shows the streak on the day the app last wrote it and on the day after; from the day after that, it reads
+"Open Luna" instead of the streak and keeps only the level (levels never go down). Opening the app writes both numbers
+again.
 
 Get LUNA on [Google Play](https://play.google.com/store/apps/details?id=org.runink.luna).
