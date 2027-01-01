@@ -1,0 +1,57 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /apps
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /apps
+
+User-agent: Bingbot
+Allow: /
+Disallow: /apps
+
+User-agent: GPTBot
+Allow: /
+Disallow: /apps
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /apps
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /apps
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /apps
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /apps
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /apps
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /apps
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /apps
+
+User-agent: Twitterbot
+Allow: /
+Disallow: /apps
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /apps
+
+User-agent: *
+Allow: /
+Disallow: /apps
+
+Sitemap: https://docs.runink.org/sitemap.xml

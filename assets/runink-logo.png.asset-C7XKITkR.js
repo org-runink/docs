@@ -1,0 +1,1 @@
+var e={version:1,url:`/brand/runink-logo.png`};export{e as t};

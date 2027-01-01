@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-lyXjfMfH.js";import{t}from"./brand-CvBn6Ptg.js";import{t as n}from"./runink-logo.png.asset-C7XKITkR.js";var r=e();function i({className:e=`h-7 w-7`,alt:i=`Runink`,...a}){return(0,r.jsx)(`img`,{src:t(n.url),alt:i,className:`${e} object-contain`,...a})}export{i as t};

@@ -1,0 +1,54 @@
+# Runink LUNA Documentation
+
+> An Android companion on Google Play that builds your training plan from 868 real movements, works out meal targets from your training week, keeps your streaks and talks with you by voice or text. Start with a 14-day free trial.
+
+Product hub: https://docs.runink.org/luna
+Full site index: https://docs.runink.org/llms.txt
+
+## User Guide
+
+- [LUNA](https://docs.runink.org/raw/luna/user-guide/index.md): Runink LUNA is a daily companion for Android that builds your training plan, works out your meals and keeps your streaks: start free on Google Play.
+- [Getting started](https://docs.runink.org/raw/luna/user-guide/guide-getting-started.md): Install LUNA from Google Play, sign in with Google, choose your companion and have your first training plan in minutes.
+- [User guide](https://docs.runink.org/raw/luna/user-guide/guide-index.md): Every LUNA feature a person touches, one page each: plans, meals, streaks, voice, photos, memory, the free trial and Luna Plus.
+- [The companion](https://docs.runink.org/raw/luna/user-guide/guide-companion.md): Pick one of eleven hand-drawn animals and meet Luna: one companion that moves, talks, grows with your habits and brings six kinds of expertise.
+- [Chat, photos and documents](https://docs.runink.org/raw/luna/user-guide/guide-chat-and-photos.md): Talk with Luna in your own words, show a meal, a label, your form or a document, and get answers that remember you.
+- [Voice](https://docs.runink.org/raw/luna/user-guide/guide-voice.md): Talk with Luna hands-free: speak one message or hold a real back-and-forth, and hear Luna answer aloud in its own voice.
+- [Coaching on Meta glasses](https://docs.runink.org/raw/luna/user-guide/guide-glasses.md): Train with Luna on Meta Ray-Ban Display glasses: today's plan, every set and rest, your streaks and quick answers, right in your view.
+- [Habits and streaks](https://docs.runink.org/raw/luna/user-guide/guide-habits-and-streaks.md): Three daily cards for training, meals and steps, one-tap check-ins, and streaks that earn Luna Plus members longer, sharper answers.
+- [Levels, traits and skills](https://docs.runink.org/raw/luna/user-guide/guide-level-economy.md): Streak days earn points, points buy permanent levels, and walking earns traits that give Luna new coaching skills.
+- [Training plans](https://docs.runink.org/raw/luna/user-guide/guide-training.md): Tell Luna your goal, days and equipment and get a real training plan from 868 catalogued movements, coached set by set with loads that come from what you actually lift.
+- [Set log, records and export](https://docs.runink.org/raw/luna/user-guide/guide-set-log.md): Log each set as you lift it and LUNA turns your sets into next targets, personal records, a muscle map and form cues, all yours to export.
+- [Nutrition and pantry](https://docs.runink.org/raw/luna/user-guide/guide-meals.md): Daily calorie and macro targets computed from your body and your training week, a one-tap meal checklist, and a pantry of the products you really buy.
+- [Body, activity and weather](https://docs.runink.org/raw/luna/user-guide/guide-body-and-activity.md): Bring your body numbers, sleep, steps and GPS walks, runs and rides into LUNA so every plan and meal target fits you.
+- [Pets](https://docs.runink.org/raw/luna/user-guide/guide-pets.md): Keep a record for each of your animals, their weights, vet visits and vaccinations, and hand the vet a clean summary in one tap.
+- [Your cameras](https://docs.runink.org/raw/luna/user-guide/guide-cameras.md): Watch your own cameras live in LUNA, or turn an old phone into one. The picture goes from the camera straight to your phone and is never recorded.
+- [The butler: places to eat and order from](https://docs.runink.org/raw/luna/user-guide/guide-butler.md): Ask Luna for a place to eat or order from and get a short, checked list of real places with links to their own pages.
+- [Reminders, tone and languages](https://docs.runink.org/raw/luna/user-guide/guide-preferences.md): Make Luna yours: gentle reminders only when you want them, a voice and personality you tune, five languages, and a home-screen widget.
+- [What Luna remembers](https://docs.runink.org/raw/luna/user-guide/guide-knowledge.md): Luna remembers your goals, limits and routines only after you say yes, and you can see, change or forget every fact in one screen.
+- [Free trial and Luna Plus](https://docs.runink.org/raw/luna/user-guide/guide-free-tier.md): Start LUNA free for 14 days with a training plan and a meal plan, then add Runink's server model, photos and longer-streak rewards with Luna Plus on Google Play.
+- [Privacy and data](https://docs.runink.org/raw/luna/user-guide/guide-privacy.md): Your LUNA journal and memory are encrypted on Runink's own servers, private to your account, and read by Runink's own models: here is exactly what is kept and who sees it.
+- [Erase my data](https://docs.runink.org/raw/luna/user-guide/guide-erase-data.md): Erase everything LUNA keeps for your account from inside the app, see what would go before you confirm, and get a clear result.
+- [Troubleshooting](https://docs.runink.org/raw/luna/user-guide/guide-troubleshooting.md): Every message LUNA can show you, in plain words, with the one thing to do next so you are back to your plan in seconds.
+- [LUNA concepts](https://docs.runink.org/raw/luna/user-guide/concepts-index.md): The ideas behind Runink LUNA: one companion with six areas of expertise, a memory you control, honest numbers, a safety layer that is always on, and nothing saved without your yes.
+- [How Luna checks a proposal](https://docs.runink.org/raw/luna/user-guide/concepts-conscience.md): Every training plan and meal target Luna offers is checked against your own limits first, and the Why link shows you exactly what was checked.
+- [Model cards](https://docs.runink.org/raw/luna/user-guide/concepts-models-index.md): Plain-words model cards for every part of Luna's AI: what each aspect does, what it reads, where it runs on Runink's own models, and the safety layer that is always on.
+- [Trainer model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-trainer.md): The trainer coaches you from what you actually lifted: today's session, sets, load, form and recovery, with every number taken from your own log.
+- [Nutritionist model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-nutritionist.md): The nutritionist plans your meals around your training week, with calorie and macro targets computed from your body and checked against your allergies.
+- [Keeper model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-keeper.md): The keeper shapes your day around the things that can't move and watches your streaks, so the habit you care about gets its slot.
+- [Counsel model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-counsel.md): Counsel is your sounding board: it names the trade-off, gives a straight recommendation, says what would change its mind, and reads documents in plain words.
+- [Muse model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-muse.md): The muse gets you unstuck on creative work with several distinct directions to choose from, and honest critique when you ask for it.
+- [Naturalist model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-naturalist.md): The naturalist answers your questions about animals and plants, identifies them from a photo, and sends you to a vet first when it matters.
+- [Plan drafting model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-plan-drafting.md): Plan drafting turns a plain request into a training or meal plan you can review: real catalogue movements, computed targets, checked against your limits, live only when you save.
+- [On-device model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-on-device.md): The on-device model keeps Luna answering on your phone, during the free trial, offline, and after the day's deeper conversations are used.
+- [Safety model card](https://docs.runink.org/raw/luna/user-guide/concepts-models-safety.md): How LUNA keeps you safe: fixed safety rules on every reply, a crisis layer that stays with you and points to help, and clear lines on diagnosis, medicines and risky requests.
+
+## Developer Guide
+
+- [Developer guide](https://docs.runink.org/raw/luna/developer-guide/developers-index.md): The developer view of Runink LUNA: one gRPC contract (luna.v1) between the Android app and the Rust server, with per-account scoping, streamed model work, judged proposals and confirm-first writes.
+- [LUNA API services](https://docs.runink.org/raw/luna/developer-guide/developers-api-reference.md): Every luna.v1 gRPC service and call the LUNA app uses, from Google sign-in to chat, plans, photos and data export, with the plan gates and errors a client handles.
+- [LUNA data model](https://docs.runink.org/raw/luna/developer-guide/developers-data-model.md): What LUNA keeps for a person and how: encrypted per-account records in BARN, append-only history, 90-day conversation retention, and full control to see, change, export and erase.
+- [LUNA architecture](https://docs.runink.org/raw/luna/developer-guide/architecture.md): How Runink LUNA is built: an Android app with its own on-device model, a Rust server on Runink's own infrastructure, Runink's own inference, encrypted BARN storage, and a safety layer on every reply.
+
+## Admin Guide
+
+- [Admin guide](https://docs.runink.org/raw/luna/admin-guide/admin.md): How people get LUNA and who manages what: open sign-up through Google Play, Luna Plus entitlements, account deletion and the 90-day conversation retention.

@@ -1,0 +1,1 @@
+var e=e=>`/${e.replace(/^\//,``)}`,t=e;export{e as n,t};
